@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>{% block title %}SKILL-REGISTRY{% endblock %}</title>
+<link rel="stylesheet" href="/static/base.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Primary">
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span>skill-registry</div>
+  {% block nav_links %}
+  <ul class="nav-links">
+    <li><a href="/" {% block nav_home %}{% endblock %}>Home</a></li>
+    <li><a href="/skills" {% block nav_skills %}{% endblock %}>Skills</a></li>
+    <li><a href="/admin/tokens" {% block nav_tokens %}{% endblock %}>Tokens</a></li>
+    <li><a href="/admin/tombstones" {% block nav_tombstones %}{% endblock %}>Tombstones</a></li>
+    <li><a href="/activity" {% block nav_activity %}{% endblock %}>Activity</a></li>
+  </ul>
+  {% endblock %}
+  <span class="chip chip--live" aria-label="Service status">LIVE</span>
+</nav>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="sparkline-strip" aria-label="Request rate, last 60 minutes">
+  <span class="spark-label">Req/min · last 60m</span>
+  <svg class="sparkline" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true">
+    {# TODO(step-11): path `d` driven by server-rendered 60-point series from writer queue metrics. #}
+    <path d="M0,17 L10,15 L20,16 L30,13 L40,14 L50,10 L60,12 L70,9 L80,11 L90,8 L100,9 L110,6 L120,8 L130,5 L140,7 L150,4 L160,6 L170,3 L180,5 L190,2 L200,4 L210,6 L220,3 L230,5 L240,7 L250,4 L260,6 L270,8 L280,5 L290,7 L300,4 L310,6 L320,3 L330,5 L340,8 L350,4 L360,6 L370,9 L380,5 L390,7 L400,4 L410,6 L420,3 L430,5 L440,2 L450,4 L460,6 L470,3 L480,5 L490,7 L500,4 L510,6 L520,8 L530,5 L540,7 L550,3 L560,5 L570,2 L580,4 L590,6 L600,3"/>
+    <circle cx="600" cy="3" r="1.8"/>
+  </svg>
+  <span class="spark-value">14<span class="unit">/min</span></span>
+</footer>
+
+<script type="module" src="/static/main.js"></script>
+</body>
+</html>

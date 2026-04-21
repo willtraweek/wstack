@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}AUTHENTICATE · SKILL-REGISTRY{% endblock %}
+{% block nav_links %}{% endblock %}
+
+{% block content %}
+<section class="auth-hero" aria-labelledby="auth-title">
+  <div class="auth-left">
+    <h1 id="auth-title" class="auth-title" data-pretext>AUTHENTICATE</h1>
+
+    <p class="auth-editorial" data-pretext>
+      Bearer tokens are the only key. The admin CLI issues them, the server revokes them. Cookies come and go; <span class="hl">one token, one client</span>.
+    </p>
+
+    {# TODO(step-11): bind vitals to RegistryVitals { version, build_sha, cipher } from login handler. #}
+    <div class="vitals" role="group" aria-label="Station vitals">
+      <div class="vitals-item">
+        <span class="vitals-label">Version</span>
+        <span class="vitals-value identifier">v0.3.2</span>
+      </div>
+      <div class="vitals-item">
+        <span class="vitals-label">Build</span>
+        <span class="vitals-value identifier">7f3a2c9</span>
+      </div>
+      <div class="vitals-item">
+        <span class="vitals-label">Cipher</span>
+        <span class="vitals-value">TLS 1.3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    {# TODO(step-11): conditionally render one .auth-notice above .section-label on failed login.
+       Variants: --expired | --invalid | --scope | --lockout. Example:
+       <div class="auth-notice auth-notice--invalid" role="status">
+         <span class="kind">Invalid token</span>
+         <span class="msg">That token was not recognized, or has been revoked.</span>
+         <span class="when">17:42:03</span>
+       </div>
+    #}
+    <div class="section-label">
+      <span>Bearer token</span>
+      <span class="count">POST /login</span>
+    </div>
+
+    {# TODO(step-11): set action="/login", emit {{ csrf }} + {{ intended }} below. #}
+    <form class="auth-form" method="post" action="/login" autocomplete="off" novalidate>
+      <div class="field-row">
+        <label for="token" class="field-label">Registry token</label>
+        <input
+          id="token"
+          name="token"
+          class="text-input text-input--token"
+          type="password"
+          placeholder="sk_7f3a2c9d8b1e···"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          required
+          aria-describedby="token-hint"
+        >
+        <span id="token-hint" class="field-hint">Paste a token issued by <code>skill-registry admin token create</code>.</span>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label" id="duration-label">Session duration</span>
+        <div class="duration-row" role="radiogroup" aria-labelledby="duration-label">
+          <label class="duration-chip">
+            <input type="radio" name="duration" value="1h">
+            <span class="mark">1 Hour</span>
+          </label>
+          <label class="duration-chip">
+            <input type="radio" name="duration" value="8h" checked>
+            <span class="mark">8 Hours</span>
+          </label>
+          <label class="duration-chip">
+            <input type="radio" name="duration" value="30d">
+            <span class="mark">30 Days</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Authorize &rarr;</button>
+        <a href="/docs" class="btn-ghost">Public API docs &#8599;</a>
+      </div>
+
+      {# TODO(step-11): emit {{ csrf }} and {{ intended }} from the handler. #}
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="intended" value="{{ intended }}">
+    </form>
+  </div>
+</section>
+
+<section class="trust-section" aria-labelledby="trust-title">
+  <div class="trust-header">
+    <h2 id="trust-title">Trust model</h2>
+    <span class="count">bearer-only · no passwords · no oauth</span>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-item">
+      <h3>Who</h3>
+      <p data-pretext>
+        Anyone holding a <em>registry token</em> created by the admin CLI. There are no user accounts, no self-serve signup, no password resets.
+      </p>
+    </div>
+    <div class="trust-item">
+      <h3>Revocation</h3>
+      <p data-pretext>
+        Server-side, <span class="hl">instant</span>. A revoked token loses access within the <em>5s in-memory cache TTL</em> &mdash; no client push, no key rotation dance.
+      </p>
+    </div>
+    <div class="trust-item">
+      <h3>Sessions</h3>
+      <p data-pretext>
+        <em>Cookies come and go.</em> The token stays. Agents can use bearer headers directly; humans exchange a token for a cookie here and get a shorter-lived session.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}SKILL-REGISTRY{% endblock %}
+{% block nav_home %}aria-current="page"{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="hero-title" data-pretext>SKILL&#8203;-REGISTRY</h1>
+    <p class="hero-tagline" data-pretext>Serving code-generation skill definitions to AI coding agents over HTTP.</p>
+
+    {# TODO(step-11): bind readout values to RegistryVitals struct from dashboard handler. #}
+    <div class="readout" role="group" aria-label="Registry vitals">
+      <div class="readout-item">
+        <span class="readout-label">Skill requests</span>
+        <span class="readout-value">23,567</span>
+      </div>
+      <div class="readout-item">
+        <span class="readout-label">Skills tracked</span>
+        <span class="readout-value">47</span>
+      </div>
+      <div class="readout-item">
+        <span class="readout-label">Tokens active</span>
+        <span class="readout-value">4</span>
+      </div>
+      <div class="readout-item">
+        <span class="readout-label">HEAD</span>
+        <span class="readout-value identifier">7f3a2c9</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="section-label">
+      <span>Live activity</span>
+      <span class="count">last 10 events</span>
+    </div>
+    {# TODO(step-11): replace fixture rows with {% for ev in recent_events %} from SSE-backed handler. First row gets teletype-row--latest. #}
+    <div class="teletype" role="log" aria-live="polite" aria-label="Request log">
+      <div class="teletype-row teletype-row--latest">
+        <span class="t-time">03:23:03</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/ship</span>
+        <span class="t-status" data-status="200">200</span>
+        <span class="t-dur">28ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:22:51</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/qa</span>
+        <span class="t-status" data-status="200">200</span>
+        <span class="t-dur">31ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:22:42</span>
+        <span class="t-method">POST</span>
+        <span class="t-path">/admin/tokens/revoke</span>
+        <span class="t-status" data-status="200">200</span>
+        <span class="t-dur">12ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:22:14</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/review</span>
+        <span class="t-status" data-status="200">200</span>
+        <span class="t-dur">24ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:21:47</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/investigate</span>
+        <span class="t-status" data-status="200">200</span>
+        <span class="t-dur">19ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:21:03</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/health</span>
+        <span class="t-status" data-status="404">404</span>
+        <span class="t-dur">22ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:20:41</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/ship</span>
+        <span class="t-status" data-status="304">304</span>
+        <span class="t-dur">8ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:20:18</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/design-html</span>
+        <span class="t-status" data-status="200">200</span>
+        <span class="t-dur">33ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:19:54</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/retro</span>
+        <span class="t-status" data-status="200">200</span>
+        <span class="t-dur">27ms</span>
+      </div>
+      <div class="teletype-row">
+        <span class="t-time">03:19:12</span>
+        <span class="t-method">GET</span>
+        <span class="t-path">/skills/gstack/investigate</span>
+        <span class="t-status" data-status="500">500</span>
+        <span class="t-dur">146ms</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skill-index" aria-labelledby="skill-index-title">
+  <div class="skill-index-header">
+    <h2 id="skill-index-title">Skills · last 24h</h2>
+    <span class="section-label" style="border: 0; padding: 0;">
+      <span class="count">11 tracked · 1 tombstoned</span>
+    </span>
+  </div>
+
+  {# TODO(step-11): replace fixture rows with {% for s in skills %}. Tombstones: <tr data-status="tomb">. Status chip: chip--live | chip--warn | chip--error. #}
+  <table class="ledger">
+    <colgroup>
+      <col class="col-skill">
+      <col class="col-summary">
+      <col class="col-last">
+      <col class="col-req">
+      <col class="col-status">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Skill</th>
+        <th scope="col">Summary</th>
+        <th scope="col">Last used</th>
+        <th scope="col" class="num">Requests</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>ship</td>
+        <td class="skill-summary" data-pretext>Ship workflow: run tests, review diff, bump VERSION, commit, merge, deploy.</td>
+        <td class="skill-lastused">3m ago</td>
+        <td class="skill-requests num">1,847</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>qa</td>
+        <td class="skill-summary" data-pretext>Systematically QA test a web application and fix the bugs it finds.</td>
+        <td class="skill-lastused">17m ago</td>
+        <td class="skill-requests num">1,420</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>review</td>
+        <td class="skill-summary" data-pretext>Pre-landing PR review for SQL safety, LLM trust boundaries, XSS, secrets.</td>
+        <td class="skill-lastused">28m ago</td>
+        <td class="skill-requests num">1,204</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>investigate</td>
+        <td class="skill-summary" data-pretext>Four-phase root-cause debugging: investigate, analyze, hypothesize, implement.</td>
+        <td class="skill-lastused">42m ago</td>
+        <td class="skill-requests num">982</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>health</td>
+        <td class="skill-summary" data-pretext>Code-quality dashboard: type checker, linter, test runner, dead code detector.</td>
+        <td class="skill-lastused">1h ago</td>
+        <td class="skill-requests num">764</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>design-html</td>
+        <td class="skill-summary" data-pretext>Pretext-native HTML engine. Text reflows, heights adjust, cards size themselves.</td>
+        <td class="skill-lastused">2h ago</td>
+        <td class="skill-requests num">621</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>retro</td>
+        <td class="skill-summary" data-pretext>Weekly engineering retrospective. Commit history, work patterns, quality metrics.</td>
+        <td class="skill-lastused">4h ago</td>
+        <td class="skill-requests num">488</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>design-review</td>
+        <td class="skill-summary" data-pretext>Designer's eye QA: visual inconsistency, spacing, hierarchy, AI slop patterns.</td>
+        <td class="skill-lastused">6h ago</td>
+        <td class="skill-requests num">352</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>checkpoint</td>
+        <td class="skill-summary" data-pretext>Save and resume working state. Git state, decisions made, remaining work.</td>
+        <td class="skill-lastused">1d ago</td>
+        <td class="skill-requests num">267</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><span class="ns">gstack/</span>context-save</td>
+        <td class="skill-summary" data-pretext>Save working context so any future session can pick up where this left off.</td>
+        <td class="skill-lastused">2d ago</td>
+        <td class="skill-requests num">194</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr data-status="tomb">
+        <td class="skill-name"><span class="ns">gstack/</span>browse-legacy</td>
+        <td class="skill-summary" data-pretext>Deprecated headless browser. Superseded by gstack/browse on 2026-03-12.</td>
+        <td class="skill-lastused">3d ago</td>
+        <td class="skill-requests num">142</td>
+        <td><span class="chip chip--warn">Tomb</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

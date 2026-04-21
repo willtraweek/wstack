@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Tombstones · SKILL-REGISTRY{% endblock %}
+{% block nav_tombstones %}aria-current="page"{% endblock %}
+
+{% block content %}
+{# TODO(step-14): bind page data to TombstonesPage struct from admin handler. #}
+
+<header class="page-header">
+  <h1 class="page-title" data-pretext>Tombstones</h1>
+  <p class="page-intro" data-pretext>
+    Skills that existed upstream at some point and were later removed. The registry
+    <span class="hl">never forgets</span> &mdash; pins to historical SHAs still
+    resolve. This page surfaces what&rsquo;s been excised from the living set.
+  </p>
+</header>
+
+<section class="page-section" aria-labelledby="stats-title">
+  <h2 id="stats-title" class="visually-hidden">Tombstone stats</h2>
+  {# TODO(step-14): replace fixture readout with server-computed aggregates. #}
+  <div class="readout">
+    <div class="readout-item">
+      <span class="readout-label">Total</span>
+      {# TODO(step-14): <span class="readout-value readout-value--warn">{{ stats.total }}</span> #}
+      <span class="readout-value readout-value--warn">14</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Last 30d</span>
+      {# TODO(step-14): <span class="readout-value">{{ stats.last_30d }}<span class="readout-unit">new</span></span> #}
+      <span class="readout-value">3<span class="readout-unit">new</span></span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Upstreams</span>
+      {# TODO(step-14): <span class="readout-value">{{ stats.upstreams }}<span class="readout-unit">repos</span></span> #}
+      <span class="readout-value">2<span class="readout-unit">repos</span></span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Oldest</span>
+      {# TODO(step-14): <span class="readout-value">{{ stats.oldest_days }}<span class="readout-unit">d ago</span></span> #}
+      <span class="readout-value">184<span class="readout-unit">d ago</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" aria-labelledby="ledger-title">
+  <div class="section-label">
+    <span id="ledger-title">All tombstones</span>
+    {# TODO(step-14): <span class="count">{{ tombstones.len() }} · sorted by removal date</span> #}
+    <span class="count">14 tombstones &middot; sorted by removal date</span>
+  </div>
+
+  {# TODO(step-14): replace fixture rows with {% for tb in tombstones %}.
+     `tb.ns` / `tb.name` — two-part identifier rendered as `<ns>/<name>`.
+     `tb.summary` — italicized last-known description at removal time.
+     `tb.upstream_url` + `tb.upstream_ref` — source repo + branch/tag.
+     `tb.removed_ago` — humanized relative timestamp.
+     `tb.final_sha` — 7-char SHA, linked to `/skills/{ns}/{name}@{sha}`.
+     `tb.reason` — enum rendered as `.tb-reason` or `.tb-reason--manual`. #}
+  <table class="tombstones" aria-label="Tombstoned skills">
+    <colgroup>
+      <col class="col-skill">
+      <col class="col-summary">
+      <col class="col-upstream">
+      <col class="col-removed">
+      <col class="col-sha">
+      <col class="col-reason">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col" class="col-skill">Skill</th>
+        <th scope="col" class="col-summary">Last summary</th>
+        <th scope="col" class="col-upstream">Upstream</th>
+        <th scope="col" class="col-removed">Removed</th>
+        <th scope="col" class="col-sha">Final SHA</th>
+        <th scope="col" class="col-reason">Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gstack/</span>qa-selenium</span></td>
+        <td class="col-summary"><span class="tb-summary">Headless browser QA runner. Superseded by <em>gstack/qa</em> (playwright).</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gstack<span class="ref">@main</span></span></td>
+        <td class="col-removed">17 h ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">c7e4a2f</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gbrain/</span>scratch-v1</span></td>
+        <td class="col-summary"><span class="tb-summary">Early scratch-pad for note capture. Never stabilized; folded into <em>gbrain/capture</em>.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gbrain<span class="ref">@main</span></span></td>
+        <td class="col-removed">3 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">8a91c03</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gstack/</span>deploy-render</span></td>
+        <td class="col-summary"><span class="tb-summary">Render.com deploy helper. Render support dropped in v0.9.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gstack<span class="ref">@main</span></span></td>
+        <td class="col-removed">8 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">f3d2b1e</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gbrain/</span>auto-triage</span></td>
+        <td class="col-summary"><span class="tb-summary">Experimental auto-triage for incoming messages. Results were inconsistent; retired manually.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gbrain<span class="ref">@main</span></span></td>
+        <td class="col-removed">22 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">2b6e9a5</a></td>
+        <td class="col-reason"><span class="tb-reason tb-reason--manual">Manual</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gstack/</span>ingest-v0</span></td>
+        <td class="col-summary"><span class="tb-summary">First-pass data ingest. Renamed to <em>gstack/ingest</em> on refactor; old path removed.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gstack<span class="ref">@main</span></span></td>
+        <td class="col-removed">41 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">d17c08b</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gstack/</span>old-review</span></td>
+        <td class="col-summary"><span class="tb-summary">Predecessor to the current review skill. Removed after review-v2 merge.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gstack<span class="ref">@main</span></span></td>
+        <td class="col-removed">67 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">9e4f81a</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gbrain/</span>inbox-draft</span></td>
+        <td class="col-summary"><span class="tb-summary">Experimental inbox draft helper. Moved into scratch; never promoted.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gbrain<span class="ref">@main</span></span></td>
+        <td class="col-removed">89 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">5a2d71c</a></td>
+        <td class="col-reason"><span class="tb-reason tb-reason--manual">Manual</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gstack/</span>legacy-ci</span></td>
+        <td class="col-summary"><span class="tb-summary">CI helper for the Travis era. Dropped when CI moved to GitHub Actions.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gstack<span class="ref">@main</span></span></td>
+        <td class="col-removed">112 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">b03e4f7</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gstack/</span>docs-v0</span></td>
+        <td class="col-summary"><span class="tb-summary">Pre-rewrite docs scaffold. Deleted when docs-site moved to astro.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gstack<span class="ref">@main</span></span></td>
+        <td class="col-removed">138 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">af8c25d</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+      <tr>
+        <td class="col-skill"><span class="tb-name"><span class="ns">gstack/</span>beta-canary</span></td>
+        <td class="col-summary"><span class="tb-summary">Beta canary gate for internal users. Removed once stable GA landed.</span></td>
+        <td class="col-upstream"><span class="tb-upstream">github.com/garrytan/gstack<span class="ref">@main</span></span></td>
+        <td class="col-removed">184 d ago</td>
+        <td class="col-sha"><a class="tb-sha" href="#">1c6f492</a></td>
+        <td class="col-reason"><span class="tb-reason">Upstream</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="trust-section" aria-labelledby="trust-title">
+  <div class="trust-header">
+    <h2 id="trust-title">How tombstones work</h2>
+    <span class="count">registry invariants</span>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-item">
+      <h3>History</h3>
+      <p>
+        A tombstone is a <em>record of removal</em>, not a deletion. The registry
+        keeps every commit forever. Any request pinned to a historical SHA
+        (<code>@7f3a2c9</code>) still resolves <span class="hl">exactly</span> as it
+        did the day it was imported.
+      </p>
+    </div>
+    <div class="trust-item">
+      <h3>Detection</h3>
+      <p>
+        During scheduled sync the writer diffs old-vs-new submodule trees. A skill
+        present in the old tree and absent from the new one gets tombstoned
+        automatically. Cause recorded as <span class="warn">Upstream</span>.
+      </p>
+    </div>
+    <div class="trust-item">
+      <h3>Revival</h3>
+      <p>
+        If a skill reappears upstream, the next sync un-tombstones it. For manual
+        revivals (typo, accidental delete) use
+        <code>skill-registry untomb &lt;ns&gt;/&lt;name&gt;</code> via the admin
+        socket.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
