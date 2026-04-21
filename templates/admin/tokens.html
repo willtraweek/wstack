@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Tokens · SKILL-REGISTRY{% endblock %}
+{% block nav_tokens %}aria-current="page"{% endblock %}
+
+{% block content %}
+{# TODO(step-13): bind page data to TokensPage struct from admin handler. #}
+
+<header class="page-header">
+  <h1 class="page-title" data-pretext>Access<br>Tokens</h1>
+  <p class="page-intro" data-pretext>
+    Bearer tokens are the only way agents authenticate. Each token carries scopes
+    (<span class="hl">read</span>, <span class="hl">write</span>, <span class="hl">admin</span>),
+    a short prefix you see here, and a secret you see exactly once at creation.
+    Revoking a token invalidates it within 5 seconds.
+  </p>
+</header>
+
+<section class="page-section" aria-labelledby="active-title">
+  <div class="section-label">
+    <span id="active-title">Active tokens</span>
+    {# TODO(step-13): <span class="count">{{ active_tokens.len() }} active · 5s cache</span> #}
+    <span class="count">4 active · 5s cache</span>
+  </div>
+
+  {# TODO(step-13): replace fixture rows with {% for t in active_tokens %}. #}
+  <table class="tokens" aria-label="Active tokens">
+    <colgroup>
+      <col class="col-name">
+      <col class="col-prefix">
+      <col class="col-created">
+      <col class="col-used">
+      <col class="col-scopes">
+      <col class="col-actions">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col" class="col-name">Name</th>
+        <th scope="col" class="col-prefix">Prefix</th>
+        <th scope="col" class="col-created">Created</th>
+        <th scope="col" class="col-used">Last used</th>
+        <th scope="col" class="col-scopes">Scopes</th>
+        <th scope="col" class="col-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-name"><span class="t-name">claude-code-laptop</span></td>
+        <td class="col-prefix"><span class="t-prefix">sk_7f3a2c9<span class="dim">&hellip;</span></span></td>
+        <td class="col-created">2025-11-14</td>
+        <td class="col-used">3 min ago</td>
+        <td class="col-scopes">
+          <span class="scope-row">
+            <span class="scope scope--read">read</span>
+            <span class="scope scope--write">write</span>
+          </span>
+        </td>
+        <td class="col-actions"><button class="revoke-btn" type="button">Revoke</button></td>
+      </tr>
+      <tr>
+        <td class="col-name"><span class="t-name">ci-github-actions</span></td>
+        <td class="col-prefix"><span class="t-prefix">sk_a84e2f1<span class="dim">&hellip;</span></span></td>
+        <td class="col-created">2025-12-02</td>
+        <td class="col-used">1 h ago</td>
+        <td class="col-scopes">
+          <span class="scope-row">
+            <span class="scope scope--read">read</span>
+          </span>
+        </td>
+        <td class="col-actions"><button class="revoke-btn" type="button">Revoke</button></td>
+      </tr>
+      <tr>
+        <td class="col-name"><span class="t-name">mobile-agent-fleet</span></td>
+        <td class="col-prefix"><span class="t-prefix">sk_3c9d8a7<span class="dim">&hellip;</span></span></td>
+        <td class="col-created">2026-01-18</td>
+        <td class="col-used">5 min ago</td>
+        <td class="col-scopes">
+          <span class="scope-row">
+            <span class="scope scope--read">read</span>
+          </span>
+        </td>
+        <td class="col-actions"><button class="revoke-btn" type="button">Revoke</button></td>
+      </tr>
+      <tr>
+        <td class="col-name"><span class="t-name">bootstrap</span></td>
+        <td class="col-prefix"><span class="t-prefix">sk_bc7e4f2<span class="dim">&hellip;</span></span></td>
+        <td class="col-created">2025-10-30</td>
+        <td class="col-used">yesterday</td>
+        <td class="col-scopes">
+          <span class="scope-row">
+            <span class="scope scope--read">read</span>
+            <span class="scope scope--write">write</span>
+            <span class="scope scope--admin">admin</span>
+          </span>
+        </td>
+        <td class="col-actions"><button class="revoke-btn" type="button">Revoke</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page-section" aria-labelledby="revoked-title">
+  <div class="section-label">
+    <span id="revoked-title">Revoked</span>
+    {# TODO(step-13): <span class="count">{{ revoked_tokens.len() }} revoked · kept for audit</span> #}
+    <span class="count">2 revoked · kept for audit</span>
+  </div>
+
+  {# TODO(step-13): {% for t in revoked_tokens %}<tr class="is-revoked">. The
+     created / revoked columns get formatted ISO-dates; scope chips render same as
+     active rows (style is applied by `.is-revoked` parent). #}
+  <table class="tokens" aria-label="Revoked tokens">
+    <colgroup>
+      <col class="col-name">
+      <col class="col-prefix">
+      <col class="col-created">
+      <col class="col-used">
+      <col class="col-scopes">
+      <col class="col-actions">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col" class="col-name">Name</th>
+        <th scope="col" class="col-prefix">Prefix</th>
+        <th scope="col" class="col-created">Created</th>
+        <th scope="col" class="col-used">Revoked</th>
+        <th scope="col" class="col-scopes">Scopes</th>
+        <th scope="col" class="col-actions">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="is-revoked">
+        <td class="col-name"><span class="t-name">dev-laptop-old</span></td>
+        <td class="col-prefix"><span class="t-prefix">sk_de6a8b3<span class="dim">&hellip;</span></span></td>
+        <td class="col-created">2025-09-14</td>
+        <td class="col-used">5 weeks ago</td>
+        <td class="col-scopes">
+          <span class="scope-row">
+            <span class="scope scope--read">read</span>
+            <span class="scope scope--write">write</span>
+          </span>
+        </td>
+        <td class="col-actions"><span class="revoked-status">Revoked</span></td>
+      </tr>
+      <tr class="is-revoked">
+        <td class="col-name"><span class="t-name">leaked-2025-12-19</span></td>
+        <td class="col-prefix"><span class="t-prefix">sk_f2b7c6a<span class="dim">&hellip;</span></span></td>
+        <td class="col-created">2025-11-02</td>
+        <td class="col-used">2025-12-19</td>
+        <td class="col-scopes">
+          <span class="scope-row">
+            <span class="scope scope--read">read</span>
+            <span class="scope scope--write">write</span>
+            <span class="scope scope--admin">admin</span>
+          </span>
+        </td>
+        <td class="col-actions"><span class="revoked-status">Revoked</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page-section" aria-labelledby="create-title">
+  <div class="section-label">
+    <span id="create-title">Create token</span>
+    <span class="count">shown once · not stored plain</span>
+  </div>
+
+  {# TODO(step-13): hx-post to /admin/tokens with hx-swap="outerHTML"; CSRF token
+     rendered in a hidden input (double-submit cookie pattern per design doc). #}
+  <form class="create-form" method="post" action="/admin/tokens">
+    <div class="form-row">
+      <label for="token-name">Name</label>
+      <div class="field">
+        <input id="token-name" class="text-input" type="text" name="name"
+               autocomplete="off" placeholder="e.g. laptop-2026, staging-ci, fleet-ns-1">
+        <span class="hint">Lower-kebab. Identifies the token in the ledger. You&rsquo;ll see the
+        secret once after creation.</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Scopes</label>
+      <div class="field">
+        <div class="scope-check-row" role="group" aria-label="Token scopes">
+          <label class="scope-check">
+            <input type="checkbox" name="scopes" value="read" checked>
+            <span class="mark" aria-hidden="true"></span>
+            <span class="label">Read</span>
+          </label>
+          <label class="scope-check">
+            <input type="checkbox" name="scopes" value="write">
+            <span class="mark" aria-hidden="true"></span>
+            <span class="label">Write</span>
+          </label>
+          <label class="scope-check">
+            <input type="checkbox" name="scopes" value="admin">
+            <span class="mark" aria-hidden="true"></span>
+            <span class="label">Admin</span>
+          </label>
+        </div>
+        <span class="hint">
+          <em>read</em> fetches skills + files. <em>write</em> publishes proprietary
+          skills via the CLI. <em>admin</em> manages tokens and tombstones.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-primary" type="submit">Create token</button>
+      <button class="btn-ghost" type="reset">Reset</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

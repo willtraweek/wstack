@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Skills · SKILL-REGISTRY{% endblock %}
+{% block nav_skills %}aria-current="page"{% endblock %}
+
+{% block content %}
+{# TODO(step-NN): bind page data to SkillsIndex struct from skills handler. #}
+
+<header class="page-header">
+  <div class="title-row">
+    <h1 class="page-title" data-pretext>Skills</h1>
+    {# TODO(step-NN): chip--live (default) | chip--warn when any_tombstoned. Label: "{{ stats.total }} tracked". #}
+    <span class="chip chip--live" aria-label="Tracked count">47 tracked</span>
+  </div>
+  <p class="page-intro" data-pretext>
+    The full skill index. Tombstoned entries stay visible, marked with an amber rule.
+    <span class="hl">Filter by namespace or status, sort any dimension.</span>
+    Click a row to open the version timeline and diff viewer.
+  </p>
+</header>
+
+<section class="readout-strip" aria-labelledby="vitals-title">
+  <h2 id="vitals-title" class="visually-hidden">Registry vitals</h2>
+  {# TODO(step-NN): replace fixture readout with server-computed aggregates from SkillsStats. #}
+  <div class="readout readout--6" role="group">
+    <div class="readout-item">
+      <span class="readout-label">Skills tracked</span>
+      {# TODO(step-NN): <span class="readout-value">{{ stats.total }}</span> #}
+      <span class="readout-value">47</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Namespaces</span>
+      {# TODO(step-NN): <span class="readout-value">{{ stats.namespaces }}</span> #}
+      <span class="readout-value">3</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Live</span>
+      {# TODO(step-NN): <span class="readout-value">{{ stats.live }}</span> #}
+      <span class="readout-value">46</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Tombstoned</span>
+      {# TODO(step-NN): apply readout-value--warn modifier only when tomb > 0. #}
+      <span class="readout-value readout-value--warn">1</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Requests &middot; 30d</span>
+      {# TODO(step-NN): <span class="readout-value">{{ stats.requests_30d | comma }}</span> #}
+      <span class="readout-value">14,892</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Versions indexed</span>
+      {# TODO(step-NN): <span class="readout-value">{{ stats.versions_total }}</span> #}
+      <span class="readout-value">203</span>
+    </div>
+  </div>
+</section>
+
+<section class="filter-row" aria-label="Filters and sort">
+  {# TODO(step-NN): chip aria-pressed reflects URL query state
+     (?ns=gstack,personal&status=live&sort=-requests). Form submits via htmx to /skills. #}
+  <div class="filter-group" role="group" aria-labelledby="f-ns">
+    <span class="filter-label" id="f-ns">Namespace</span>
+    <div class="filter-chips">
+      <button class="filter-chip" type="button" aria-pressed="true">gstack</button>
+      <button class="filter-chip" type="button" aria-pressed="true">personal</button>
+      <button class="filter-chip" type="button" aria-pressed="true">vendor</button>
+    </div>
+  </div>
+  <div class="filter-group" role="group" aria-labelledby="f-status">
+    <span class="filter-label" id="f-status">Status</span>
+    <div class="filter-chips">
+      <button class="filter-chip" type="button" aria-pressed="true">Live</button>
+      <button class="filter-chip" type="button" aria-pressed="true">Tombstoned</button>
+    </div>
+  </div>
+  <div class="filter-group" role="group" aria-labelledby="f-sort">
+    <span class="filter-label" id="f-sort">Sort</span>
+    <div class="filter-chips">
+      {# TODO(step-NN): single-select radio; click on pressed chip toggles direction.
+         Arrow glyph (↑/↓) reflects current direction in this chip label. #}
+      <button class="filter-chip" type="button" aria-pressed="false">Name ↑</button>
+      <button class="filter-chip" type="button" aria-pressed="true">Requests ↓</button>
+      <button class="filter-chip" type="button" aria-pressed="false">Last used ↓</button>
+      <button class="filter-chip" type="button" aria-pressed="false">Created ↓</button>
+    </div>
+  </div>
+</section>
+
+<section class="skill-index" aria-labelledby="skill-index-title">
+  <div class="skill-index-header">
+    <h2 id="skill-index-title">Matching skills</h2>
+    <span class="section-label" style="border: 0; padding: 0;">
+      {# TODO(step-NN): {{ matches }} of {{ stats.total }} · {{ tomb_in_view }} tombstoned #}
+      <span class="count">14 of 47 · 1 tombstoned</span>
+    </span>
+  </div>
+
+  {# TODO(step-NN): replace fixture rows with {% for s in skills %}. Tombstones: <tr data-status="tomb">.
+     Skill name cell wraps an <a href="/skills/{{ s.namespace }}/{{ s.name }}"> for row-click-to-detail. #}
+  <table class="ledger">
+    <colgroup>
+      <col class="col-skill">
+      <col class="col-summary">
+      <col class="col-last">
+      <col class="col-req">
+      <col class="col-status">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Skill</th>
+        <th scope="col">Summary</th>
+        <th scope="col">Last used</th>
+        <th scope="col" class="num">Requests</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/ship"><span class="ns">gstack/</span>ship</a></td>
+        <td class="skill-summary" data-pretext>Ship workflow: run tests, review diff, bump VERSION, commit, merge, deploy.</td>
+        <td class="skill-lastused">3m ago</td>
+        <td class="skill-requests num">1,847</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/qa"><span class="ns">gstack/</span>qa</a></td>
+        <td class="skill-summary" data-pretext>Systematically QA test a web application and fix the bugs it finds.</td>
+        <td class="skill-lastused">17m ago</td>
+        <td class="skill-requests num">1,420</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/review"><span class="ns">gstack/</span>review</a></td>
+        <td class="skill-summary" data-pretext>Pre-landing PR review for SQL safety, LLM trust boundaries, XSS, secrets.</td>
+        <td class="skill-lastused">28m ago</td>
+        <td class="skill-requests num">1,204</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/investigate"><span class="ns">gstack/</span>investigate</a></td>
+        <td class="skill-summary" data-pretext>Four-phase root-cause debugging: investigate, analyze, hypothesize, implement.</td>
+        <td class="skill-lastused">42m ago</td>
+        <td class="skill-requests num">982</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/health"><span class="ns">gstack/</span>health</a></td>
+        <td class="skill-summary" data-pretext>Code-quality dashboard: type checker, linter, test runner, dead code detector.</td>
+        <td class="skill-lastused">1h ago</td>
+        <td class="skill-requests num">764</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/design-html"><span class="ns">gstack/</span>design-html</a></td>
+        <td class="skill-summary" data-pretext>Pretext-native HTML engine. Text reflows, heights adjust, cards size themselves.</td>
+        <td class="skill-lastused">2h ago</td>
+        <td class="skill-requests num">621</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/retro"><span class="ns">gstack/</span>retro</a></td>
+        <td class="skill-summary" data-pretext>Weekly engineering retrospective. Commit history, work patterns, quality metrics.</td>
+        <td class="skill-lastused">4h ago</td>
+        <td class="skill-requests num">488</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/design-review"><span class="ns">gstack/</span>design-review</a></td>
+        <td class="skill-summary" data-pretext>Designer's eye QA: visual inconsistency, spacing, hierarchy, AI slop patterns.</td>
+        <td class="skill-lastused">6h ago</td>
+        <td class="skill-requests num">352</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/checkpoint"><span class="ns">gstack/</span>checkpoint</a></td>
+        <td class="skill-summary" data-pretext>Save and resume working state. Git state, decisions made, remaining work.</td>
+        <td class="skill-lastused">1d ago</td>
+        <td class="skill-requests num">267</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/context-save"><span class="ns">gstack/</span>context-save</a></td>
+        <td class="skill-summary" data-pretext>Save working context so any future session can pick up where this left off.</td>
+        <td class="skill-lastused">2d ago</td>
+        <td class="skill-requests num">194</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/gstack/context-restore"><span class="ns">gstack/</span>context-restore</a></td>
+        <td class="skill-summary" data-pretext>Restore working context saved earlier. Reconstructs decisions and branch state.</td>
+        <td class="skill-lastused">2d ago</td>
+        <td class="skill-requests num">156</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr data-status="tomb">
+        <td class="skill-name"><a href="/skills/gstack/browse-legacy"><span class="ns">gstack/</span>browse-legacy</a></td>
+        <td class="skill-summary" data-pretext>Deprecated headless browser. Superseded by gstack/browse on 2026-03-12.</td>
+        <td class="skill-lastused">3d ago</td>
+        <td class="skill-requests num">142</td>
+        <td><span class="chip chip--warn">Tomb</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/personal/morning-standup"><span class="ns">personal/</span>morning-standup</a></td>
+        <td class="skill-summary" data-pretext>Daily triage: yesterday's diff, today's focus, blockers worth surfacing.</td>
+        <td class="skill-lastused">1w ago</td>
+        <td class="skill-requests num">62</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+      <tr>
+        <td class="skill-name"><a href="/skills/vendor/linear-triage"><span class="ns">vendor/</span>linear-triage</a></td>
+        <td class="skill-summary" data-pretext>Pull new Linear issues, group by project, draft first-response replies.</td>
+        <td class="skill-lastused">3w ago</td>
+        <td class="skill-requests num">31</td>
+        <td><span class="chip chip--live">Live</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

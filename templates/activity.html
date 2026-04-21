@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+
+{% block title %}Activity · SKILL-REGISTRY{% endblock %}
+{% block nav_activity %}aria-current="page"{% endblock %}
+
+{% block content %}
+{# TODO(step-15): bind page data to ActivityPage struct from activity handler. #}
+
+<header class="page-header">
+  <div class="title-row">
+    <h1 class="page-title" data-pretext>Activity</h1>
+    {# TODO(step-15): writer stream healthy → chip--live; degraded → chip--warn; down → chip--error. #}
+    <span class="chip chip--live" aria-label="Streaming">Streaming</span>
+  </div>
+  <p class="page-intro" data-pretext>
+    Every request in the last 24 hours. <span class="hl">Latest on top.</span>
+    New rows arrive the moment they land. Filter by method, status, or skill;
+    hover a row for detail.
+  </p>
+</header>
+
+<section class="readout-strip" aria-labelledby="stats-title">
+  <h2 id="stats-title" class="visually-hidden">Request vitals</h2>
+  {# TODO(step-15): replace fixture readout with server-computed aggregates from ActivityStats. #}
+  <div class="readout readout--6" role="group">
+    <div class="readout-item">
+      <span class="readout-label">Req / min</span>
+      {# TODO(step-15): <span class="readout-value">{{ stats.rpm }}</span> #}
+      <span class="readout-value">14</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Total requests</span>
+      {# TODO(step-15): <span class="readout-value">{{ stats.total_24h | comma }}</span> #}
+      <span class="readout-value">23,567</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Latency p50</span>
+      {# TODO(step-15): <span class="readout-value">{{ stats.p50_ms }}<span class="readout-unit">ms</span></span> #}
+      <span class="readout-value">22<span class="readout-unit">ms</span></span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Latency p99</span>
+      {# TODO(step-15): <span class="readout-value">{{ stats.p99_ms }}<span class="readout-unit">ms</span></span> #}
+      <span class="readout-value">146<span class="readout-unit">ms</span></span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">5xx &middot; 24h</span>
+      {# TODO(step-15): apply readout-value--warn modifier only when count > 0. #}
+      <span class="readout-value readout-value--warn">3</span>
+    </div>
+    <div class="readout-item">
+      <span class="readout-label">Unique clients</span>
+      {# TODO(step-15): <span class="readout-value">{{ stats.unique_clients }}</span> #}
+      <span class="readout-value">4</span>
+    </div>
+  </div>
+</section>
+
+<section class="filter-row" aria-label="Filters">
+  {# TODO(step-15): chip aria-pressed reflects URL query state
+     (?method=GET,POST&status=2xx&skill=gstack). Form submits via htmx. #}
+  <div class="filter-group" role="group" aria-labelledby="f-method">
+    <span class="filter-label" id="f-method">Method</span>
+    <div class="filter-chips">
+      <button class="filter-chip" type="button" aria-pressed="true">GET</button>
+      <button class="filter-chip" type="button" aria-pressed="true">POST</button>
+      <button class="filter-chip" type="button" aria-pressed="false">PUT</button>
+      <button class="filter-chip" type="button" aria-pressed="false">DELETE</button>
+    </div>
+  </div>
+  <div class="filter-group" role="group" aria-labelledby="f-status">
+    <span class="filter-label" id="f-status">Status</span>
+    <div class="filter-chips">
+      <button class="filter-chip" type="button" aria-pressed="true">2xx</button>
+      <button class="filter-chip" type="button" aria-pressed="true">3xx</button>
+      <button class="filter-chip" type="button" aria-pressed="true">4xx</button>
+      <button class="filter-chip" type="button" aria-pressed="true">5xx</button>
+    </div>
+  </div>
+  <div class="filter-group" role="group" aria-labelledby="f-skill">
+    <span class="filter-label" id="f-skill">Skill</span>
+    <div class="filter-chips">
+      {# TODO(step-15): render `all` + DISTINCT skills.ns + synthetic `proprietary`. #}
+      <button class="filter-chip" type="button" aria-pressed="true">all</button>
+      <button class="filter-chip" type="button" aria-pressed="false">gstack</button>
+      <button class="filter-chip" type="button" aria-pressed="false">gbrain</button>
+      <button class="filter-chip" type="button" aria-pressed="false">proprietary</button>
+    </div>
+  </div>
+</section>
+
+<section class="teletype-section" aria-labelledby="log-title">
+  <div class="section-label">
+    <span id="log-title">Request log</span>
+    {# TODO(step-15): <span class="count">{{ events.len() }} shown &middot; {{ stats.archived | comma }} archived</span> #}
+    <span class="count">30 shown &middot; 23,537 archived</span>
+  </div>
+
+  <div class="teletype-col-labels" aria-hidden="true">
+    <span>Time</span>
+    <span>Method</span>
+    <span>Status</span>
+    <span>Path</span>
+    <span>Token</span>
+    <span class="lbl-dur">Dur</span>
+  </div>
+
+  {# TODO(step-15): replace fixture rows with {% for ev in events %}.
+     `ev.time`         — HH:MM:SS formatted from ev.recorded_at.
+     `ev.method`       — HTTP method.
+     `ev.status`       — u16; drives color via `data-status` prefix (2xx/3xx/4xx/5xx).
+     `ev.path`         — request path; append `<span class="ver">@{sha}</span>` for pinned reads.
+     `ev.token_prefix` — 9-char prefix + `&hellip;`. System callers (`github-hmac`, `session`)
+                         render as `<span class="t-token sys">{kind}</span>` with no prefix.
+     `ev.dur_ms`       — duration. Apply `.slow` when ≥100ms; `.open` for still-streaming SSE.
+     First row gets `teletype-row--latest` while the writer stream is connected. #}
+  <div class="teletype teletype--feed" role="log" aria-live="polite" aria-label="Request log">
+
+    <div class="teletype-row teletype-row--latest">
+      <span class="t-time">17:42:03</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/ship</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">28ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:42:01</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/qa</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">31ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:58</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="304">304</span>
+      <span class="t-path">/skills/gstack/review<span class="ver">@7f3a2c9</span></span>
+      <span class="t-token">sk_a84e2f1<span class="dim">&hellip;</span></span>
+      <span class="t-dur">8ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:52</span>
+      <span class="t-method">POST</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/webhook/github</span>
+      <span class="t-token sys">github-hmac</span>
+      <span class="t-dur">94ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:47</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/investigate</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">24ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:41</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/ship/files/SKILL.md</span>
+      <span class="t-token">sk_3c9d8a7<span class="dim">&hellip;</span></span>
+      <span class="t-dur">19ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:38</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="404">404</span>
+      <span class="t-path">/skills/gstack/healthz</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">22ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:33</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/design-html</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">33ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:27</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/review/versions</span>
+      <span class="t-token">sk_a84e2f1<span class="dim">&hellip;</span></span>
+      <span class="t-dur">41ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:21</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="304">304</span>
+      <span class="t-path">/skills/gstack/ship</span>
+      <span class="t-token">sk_3c9d8a7<span class="dim">&hellip;</span></span>
+      <span class="t-dur">7ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:16</span>
+      <span class="t-method">POST</span>
+      <span class="t-status" data-status="201">201</span>
+      <span class="t-path">/admin/tokens</span>
+      <span class="t-token">sk_bc7e4f2<span class="dim">&hellip;</span></span>
+      <span class="t-dur">62ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:41:03</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gbrain/investigate</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">29ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:54</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/retro</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">26ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:47</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="410">410</span>
+      <span class="t-path">/skills/gstack/browse-legacy</span>
+      <span class="t-token">sk_a84e2f1<span class="dim">&hellip;</span></span>
+      <span class="t-dur">11ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:41</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/events</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur open">open</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:36</span>
+      <span class="t-method">DELETE</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/admin/tokens/9f3e2a1</span>
+      <span class="t-token">sk_bc7e4f2<span class="dim">&hellip;</span></span>
+      <span class="t-dur">48ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:29</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/ship<span class="ver">@e1d4f90</span></span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">24ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:23</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/context-save</span>
+      <span class="t-token">sk_3c9d8a7<span class="dim">&hellip;</span></span>
+      <span class="t-dur">18ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:17</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/checkpoint</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">22ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:11</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/design-review</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">27ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:40:04</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="429">429</span>
+      <span class="t-path">/skills/gstack/ship</span>
+      <span class="t-token">sk_??????<span class="dim">&hellip;</span></span>
+      <span class="t-dur">4ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:58</span>
+      <span class="t-method">POST</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/webhook/github</span>
+      <span class="t-token sys">github-hmac</span>
+      <span class="t-dur">112ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:51</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gbrain/meta-loop</span>
+      <span class="t-token">sk_a84e2f1<span class="dim">&hellip;</span></span>
+      <span class="t-dur">35ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:47</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/qa</span>
+      <span class="t-token">sk_3c9d8a7<span class="dim">&hellip;</span></span>
+      <span class="t-dur">29ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:39</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="500">500</span>
+      <span class="t-path">/skills/gstack/investigate</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur slow">146ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:32</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/ship/versions</span>
+      <span class="t-token">sk_a84e2f1<span class="dim">&hellip;</span></span>
+      <span class="t-dur">37ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:28</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/health</span>
+      <span class="t-token">sk_3c9d8a7<span class="dim">&hellip;</span></span>
+      <span class="t-dur">23ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:21</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/review</span>
+      <span class="t-token">sk_7f3a2c9<span class="dim">&hellip;</span></span>
+      <span class="t-dur">26ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:15</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="304">304</span>
+      <span class="t-path">/skills/gstack/ship</span>
+      <span class="t-token">sk_a84e2f1<span class="dim">&hellip;</span></span>
+      <span class="t-dur">8ms</span>
+    </div>
+
+    <div class="teletype-row">
+      <span class="t-time">17:39:04</span>
+      <span class="t-method">GET</span>
+      <span class="t-status" data-status="200">200</span>
+      <span class="t-path">/skills/gstack/retro</span>
+      <span class="t-token">sk_3c9d8a7<span class="dim">&hellip;</span></span>
+      <span class="t-dur">28ms</span>
+    </div>
+
+  </div>
+
+  <p class="teletype-footer">
+    Older requests archived after 24h.
+    {# TODO(step-15): wire via htmx — `hx-get="/activity?before={{ oldest_ts }}" hx-swap="beforeend"`. #}
+    <button class="loadmore" type="button">Load 50 more</button>
+  </p>
+</section>
+{% endblock %}
