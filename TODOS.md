@@ -6,7 +6,7 @@ Implementation order from the design doc's Next Steps section (post-review archi
 
 ## Pre-work
 
-- [ ] Stand up Debian VM/container on Mac Studio. Install Postgres, Rust toolchain (stable 1.75+), git.
+- [ ] Stand up Debian VM/container on Mac Studio. Install Postgres, Rust toolchain (stable 1.85+ — required by edition 2024), git.
 - [ ] Create `skill_registry` Postgres database (dedicated, not shared).
 - [ ] Configure ngrok with reserved domain.
 - [ ] Verify GBrain config specifics: branch name (`main` vs `master`), `root` path (`skills/` or other). (GBrain is public — no deploy key needed.)
