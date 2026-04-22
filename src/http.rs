@@ -69,7 +69,7 @@ mod tests {
     use tower::util::ServiceExt;
 
     use crate::{
-        config::{Config, RegistryConfig, ServerConfig},
+        config::{Config, RegistryConfig, SecretString, ServerConfig},
         readiness::{ReadinessCheck, ReadinessError},
     };
 
@@ -107,8 +107,8 @@ mod tests {
         let repo_root = tempdir().unwrap().keep();
 
         Config {
-            database_url: "postgresql://localhost/skill_registry".to_string(),
-            api_key: "bootstrap-token".to_string(),
+            database_url: SecretString::new("postgresql://localhost/skill_registry"),
+            api_key: SecretString::new("bootstrap-token"),
             registry: RegistryConfig { repo_root },
             server: ServerConfig::default(),
         }
