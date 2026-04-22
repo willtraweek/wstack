@@ -1,0 +1,15 @@
+[Unit]
+Description=skill-registry service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/skill-registry
+Environment=RUST_LOG=info
+ExecStart=/usr/local/bin/skill-registry --config /etc/skill-registry/config.toml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
