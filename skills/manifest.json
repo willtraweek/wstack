@@ -1,0 +1,32 @@
+{
+  "skills": [
+    {
+      "name": "adversarial-thinking",
+      "path": "adversarial-thinking/SKILL.md"
+    },
+    {
+      "name": "brain-deep-research",
+      "path": "brain-deep-research/SKILL.md"
+    },
+    {
+      "name": "improve",
+      "path": "improve/skills/improve/SKILL.md"
+    },
+    {
+      "name": "ingestion-thread",
+      "path": "ingestion-thread/SKILL.md"
+    },
+    {
+      "name": "longform-digest",
+      "path": "longform-digest/SKILL.md"
+    },
+    {
+      "name": "loop-me",
+      "path": "loop-me/SKILL.md"
+    },
+    {
+      "name": "teach",
+      "path": "teach/SKILL.md"
+    }
+  ]
+}

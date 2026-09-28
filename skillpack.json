@@ -1,7 +1,7 @@
 {
   "api_version": "gbrain-skillpack-v1",
   "name": "skillpack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Will's private agent skills (formerly carried inside the gbrain fork), consumed by Hermes, gbrain MCP publish_skills, Claude Code and Codex.",
   "author": "Will Traweek",
   "license": "UNLICENSED",
@@ -10,7 +10,6 @@
   "skills": [
     "skills/adversarial-thinking",
     "skills/brain-deep-research",
-    "skills/improve",
     "skills/ingestion-thread",
     "skills/longform-digest",
     "skills/loop-me",
@@ -29,7 +28,6 @@
   "routing_evals": [
     "skills/adversarial-thinking/routing-eval.jsonl",
     "skills/brain-deep-research/routing-eval.jsonl",
-    "skills/improve/routing-eval.jsonl",
     "skills/ingestion-thread/routing-eval.jsonl",
     "skills/longform-digest/routing-eval.jsonl",
     "skills/loop-me/routing-eval.jsonl",

@@ -7,23 +7,6 @@
   ],
   "skills": [
     {
-      "name": "improve",
-      "local_dir": "skills/improve",
-      "repo": "willtraweek/improve",
-      "upstream_path": "skills/improve",
-      "pinned_commit": "9362d23f9f1b57edc584fd77a6328bc2fdbe35ba",
-      "files": {
-        "skills/improve/SKILL.md": "SKILL.md",
-        "skills/improve/references/closing-the-loop.md": "references/closing-the-loop.md",
-        "skills/improve/references/plan-template.md": "references/plan-template.md",
-        "LICENSE.md": "LICENSE.md"
-      },
-      "local_only": [
-        "routing-eval.jsonl"
-      ],
-      "notes": "Pinned to Will's modernized fork of shadcn/improve (v2.0.0; fork of shadcn/improve@03369ee6d). SKILL.md frontmatter carries local gbrain adaptations (version, triggers, mutating, metadata.upstream); expect clean 3-way merges unless upstream edits its frontmatter. Develop improve in willtraweek/improve (PR path to shadcn), then `check`/`apply` here."
-    },
-    {
       "name": "teach",
       "local_dir": "skills/teach",
       "repo": "mattpocock/skills",

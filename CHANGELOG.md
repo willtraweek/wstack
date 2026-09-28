@@ -2,6 +2,19 @@
 
 All notable changes to this skillpack are documented here (Keep a Changelog format).
 
+## [0.2.0] - 2026-09-28
+
+### Changed
+- `improve` is now a git submodule at `skills/improve` referencing `willtraweek/improve` (was a vendored
+  copy synced by `sync-vendored-skills.ts`). Pinned at `9362d23`; bump with
+  `git submodule update --remote skills/improve`. The gbrain-only trigger list and routing evals for
+  improve were dropped; it is listed in `skills/manifest.json` (gbrain MCP catalog) but not in
+  `skillpack.json`.
+
+### Added
+- `skills/manifest.json` — explicit gbrain MCP catalog listing (needed for improve's nested SKILL.md),
+  guarded by `test/catalog-manifest.test.ts`.
+
 ## [0.1.0] - 2026-09-28
 
 ### Added

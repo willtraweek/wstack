@@ -2,7 +2,7 @@
 
 This runbook is displayed, never auto-executed. Walk it deliberately.
 
-1. Clone: `git clone https://github.com/willtraweek/skillpack.git ~/skillpack`
+1. Clone (with the improve submodule): `git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/skillpack`
 2. Hermes: set `skills.external_dirs: [/Users/<you>/skillpack/skills]` in `~/.hermes/config.yaml`,
    then restart the Hermes gateway.
 3. gbrain (brain host only): `gbrain config set mcp.skills_dir ~/skillpack/skills` and confirm

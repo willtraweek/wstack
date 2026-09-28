@@ -13,7 +13,7 @@ merges stop conflicting on generated skill registries.
 | `ingestion-thread` | Link-drop thread → researched, filed brain pages | private |
 | `adversarial-thinking` | Socratic council / red-team / distillation for hard problems | private |
 | `brain-deep-research` | Clarification-first, brain-backed, cited research reports | private |
-| `improve` | Codebase audit → self-contained executor plans | vendored: [`willtraweek/improve`](https://github.com/willtraweek/improve) (fork of shadcn/improve) |
+| `improve` | Codebase audit → self-contained executor plans | **git submodule** → [`willtraweek/improve`](https://github.com/willtraweek/improve) (your fork of shadcn/improve); skill file at `skills/improve/skills/improve/SKILL.md` |
 | `teach` | Topic-graph tutoring with assessment ledger | vendored: `mattpocock/skills` (heavily extended) |
 | `loop-me` | Find and spec delegable personal loops | vendored: `mattpocock/skills` |
 
@@ -24,6 +24,21 @@ merges stop conflicting on generated skill registries.
   so remote MCP clients can `list_skills` / `get_skill`.
 - **Claude Code / Codex / Grok** — symlink `~/.agents/skills/<skill>` → `~/skillpack/skills/<skill>`
   (the pattern `willtraweek/improve`'s `scripts/install.py` uses for improve).
+
+## improve (git submodule)
+
+`skills/improve` is a git submodule pointing at `willtraweek/improve` — a reference, not a copy.
+Develop improve in its own repo, then bump the pointer here:
+
+```bash
+git clone --recurse-submodules https://github.com/willtraweek/skillpack.git   # fresh clone
+git submodule update --init                                                   # existing clone
+git submodule update --remote skills/improve && git commit -am "bump improve"  # take its latest main
+```
+
+Because its SKILL.md is nested (`improve/skills/improve/SKILL.md`), `skills/manifest.json` lists
+every skill explicitly for gbrain's MCP catalog — add new skills there too (`test/catalog-manifest.test.ts`
+fails if it drifts). improve is not in `skillpack.json` (its SKILL.md carries no gbrain trigger list).
 
 ## Vendored skills
 

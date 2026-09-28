@@ -1,9 +1,0 @@
-// Routing eval fixtures for skills/improve.
-{"intent":"please run /improve on this repository and turn the best findings into handoff plans","expected_skill":"improve"}
-{"intent":"do a quick audit this codebase for security and test coverage gaps","expected_skill":"improve"}
-{"intent":"run a deep performance audit of the service and write implementation plans for the top issues","expected_skill":"improve"}
-{"intent":"audit this branch before I merge it and separate introduced issues from legacy ones","expected_skill":"improve"}
-{"intent":"where to take this project next based on the code and roadmap docs","expected_skill":"improve"}
-{"intent":"review-plan plans/003-cache.md and tighten any vague executor steps","expected_skill":"improve"}
-{"intent":"execute plan 002 in an isolated worktree and then review the diff","expected_skill":"improve"}
-{"intent":"reconcile plans after the executor marked some items done","expected_skill":"improve"}
