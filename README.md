@@ -32,6 +32,11 @@ merges stop conflicting on generated skill registries.
 `apply [name]` 3-way-merges upstream changes while keeping local frontmatter adaptations
 (review the diff first — these files are instructions agents execute; never cron `apply`).
 
+## History
+
+`docs/plans/` holds the improve-generated implementation plans for teach and
+adversarial-thinking (July 2026), moved from the gbrain fork's `plans/` directory.
+
 ## Checks
 
 ```bash
