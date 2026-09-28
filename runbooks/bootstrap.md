@@ -1,0 +1,12 @@
+# Bootstrap: wiring this skillpack on a machine
+
+This runbook is displayed, never auto-executed. Walk it deliberately.
+
+1. Clone: `git clone https://github.com/willtraweek/skillpack.git ~/skillpack`
+2. Hermes: set `skills.external_dirs: [/Users/<you>/skillpack/skills]` in `~/.hermes/config.yaml`,
+   then restart the Hermes gateway.
+3. gbrain (brain host only): `gbrain config set mcp.skills_dir ~/skillpack/skills` and confirm
+   `mcp.publish_skills` is `true`; restart `gbrain serve --http`.
+4. Claude Code / Codex / Grok (optional): symlink each wanted skill into `~/.agents/skills/`
+   (and `~/.claude/skills/` for Claude Code).
+5. Verify: `gbrain skillpack doctor ~/skillpack`, and ask an agent to use `longform-digest`.

@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# gbrain skillopt per-machine run-state (curated skillopt-benchmark.jsonl files stay tracked)
+skills/*/skillopt/

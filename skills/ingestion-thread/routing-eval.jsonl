@@ -1,0 +1,5 @@
+{"intent":"This is the ingestion thread — here's a link, research it and file it in gbrain","expected_skill":"ingestion-thread"}
+{"intent":"Ingest this link into the brain and tell me where you filed it","expected_skill":"ingestion-thread"}
+{"intent":"Add this link to gbrain with a proper page and backlinks","expected_skill":"ingestion-thread"}
+{"intent":"Save this link to brain, I'll keep dropping more URLs in this chat","expected_skill":"ingestion-thread"}
+{"intent":"Research and file this article so I can find it later","expected_skill":"ingestion-thread"}

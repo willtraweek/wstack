@@ -1,0 +1,60 @@
+{
+  "_comment": [
+    "Registry of third-party skills vendored under skills/, each pinned to an upstream commit.",
+    "Sync tool: bun scripts/sync-vendored-skills.ts check|apply|add  (see the script header for full usage).",
+    "files maps UPSTREAM repo-relative paths -> paths inside local_dir. local_only files are never touched by sync.",
+    "SECURITY: vendored SKILL.md files are instructions agents execute. Review diffs before apply; never cron apply (check is safe unattended)."
+  ],
+  "skills": [
+    {
+      "name": "improve",
+      "local_dir": "skills/improve",
+      "repo": "willtraweek/improve",
+      "upstream_path": "skills/improve",
+      "pinned_commit": "9362d23f9f1b57edc584fd77a6328bc2fdbe35ba",
+      "files": {
+        "skills/improve/SKILL.md": "SKILL.md",
+        "skills/improve/references/closing-the-loop.md": "references/closing-the-loop.md",
+        "skills/improve/references/plan-template.md": "references/plan-template.md",
+        "LICENSE.md": "LICENSE.md"
+      },
+      "local_only": [
+        "routing-eval.jsonl"
+      ],
+      "notes": "Pinned to Will's modernized fork of shadcn/improve (v2.0.0; fork of shadcn/improve@03369ee6d). SKILL.md frontmatter carries local gbrain adaptations (version, triggers, mutating, metadata.upstream); expect clean 3-way merges unless upstream edits its frontmatter. Develop improve in willtraweek/improve (PR path to shadcn), then `check`/`apply` here."
+    },
+    {
+      "name": "teach",
+      "local_dir": "skills/teach",
+      "repo": "mattpocock/skills",
+      "upstream_path": "skills/productivity/teach",
+      "pinned_commit": "1445797da5ee4e4054233878c0029e9276f9986a",
+      "files": {
+        "skills/productivity/teach/GLOSSARY-FORMAT.md": "GLOSSARY-FORMAT.md",
+        "skills/productivity/teach/LEARNING-RECORD-FORMAT.md": "LEARNING-RECORD-FORMAT.md",
+        "skills/productivity/teach/MISSION-FORMAT.md": "MISSION-FORMAT.md",
+        "skills/productivity/teach/RESOURCES-FORMAT.md": "RESOURCES-FORMAT.md",
+        "skills/productivity/teach/SKILL.md": "SKILL.md",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "routing-eval.jsonl"
+      ],
+      "notes": "The vendored *-FORMAT.md templates ship with no YAML frontmatter, so gbrain would title every workspace's MISSION.md/RESOURCES.md/GLOSSARY.md/NOTES.md identically from the filename (title = frontmatter.title || filename, no H1 fallback -- see markdown.ts:111). SKILL.md's local 'GBrain workspace convention' section instructs the agent to add title/type frontmatter itself rather than patching the upstream templates (keeps 3-way merges clean). If upstream ever adds frontmatter to these templates, that instruction becomes redundant, not wrong."
+    },
+    {
+      "name": "loop-me",
+      "local_dir": "skills/loop-me",
+      "repo": "mattpocock/skills",
+      "upstream_path": "skills/in-progress/loop-me",
+      "pinned_commit": "1445797da5ee4e4054233878c0029e9276f9986a",
+      "files": {
+        "skills/in-progress/loop-me/SKILL.md": "SKILL.md",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "routing-eval.jsonl"
+      ]
+    }
+  ]
+}

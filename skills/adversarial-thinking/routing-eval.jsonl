@@ -1,0 +1,5 @@
+{"intent":"Help me think through a hard problem before I commit to a plan","expected_skill":"adversarial-thinking"}
+{"intent":"Poke holes in my reasoning about whether to take this deal","expected_skill":"adversarial-thinking"}
+{"intent":"Red-team this strategy and find the weakest assumption","expected_skill":"adversarial-thinking"}
+{"intent":"Distill my thinking from this session into reusable heuristics","expected_skill":"adversarial-thinking"}
+{"intent":"Convene a socratic council on this hard decision","expected_skill":"adversarial-thinking"}

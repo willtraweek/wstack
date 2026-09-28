@@ -1,0 +1,5 @@
+{"intent":"Do deep research on this topic using what's already in my brain plus the web","expected_skill":"brain-deep-research"}
+{"intent":"Research deeply and save a cited report into the brain","expected_skill":"brain-deep-research"}
+{"intent":"Build me a research dossier on this company with citations","expected_skill":"brain-deep-research"}
+{"intent":"Write a research brief on this question and render it nicely","expected_skill":"brain-deep-research"}
+{"intent":"I want brain-backed research on this subject, ask me clarifying questions first","expected_skill":"brain-deep-research"}

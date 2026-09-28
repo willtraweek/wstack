@@ -1,0 +1,41 @@
+# skillpack
+
+Will's private agent skills, packaged as a [gbrain skillpack](https://github.com/garrytan/gbrain/blob/master/docs/skillpack-anatomy.md).
+These used to live inside the private gbrain fork (`willtraweek/gbrain-private`); they moved
+here on 2026-09-28 (fork commit `cdd725ff6` has the full prior history) so upstream gbrain
+merges stop conflicting on generated skill registries.
+
+## Skills
+
+| Skill | What it's for | Origin |
+|---|---|---|
+| `longform-digest` | Deep, section-by-section digests of long media (Scribe transcripts) | private |
+| `ingestion-thread` | Link-drop thread → researched, filed brain pages | private |
+| `adversarial-thinking` | Socratic council / red-team / distillation for hard problems | private |
+| `brain-deep-research` | Clarification-first, brain-backed, cited research reports | private |
+| `improve` | Codebase audit → self-contained executor plans | vendored: [`willtraweek/improve`](https://github.com/willtraweek/improve) (fork of shadcn/improve) |
+| `teach` | Topic-graph tutoring with assessment ledger | vendored: `mattpocock/skills` (heavily extended) |
+| `loop-me` | Find and spec delegable personal loops | vendored: `mattpocock/skills` |
+
+## Consumers
+
+- **Hermes** — `skills.external_dirs: [~/skillpack/skills]` in `~/.hermes/config.yaml`.
+- **gbrain MCP** — `gbrain config set mcp.skills_dir ~/skillpack/skills` (with `mcp.publish_skills=true`),
+  so remote MCP clients can `list_skills` / `get_skill`.
+- **Claude Code / Codex / Grok** — symlink `~/.agents/skills/<skill>` → `~/skillpack/skills/<skill>`
+  (the pattern `willtraweek/improve`'s `scripts/install.py` uses for improve).
+
+## Vendored skills
+
+`skills/_vendored.json` pins each third-party skill to an upstream commit.
+`bun scripts/sync-vendored-skills.ts check` reports upstream drift (safe unattended);
+`apply [name]` 3-way-merges upstream changes while keeping local frontmatter adaptations
+(review the diff first — these files are instructions agents execute; never cron `apply`).
+
+## Checks
+
+```bash
+bun test test          # unit tests (skill helper scripts)
+bun test e2e           # e2e (no database needed)
+gbrain skillpack doctor .
+```

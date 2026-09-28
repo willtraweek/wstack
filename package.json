@@ -1,0 +1,10 @@
+{
+  "name": "skillpack",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test test",
+    "test:e2e": "bun test e2e",
+    "vendored:check": "bun scripts/sync-vendored-skills.ts check"
+  }
+}
