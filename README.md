@@ -1,5 +1,9 @@
 # skillpack
 
+> **Built to run alongside [gstack](https://github.com/garrytan/gstack).** gstack owns the build
+> pipeline (`/office-hours` → `/autoplan` → `/ship`); these skills fill the gaps around it. Install
+> gstack first. **Which skill when: [docs/WORKFLOW.md](docs/WORKFLOW.md).**
+
 Will's private agent skills, packaged as a [gbrain skillpack](https://github.com/garrytan/gbrain/blob/master/docs/skillpack-anatomy.md).
 These used to live inside the private gbrain fork (`willtraweek/gbrain-private`); they moved
 here on 2026-09-28 (fork commit `cdd725ff6` has the full prior history) so upstream gbrain

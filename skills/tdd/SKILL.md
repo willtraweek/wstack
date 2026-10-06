@@ -58,6 +58,15 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 ## Local wiring
 
+- **Agreed seams from the gstack plan.** Before asking which seams to test, look for the newest test plan `/autoplan` or `/plan-eng-review` wrote for this repo:
+
+  ```bash
+  ROOT=$(~/.claude/skills/gstack/bin/gstack-paths --get GSTACK_STATE_ROOT 2>/dev/null || echo ~/.gstack)
+  SLUG=$(~/.claude/skills/gstack/bin/gstack-slug --get SLUG 2>/dev/null)
+  ls -t "$ROOT/projects/$SLUG/"*-eng-review-test-plan-*.md 2>/dev/null | head -1
+  ```
+
+  If one exists and its `Branch:` line matches the current branch, its **Critical Paths** are the pre-agreed seams: each is one vertical slice, worked in order, and its `Value:` card (`protects` / `fails_when`) is the test's spec. Its **Tests to Retire** are deleted once the replacing test is green. Show the slice list and start; don't re-ask. Gstack's `seam=none` means "test through the real interface" (gstack's "seam" is a test-only hook, the opposite of this skill's meaning). No plan, or a different branch: ask as above.
 - **Refactor stage.** Upstream's `code-review` skill is not vendored here. After green, refactor via gstack `/simplify` (quality cleanups) and `/review` (pre-landing); Claude Code's built-in `/code-review` is a correctness bug hunt, not the refactor stage.
 - **Pruning tests.** gstack `/test-audit` finds low-value and duplicate tests: use it for codebase-design's "replace, don't layer" step after deepening a module.
 - **Real-home safety.** Filesystem and `HOME` are system boundaries: inject the root path rather than reading `os.homedir()` / `process.env.HOME` inside the module, so tests can never touch live config (Bun ignores `HOME` mutation for env-less child processes).

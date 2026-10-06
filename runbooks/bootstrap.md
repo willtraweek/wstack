@@ -2,6 +2,8 @@
 
 This runbook is displayed, never auto-executed. Walk it deliberately.
 
+0. Prerequisite: gstack installed (`~/.claude/skills/gstack`, `./setup`). This pack is a gstack
+   companion; see `docs/WORKFLOW.md` for which skill to use when.
 1. Clone (with the improve submodule): `git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/skillpack`
 2. Hermes: set `skills.external_dirs: [/Users/<you>/skillpack/skills]` in `~/.hermes/config.yaml`,
    then restart the Hermes gateway.

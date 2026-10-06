@@ -135,5 +135,6 @@ Good interfaces make testing natural:
 
 ## Local wiring
 
+- **Checking a gstack plan.** When an `/autoplan` or `/plan-eng-review` plan introduces a new module, interface or adapter, run the deletion test and the one-adapter rule on it before `tdd` starts; a seam that fails either is cut from the plan, not built.
 - Whole-codebase deepening audits go through `improve` (audit → executor plans); use this vocabulary in those plans.
 - gbrain's storage engine (Postgres + PGLite) is the canonical real seam here: two adapters behind one interface, PGLite as the local-substitutable stand-in.

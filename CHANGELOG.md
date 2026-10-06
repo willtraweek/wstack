@@ -2,6 +2,16 @@
 
 All notable changes to this skillpack are documented here (Keep a Changelog format).
 
+## [Unreleased]
+
+### Added
+- `docs/WORKFLOW.md`: which gstack/skillpack skill to use when, as lanes scaled by risk.
+  README, bootstrap runbook and `skillpack.json` now state the pack is a gstack companion.
+
+### Changed
+- `tdd` reads the newest gstack eng-review Test Plan for the current repo + branch and uses its
+  Critical Paths as the pre-agreed seams. `codebase-design` checks new seams in a gstack plan.
+
 ## [0.5.0] - 2026-10-06
 
 ### Added
