@@ -2,6 +2,8 @@
 # link-skills.sh — symlink every skill in skills/manifest.json into the
 # per-user skill dirs of Claude Code and Codex, so `git pull` in this repo is
 # the whole update story (no copies to drift).
+# Grok needs no target of its own: it scans ~/.claude/skills by default
+# ([compat.claude] skills = true in ~/.grok/config.toml).
 #
 # Usage:
 #   scripts/link-skills.sh              # link into ~/.claude/skills and ~/.codex/skills

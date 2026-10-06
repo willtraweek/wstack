@@ -44,7 +44,9 @@ git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/sk
 
 - Re-run it after adding a skill (new entries in `skills/manifest.json` get linked; existing links are left alone).
 - `--dry-run` shows what would change; `--unlink` removes only links that point into this repo.
-- Other hosts: `SKILLPACK_TARGETS="$HOME/.agents/skills $HOME/.grok/skills" ~/skillpack/scripts/link-skills.sh`.
+- **Grok** needs no links of its own: it scans `~/.claude/skills` by default (`[compat.claude] skills = true` in
+  `~/.grok/config.toml`), so it sees everything linked for Claude Code.
+- Other hosts: `SKILLPACK_TARGETS="$HOME/.agents/skills" ~/skillpack/scripts/link-skills.sh`.
 - It never overwrites a real directory or a symlink that points elsewhere (it prints `skip`).
   gstack's `./setup` likewise only removes entries that point into gstack, so the two coexist in `~/.claude/skills`.
 - New Claude Code / Codex sessions pick the skills up; already-running sessions don't.
