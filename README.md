@@ -11,23 +11,42 @@ merges stop conflicting on generated skill registries.
 
 ## Skills
 
+Grouped to match the lanes in [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
+### Building (alongside gstack's `/autoplan` → `/ship`)
+
 | Skill | What it's for | Origin |
 |---|---|---|
-| `longform-digest` | Deep, section-by-section digests of long media (Scribe transcripts) | private |
-| `explainer-video` | Bespoke 3Blue1Brown-style narrated explainer videos on any topic | private (Karpathy 2026-10-02) |
-| `ingestion-thread` | Link-drop thread → researched, filed brain pages | private |
-| `adversarial-thinking` | Socratic council / red-team / distillation for hard problems | private |
-| `brain-deep-research` | Clarification-first, brain-backed, cited research reports | private |
-| `improve` | Codebase audit → self-contained executor plans | **git submodule** → [`willtraweek/improve`](https://github.com/willtraweek/improve) (your fork of shadcn/improve); skill file at `skills/improve/skills/improve/SKILL.md` |
-| `teach` | Topic-graph tutoring with assessment ledger | vendored: `mattpocock/skills` (heavily extended) |
-| `loop-me` | Find and spec delegable personal loops | vendored: `mattpocock/skills` |
-| `grilling` | Relentless round-by-round interview to reach shared understanding on a plan | vendored: `mattpocock/skills` |
-| `grill-with-docs` | `grilling` + `domain-modeling` together (user-invoked) | vendored: `mattpocock/skills` |
-| `domain-modeling` | Challenge terms; maintain the repo's `GLOSSARY.md` and `docs/adr/` | vendored: `mattpocock/skills` |
-| `wizard` | Generate an interactive bash wizard for steps only a human can do | vendored: `mattpocock/skills` |
-| `wait-what` | "Re-pitch that" — plain-language restatement using the glossary (user-invoked) | vendored: `mattpocock/skills` |
+| `tdd` | Red→green in vertical slices; uses the gstack eng-review Test Plan as its agreed seams | vendored: `mattpocock/skills` |
 | `codebase-design` | Deep-module vocabulary: depth, seams, adapters, deletion test, design-it-twice | vendored: `mattpocock/skills` |
-| `tdd` | Red→green in vertical slices at agreed seams; test anti-patterns | vendored: `mattpocock/skills` |
+| `domain-modeling` | Challenge terms; maintain the repo's `GLOSSARY.md` and `docs/adr/` | vendored: `mattpocock/skills` |
+| `grill-with-docs` | `grilling` + `domain-modeling` together (user-invoked) | vendored: `mattpocock/skills` |
+| `improve` | Codebase audit → self-contained executor plans | **git submodule** → [`willtraweek/improve`](https://github.com/willtraweek/improve) (your fork of shadcn/improve); skill file at `skills/improve/skills/improve/SKILL.md` |
+| `wizard` | Generate an interactive bash wizard for steps only a human can do | vendored: `mattpocock/skills` |
+
+### Thinking and learning
+
+| Skill | What it's for | Origin |
+|---|---|---|
+| `grilling` | Relentless round-by-round interview to reach shared understanding on a plan | vendored: `mattpocock/skills` |
+| `adversarial-thinking` | Socratic council / red-team / distillation for hard problems | private |
+| `wait-what` | "Re-pitch that": plain-language restatement using the glossary (user-invoked) | vendored: `mattpocock/skills` |
+| `teach` | Topic-graph tutoring with assessment ledger | vendored: `mattpocock/skills` (heavily extended) |
+| `loop-me` | Find and spec delegable personal loops (needs `grilling`) | vendored: `mattpocock/skills` |
+
+### Brain (gbrain)
+
+| Skill | What it's for | Origin |
+|---|---|---|
+| `brain-deep-research` | Clarification-first, brain-backed, cited research reports | private |
+| `ingestion-thread` | Link-drop thread → researched, filed brain pages | private |
+| `longform-digest` | Deep, section-by-section digests of long media (Scribe transcripts) | private |
+
+### Media
+
+| Skill | What it's for | Origin |
+|---|---|---|
+| `explainer-video` | Bespoke 3Blue1Brown-style narrated explainer videos on any topic | private (Karpathy 2026-10-02) |
 
 ## Consumers
 
@@ -46,8 +65,9 @@ git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/sk
                                               #   ~/.claude/skills/<name> and ~/.codex/skills/<name>
 ```
 
-- Re-run it after adding a skill (new entries in `skills/manifest.json` get linked; existing links are left alone).
-- `--dry-run` shows what would change; `--unlink` removes only links that point into this repo.
+- **Once per machine:** `~/skillpack/scripts/link-skills.sh --install-hook` adds a git post-merge hook, so every
+  `git pull` relinks automatically (new skills linked, links for removed/renamed skills pruned).
+- `--dry-run` shows what would change; `--unlink` removes every link that points into this repo.
 - **Grok** needs no links of its own: it scans `~/.claude/skills` by default (`[compat.claude] skills = true` in
   `~/.grok/config.toml`), so it sees everything linked for Claude Code.
 - Other hosts: `SKILLPACK_TARGETS="$HOME/.agents/skills" ~/skillpack/scripts/link-skills.sh`.
@@ -76,6 +96,12 @@ fails if it drifts). improve is not in `skillpack.json` (its SKILL.md carries no
 `bun scripts/sync-vendored-skills.ts check` reports upstream drift (safe unattended);
 `apply [name]` 3-way-merges upstream changes while keeping local frontmatter adaptations
 (review the diff first — these files are instructions agents execute; never cron `apply`).
+
+**Weekly drift alert (Mac Studio only).** `com.willtraweek.skillpack-upstream-check` (Mondays 09:00)
+runs `scripts/upstream-check.sh`, which runs `check` and writes `~/.gbrain/skillpack-upstream.status`.
+The gbrain autopilot watchdog (`~/bin/gbrain-autopilot-watchdog.sh`, signal S5) posts to the Clawdius
+Discord channel once per new upstream commit with updates pending (weekly reminder), and daily if the
+check errors or hasn't run for 9 days. Nothing is ever applied automatically.
 
 ## History
 

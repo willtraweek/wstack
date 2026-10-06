@@ -11,4 +11,5 @@ This runbook is displayed, never auto-executed. Walk it deliberately.
    `mcp.publish_skills` is `true`; restart `gbrain serve --http`.
 4. Claude Code / Codex: `~/skillpack/scripts/link-skills.sh` (symlinks every manifest skill into
    `~/.claude/skills/` and `~/.codex/skills/`; `SKILLPACK_TARGETS=...` for other hosts).
+   Then `~/skillpack/scripts/link-skills.sh --install-hook` so `git pull` relinks automatically.
 5. Verify: `gbrain skillpack doctor ~/skillpack`, and ask an agent to use `longform-digest`.
