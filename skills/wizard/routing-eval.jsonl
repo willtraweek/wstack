@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/wizard.
+{"intent": "make me a setup wizard for the stripe and supabase secrets this repo needs", "expected_skill": "wizard"}
+{"intent": "walk me through setting up the github actions secrets with a script", "expected_skill": "wizard"}
+{"intent": "write a wizard for the cloudflare R2 cutover steps I have to click through", "expected_skill": "wizard"}
+{"intent": "script the manual steps for rotating the discord bot token", "expected_skill": "wizard"}
+{"intent": "guide me through the dashboard setup for the new oauth app", "expected_skill": "wizard"}

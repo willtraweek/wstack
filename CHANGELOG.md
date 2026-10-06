@@ -2,6 +2,21 @@
 
 All notable changes to this skillpack are documented here (Keep a Changelog format).
 
+## [0.4.0] - 2026-10-06
+
+### Added
+- Vendored from `mattpocock/skills` @ `6fd94792`: `grilling`, `grill-with-docs`, `domain-modeling`,
+  `wizard`, `wait-what` (gbrain frontmatter + routing evals added locally). `grilling` was already a
+  hard dependency of `loop-me` but had never been vendored.
+- `scripts/link-skills.sh` — symlink install of every manifest skill into `~/.claude/skills` and
+  `~/.codex/skills` (idempotent, never clobbers foreign entries, `--dry-run` / `--unlink`).
+
+### Changed
+- `teach` and `loop-me` synced to upstream `6fd94792` (upstream punctuation pass; `loop-me` grilling now
+  asks a round of questions at a time). Local gbrain adaptations kept.
+- Bootstrap runbook and README now point Claude Code / Codex at `link-skills.sh` instead of the
+  never-created `~/.agents/skills` links.
+
 ## [0.3.0] - 2026-10-02
 
 ### Added

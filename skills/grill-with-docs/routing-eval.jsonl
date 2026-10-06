@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/grill-with-docs.
+{"intent": "grill with docs on the new billing model", "expected_skill": "grill-with-docs"}
+{"intent": "grill me and write the glossary as we go", "expected_skill": "grill-with-docs"}
+{"intent": "grill me about this architecture and record ADRs for the big calls", "expected_skill": "grill-with-docs"}
+{"intent": "grill with docs: I want to nail down the vocabulary for this repo", "expected_skill": "grill-with-docs"}
+{"intent": "interview me on the plan and capture terms in GLOSSARY.md as they settle", "expected_skill": "grill-with-docs"}

@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/wait-what.
+{"intent": "wait what, I lost you there", "expected_skill": "wait-what"}
+{"intent": "I don't follow, re-pitch that with more context", "expected_skill": "wait-what"}
+{"intent": "explain that again simply, I'm missing the context", "expected_skill": "wait-what"}
+{"intent": "re-pitch that last message in plain language", "expected_skill": "wait-what"}
+{"intent": "wait what does that mean for the sync job?", "expected_skill": "wait-what"}

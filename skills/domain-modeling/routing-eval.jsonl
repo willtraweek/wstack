@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/domain-modeling.
+{"intent": "update the glossary with what we just decided a 'source' means", "expected_skill": "domain-modeling"}
+{"intent": "write an ADR for choosing postgres over pglite here", "expected_skill": "domain-modeling"}
+{"intent": "what should we call this thing, account or user?", "expected_skill": "domain-modeling"}
+{"intent": "record this decision as an ADR, it's hard to reverse", "expected_skill": "domain-modeling"}
+{"intent": "sharpen our domain language around pages, chunks and sources", "expected_skill": "domain-modeling"}

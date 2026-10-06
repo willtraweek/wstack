@@ -9,8 +9,20 @@
       "path": "brain-deep-research/SKILL.md"
     },
     {
+      "name": "domain-modeling",
+      "path": "domain-modeling/SKILL.md"
+    },
+    {
       "name": "explainer-video",
       "path": "explainer-video/SKILL.md"
+    },
+    {
+      "name": "grill-with-docs",
+      "path": "grill-with-docs/SKILL.md"
+    },
+    {
+      "name": "grilling",
+      "path": "grilling/SKILL.md"
     },
     {
       "name": "improve",
@@ -31,6 +43,14 @@
     {
       "name": "teach",
       "path": "teach/SKILL.md"
+    },
+    {
+      "name": "wait-what",
+      "path": "wait-what/SKILL.md"
+    },
+    {
+      "name": "wizard",
+      "path": "wizard/SKILL.md"
     }
   ]
 }

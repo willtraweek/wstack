@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/grilling.
+{"intent": "grill me on this migration plan before I start", "expected_skill": "grilling"}
+{"intent": "stress-test my plan for the new ingestion pipeline, one round of questions at a time", "expected_skill": "grilling"}
+{"intent": "interview me about this design until we agree on every decision", "expected_skill": "grilling"}
+{"intent": "sharpen this plan: ask me the questions you need answered first", "expected_skill": "grilling"}
+{"intent": "I want to reach a shared understanding on how the cache invalidation should work", "expected_skill": "grilling"}

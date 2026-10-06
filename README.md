@@ -17,14 +17,35 @@ merges stop conflicting on generated skill registries.
 | `improve` | Codebase audit → self-contained executor plans | **git submodule** → [`willtraweek/improve`](https://github.com/willtraweek/improve) (your fork of shadcn/improve); skill file at `skills/improve/skills/improve/SKILL.md` |
 | `teach` | Topic-graph tutoring with assessment ledger | vendored: `mattpocock/skills` (heavily extended) |
 | `loop-me` | Find and spec delegable personal loops | vendored: `mattpocock/skills` |
+| `grilling` | Relentless round-by-round interview to reach shared understanding on a plan | vendored: `mattpocock/skills` |
+| `grill-with-docs` | `grilling` + `domain-modeling` together (user-invoked) | vendored: `mattpocock/skills` |
+| `domain-modeling` | Challenge terms; maintain the repo's `GLOSSARY.md` and `docs/adr/` | vendored: `mattpocock/skills` |
+| `wizard` | Generate an interactive bash wizard for steps only a human can do | vendored: `mattpocock/skills` |
+| `wait-what` | "Re-pitch that" — plain-language restatement using the glossary (user-invoked) | vendored: `mattpocock/skills` |
 
 ## Consumers
 
 - **Hermes** — `skills.external_dirs: [~/skillpack/skills]` in `~/.hermes/config.yaml`.
 - **gbrain MCP** — `gbrain config set mcp.skills_dir ~/skillpack/skills` (with `mcp.publish_skills=true`),
   so remote MCP clients can `list_skills` / `get_skill`.
-- **Claude Code / Codex / Grok** — symlink `~/.agents/skills/<skill>` → `~/skillpack/skills/<skill>`
-  (the pattern `willtraweek/improve`'s `scripts/install.py` uses for improve).
+- **Claude Code / Codex** — symlinked by `scripts/link-skills.sh` (below).
+
+## Install (symlinks)
+
+Every agent reads the skills straight out of this checkout, so updating is just `git pull`.
+
+```bash
+git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/skillpack
+~/skillpack/scripts/link-skills.sh            # links every skill in skills/manifest.json into
+                                              #   ~/.claude/skills/<name> and ~/.codex/skills/<name>
+```
+
+- Re-run it after adding a skill (new entries in `skills/manifest.json` get linked; existing links are left alone).
+- `--dry-run` shows what would change; `--unlink` removes only links that point into this repo.
+- Other hosts: `SKILLPACK_TARGETS="$HOME/.agents/skills $HOME/.grok/skills" ~/skillpack/scripts/link-skills.sh`.
+- It never overwrites a real directory or a symlink that points elsewhere (it prints `skip`).
+  gstack's `./setup` likewise only removes entries that point into gstack, so the two coexist in `~/.claude/skills`.
+- New Claude Code / Codex sessions pick the skills up; already-running sessions don't.
 
 ## improve (git submodule)
 
