@@ -11,7 +11,7 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 - `link-skills.sh --install-hook` (post-merge hook relinks on every pull); the script now prunes links
   for skills that left the manifest or whose target is gone.
 - `scripts/upstream-check.sh` + weekly `com.willtraweek.skillpack-upstream-check` LaunchAgent: read-only
-  drift report that the gbrain watchdog turns into a Discord alert. Never applies.
+  drift report that the gbrain watchdog turns into a Telegram alert. Never applies.
 - README skills table grouped by workflow lane.
 
 ### Changed

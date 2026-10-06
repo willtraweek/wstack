@@ -99,8 +99,8 @@ fails if it drifts). improve is not in `skillpack.json` (its SKILL.md carries no
 
 **Weekly drift alert (Mac Studio only).** `com.willtraweek.skillpack-upstream-check` (Mondays 09:00)
 runs `scripts/upstream-check.sh`, which runs `check` and writes `~/.gbrain/skillpack-upstream.status`.
-The gbrain autopilot watchdog (`~/bin/gbrain-autopilot-watchdog.sh`, signal S5) posts to the Clawdius
-Discord channel once per new upstream commit with updates pending (weekly reminder), and daily if the
+The gbrain autopilot watchdog (`~/bin/gbrain-autopilot-watchdog.sh`, signal S5) messages Will on
+Telegram (Clawdius bot, token read from `~/.hermes/.env`) once per new upstream commit with updates pending (weekly reminder), and daily if the
 check errors or hasn't run for 9 days. Nothing is ever applied automatically.
 
 ## History
