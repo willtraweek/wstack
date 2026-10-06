@@ -116,6 +116,40 @@
       "local_only": [
         "routing-eval.jsonl"
       ]
+    },
+    {
+      "name": "tdd",
+      "local_dir": "skills/tdd",
+      "repo": "mattpocock/skills",
+      "upstream_path": "skills/engineering/tdd",
+      "pinned_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "files": {
+        "skills/engineering/tdd/SKILL.md": "SKILL.md",
+        "skills/engineering/tdd/agents/openai.yaml": "agents/openai.yaml",
+        "skills/engineering/tdd/mocking.md": "mocking.md",
+        "skills/engineering/tdd/tests.md": "tests.md",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "routing-eval.jsonl"
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "local_dir": "skills/codebase-design",
+      "repo": "mattpocock/skills",
+      "upstream_path": "skills/engineering/codebase-design",
+      "pinned_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "files": {
+        "skills/engineering/codebase-design/DEEPENING.md": "DEEPENING.md",
+        "skills/engineering/codebase-design/DESIGN-IT-TWICE.md": "DESIGN-IT-TWICE.md",
+        "skills/engineering/codebase-design/SKILL.md": "SKILL.md",
+        "skills/engineering/codebase-design/agents/openai.yaml": "agents/openai.yaml",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "routing-eval.jsonl"
+      ]
     }
   ]
 }

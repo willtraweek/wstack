@@ -9,6 +9,10 @@
       "path": "brain-deep-research/SKILL.md"
     },
     {
+      "name": "codebase-design",
+      "path": "codebase-design/SKILL.md"
+    },
+    {
       "name": "domain-modeling",
       "path": "domain-modeling/SKILL.md"
     },
@@ -39,6 +43,10 @@
     {
       "name": "loop-me",
       "path": "loop-me/SKILL.md"
+    },
+    {
+      "name": "tdd",
+      "path": "tdd/SKILL.md"
     },
     {
       "name": "teach",

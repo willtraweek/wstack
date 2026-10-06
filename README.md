@@ -22,6 +22,8 @@ merges stop conflicting on generated skill registries.
 | `domain-modeling` | Challenge terms; maintain the repo's `GLOSSARY.md` and `docs/adr/` | vendored: `mattpocock/skills` |
 | `wizard` | Generate an interactive bash wizard for steps only a human can do | vendored: `mattpocock/skills` |
 | `wait-what` | "Re-pitch that" — plain-language restatement using the glossary (user-invoked) | vendored: `mattpocock/skills` |
+| `codebase-design` | Deep-module vocabulary: depth, seams, adapters, deletion test, design-it-twice | vendored: `mattpocock/skills` |
+| `tdd` | Red→green in vertical slices at agreed seams; test anti-patterns | vendored: `mattpocock/skills` |
 
 ## Consumers
 

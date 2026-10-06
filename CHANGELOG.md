@@ -2,6 +2,13 @@
 
 All notable changes to this skillpack are documented here (Keep a Changelog format).
 
+## [0.5.0] - 2026-10-06
+
+### Added
+- Vendored `codebase-design` and `tdd` from `mattpocock/skills` @ `6fd94792`, each with a local
+  "Local wiring" section (tdd's refactor stage → gstack `/simplify` + `/review`, `/test-audit` for
+  pruning, injected-HOME rule; codebase-design → `improve`, gbrain storage engine as the canonical seam).
+
 ## [0.4.0] - 2026-10-06
 
 ### Added
