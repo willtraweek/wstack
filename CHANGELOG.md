@@ -2,6 +2,13 @@
 
 All notable changes to this skillpack are documented here (Keep a Changelog format).
 
+## [0.3.0] - 2026-10-02
+
+### Added
+- `explainer-video` — Karpathy's 3Blue1Brown-style narrated explainer as a discardable MP4
+  (topic → scene plan → Manim CE → ElevenLabs or local TTS → ffmpeg). Helper:
+  `skills/explainer-video/scripts/explainer-video.mjs` (preflight, plan validation, mux argv).
+
 ## [0.2.0] - 2026-09-28
 
 ### Changed

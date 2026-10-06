@@ -10,6 +10,7 @@ merges stop conflicting on generated skill registries.
 | Skill | What it's for | Origin |
 |---|---|---|
 | `longform-digest` | Deep, section-by-section digests of long media (Scribe transcripts) | private |
+| `explainer-video` | Bespoke 3Blue1Brown-style narrated explainer videos on any topic | private (Karpathy 2026-10-02) |
 | `ingestion-thread` | Link-drop thread → researched, filed brain pages | private |
 | `adversarial-thinking` | Socratic council / red-team / distillation for hard problems | private |
 | `brain-deep-research` | Clarification-first, brain-backed, cited research reports | private |
