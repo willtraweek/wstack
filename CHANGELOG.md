@@ -5,6 +5,7 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ## [Unreleased]
 
 ### Added
+- Vendored `in-your-own-words` from `cursor/plugins` pstack @ `c86f349b` (user-invoked playback of the user's goal and problem). `wait-what` still re-pitches the last message.
 - `docs/WORKFLOW.md`: which gstack/skillpack skill to use when, as lanes scaled by risk.
   README, bootstrap runbook and `skillpack.json` now state the pack is a gstack companion.
 - `scripts/link-skills.sh` automatically symlinks every manifest skill into `~/.gemini/antigravity-cli/skills`

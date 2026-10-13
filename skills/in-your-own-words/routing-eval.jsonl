@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/in-your-own-words.
+{"intent": "/in-your-own-words before you touch the scheduler", "expected_skill": "in-your-own-words"}
+{"intent": "in your own words, what do you think I'm trying to do here", "expected_skill": "in-your-own-words"}
+{"intent": "play back my goal and the problem before you start", "expected_skill": "in-your-own-words"}
+{"intent": "play back the problem before you start, then say what you think I'm solving", "expected_skill": "in-your-own-words"}
+{"intent": "restate my goal in your own words before writing any code", "expected_skill": "in-your-own-words"}
