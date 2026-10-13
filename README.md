@@ -53,7 +53,7 @@ Grouped to match the lanes in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 - **Hermes** — `skills.external_dirs: [~/skillpack/skills]` in `~/.hermes/config.yaml`.
 - **gbrain MCP** — `gbrain config set mcp.skills_dir ~/skillpack/skills` (with `mcp.publish_skills=true`),
   so remote MCP clients can `list_skills` / `get_skill`.
-- **Claude Code / Codex** — symlinked by `scripts/link-skills.sh` (below).
+- **Claude Code / Codex / Antigravity** — symlinked by `scripts/link-skills.sh` (below).
 
 ## Install (symlinks)
 
@@ -62,7 +62,8 @@ Every agent reads the skills straight out of this checkout, so updating is just 
 ```bash
 git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/skillpack
 ~/skillpack/scripts/link-skills.sh            # links every skill in skills/manifest.json into
-                                              #   ~/.claude/skills/<name> and ~/.codex/skills/<name>
+                                              #   ~/.claude/skills/<name>, ~/.codex/skills/<name>,
+                                              #   and ~/.gemini/antigravity-cli/skills/<name> (if installed)
 ```
 
 - **Once per machine:** `~/skillpack/scripts/link-skills.sh --install-hook` adds a git post-merge hook, so every
@@ -72,8 +73,9 @@ git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/sk
   `~/.grok/config.toml`), so it sees everything linked for Claude Code.
 - Other hosts: `SKILLPACK_TARGETS="$HOME/.agents/skills" ~/skillpack/scripts/link-skills.sh`.
 - It never overwrites a real directory or a symlink that points elsewhere (it prints `skip`).
-  gstack's `./setup` likewise only removes entries that point into gstack, so the two coexist in `~/.claude/skills`.
-- New Claude Code / Codex sessions pick the skills up; already-running sessions don't.
+  gstack's `./setup` likewise only removes entries that point into gstack, so the two coexist in `~/.claude/skills`
+  and `~/.gemini/antigravity-cli/skills`.
+- New Claude Code / Codex / Antigravity sessions pick the skills up; already-running sessions don't.
 
 ## improve (git submodule)
 

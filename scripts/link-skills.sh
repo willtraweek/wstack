@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # link-skills.sh — symlink every skill in skills/manifest.json into the
-# per-user skill dirs of Claude Code and Codex, so `git pull` in this repo is
+# per-user skill dirs of Claude Code, Codex, and Antigravity, so `git pull` in this repo is
 # the whole update story (no copies to drift).
 # Grok needs no target of its own: it scans ~/.claude/skills by default
 # ([compat.claude] skills = true in ~/.grok/config.toml).
 #
 # Usage:
-#   scripts/link-skills.sh                 # link into ~/.claude/skills and ~/.codex/skills, prune stale links
+#   scripts/link-skills.sh                 # link into ~/.claude/skills, ~/.codex/skills, and ~/.gemini/antigravity-cli/skills (if present)
 #   scripts/link-skills.sh --dry-run       # show what would change
 #   scripts/link-skills.sh --unlink        # remove every link that points into this repo
 #   scripts/link-skills.sh --install-hook  # also relink automatically after every `git pull` (post-merge hook)
@@ -20,7 +20,17 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 MANIFEST="$REPO/skills/manifest.json"
-TARGETS="${SKILLPACK_TARGETS:-$HOME/.claude/skills $HOME/.codex/skills}"
+
+if [ -n "${SKILLPACK_TARGETS:-}" ]; then
+  read -r -a targets <<< "$SKILLPACK_TARGETS"
+else
+  : "${HOME:?HOME must be set when SKILLPACK_TARGETS is not provided}"
+  targets=("$HOME/.claude/skills" "$HOME/.codex/skills")
+  if [ -d "$HOME/.gemini/antigravity-cli" ]; then
+    targets+=("$HOME/.gemini/antigravity-cli/skills")
+  fi
+fi
+TARGETS="${targets[*]}"
 HOOK_MARKER="# skillpack: relink skills after pull"
 MODE=link
 case "${1:-}" in
@@ -55,22 +65,22 @@ for s in json.load(open(sys.argv[1]))["skills"]:
 names=" $(printf '%s\n' "$entries" | cut -f1 | tr '\n' ' ')"
 
 linked=0 skipped=0 removed=0
-for target in $TARGETS; do
+for target in "${targets[@]}"; do
   [ "$MODE" = link ] && mkdir -p "$target"
-  [ -d "$target" ] || continue
-
-  # Prune (or, with --unlink, remove all) links that point into this repo.
-  for dst in "$target"/*; do
-    [ -L "$dst" ] || continue
-    cur="$(readlink "$dst")"
-    case "$cur" in "$REPO"/*) ;; *) continue ;; esac
-    name="${dst##*/}"
-    if [ "$MODE" != unlink ] && [ -e "$dst" ] && case "$names" in *" $name "*) true ;; *) false ;; esac; then
-      continue
-    fi
-    if [ "$MODE" = dry ]; then echo "  would remove $dst -> $cur"; continue; fi
-    rm "$dst"; echo "  removed  $dst"; removed=$((removed + 1))
-  done
+  if [ -d "$target" ]; then
+    # Prune (or, with --unlink, remove all) links that point into this repo.
+    for dst in "$target"/*; do
+      [ -L "$dst" ] || continue
+      cur="$(readlink "$dst")"
+      case "$cur" in "$REPO"/*) ;; *) continue ;; esac
+      name="${dst##*/}"
+      if [ "$MODE" != unlink ] && [ -e "$dst" ] && case "$names" in *" $name "*) true ;; *) false ;; esac; then
+        continue
+      fi
+      if [ "$MODE" = dry ]; then echo "  would remove $dst -> $cur"; continue; fi
+      rm "$dst"; echo "  removed  $dst"; removed=$((removed + 1))
+    done
+  fi
   [ "$MODE" = unlink ] && continue
 
   while IFS=$'\t' read -r name rel; do
