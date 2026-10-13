@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # link-skills.sh — symlink every skill in skills/manifest.json into the
-# per-user skill dirs of Claude Code and Codex, so `git pull` in this repo is
+# per-user skill dirs of Claude Code, Codex, and Antigravity, so `git pull` in this repo is
 # the whole update story (no copies to drift).
 # Grok needs no target of its own: it scans ~/.claude/skills by default
 # ([compat.claude] skills = true in ~/.grok/config.toml).
 #
 # Usage:
-#   scripts/link-skills.sh                 # link into ~/.claude/skills and ~/.codex/skills, prune stale links
+#   scripts/link-skills.sh                 # link into ~/.claude/skills, ~/.codex/skills, and ~/.gemini/antigravity-cli/skills (if present)
 #   scripts/link-skills.sh --dry-run       # show what would change
 #   scripts/link-skills.sh --unlink        # remove every link that points into this repo
 #   scripts/link-skills.sh --install-hook  # also relink automatically after every `git pull` (post-merge hook)
@@ -20,7 +20,12 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 MANIFEST="$REPO/skills/manifest.json"
-TARGETS="${SKILLPACK_TARGETS:-$HOME/.claude/skills $HOME/.codex/skills}"
+
+default_targets=("$HOME/.claude/skills" "$HOME/.codex/skills")
+if [ -d "$HOME/.gemini/antigravity-cli" ]; then
+  default_targets+=("$HOME/.gemini/antigravity-cli/skills")
+fi
+TARGETS="${SKILLPACK_TARGETS:-${default_targets[*]}}"
 HOOK_MARKER="# skillpack: relink skills after pull"
 MODE=link
 case "${1:-}" in
@@ -36,7 +41,7 @@ if [ "$MODE" = hook ]; then
   case "$hook" in /*) ;; *) hook="$REPO/$hook" ;; esac
   if [ -e "$hook" ] && ! grep -qF "$HOOK_MARKER" "$hook"; then
     echo "  skip     $hook exists and isn't ours; add this line to it yourself:" >&2
-    echo "           \"\$(git rev-parse --show-toplevel)/scripts/link-skills.sh\" || true" >&2
+    echo "           \"$(git rev-parse --show-toplevel)/scripts/link-skills.sh\" || true" >&2
   else
     mkdir -p "$(dirname "$hook")"
     printf '#!/bin/sh\n%s\n"$(git rev-parse --show-toplevel)/scripts/link-skills.sh" || true\n' "$HOOK_MARKER" > "$hook"
