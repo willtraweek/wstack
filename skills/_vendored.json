@@ -150,6 +150,21 @@
       "local_only": [
         "routing-eval.jsonl"
       ]
+    },
+    {
+      "name": "in-your-own-words",
+      "local_dir": "skills/in-your-own-words",
+      "repo": "cursor/plugins",
+      "upstream_path": "pstack/skills/in-your-own-words",
+      "pinned_commit": "c86f349b102feb91f1966f8a6a60882a4e601b50",
+      "files": {
+        "pstack/skills/in-your-own-words/SKILL.md": "SKILL.md",
+        "pstack/LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "routing-eval.jsonl",
+        "agents/openai.yaml"
+      ]
     }
   ]
 }

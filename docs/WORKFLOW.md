@@ -111,6 +111,7 @@ For a risky live change, `/freeze` the edit scope first.
 | When | Use |
 |---|---|
 | Lost the thread / "wait, what?" | `wait-what` |
+| Play back my goal before you start | `in-your-own-words` |
 | Stopping mid-task, resuming later | `/context-save` → `/context-restore` |
 | Touching prod, deleting things, or long autonomous runs | `/careful`, `/guard`, `/freeze` |
 | After merging | `/land-and-deploy` → `/canary`; `/document-release` if docs drifted |
