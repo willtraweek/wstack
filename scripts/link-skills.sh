@@ -21,11 +21,16 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 MANIFEST="$REPO/skills/manifest.json"
 
-default_targets=("$HOME/.claude/skills" "$HOME/.codex/skills")
-if [ -d "$HOME/.gemini/antigravity-cli" ]; then
-  default_targets+=("$HOME/.gemini/antigravity-cli/skills")
+if [ -n "${SKILLPACK_TARGETS:-}" ]; then
+  read -r -a targets <<< "$SKILLPACK_TARGETS"
+else
+  : "${HOME:?HOME must be set when SKILLPACK_TARGETS is not provided}"
+  targets=("$HOME/.claude/skills" "$HOME/.codex/skills")
+  if [ -d "$HOME/.gemini/antigravity-cli" ]; then
+    targets+=("$HOME/.gemini/antigravity-cli/skills")
+  fi
 fi
-TARGETS="${SKILLPACK_TARGETS:-${default_targets[*]}}"
+TARGETS="${targets[*]}"
 HOOK_MARKER="# skillpack: relink skills after pull"
 MODE=link
 case "${1:-}" in
@@ -41,7 +46,7 @@ if [ "$MODE" = hook ]; then
   case "$hook" in /*) ;; *) hook="$REPO/$hook" ;; esac
   if [ -e "$hook" ] && ! grep -qF "$HOOK_MARKER" "$hook"; then
     echo "  skip     $hook exists and isn't ours; add this line to it yourself:" >&2
-    echo "           \"$(git rev-parse --show-toplevel)/scripts/link-skills.sh\" || true" >&2
+    echo "           \"\$(git rev-parse --show-toplevel)/scripts/link-skills.sh\" || true" >&2
   else
     mkdir -p "$(dirname "$hook")"
     printf '#!/bin/sh\n%s\n"$(git rev-parse --show-toplevel)/scripts/link-skills.sh" || true\n' "$HOOK_MARKER" > "$hook"
@@ -60,22 +65,22 @@ for s in json.load(open(sys.argv[1]))["skills"]:
 names=" $(printf '%s\n' "$entries" | cut -f1 | tr '\n' ' ')"
 
 linked=0 skipped=0 removed=0
-for target in $TARGETS; do
+for target in "${targets[@]}"; do
   [ "$MODE" = link ] && mkdir -p "$target"
-  [ -d "$target" ] || continue
-
-  # Prune (or, with --unlink, remove all) links that point into this repo.
-  for dst in "$target"/*; do
-    [ -L "$dst" ] || continue
-    cur="$(readlink "$dst")"
-    case "$cur" in "$REPO"/*) ;; *) continue ;; esac
-    name="${dst##*/}"
-    if [ "$MODE" != unlink ] && [ -e "$dst" ] && case "$names" in *" $name "*) true ;; *) false ;; esac; then
-      continue
-    fi
-    if [ "$MODE" = dry ]; then echo "  would remove $dst -> $cur"; continue; fi
-    rm "$dst"; echo "  removed  $dst"; removed=$((removed + 1))
-  done
+  if [ -d "$target" ]; then
+    # Prune (or, with --unlink, remove all) links that point into this repo.
+    for dst in "$target"/*; do
+      [ -L "$dst" ] || continue
+      cur="$(readlink "$dst")"
+      case "$cur" in "$REPO"/*) ;; *) continue ;; esac
+      name="${dst##*/}"
+      if [ "$MODE" != unlink ] && [ -e "$dst" ] && case "$names" in *" $name "*) true ;; *) false ;; esac; then
+        continue
+      fi
+      if [ "$MODE" = dry ]; then echo "  would remove $dst -> $cur"; continue; fi
+      rm "$dst"; echo "  removed  $dst"; removed=$((removed + 1))
+    done
+  fi
   [ "$MODE" = unlink ] && continue
 
   while IFS=$'\t' read -r name rel; do

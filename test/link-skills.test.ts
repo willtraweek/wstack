@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { existsSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -16,17 +16,20 @@ describe('scripts/link-skills.sh', () => {
     mkdirSync(target2, { recursive: true });
 
     try {
-      // 1. Dry run creates nothing
+      // 1. Dry run creates nothing and works without HOME when SKILLPACK_TARGETS is set
+      const envWithoutHome = { ...process.env, SKILLPACK_TARGETS: `${target1} ${target2}` };
+      delete envWithoutHome.HOME;
       const dryRun = spawnSync(SCRIPT, ['--dry-run'], {
-        env: { ...process.env, SKILLPACK_TARGETS: `${target1} ${target2}` },
+        env: envWithoutHome,
         encoding: 'utf8',
       });
       expect(dryRun.status).toBe(0);
+      expect(dryRun.stdout).toContain(`would link ${join(target1, 'tdd')} ->`);
       expect(existsSync(join(target1, 'tdd'))).toBe(false);
 
       // 2. Link creates symlinks in both targets
       const linkRun = spawnSync(SCRIPT, [], {
-        env: { ...process.env, SKILLPACK_TARGETS: `${target1} ${target2}` },
+        env: envWithoutHome,
         encoding: 'utf8',
       });
       expect(linkRun.status).toBe(0);
@@ -39,7 +42,6 @@ describe('scripts/link-skills.sh', () => {
       const foreignFile = join(target1, 'other-file');
       writeFileSync(foreignFile, 'hello');
       const foreignLink = join(target1, 'gstack-browse');
-      // Create a dummy link pointing elsewhere
       spawnSync('ln', ['-s', '/tmp', foreignLink]);
 
       const relinkRun = spawnSync(SCRIPT, [], {
@@ -64,17 +66,48 @@ describe('scripts/link-skills.sh', () => {
     }
   });
 
-  it('detects antigravity target when ~/.gemini/antigravity-cli is present in HOME', () => {
-    const fakeHome = join(tmpdir(), `fake-home-${Date.now()}-${Math.random().toString(36).slice(2)}`);
-    mkdirSync(join(fakeHome, '.gemini', 'antigravity-cli'), { recursive: true });
+  it('links into ~/.gemini/antigravity-cli/skills when ~/.gemini/antigravity-cli exists (even with spaces in HOME)', () => {
+    const fakeHome = join(tmpdir(), `fake home ${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    const antigravityDir = join(fakeHome, '.gemini', 'antigravity-cli');
+    const antigravitySkills = join(antigravityDir, 'skills');
+    mkdirSync(antigravityDir, { recursive: true });
 
     try {
+      // Dry run reports would-link lines even before skills/ subdirectory exists
       const dryRun = spawnSync(SCRIPT, ['--dry-run'], {
         env: { ...process.env, HOME: fakeHome, SKILLPACK_TARGETS: '' },
         encoding: 'utf8',
       });
       expect(dryRun.status).toBe(0);
-      expect(dryRun.stdout).toContain(join(fakeHome, '.gemini', 'antigravity-cli', 'skills'));
+      expect(dryRun.stdout).toContain(`would link ${join(antigravitySkills, 'tdd')} ->`);
+      expect(existsSync(antigravitySkills)).toBe(false);
+
+      // Actual run creates ~/.gemini/antigravity-cli/skills and links manifest skills
+      const linkRun = spawnSync(SCRIPT, [], {
+        env: { ...process.env, HOME: fakeHome, SKILLPACK_TARGETS: '' },
+        encoding: 'utf8',
+      });
+      expect(linkRun.status).toBe(0);
+      expect(lstatSync(join(antigravitySkills, 'tdd')).isSymbolicLink()).toBe(true);
+      expect(readlinkSync(join(antigravitySkills, 'tdd'))).toBe(join(REPO, 'skills', 'tdd'));
+    } finally {
+      rmSync(fakeHome, { recursive: true, force: true });
+    }
+  });
+
+  it('skips ~/.gemini/antigravity-cli/skills when ~/.gemini/antigravity-cli is absent', () => {
+    const fakeHome = join(tmpdir(), `fake-home-no-agy-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    mkdirSync(fakeHome, { recursive: true });
+
+    try {
+      const linkRun = spawnSync(SCRIPT, [], {
+        env: { ...process.env, HOME: fakeHome, SKILLPACK_TARGETS: '' },
+        encoding: 'utf8',
+      });
+      expect(linkRun.status).toBe(0);
+      expect(existsSync(join(fakeHome, '.claude', 'skills', 'tdd'))).toBe(true);
+      expect(existsSync(join(fakeHome, '.codex', 'skills', 'tdd'))).toBe(true);
+      expect(existsSync(join(fakeHome, '.gemini', 'antigravity-cli', 'skills'))).toBe(false);
     } finally {
       rmSync(fakeHome, { recursive: true, force: true });
     }
