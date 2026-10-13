@@ -7,7 +7,8 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ### Added
 - `docs/WORKFLOW.md`: which gstack/skillpack skill to use when, as lanes scaled by risk.
   README, bootstrap runbook and `skillpack.json` now state the pack is a gstack companion.
-
+- `scripts/link-skills.sh` automatically symlinks every manifest skill into `~/.gemini/antigravity-cli/skills`
+  when `~/.gemini/antigravity-cli` is present, alongside `~/.claude/skills` and `~/.codex/skills`.
 - `link-skills.sh --install-hook` (post-merge hook relinks on every pull); the script now prunes links
   for skills that left the manifest or whose target is gone.
 - `scripts/upstream-check.sh` + weekly `com.willtraweek.skillpack-upstream-check` LaunchAgent: read-only
