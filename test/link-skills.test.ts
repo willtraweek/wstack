@@ -120,4 +120,14 @@ describe('scripts/link-skills.sh', () => {
     expect(skillpackJson).toContain('Antigravity');
     expect(changelog).toContain('~/.gemini/antigravity-cli/skills');
   });
+
+  it('documents that Muse reads the ~/.claude/skills links (no target of its own)', () => {
+    const readme = readFileSync(join(REPO, 'README.md'), 'utf8');
+    const bootstrap = readFileSync(join(REPO, 'runbooks/bootstrap.md'), 'utf8');
+    const skillpackJson = readFileSync(join(REPO, 'skillpack.json'), 'utf8');
+
+    expect(readme).toMatch(/\*\*Muse\*\*[^\n]*~\/\.claude\/skills/);
+    expect(bootstrap).toContain('Grok and Muse need no extra step');
+    expect(skillpackJson).toContain('Muse');
+  });
 });

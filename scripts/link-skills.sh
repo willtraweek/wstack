@@ -3,7 +3,8 @@
 # per-user skill dirs of Claude Code, Codex, and Antigravity, so `git pull` in this repo is
 # the whole update story (no copies to drift).
 # Grok needs no target of its own: it scans ~/.claude/skills by default
-# ([compat.claude] skills = true in ~/.grok/config.toml).
+# ([compat.claude] skills = true in ~/.grok/config.toml). Neither does Muse: it reads
+# ~/.agents/skills, ~/.claude/skills, and ~/.codex/skills (in that priority order).
 #
 # Usage:
 #   scripts/link-skills.sh                 # link into ~/.claude/skills, ~/.codex/skills, and ~/.gemini/antigravity-cli/skills (if present)

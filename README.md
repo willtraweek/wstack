@@ -55,6 +55,7 @@ Grouped to match the lanes in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 - **gbrain MCP** — `gbrain config set mcp.skills_dir ~/skillpack/skills` (with `mcp.publish_skills=true`),
   so remote MCP clients can `list_skills` / `get_skill`.
 - **Claude Code / Codex / Antigravity** — symlinked by `scripts/link-skills.sh` (below).
+- **Grok / Muse** — no links of their own; both read the `~/.claude/skills` links (see Install below).
 
 ## Install (symlinks)
 
@@ -72,6 +73,9 @@ git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/sk
 - `--dry-run` shows what would change; `--unlink` removes every link that points into this repo.
 - **Grok** needs no links of its own: it scans `~/.claude/skills` by default (`[compat.claude] skills = true` in
   `~/.grok/config.toml`), so it sees everything linked for Claude Code.
+- **Muse** needs no links of its own either: it reads user skills from `~/.agents/skills`, `~/.claude/skills`,
+  and `~/.codex/skills`, in that priority order (verified with Muse 1.4.8), so it sees everything linked for
+  Claude Code unless `~/.agents/skills` has a same-named skill, which wins. Check with `muse skills list --source user`.
 - Other hosts: `SKILLPACK_TARGETS="$HOME/.agents/skills" ~/skillpack/scripts/link-skills.sh`.
 - It never overwrites a real directory or a symlink that points elsewhere (it prints `skip`).
   gstack's `./setup` likewise only removes entries that point into gstack, so the two coexist in `~/.claude/skills`
