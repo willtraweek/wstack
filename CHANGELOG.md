@@ -9,8 +9,10 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   answers, never the analysis): one intake gate, 4-8 isolated seats spawned through the host's native agents,
   one objection round, synthesis that labels Mechanical / Taste / Will-only calls, a final gate that leads with
   the assumptions, and targeted second passes. v0.1.0 was an unfiled draft; v0.2.0 folds in adversarial reviews
-  by Muse (`muse-wonder-full-1.0`) and Codex (`gpt-6-astra`). 0.2.1 is a tightening pass (~4.4k to ~3.4k
-  tokens, each rule stated once) with no rule changes.
+  by Muse (`muse-wonder-full-1.0`) and Codex (`gpt-6-astra`). 0.2.1 tightened it (~4.4k to ~3.4k tokens); 0.2.2 restores what
+  the compression lost and takes the round-2 Muse/Astra findings: completion counted by handle on host events,
+  no clock; full packet on every rerun; reframe exit; cited Mechanical calls; seat record in the final gate;
+  steering check and the anti-patterns section cut as redundant.
 - Vendored `in-your-own-words` from `cursor/plugins` pstack @ `c86f349b` (user-invoked playback of the user's goal and problem). `wait-what` still re-pitches the last message.
 - `docs/WORKFLOW.md`: which gstack/skillpack skill to use when, as lanes scaled by risk.
   README, bootstrap runbook and `skillpack.json` now state the pack is a gstack companion.
