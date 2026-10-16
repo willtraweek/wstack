@@ -1,0 +1,7 @@
+{"intent":"auto-council this decision while I'm in meetings","expected_skill":"auto-council"}
+{"intent":"Run the council on this unattended and show me the artifact when I'm back","expected_skill":"auto-council"}
+{"intent":"Council this while I'm out: should we pause publishing for a quarter?","expected_skill":"auto-council"}
+{"intent":"What would a panel of people with different stakes say about this plan?","expected_skill":"auto-council"}
+{"intent":"Cast a few perspectives on this, run them without me, and come back with the questions only I can answer","expected_skill":"auto-council"}
+{"intent":"Poke holes in my reasoning about this deal, I'm here and want to go tier by tier","expected_skill":"adversarial-thinking"}
+{"intent":"Convene a socratic council on this hard decision","expected_skill":"adversarial-thinking"}

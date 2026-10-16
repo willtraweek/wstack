@@ -9,6 +9,7 @@
   "gbrain_min_version": "0.46.21",
   "skills": [
     "skills/adversarial-thinking",
+    "skills/auto-council",
     "skills/brain-deep-research",
     "skills/codebase-design",
     "skills/domain-modeling",
@@ -36,6 +37,7 @@
   ],
   "routing_evals": [
     "skills/adversarial-thinking/routing-eval.jsonl",
+    "skills/auto-council/routing-eval.jsonl",
     "skills/brain-deep-research/routing-eval.jsonl",
     "skills/codebase-design/routing-eval.jsonl",
     "skills/domain-modeling/routing-eval.jsonl",

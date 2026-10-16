@@ -1,7 +1,7 @@
 ---
 name: adversarial-thinking
-version: 0.4.0
-description: "Socratic Council for hard problems: tiered conversational clarification, crux-finding, adversarial red-team pressure, steelman repair, and post-work distillation into reusable decisions, heuristics, doctrine, or taste-file updates. Use when Mr. Traweek asks to think through a hard problem, distill his thoughts, poke holes in an idea, challenge a concept, make a difficult decision, find what he is missing, or turn a messy conversation into a compact reusable artifact."
+version: 0.4.1
+description: "Socratic Council for hard problems: tiered conversational clarification, crux-finding, adversarial red-team pressure, steelman repair, and post-work distillation into reusable decisions, heuristics, doctrine, or taste-file updates. Use when Mr. Traweek asks to think through a hard problem, distill his thoughts, poke holes in an idea, challenge a concept, make a difficult decision, find what he is missing, or turn a messy conversation into a compact reusable artifact. If he wants the council run while he is away, with no back-and-forth until the end, that is auto-council."
 triggers:
   - "think through a hard problem"
   - "poke holes"

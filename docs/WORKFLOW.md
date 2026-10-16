@@ -98,6 +98,7 @@ For a risky live change, `/freeze` the edit scope first.
 |---|---|
 | Stress-test a plan or decision, one round of questions at a time | `grilling` |
 | Hard problem: red-team, steelman, distill | `adversarial-thinking` |
+| Same, but run while you're away: one intake, cast 4-8 seats, come back to the artifact and the questions only you can answer | `auto-council` |
 | Is this idea worth building at all? | `/office-hours` |
 | Cited research report saved to the brain | `brain-deep-research` |
 | Learn a topic over many sessions | `teach` |
