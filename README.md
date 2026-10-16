@@ -30,6 +30,7 @@ Grouped to match the lanes in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 |---|---|---|
 | `grilling` | Relentless round-by-round interview to reach shared understanding on a plan | vendored: `mattpocock/skills` |
 | `adversarial-thinking` | Socratic council / red-team / distillation for hard problems | private |
+| `auto-council` | `adversarial-thinking` unattended: one intake, 4-8 isolated seats run while you're away, back with the artifact and the questions only you can answer | private |
 | `wait-what` | "Re-pitch that": plain-language restatement using the glossary (user-invoked) | vendored: `mattpocock/skills` |
 | `in-your-own-words` | Play back the user's goal and the problem before starting (user-invoked) | vendored: `cursor/plugins` pstack |
 | `teach` | Topic-graph tutoring with assessment ledger | vendored: `mattpocock/skills` (heavily extended) |

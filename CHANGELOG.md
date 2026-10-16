@@ -5,6 +5,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ## [Unreleased]
 
 ### Added
+- `auto-council` — unattended evolution of `adversarial-thinking`, autoplan-style (auto-decide replaces Will's
+  answers, never the analysis): one intake gate, 4-8 isolated seats spawned through the host's native agents,
+  one objection round, synthesis that labels Mechanical / Taste / Will-only calls, a final gate that leads with
+  the assumptions, and targeted second passes. v0.1.0 was an unfiled draft; v0.2.0 folds in adversarial reviews
+  by Muse (`muse-wonder-full-1.0`) and Codex (`gpt-6-astra`).
 - Vendored `in-your-own-words` from `cursor/plugins` pstack @ `c86f349b` (user-invoked playback of the user's goal and problem). `wait-what` still re-pitches the last message.
 - `docs/WORKFLOW.md`: which gstack/skillpack skill to use when, as lanes scaled by risk.
   README, bootstrap runbook and `skillpack.json` now state the pack is a gstack companion.
@@ -19,6 +24,8 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 - README skills table grouped by workflow lane.
 
 ### Changed
+- `adversarial-thinking` 0.4.1: description names the hand-off to `auto-council` for unattended runs, so the two
+  skills don't route on the same job.
 - `tdd` reads the newest gstack eng-review Test Plan for the current repo + branch and uses its
   Critical Paths as the pre-agreed seams. `codebase-design` checks new seams in a gstack plan.
 
