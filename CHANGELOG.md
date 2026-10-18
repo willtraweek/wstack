@@ -5,6 +5,9 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ## [Unreleased]
 
 ### Added
+- `show-me-your-work`: reviewable run trails and handoff snapshots, backed by a
+  shared wstack state helper with stable project identity, separate task runs,
+  atomic state updates and serialized, spreadsheet-safe TSV appends.
 - `skillpack-update`: gstack-style update choices with saved opt-in, hourly checks at
   skill startup, escalating snoozes, and an off switch. Updates fast-forward clean
   installs on origin's default branch, sync pinned submodules, and refresh skill links.
