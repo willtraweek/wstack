@@ -5,6 +5,10 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ## [Unreleased]
 
 ### Added
+- `skillpack-update`: gstack-style update choices with saved opt-in, hourly checks at
+  skill startup, escalating snoozes, and an off switch. Updates fast-forward clean
+  installs on origin's default branch, sync pinned submodules, and refresh skill links.
+  Local work and development worktrees are preserved; failed setup is reported explicitly.
 - `auto-council` — unattended evolution of `adversarial-thinking`, autoplan-style (auto-decide replaces Will's
   answers, never the analysis): one intake gate, 4-8 isolated seats spawned through the host's native agents,
   one objection round, synthesis that labels Mechanical / Taste / Will-only calls, a final gate that leads with

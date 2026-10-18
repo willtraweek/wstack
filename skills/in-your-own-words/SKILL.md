@@ -18,6 +18,8 @@ metadata:
   notes: "User-invoked playback of the user's goal before work starts. wait-what re-pitches the last message instead."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # In Your Own Words
 
 > Upstream skill content from `cursor/plugins` (`pstack`), licensed MIT.

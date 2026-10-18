@@ -19,6 +19,8 @@ metadata:
   notes: "Reference vocabulary, not a session. tdd depends on it. Pairs with skills/improve (audit -> plans) for whole-codebase deepening."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Codebase Design
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.

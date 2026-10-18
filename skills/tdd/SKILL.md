@@ -18,6 +18,8 @@ metadata:
   notes: "Matt's code-review skill is not vendored; the local section maps the refactor stage onto gstack /simplify and /review. Uses codebase-design for seam vocabulary."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Test-Driven Development
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.

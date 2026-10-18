@@ -1,0 +1,50 @@
+# Skillpack update check
+
+Run once per interactive session before starting a skillpack workflow. Skip this
+flow in delegated/subagent runs and when merely reading, reviewing, or editing a
+skill. If the skill is served over MCP without local filesystem access, continue
+the requested workflow; updates run on the machine that owns the checkout.
+
+Resolve the invoking `SKILL.md` through symlinks, then find its enclosing skillpack
+checkout (the root containing `skillpack.json` and `scripts/skillpack-update.py`).
+Use that root, **not the task's current working directory** or a guessed install.
+If no such local installation exists, skip the check. Substitute its absolute
+path for `<skillpack-root>` below; quote paths, including paths with spaces.
+
+```bash
+python3 "<skillpack-root>/scripts/skillpack-update.py" session
+```
+
+The helper prints JSON. In `auto` mode, `session` installs available updates using
+the saved consent. In default `ask` mode it checks without installing. The check
+is cached for one hour. There is no background service or host-specific hook.
+
+For `UPDATE_AVAILABLE`, ask once using the host's question tool or plain text:
+"skillpack has {commits} new commit(s), {current short hash} → {latest short hash}.
+How would you like to update?"
+
+- **Update now** → run `update`; keep the existing preference.
+- **Always keep me up to date** → run `config auto`, then `update`. Explain that
+  future updates install when a skillpack skill starts, at most once per hour.
+- **Not now** → run `snooze`. Report its duration (24h, then 48h, then 7 days).
+- **Never ask again** → run `config off`. Mention `/skillpack-update` can re-enable.
+
+Each command uses the same `python3 "<skillpack-root>/scripts/skillpack-update.py"`
+prefix. Save a preference only after the user chooses it; an unanswered prompt
+does not authorize an update. Continue independent task work while awaiting an
+answer. Do not ask again within the same session. If the user already authorized
+one of these choices, execute it directly.
+
+- `UPDATED`: report the short previous/latest hashes. Re-read the invoking skill
+  from disk before continuing, because its instructions may have changed. New
+  skill discovery may need a new agent session.
+- `UP_TO_DATE`, `DISABLED`, `SNOOZED`, `SKIPPED`, `BUSY`: continue quietly.
+- `BLOCKED`, `ERROR`, `UPDATE_INCOMPLETE`: briefly report the reason/recovery once,
+  then continue the original task. Never describe a failed check as up to date.
+  An incomplete update may have advanced Git; it has not been rolled back.
+
+The updater refuses local edits, local commits that cannot fast-forward, detached
+HEADs, linked development worktrees, and branches other than origin's default.
+Preserve that refusal; never stash, reset, change branches, or force an update to
+make an automatic check succeed. It updates improve to the revision pinned by
+skillpack, and never runs `sync-vendored-skills.ts apply` or submodule `--remote`.

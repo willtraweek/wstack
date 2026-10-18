@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Opt-in updates for a symlinked skillpack checkout; Python standard library only.
+
+session checks at most hourly and updates only in auto mode. check --force is
+read-only apart from Git fetch/cache. update is an explicitly requested update.
+Every command prints one JSON result; failures exit 1, normal skips exit 0.
+Preferences and cache live in this installation's Git metadata, never the repo.
+"""
+
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import tempfile
+import time
+
+
+ROOT = Path(__file__).resolve().parent.parent
+HOUR = 3600
+
+
+class UpdateError(Exception):
+    pass
+
+
+def run(args, timeout=15, check=True):
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")
+    env.setdefault("GIT_SSH_COMMAND", "ssh -o BatchMode=yes -o ConnectTimeout=10")
+    with subprocess.Popen(args, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          text=True, start_new_session=True) as proc:
+        try:
+            stdout, _ = proc.communicate(timeout=timeout)
+        except BaseException as error:
+            # Cancellation must reap the detached command before releasing our
+            # installation lock, just like a timeout.
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.communicate()
+            if isinstance(error, subprocess.TimeoutExpired):
+                raise UpdateError(f"{args[0]} timed out; update status is unknown") from None
+            raise
+    if check and proc.returncode:
+        # Git diagnostics may contain credential-bearing remote URLs.
+        raise UpdateError(f"{args[0]} {args[1]} failed (exit {proc.returncode}); check Git access and connectivity")
+    return stdout.strip(), proc.returncode
+
+
+def git(*args, **kwargs):
+    return run(["git", *args], **kwargs)[0]
+
+
+def result(status, **fields):
+    return {"status": status, **fields}
+
+
+def save(path, state):
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as out:
+        temporary = Path(out.name)
+        try:
+            json.dump(state, out, indent=2)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def read_state(path):
+    state = json.loads(path.read_text()) if path.exists() else {}
+    if not isinstance(state, dict) or state.get("mode", "ask") not in ("ask", "auto", "off"):
+        raise UpdateError(f"Invalid update preferences: {path}")
+    for key in ("snooze_until", "snooze_count"):
+        value = state.get(key, 0)
+        if type(value) not in (int, float) or value < 0:
+            raise UpdateError(f"Invalid {key} in {path}")
+    if not isinstance(state.get("cache", {}), dict) or not isinstance(state.get("pending", {}), dict):
+        raise UpdateError(f"Invalid update state: {path}")
+    return state
+
+
+def submodule_revisions():
+    # NUL fields preserve spaces/newlines in paths; the initial NUL also keeps
+    # run()'s whitespace trimming from changing a leading-space path.
+    fields = git("submodule", "foreach", "--quiet", "--recursive",
+                 'printf "\\0%s\\0%s\\0%s" "$displaypath" "$(git rev-parse HEAD)" "$sha1"').split("\0")[1:]
+    return {fields[i]: (fields[i + 1], fields[i + 2]) for i in range(0, len(fields), 3)}
+
+
+def checkout_problem(previous_submodules=None):
+    recovering = previous_submodules is not None
+    if recovering and not isinstance(previous_submodules, dict):
+        raise UpdateError("Invalid saved submodule revisions; preserve local work before manual recovery")
+    ignore = "all" if recovering else "none"
+    if (git("status", "--porcelain", "--untracked-files=all", f"--ignore-submodules={ignore}")
+            or git("diff", "--cached", "--name-only", "--ignore-submodules=none")):
+        return "Local changes or submodule changes exist; commit or move them before updating."
+    modules = submodule_revisions()
+    for module, (head, pin) in modules.items():
+        # After a failed pin bump, the old clean checkout is our unfinished
+        # work. Any other commit or new working/index changes still belong to
+        # the user. Check nested modules independently, including staged pins.
+        previous = previous_submodules.get(module) if recovering else None
+        if head not in (pin, previous):
+            return "Submodule commits differ from the pinned revisions; preserve local work before updating."
+        if (git("-C", module, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=all")
+                or git("-C", module, "diff", "--cached", "--name-only", "--ignore-submodules=none")):
+            return "Local changes exist inside a submodule; preserve them before updating."
+    # submodule update cannot forward checkout's --no-overwrite-ignore flag.
+    # Refuse ignored local files there rather than risk replacing them at a new pin.
+    if git("submodule", "foreach", "--quiet", "--recursive",
+           "git ls-files --others --ignored --exclude-standard --directory"):
+        return "Ignored files exist in a submodule; move them before updating to preserve local work."
+    for directory in [".", *modules]:
+        for marker in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "BISECT_LOG"):
+            if (ROOT / directory / git("-C", directory, "rev-parse", "--git-path", marker)).exists():
+                return "A Git operation is in progress in the checkout or a submodule; finish it before updating."
+    return None
+
+
+def check(state, force=False):
+    if not force and state.get("mode") == "off":
+        return result("DISABLED")
+    if not force and time.time() < state.get("snooze_until", 0):
+        return result("SNOOZED", until=state["snooze_until"])
+    branch = git("symbolic-ref", "--quiet", "--short", "HEAD", check=False)
+    if not branch:
+        return result("BLOCKED", reason="Detached HEAD; use a regular clone on origin's default branch.")
+    problem = checkout_problem()
+    if problem:
+        return result("BLOCKED", reason=problem)
+    head = git("rev-parse", "HEAD")
+    remote = git("remote", "get-url", "origin")
+    identity = [head, branch, remote]
+    cache = state.get("cache", {})
+    if (not force and cache.get("identity") == identity
+            and 0 <= time.time() - cache.get("at", 0) < HOUR):
+        return cache["result"]
+
+    try:
+        advertised = git("ls-remote", "--symref", "origin", "HEAD")
+        match = re.search(r"^ref: refs/heads/(.+)\s+HEAD$", advertised, re.MULTILINE)
+        if not match:
+            raise UpdateError("Cannot resolve origin's default branch; update status is unknown")
+        default = match.group(1)
+        if branch != default:
+            outcome = result("BLOCKED", reason=f"On {branch}; updates only run on origin's default branch ({default}).")
+        else:
+            ref = f"refs/remotes/origin/{default}"
+            git("fetch", "--no-tags", "--recurse-submodules=no", "origin",
+                f"+refs/heads/{default}:{ref}", timeout=30)
+            target = git("rev-parse", ref)
+            if head == target:
+                outcome = result("UP_TO_DATE", current=head)
+            elif run(["git", "merge-base", "--is-ancestor", head, target], check=False)[1] == 0:
+                outcome = result("UPDATE_AVAILABLE", current=head, latest=target,
+                                 commits=int(git("rev-list", "--count", f"{head}..{target}")))
+            else:
+                outcome = result("BLOCKED", reason="Local commits are ahead of or diverged from origin; automatic updates require a fast-forward.")
+    except UpdateError as error:
+        # Back off after offline/auth failures too; never turn them into a
+        # cached "up to date". Explicit checks and updates can retry immediately.
+        outcome = result("ERROR", reason=str(error))
+    state["cache"] = {"at": time.time(), "identity": identity, "result": outcome}
+    return outcome
+
+
+def finish_update(state, path):
+    pending = state["pending"]
+    try:
+        git("submodule", "sync", "--recursive")
+        git("submodule", "update", "--init", "--recursive", "--checkout", timeout=60)
+        run(["bash", str(ROOT / "scripts/link-skills.sh")], timeout=30)
+    except (UpdateError, OSError) as error:
+        return result("UPDATE_INCOMPLETE", **pending, reason=str(error),
+                      recovery="The checkout advanced but setup did not finish. Resolve submodule/access issues, then rerun update. No rollback was performed.")
+    state.pop("pending")
+    state["cache"] = {
+        "at": time.time(),
+        "identity": [pending["latest"], pending["branch"], git("remote", "get-url", "origin")],
+        "result": result("UP_TO_DATE", current=pending["latest"]),
+    }
+    state["snooze_until"] = 0
+    state["snooze_count"] = 0
+    save(path, state)
+    return result("UPDATED", **pending)
+
+
+def update(state, path):
+    pending = state.get("pending")
+    if pending:
+        # Do not erase work done after a partially completed installation.
+        head = git("rev-parse", "HEAD")
+        previous = pending.get("submodules") if head == pending["latest"] else None
+        problem = checkout_problem(previous)
+        if (head not in (pending["previous"], pending["latest"]) or problem
+                or git("symbolic-ref", "--quiet", "--short", "HEAD", check=False) != pending["branch"]):
+            return result("UPDATE_INCOMPLETE", **pending,
+                          reason=problem or "HEAD or branch changed after the incomplete update.",
+                          recovery="Finish the pinned submodule update (git submodule update --init --recursive) after preserving local work, then rerun update.")
+        if head == pending["latest"]:
+            return finish_update(state, path)
+        # Interrupted after saving intent, before Git advanced: recheck origin
+        # and restart normally instead of trapping every subsequent retry.
+        state.pop("pending")
+        save(path, state)
+
+    outcome = check(state, force=True)
+    save(path, state)
+    if outcome["status"] != "UPDATE_AVAILABLE":
+        return outcome
+    # Recheck after network I/O, immediately before moving the branch.
+    problem = checkout_problem()
+    identity = state["cache"]["identity"]
+    if (problem or git("rev-parse", "HEAD") != outcome["current"]
+            or git("symbolic-ref", "--quiet", "--short", "HEAD", check=False) != identity[1]
+            or git("remote", "get-url", "origin") != identity[2]):
+        return result("BLOCKED", reason=problem or "Checkout changed during the update; retry.")
+    state["pending"] = {"previous": outcome["current"], "latest": outcome["latest"], "branch": identity[1],
+                        "submodules": {module: revisions[0] for module, revisions in submodule_revisions().items()}}
+    save(path, state)
+    try:
+        # Run our linker explicitly after pinned submodules are ready. Skip the
+        # post-merge hook here, and never let merge.autostash hide local work.
+        git("-c", "core.hooksPath=/dev/null", "merge", "--ff-only", "--no-autostash",
+            "--no-overwrite-ignore", "--no-edit", outcome["latest"])
+    except UpdateError as error:
+        if git("rev-parse", "HEAD") == outcome["current"]:
+            state.pop("pending")
+            save(path, state)
+        return result("UPDATE_INCOMPLETE", previous=outcome["current"],
+                      latest=outcome["latest"], reason=str(error),
+                      recovery="Resolve Git access/lock issues or move conflicting ignored files, then rerun update. Preserve local work.")
+    return finish_update(state, path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("session", help="Cached check; auto-update only with saved consent")
+    checker = commands.add_parser("check", help="Check without installing")
+    checker.add_argument("--force", action="store_true", help="Bypass cache, snooze, and disabled checks")
+    commands.add_parser("update", help="Update now, without changing the saved preference")
+    config = commands.add_parser("config", help="Read or set this installation's preference")
+    config.add_argument("mode", nargs="?", choices=("ask", "auto", "off"))
+    commands.add_parser("snooze", help="Remind later: 24h, then 48h, then 7 days")
+    args = parser.parse_args()
+
+    # Never update the user's working repo or a development worktree. Resolve
+    # the installation from this script, including when reached through a link.
+    if not (ROOT / ".git").is_dir():
+        return result("SKIPPED", reason="Updates require a regular skillpack Git clone; linked worktrees and copied skills are skipped.")
+    if Path(git("rev-parse", "--show-toplevel")).resolve() != ROOT:
+        raise UpdateError("Cannot identify the skillpack installation")
+    directory = ROOT / ".git" / "skillpack-update"
+    directory.mkdir(exist_ok=True)
+    path = directory / "state.json"
+    with (directory / "lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return result("BUSY", reason="Another skillpack update check is running.")
+        state = read_state(path)
+        if args.command == "config":
+            if args.mode:
+                state["mode"] = args.mode
+                state.pop("cache", None)
+                state["snooze_until"] = 0
+                state["snooze_count"] = 0
+                save(path, state)
+            return result("CONFIG", mode=state.get("mode", "ask"), state_file=str(path))
+        if args.command == "snooze":
+            count = min(int(state.get("snooze_count", 0)), 2)
+            hours = (24, 48, 168)[count]
+            state.update(snooze_count=count + 1, snooze_until=time.time() + hours * HOUR)
+            save(path, state)
+            return result("SNOOZED", hours=hours, until=state["snooze_until"])
+        if args.command == "update":
+            return update(state, path)
+        if (state.get("pending") and args.command == "session" and state.get("mode") == "auto"
+                and time.time() >= state.get("snooze_until", 0)):
+            return update(state, path)
+        outcome = check(state, force=getattr(args, "force", False))
+        save(path, state)
+        if state.get("pending") and outcome["status"] not in ("DISABLED", "SNOOZED"):
+            return result("UPDATE_INCOMPLETE", **state["pending"], recovery="Run update to finish the previous installation.")
+        if args.command == "session" and outcome["status"] == "UPDATE_AVAILABLE" and state.get("mode") == "auto":
+            return update(state, path)
+        return {**outcome, "mode": state.get("mode", "ask")}
+
+
+def interrupted(signum, _frame):
+    raise UpdateError(f"Update interrupted by signal {signum}; rerun update to check or finish installation")
+
+
+if __name__ == "__main__":
+    for interruption in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(interruption, interrupted)
+    try:
+        output = main()
+    except (UpdateError, OSError, ValueError, KeyError, TypeError) as error:
+        output = result("ERROR", reason=str(error))
+    print(json.dumps(output))
+    raise SystemExit(1 if output["status"] in ("ERROR", "UPDATE_INCOMPLETE") else 0)
