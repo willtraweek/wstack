@@ -102,7 +102,8 @@ def checkout_problem(previous_submodules=None):
     if (git("status", "--porcelain", "--untracked-files=all", f"--ignore-submodules={ignore}")
             or git("diff", "--cached", "--name-only", "--ignore-submodules=none")):
         return "Local changes or submodule changes exist; commit or move them before updating."
-    for module, (head, pin) in submodule_revisions().items():
+    modules = submodule_revisions()
+    for module, (head, pin) in modules.items():
         # After a failed pin bump, the old clean checkout is our unfinished
         # work. Any other commit or new working/index changes still belong to
         # the user. Check nested modules independently, including staged pins.
@@ -117,9 +118,10 @@ def checkout_problem(previous_submodules=None):
     if git("submodule", "foreach", "--quiet", "--recursive",
            "git ls-files --others --ignored --exclude-standard --directory"):
         return "Ignored files exist in a submodule; move them before updating to preserve local work."
-    for marker in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "BISECT_LOG"):
-        if (ROOT / git("rev-parse", "--git-path", marker)).exists():
-            return "A Git operation is in progress; finish it before updating."
+    for directory in [".", *modules]:
+        for marker in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "BISECT_LOG"):
+            if (ROOT / directory / git("-C", directory, "rev-parse", "--git-path", marker)).exists():
+                return "A Git operation is in progress in the checkout or a submodule; finish it before updating."
     return None
 
 

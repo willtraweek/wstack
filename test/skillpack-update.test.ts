@@ -401,8 +401,8 @@ describe('skillpack updater (real local Git remotes)', () => {
     expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
   });
 
-  // Value: protects=recursive recovery recognizes an old nested pin after its parent already advanced;
-  // fails_when=partial recursive setup wedges or overwrites a later nested local commit;
+  // Value: protects=recursive recovery recognizes old nested pins while preserving later Git operations;
+  // fails_when=partial recursive setup wedges or overwrites a nested local commit, staged pin, or active bisect;
   // why_new=the direct pin-bump case cannot exercise mixed old/new commits at different depths;
   // seam=none; no_claim=submodule renames or arbitrary topology changes during failure.
   it('recovers a nested pin bump after the outer submodule has already advanced', () => {
@@ -438,6 +438,13 @@ describe('skillpack updater (real local Git remotes)', () => {
     expect(f.git(installedOuter, 'rev-parse', 'HEAD')).toBe(newOuter);
     expect(f.git(installedLeaf, 'rev-parse', 'HEAD')).toBe(oldLeaf);
     writeFileSync(configPath, config);
+    f.git(installedLeaf, 'bisect', 'start');
+    const bisectLog = resolve(installedLeaf, f.git(installedLeaf, 'rev-parse', '--git-path', 'BISECT_LOG'));
+    const bisectBefore = readFileSync(bisectLog, 'utf8');
+    expect(f.command(['update']).status).toBe('UPDATE_INCOMPLETE');
+    expect(f.git(installedLeaf, 'rev-parse', 'HEAD')).toBe(oldLeaf);
+    expect(readFileSync(bisectLog, 'utf8')).toBe(bisectBefore);
+    f.git(installedLeaf, 'bisect', 'reset');
     writeFileSync(join(installedLeaf, 'local.txt'), 'local nested commit');
     const localPin = f.commit(installedLeaf);
     expect(f.command(['update']).status).toBe('UPDATE_INCOMPLETE');
@@ -451,6 +458,43 @@ describe('skillpack updater (real local Git remotes)', () => {
     expect(f.git(installedLeaf, 'rev-parse', 'HEAD')).toBe(newLeaf);
     expect(f.state().pending).toBeUndefined();
     expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
+  });
+
+  // Value: protects=a clean submodule bisect keeps its selected revision and operation state;
+  // fails_when=automatic update moves the pinned bisect step outside its search interval;
+  // why_new=dirty-file and root-operation tests cannot catch a clean submodule with an active operation;
+  // seam=none; no_claim=every Git operation command or concurrent external process.
+  it('preserves a clean active bisect inside a submodule', () => {
+    const f = fixture();
+    const dependency = join(f.dir, 'dependency');
+    mkdirSync(dependency);
+    f.git(dependency, 'init', '-b', 'trunk');
+    const revisions = [1, 2, 3, 4].map(version => {
+      writeFileSync(join(dependency, 'SKILL.md'), `version ${version}`);
+      return f.commit(dependency);
+    });
+    f.git(f.upstream, 'submodule', 'add', dependency, 'skills/dependency');
+    f.git(join(f.upstream, 'skills/dependency'), 'checkout', revisions[1]);
+    const before = f.commit();
+    expect(f.command(['update']).status).toBe('UPDATED');
+    f.git(join(f.upstream, 'skills/dependency'), 'checkout', revisions[3]);
+    const latest = f.commit();
+    const installed = join(f.repo, 'skills/dependency');
+    f.git(installed, 'bisect', 'start', revisions[2], revisions[0]);
+    expect(f.git(installed, 'rev-parse', 'HEAD')).toBe(revisions[1]);
+    expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
+    const bisectLog = resolve(installed, f.git(installed, 'rev-parse', '--git-path', 'BISECT_LOG'));
+    const bisectBefore = readFileSync(bisectLog, 'utf8');
+    f.command(['config', 'auto']);
+    for (const command of [['session'], ['check', '--force'], ['update']]) {
+      expect(f.command(command).status).toBe('BLOCKED');
+      expect(f.git(f.repo, 'rev-parse', 'HEAD')).toBe(before);
+      expect(f.git(installed, 'rev-parse', 'HEAD')).toBe(revisions[1]);
+      expect(readFileSync(bisectLog, 'utf8')).toBe(bisectBefore);
+    }
+    f.git(installed, 'bisect', 'reset');
+    expect(f.command(['session'])).toMatchObject({ status: 'UPDATED', latest });
+    expect(f.git(installed, 'rev-parse', 'HEAD')).toBe(revisions[3]);
   });
 
   // Extended by /ship coverage audit.
