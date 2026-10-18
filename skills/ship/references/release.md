@@ -44,7 +44,7 @@ use the chosen target's dated release section. The helper inserts an Added entry
 the owner can move it to the appropriate Keep a Changelog category, preserving
 its marker. A resume preserves its category within the intended release section.
 
-Save the returned plan through the shared state helper under `run.json.ship` and
+Save the returned plan through the shared state helper at `run.json` → `state.ship` via `update --namespace ship` and
 in the PR receipt's `release` before applying. `apply` input is
 `{"repo":"/absolute/target/repo","plan":{...the saved output...}}`.
 The helper locks its writer, preflights every target, and atomically replaces

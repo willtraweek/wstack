@@ -19,8 +19,6 @@ metadata:
   notes: "Eligible when goal playback is requested; never unsolicited. wait-what re-pitches the last message instead."
 ---
 
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
-
 # In Your Own Words
 
 > Upstream skill content from `cursor/plugins` (`pstack`), licensed MIT.

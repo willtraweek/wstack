@@ -4,18 +4,24 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-10-18
+
 ### Added
-- `wstack`: shared policy, host/model/delegation references, owned capability routing and
-  revision-bound GBrain bundle declaration; communication helpers now allow requested natural-language selection.
-- `ship` and adapted `interrogate`: independent review, affected documentation, resumable release preparation and PR handoff, with deterministic release/receipt helpers and a proposed owned release policy.
-- Ownership-aware upstream tracking: complete pinned PStack dispositions, comparison-only owned rewrites, local Git fixtures, and honest unattended drift/error status.
-- `show-me-your-work`: reviewable run trails and handoff snapshots, backed by a
-  shared wstack state helper with stable project identity, separate task runs,
-  atomic state updates and serialized, spreadsheet-safe TSV appends.
-- Repeatable wstack setup/doctor with preserved local state, effective-name collision checks,
-  same-repository link convergence, managed policy references, and explicit cutover backups/rollback.
-- `skillpack-update`: gstack-style update choices with saved opt-in, hourly checks at
-  skill startup, escalating snoozes, and an off switch. Updates fast-forward clean
+- Add owned wstack policy/routing, ship review and PR completion, recoverable run trails and reversible setup. <!-- wstack-release:wstack-first-slice -->
+  Shared host/model/delegation guidance and map-generated help preserve one task
+  owner. `ship` and `interrogate` include deterministic release/receipt helpers,
+  documentation-impact checks and the owned release policy. `show-me-your-work`
+  adds stable project identity, separate runs, atomic state/handoffs and serialized,
+  spreadsheet-safe TSV appends. The GBrain v2 closure is declared but unpublished.
+- Repeatable setup/doctor preserves preferences/history, converges same-repository
+  links, reports effective-name collisions, manages policy references and supports
+  explicit cutover backups with exact rollback.
+- Complete pinned PStack dispositions distinguish tracked merges, comparison-only
+  owned rewrites and exclusions. Read-only drift status exposes additions,
+  removals, missing bases, broken references and conflicts; activated mappings
+  describe only implemented first-slice owners.
+- `skillpack-update`: saved opt-in update choices, hourly caching through the shared
+  session bootstrap, escalating snoozes, and an off switch. Updates fast-forward clean
   installs on origin's default branch, sync pinned submodules, and refresh skill links.
   Local work and development worktrees are preserved; failed setup is reported explicitly.
 - `auto-council` — unattended evolution of `adversarial-thinking`, autoplan-style (auto-decide replaces Will's
@@ -27,8 +33,9 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   no clock; full packet on every rerun; reframe exit; cited Mechanical calls; seat record posted before the final gate;
   steering check and the anti-patterns section cut as redundant.
 - Vendored `in-your-own-words` from `cursor/plugins` pstack @ `c86f349b` (user-invoked playback of the user's goal and problem). `wait-what` still re-pitches the last message.
-- `docs/WORKFLOW.md`: which gstack/skillpack skill to use when, as lanes scaled by risk.
-  README, bootstrap runbook and `skillpack.json` now state the pack is a gstack companion.
+- `docs/WORKFLOW.md`: routes scaled by task scope, with every retired GStack route
+  assigned an owned capability or explicit interim action. README, bootstrap and
+  pack description now make wstack the default and document setup and exact rollback.
 - `scripts/link-skills.sh` automatically symlinks every manifest skill into `~/.gemini/antigravity-cli/skills`
   when `~/.gemini/antigravity-cli` is present, alongside `~/.claude/skills` and `~/.codex/skills`.
 - Muse support, documented in README, bootstrap runbook and `link-skills.sh`: Muse 1.4.8 reads `~/.agents/skills`,
@@ -37,13 +44,19 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   for skills that left the manifest or whose target is gone.
 - `scripts/upstream-check.sh` + weekly `com.willtraweek.skillpack-upstream-check` LaunchAgent: read-only
   drift report that the gbrain watchdog turns into a Telegram alert. Never applies.
-- README skills table grouped by workflow lane.
+- README skills table covers the current catalog and conventions reference library.
 
 ### Changed
 - `adversarial-thinking` 0.4.1: description names the hand-off to `auto-council` for unattended runs, so the two
   skills don't route on the same job.
-- `tdd` reads the newest gstack eng-review Test Plan for the current repo + branch and uses its
-  Critical Paths as the pre-agreed seams. `codebase-design` checks new seams in a gstack plan.
+- `tdd` 1.0.1 reuses accepted plans/public contracts without requiring a GStack Test
+  Plan or invoking GStack helpers. Supplied Critical Paths remain useful behavior
+  contracts. Cleanup and test pruning are direct; review/PR work uses owned
+  `interrogate`/`ship`. `codebase-design` checks new seams in any accepted task plan.
+- Communication helpers `wait-what`, `in-your-own-words` and `grill-with-docs` 1.0.1
+  permit their natural-language cues without unsolicited playback or interviews.
+- Move installer startup checks from leaf skills to wstack's shared bootstrap,
+  retaining explicit `skillpack-update` and existing consent/recovery protections.
 
 ## [0.5.0] - 2026-10-06
 

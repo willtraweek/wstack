@@ -40,8 +40,8 @@ procedures; check the machine map before loading one.
 
 ## First-slice and later capabilities
 
-In this lane `ship`, `interrogate` and `show-me-your-work` are **planned**; their
-implementation lanes promote them at integration. `ship` owns review, fixes,
+`ship`, `interrogate` and `show-me-your-work` are **available**.
+`ship` owns review, fixes,
 meaningful verification, the documentation-impact audit, release metadata and a
 merge-ready PR handoff. Its parent owns the PR watcher. Merge, publication and
 deployment need their own requested scope. It calls interrogate for independent

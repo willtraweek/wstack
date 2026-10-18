@@ -226,15 +226,18 @@
           "id": "license",
           "path": "pstack/LICENSE",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/wstack",
             "skills/interrogate",
             "skills/show-me-your-work",
             "skills/ship"
           ],
-          "reason": "Preserve this exact package license in every adapted skill; tracked in-your-own-words retains its own license mapping.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Preserve this exact package license in every adapted skill; tracked in-your-own-words retains its own license mapping. The files map records the primary copy; byte-identical copies also ship at skills/interrogate/LICENSE.md, skills/show-me-your-work/LICENSE.md and skills/ship/LICENSE.md.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/LICENSE": "skills/wstack/LICENSE.md"
+          }
         },
         {
           "id": "readme",
@@ -256,12 +259,15 @@
           "id": "delegate-brief",
           "path": "pstack/agents/poteto-agent.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/conventions"
           ],
           "reason": "Replace with scoped native delegate briefs and explicit shared-policy delivery.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/agents/poteto-agent.md": "skills/conventions/delegation.md"
+          }
         },
         {
           "id": "branding",
@@ -315,12 +321,15 @@
           "id": "host-bindings",
           "path": "pstack/docs/harness/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/conventions"
           ],
-          "reason": "Replace host-specific instructions with shared capability references and tested bindings.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Replace host-specific instructions with shared capability references and tested bindings. Concrete T3 operations live in skills/conventions/t3-code.md; other hosts retain explicit capability-discovery and unsupported-binding limits.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/docs/harness/claude-code.md": "skills/conventions/hosts.md"
+          }
         },
         {
           "id": "plugin-manifest",
@@ -466,12 +475,19 @@
           "id": "interrogate",
           "path": "pstack/skills/interrogate/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/interrogate"
           ],
           "reason": "Adapt: Reuse valid findings; reviewer agreement is not proof. Review changed claims rather than resetting all panels after every fix.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/interrogate/SKILL.md": "skills/interrogate/SKILL.md",
+            "pstack/skills/interrogate/references/reviewer-prompt.md": "skills/interrogate/references/reviewer-prompt.md",
+            "pstack/skills/interrogate/references/rubric.md": "skills/interrogate/references/rubric.md",
+            "pstack/skills/interrogate/references/code-quality-review.md": "skills/interrogate/references/code-quality-review.md",
+            "pstack/skills/interrogate/references/lead-judgment.md": "skills/interrogate/references/lead-judgment.md"
+          }
         },
         {
           "id": "ketchup",
@@ -521,23 +537,29 @@
           "id": "poteto-help",
           "path": "pstack/skills/poteto-help/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/wstack"
           ],
-          "reason": "Owned replacement: Generate discoverable help from the owned wstack catalog and aliases.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Owned replacement: Generate discoverable help from the owned wstack catalog and aliases. Help is generated from capabilities.json by skills/wstack/scripts/help.mjs; recipes and prompting are replaced by the owned routing/return boundaries, not copied as separate commands.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-help/SKILL.md": "skills/wstack/references/capability-map.md"
+          }
         },
         {
           "id": "poteto-mode",
           "path": "pstack/skills/poteto-mode/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/wstack"
           ],
-          "reason": "Owned replacement: Replace with the single wstack entrypoint grounded by the automate-me pass: common conventions and conditional routing, with host operations referenced once.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Owned replacement: Replace with the single wstack entrypoint grounded by the automate-me pass: common conventions and conditional routing, with host operations referenced once. Shared policy is skills/conventions/policy.md; routing/help is owned by skills/wstack/references/capabilities.json and capability-map.md.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/SKILL.md": "skills/wstack/SKILL.md"
+          }
         },
         {
           "id": "playbook-authoring-a-skill",
@@ -577,23 +599,29 @@
           "id": "playbook-autopilot-stack",
           "path": "pstack/skills/poteto-mode/playbooks/autopilot-stack.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/ship"
           ],
           "reason": "Optional stack reference under `ship`; retain dependency order and one topology owner, using native workspace/task handling.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/autopilot-stack.md": "skills/ship/references/stacks.md"
+          }
         },
         {
           "id": "playbook-babysit",
           "path": "pstack/skills/poteto-mode/playbooks/babysit.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/ship"
           ],
-          "reason": "`ship` feedback/check handling with the parent's native watcher; preserve requested check-only versus repair scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "`ship` feedback/check handling with the parent's native watcher; preserve requested check-only versus repair scope. Supported-finding handling also lives in skills/ship/references/finding-triage.md.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/babysit.md": "skills/ship/references/pr-handoff.md"
+          }
         },
         {
           "id": "playbook-bug-fix",
@@ -669,12 +697,15 @@
           "id": "playbook-opening-a-pr",
           "path": "pstack/skills/poteto-mode/playbooks/opening-a-pr.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/ship"
           ],
-          "reason": "`ship` PR preparation, registration and receipt; one owner and an existing-PR reuse path.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "`ship` PR preparation, registration and receipt; one owner and an existing-PR reuse path. Split detail also lives in skills/ship/references/pr-handoff.md and receipt.md; the receipt helper is new owned code.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/opening-a-pr.md": "skills/ship/SKILL.md"
+          }
         },
         {
           "id": "playbook-orchestrate",
@@ -761,12 +792,15 @@
           "id": "playbook-shipping",
           "path": "pstack/skills/poteto-mode/playbooks/shipping.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/ship"
           ],
-          "reason": "`ship` readiness/evidence logic; upstream landing is outside the default ship contract and requires separate requested merge/deploy scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "`ship` readiness/evidence logic; upstream landing is outside the default ship contract and requires separate requested merge/deploy scope. Readiness/handoff is also in skills/ship/references/pr-handoff.md; automatic landing is excluded.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/shipping.md": "skills/ship/references/evidence.md"
+          }
         },
         {
           "id": "playbook-trace-forensics",
@@ -807,12 +841,15 @@
           "id": "bugbot-triage",
           "path": "pstack/skills/poteto-mode/references/bugbot-triage.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/ship"
           ],
           "reason": "Verify findings, fix supported defects and reject unsupported claims.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/references/bugbot-triage.md": "skills/ship/references/finding-triage.md"
+          }
         },
         {
           "id": "bootstrap",
@@ -1171,12 +1208,15 @@
           "id": "setup-pstack",
           "path": "pstack/skills/setup-pstack/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/wstack"
           ],
-          "reason": "Owned replacement: Replace with idempotent wstack setup using this repo's catalog/linker and the ~/.wstack folder; resolve installed host/GBrain paths rather than substituting directory strings.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Owned replacement: Replace with idempotent wstack setup using this repo's catalog/linker and the ~/.wstack folder; resolve installed host/GBrain paths rather than substituting directory strings. The extended scripts/link-skills.sh delegates to this owned installer; no upstream setup code is copied.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/setup-pstack/SKILL.md": "scripts/wstack-setup.py"
+          }
         },
         {
           "id": "sharpen",
@@ -1193,12 +1233,17 @@
           "id": "show-me-your-work",
           "path": "pstack/skills/show-me-your-work/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/show-me-your-work"
           ],
-          "reason": "Adapt: Keep sanitization and append-only corrections. One writer or deterministic log merge; adapt transcript access and reuse an eligible independent trail review.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Adapt: Keep sanitization and append-only corrections. One writer or deterministic log merge; adapt transcript access and reuse an eligible independent trail review. scripts/log.sh is replaced, not copied, by the shared state helper; audit and helper usage live in the local references.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/show-me-your-work/SKILL.md": "skills/show-me-your-work/SKILL.md",
+            "pstack/skills/show-me-your-work/references/decision-log-template.tsv": "skills/show-me-your-work/references/decision-log-template.tsv",
+            "pstack/skills/show-me-your-work/scripts/log.sh": "skills/conventions/scripts/wstack-state.mjs"
+          }
         },
         {
           "id": "swarm",

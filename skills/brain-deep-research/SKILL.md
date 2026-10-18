@@ -19,8 +19,6 @@ writes_to:
   - research/
 ---
 
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
-
 # brain-deep-research
 
 > **Convention:** see [conventions/brain-first.md](../conventions/brain-first.md).

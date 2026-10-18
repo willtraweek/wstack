@@ -6,7 +6,7 @@ Presence/schema inspection is not an end-to-end execution claim.
 
 | Operation | Binding and boundary |
 | --- | --- |
-| Discover providers/models | `orchestrator_capabilities({})` returns provider instance IDs, configured custom models, option IDs and capability restrictions. Resolve [model roles](models.md) against this live catalog. |
+| Discover providers/models | `orchestrator_capabilities({})` returns the current thread ID as `parentThreadId`, provider instance IDs, configured custom models, option IDs and capability restrictions. Resolve [model roles](models.md) against this live catalog. |
 | Delegate | Prefer native same-provider delegation only when it supports the chosen model. Otherwise use `delegate_task`, including for same-provider custom models, cross-provider work or explicitly T3-owned children. Supply the scoped [capsule](delegation.md), `target.providerInstanceId`, `target.model` and supported options. |
 | Isolate | `delegate_task` with `isolation: "worktree"` starts at the parent's local commit and runs project setup. Uncommitted changes are not copied. Omitted isolation shares the checkout: assign separate writers/outputs explicitly. |
 | Track/cancel | Retain each `taskId`; use `task_status` when needed mid-turn and `task_cancel` to stop it. Prefer async completion events. A wait timeout does not cancel work; never respawn just because it timed out. Each independent review round uses a new `delegate_task` call and distinct `clientRequestId`, stable on retries of that round. |
@@ -16,6 +16,12 @@ Presence/schema inspection is not an end-to-end execution claim.
 | Watch/unwatch PRs | Parent calls `watch_pull_request`, then ends its turn for events instead of polling or starting another watcher. Handle existing feedback before watching. Children return PR state to the parent; they cannot own the watch. Call `unwatch_pull_request` before handing back so the thread returns to the user's inbox. |
 | Own transcript | Use `t3_thread_read` with the verified current `threadId` and bounded pagination (`afterPosition`, then `nextPosition`). Recover truncated items via `itemId`/`textOffset`. Filter to the identified run and relevant inherited task context; do not browse unrelated threads for a current-run trail. IDs come from the host, not guessed paths or newest timestamps. |
 | Browser | First `preview_status`; if no automation tab is attached, `preview_open`. Then `preview_navigate`, `preview_snapshot`, and focused locator-based tools. Read a human-controlled tab with snapshots; interact only with an agent-owned or unclaimed tab. Use a profile ID only from status. |
+
+T3 exposes no thread environment variable to child processes. Obtain this run's
+current thread ID from `orchestrator_capabilities({}).parentThreadId` and pass it
+to the shared state helper explicitly as `--host t3-code --thread-id "<parentThreadId>"`.
+Use that verified ID for scoped transcript reads too; do not substitute a child
+thread ID or infer one from filesystem timestamps.
 
 `t3_thread_launch` and `create_threads` create ordinary top-level conversations,
 only for an explicit request for separate/new conversations. They are not child

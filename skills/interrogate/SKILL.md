@@ -18,9 +18,6 @@ metadata:
 
 # Interrogate
 
-For an interactive local session, follow the [skillpack update check](../skillpack-update/references/start.md)
-once; that reference skips delegated runs and skill-authoring work.
-
 Return a supported judgment about the requested code or design. Standalone,
 do not apply changes. Inside ship, return findings to its owner, who validates
 and repairs them. Do not start `auto-council`; its workflow is independent.

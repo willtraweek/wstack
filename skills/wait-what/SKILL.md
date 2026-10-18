@@ -20,8 +20,6 @@ metadata:
   notes: "Implicitly eligible on clear confusion cues; reads available glossary vocabulary. bro merges here in a later wave."
 ---
 
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
-
 # Wait What
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.
