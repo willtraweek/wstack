@@ -31,7 +31,7 @@ function fixture() {
     ...process.env, HOME: dir, WSTACK_HOME: home, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null',
     GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com',
     GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com', GIT_ALLOW_PROTOCOL: 'file',
-    T3_THREAD_ID: '', T3_SESSION_ID: '', CODEX_THREAD_ID: '', CODEX_SESSION_ID: '', CLAUDE_SESSION_ID: '',
+    T3_THREAD_ID: '', T3_SESSION_ID: '', CODEX_THREAD_ID: '', CODEX_SESSION_ID: '', CLAUDE_SESSION_ID: '', CLAUDE_CODE_SESSION_ID: '',
   };
   const git = (cwd: string, ...args: string[]) => {
     const result = spawnSync('git', args, { cwd, env, encoding: 'utf8' });
@@ -136,6 +136,19 @@ describe('wstack project identity and isolated state root', () => {
 });
 
 describe('wstack run association, snapshots and namespaced state', () => {
+  it('reuses Claude Code sessions from its verified session variable and keeps explicit ID precedence', async () => {
+    const f = fixture();
+    f.env.CLAUDE_CODE_SESSION_ID = 'claude-conversation';
+    expect(hostIdentity({}, f.env)).toEqual({ host: 'claude-code', thread_id: 'claude-conversation', session_id: 'claude-conversation' });
+    expect(hostIdentity({ host: 't3-code', threadId: 'explicit' }, f.env)).toEqual({ host: 't3-code', thread_id: 'explicit' });
+    expect(hostIdentity({}, { CLAUDE_SESSION_ID: 'unverified-legacy' })).toBeNull();
+    const first = await f.start();
+    const second = await f.start();
+    expect(second.reused).toBe(true);
+    expect(second.run.id).toBe(first.run.id);
+    expect((await resolveRun({ ...f.options, taskId: 'issue-42' })).run.id).toBe(first.run.id);
+  });
+
   it('records only known host identities, with explicit IDs taking precedence', () => {
     expect(hostIdentity({}, {})).toBeNull();
     expect(hostIdentity({}, { CODEX_THREAD_ID: 'thread', CODEX_SESSION_ID: 'session', API_KEY: 'private' }))

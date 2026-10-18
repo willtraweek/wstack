@@ -45,8 +45,26 @@ function safePath(repo, path) {
 function versionSource(path, content) {
   if (path.endsWith('.json')) {
     const data = JSON.parse(content);
+    // Parse for validity, then locate the original value token. Serializing the
+    // object would change unrelated formatting, number spellings and escapes.
+    const tokens = /"(?:[^"\\]|\\.)*"|[{}\[\]]/g;
+    const values = [];
+    let depth = 0;
+    for (const token of content.matchAll(tokens)) {
+      if (token[0] === '{' || token[0] === '[') { depth++; continue; }
+      if (token[0] === '}' || token[0] === ']') { depth--; continue; }
+      if (depth !== 1 || JSON.parse(token[0]) !== 'version') continue;
+      const tail = content.slice(token.index + token[0].length);
+      const colon = /^(\s*:\s*)/.exec(tail);
+      if (!colon) continue; // A string value, rather than a property name.
+      const value = /^"(?:[^"\\]|\\.)*"/.exec(tail.slice(colon[0].length));
+      values.push(value ? { start: token.index + token[0].length + colon[0].length, length: value[0].length } : null);
+    }
+    if (!data || Array.isArray(data) || typeof data !== 'object' || values.length !== 1 || !values[0]) {
+      throw new Error(`Cannot locate a unique top-level JSON version in ${path}; handle this version file explicitly`);
+    }
     semver(data.version);
-    return { kind: 'json', version: data.version };
+    return { kind: 'json', version: data.version, value: values[0] };
   }
   if (path.split('/').at(-1) === 'SKILL.md') {
     const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content);
@@ -66,10 +84,7 @@ function setVersion(path, content, version) {
   const source = versionSource(path, content);
   if (source.version === version) return content;
   if (source.kind === 'json') {
-    const data = JSON.parse(content);
-    data.version = version;
-    const indent = /\n([ \t]+)"/.exec(content)?.[1] || 2;
-    return JSON.stringify(data, null, indent) + (content.endsWith('\n') ? '\n' : '');
+    return content.slice(0, source.value.start) + JSON.stringify(version) + content.slice(source.value.start + source.value.length);
   }
   if (source.kind === 'version') return content.replace(source.version, version);
   return content.replace(/^---\r?\n[\s\S]*?\r?\n---/, fm =>
@@ -112,7 +127,7 @@ export function planRelease({ repo, base, intent, previous }) {
     JSON.stringify(intent.targets.map(t => [t.path, t.level]))) throw new Error('Release targets/levels changed; explicitly revise the logical intent');
   const baseSha = git(repo, ['rev-parse', '--verify', `${base}^{commit}`]);
   // A release helper must not silently drop a competing release's files/entry.
-  git(repo, ['merge-base', '--is-ancestor', baseSha, 'HEAD']);
+  requireIntegratedBase(repo, baseSha);
   if (intent.changelog) {
     safePath(repo, intent.changelog.path);
     let baseChangelog;
@@ -127,7 +142,14 @@ export function planRelease({ repo, base, intent, previous }) {
     const path = safePath(repo, target.path);
     const current = versionSource(target.path, read(path));
     const old = previous?.targets.find(t => t.path === target.path);
-    const baseContent = git(repo, ['show', `${baseSha}:${target.path}`]);
+    let baseContent;
+    try { baseContent = git(repo, ['show', `${baseSha}:${target.path}`]); }
+    catch (error) {
+      if (!git(repo, ['ls-tree', baseSha, '--', target.path])) {
+        throw new Error(`Version target ${target.path} is absent from the base; a new version file needs explicit handling; nothing was changed`);
+      }
+      throw error;
+    }
     const from = versionSource(target.path, baseContent).version;
     const initial = bump(from, target.level);
     const to = old && compare(old.to, from) > 0 ? old.to : initial;
@@ -202,6 +224,14 @@ function atomicWrite(path, content) {
   } finally { if (fd !== undefined) closeSync(fd); rmSync(temp, { force: true }); }
 }
 
+function requireIntegratedBase(repo, base) {
+  try { git(repo, ['merge-base', '--is-ancestor', base, 'HEAD']); }
+  catch (error) {
+    if (error.status === 1) throw new Error('Integrate the base into HEAD first; nothing was changed');
+    throw error;
+  }
+}
+
 export function applyRelease({ repo, plan }) {
   if (plan?.schema !== 1) throw new Error('Unsupported release plan');
   validateIntent({ ...plan, targets: plan.targets });
@@ -212,7 +242,7 @@ export function applyRelease({ repo, plan }) {
   }
   try {
     if (git(repo, ['rev-parse', '--verify', `${plan.baseRef}^{commit}`]) !== plan.base) throw new Error('Base moved; replan this intent before applying');
-    git(repo, ['merge-base', '--is-ancestor', plan.base, 'HEAD']);
+    requireIntegratedBase(repo, plan.base);
     const updates = plan.targets.map(target => {
       semver(target.to);
       if (compare(target.to, target.from) <= 0) throw new Error('Planned version must exceed base');

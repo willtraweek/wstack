@@ -96,7 +96,7 @@ or mutable current-run pointer exists.
 
 Explicit `--host` and `--thread-id` take precedence. If absent, the helper reads
 only present `T3_THREAD_ID`/`T3_SESSION_ID`, `CODEX_THREAD_ID`/`CODEX_SESSION_ID`,
-or `CLAUDE_SESSION_ID`, in that order. These are optional host adapters, not a
+or `CLAUDE_CODE_SESSION_ID`, in that order. These are optional host adapters, not a
 claim that every host exposes them. In a T3 session that exposes only Codex IDs,
 the recorded host is `codex`; supply actual T3 IDs explicitly when available.
 No environment dump or transcript discovery occurs. Without a verified thread,
