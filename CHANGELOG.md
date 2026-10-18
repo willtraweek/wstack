@@ -6,6 +6,7 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ### Added
 - `ship` and adapted `interrogate`: independent review, affected documentation, resumable release preparation and PR handoff, with deterministic release/receipt helpers and a proposed owned release policy.
+- Ownership-aware upstream tracking: complete pinned PStack dispositions, comparison-only owned rewrites, local Git fixtures, and honest unattended drift/error status.
 - `skillpack-update`: gstack-style update choices with saved opt-in, hourly checks at
   skill startup, escalating snoozes, and an off switch. Updates fast-forward clean
   installs on origin's default branch, sync pinned submodules, and refresh skill links.
