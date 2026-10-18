@@ -1,4 +1,4 @@
-# Proposed wstack release policy
+# wstack release policy
 
 This is the owned policy for wstack releases from this repository. It does not
 claim that historical PRs followed a uniform version-bump practice.
@@ -11,15 +11,19 @@ bump the separately owned `improve` submodule's version here.
 Bump affected owned skill versions when skill behavior changes. Bump the pack
 version for pack-level changes and releases, including the wstack migration. Use
 a pack patch for a shipped change with no narrower owned version. New skills
-start at `0.1.0`. Follow semantic version intent: patch for compatible fixes,
+start at `0.1.0`. Moving the update check from leaf startup lines into the shared
+bootstrap is pack-level wiring and does not bump individual skill versions.
+Follow semantic version intent: patch for compatible fixes,
 minor for compatible capability additions, major for breaking public contracts;
 state the impact rather than inferring it from the number of edited files.
 
 Keep `CHANGELOG.md` in Keep a Changelog form: `[Unreleased]`, dated version
 headings and relevant Added/Changed/Fixed/Removed categories. Entries describe
 observable final behavior. Preserve unrelated Unreleased entries. A pack release
-has a dated pack-version section; skill-only changes may retain their identified
-entries under Unreleased until the next pack release. Keep associated owned
+has a dated pack-version section and takes every Unreleased entry in the released
+tree. The helper only moves its own marked entry; move the rest deliberately.
+Skill-only changes may retain their identified entries under Unreleased until the
+next pack release. Keep associated owned
 manifests/generated metadata consistent; run their declared generation checks.
 
 One task has one stable logical release intent, authoritative target list and

@@ -19,8 +19,6 @@ metadata:
   notes: "Reference vocabulary, not a session. tdd depends on it. Pairs with skills/improve (audit -> plans) for whole-codebase deepening."
 ---
 
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
-
 # Codebase Design
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.
@@ -137,6 +135,6 @@ Good interfaces make testing natural:
 
 ## Local wiring
 
-- **Checking a gstack plan.** When an `/autoplan` or `/plan-eng-review` plan introduces a new module, interface or adapter, run the deletion test and the one-adapter rule on it before `tdd` starts; a seam that fails either is cut from the plan, not built.
+- **Checking a plan.** When the accepted task plan introduces a new module, interface or adapter, run the deletion test and the one-adapter rule on it before `tdd` starts; a seam that fails either is cut from the plan, not built.
 - Whole-codebase deepening audits go through `improve` (audit → executor plans); use this vocabulary in those plans.
 - gbrain's storage engine (Postgres + PGLite) is the canonical real seam here: two adapters behind one interface, PGLite as the local-substitutable stand-in.

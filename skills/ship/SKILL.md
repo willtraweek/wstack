@@ -18,9 +18,6 @@ metadata:
 
 # Ship
 
-For an interactive local session, follow the [skillpack update check](../skillpack-update/references/start.md)
-once; that reference skips delegated runs and skill-authoring work.
-
 One owner finishes the authorized change and hands the user a PR ready to merge.
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`
 before opening sibling resources. Load `skills/conventions/policy.md` and its
@@ -77,7 +74,7 @@ evidence or distinct coverage purpose. There is no cycle counter or generic
 incomplete handoff naming the defect, attempts and missing capability/decision.
 
 Use `show-me-your-work` for meaningful checkpoints and the shared state helper
-for atomic resume updates under `run.json` key `ship`. Keep the task identity,
+for atomic resume updates under `run.json` → `state.ship` via `update --namespace ship`. Keep the task identity,
 PR, release intent/plan, evidence index and next action there; do not create a
 second state store. The PR receipt supports cold recovery without that folder.
 For an explicitly requested stack, read [stacks](references/stacks.md).

@@ -19,8 +19,6 @@ metadata:
   notes: "Hard dependency of grill-me-style commands, grill-with-docs and loop-me. Dispatches subagents for facts; asks the user only for decisions."
 ---
 
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
-
 # Grilling
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.

@@ -19,9 +19,7 @@ metadata:
 # Show me your work
 
 Keep one useful trail for substantial work. Trivial tasks need no run or log.
-Load the applicable wstack conventions. For a direct local invocation without
-that bootstrap, follow the [update fallback](../skillpack-update/references/start.md)
-once per session; delegated runs skip update prompts.
+Load the applicable wstack conventions.
 
 Resolve this `SKILL.md` through symlinks and walk to the root containing
 `skillpack.json`. Resolve helpers and shared references from that real root,

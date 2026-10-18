@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: 1.0.0
+version: 1.0.1
 description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
 triggers:
   - "test-first"
@@ -15,10 +15,8 @@ metadata:
   author: mattpocock
   version: "1.0.0"
   upstream: https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd
-  notes: "Matt's code-review skill is not vendored; the local section maps the refactor stage onto gstack /simplify and /review. Uses codebase-design for seam vocabulary."
+  notes: "Matt's code-review skill is not vendored; local wiring uses direct cleanup and owned interrogate/ship. Uses codebase-design for seam vocabulary."
 ---
-
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
 
 # Test-Driven Development
 
@@ -60,15 +58,7 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 ## Local wiring
 
-- **Agreed seams from the gstack plan.** Before asking which seams to test, look for the newest test plan `/autoplan` or `/plan-eng-review` wrote for this repo:
-
-  ```bash
-  ROOT=$(~/.claude/skills/gstack/bin/gstack-paths --get GSTACK_STATE_ROOT 2>/dev/null || echo ~/.gstack)
-  SLUG=$(~/.claude/skills/gstack/bin/gstack-slug --get SLUG 2>/dev/null)
-  ls -t "$ROOT/projects/$SLUG/"*-eng-review-test-plan-*.md 2>/dev/null | head -1
-  ```
-
-  If one exists and its `Branch:` line matches the current branch, its **Critical Paths** are the pre-agreed seams: each is one vertical slice, worked in order, and its `Value:` card (`protects` / `fails_when`) is the test's spec. Its **Tests to Retire** are deleted once the replacing test is green. Show the slice list and start; don't re-ask. Gstack's `seam=none` means "test through the real interface" (gstack's "seam" is a test-only hook, the opposite of this skill's meaning). No plan, or a different branch: ask as above.
-- **Refactor stage.** Upstream's `code-review` skill is not vendored here. After green, refactor via gstack `/simplify` (quality cleanups) and `/review` (pre-landing); Claude Code's built-in `/code-review` is a correctness bug hunt, not the refactor stage.
-- **Pruning tests.** gstack `/test-audit` finds low-value and duplicate tests: use it for codebase-design's "replace, don't layer" step after deepening a module.
+- **Agreed boundaries.** Reuse the task's accepted plan, spec and known public behavior as the pre-agreed seams. State the relevant slices and begin without reconfirming settled decisions. A GStack Test Plan file is not required. If a supplied plan has Critical Paths or Value cards, use the relevant behavior contracts after checking they match this branch; do not execute a legacy router to find one. Ask only when an unresolved interface choice materially changes the work.
+- **Refactor stage.** Upstream's `code-review` skill is not installed. After green, clean up directly and run affected checks; use owned `interrogate` for independent findings when useful. Owned `ship` handles review and PR completion. Do not route to similarly named GStack skills.
+- **Pruning tests.** Inspect affected tests for duplicate or implementation-coupled assertions using the criteria above. Preserve meaningful behavior coverage when applying codebase-design's "replace, don't layer" step.
 - **Real-home safety.** Filesystem and `HOME` are system boundaries: inject the root path rather than reading `os.homedir()` / `process.env.HOME` inside the module, so tests can never touch live config (Bun ignores `HOME` mutation for env-less child processes).

@@ -43,7 +43,7 @@ python3 "<skillpack-root>/scripts/skillpack-update.py" session
 ```
 
 That reference owns saved consent, update choices, caching and refusal/recovery.
-Remember a completed session check so a leaf's startup line does not repeat it.
+Remember a completed session check; leaf skills do not run update checks.
 Skip it for delegated/subagent runs, MCP-only consumers, and when merely reading,
 reviewing or editing skills. If updated, re-read this entrypoint and loaded policy
 before continuing. An optional update question does not block the task.

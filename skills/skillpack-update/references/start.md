@@ -1,9 +1,10 @@
 # Skillpack update check
 
-Run once per interactive session before starting a skillpack workflow. Skip this
-flow in delegated/subagent runs and when merely reading, reviewing, or editing a
-skill. If the skill is served over MCP without local filesystem access, continue
-the requested workflow; updates run on the machine that owns the checkout.
+The wstack session bootstrap runs this flow once per interactive session; leaf
+skills do not run startup checks. The skillpack-update skill owns explicit update
+requests directly. Skip this flow in delegated/subagent runs and when merely
+reading, reviewing, or editing a skill. If served over MCP without local filesystem
+access, continue the requested workflow; updates run on the machine that owns the checkout.
 
 Resolve the invoking `SKILL.md` through symlinks, then find its enclosing skillpack
 checkout (the root containing `skillpack.json` and `scripts/skillpack-update.py`).
@@ -25,7 +26,8 @@ How would you like to update?"
 
 - **Update now** → run `update`; keep the existing preference.
 - **Always keep me up to date** → run `config auto`, then `update`. Explain that
-  future updates install when a skillpack skill starts, at most once per hour.
+  future updates install through wstack's session bootstrap, with checks cached
+  for one hour.
 - **Not now** → run `snooze`. Report its duration (24h, then 48h, then 7 days).
 - **Never ask again** → run `config off`. Mention `/skillpack-update` can re-enable.
 
@@ -35,8 +37,9 @@ does not authorize an update. Continue independent task work while awaiting an
 answer. Do not ask again within the same session. If the user already authorized
 one of these choices, execute it directly.
 
-- `UPDATED`: report the short previous/latest hashes. Re-read the invoking skill
-  from disk before continuing, because its instructions may have changed. New
+- `UPDATED`: report the short previous/latest hashes and any `warnings` or
+  `wiring_status: COLLISIONS`; a completed update may still need collision repair.
+  Re-read the invoking skill from disk before continuing, because its instructions may have changed. New
   skill discovery may need a new agent session.
 - `UP_TO_DATE`, `DISABLED`, `SNOOZED`, `SKIPPED`, `BUSY`: continue quietly.
 - `BLOCKED`, `ERROR`, `UPDATE_INCOMPLETE`: briefly report the reason/recovery once,

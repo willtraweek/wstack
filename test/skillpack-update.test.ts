@@ -85,7 +85,7 @@ describe('skillpack updater (real local Git remotes)', () => {
     }
   });
 
-  it('every installed local skill can resolve the shared update flow', () => {
+  it('only the installed wstack bootstrap and direct updater own the shared update flow', () => {
     const f = fixture();
     const linked = spawnSync('bash', [join(ROOT, 'scripts/link-skills.sh')], { env: f.env });
     expect(linked.status).toBe(0);
@@ -94,10 +94,19 @@ describe('skillpack updater (real local Git remotes)', () => {
       if (name === 'improve') continue; // Independently maintained submodule.
       const skill = readFileSync(join(f.target, name, 'SKILL.md'), 'utf8');
       const reference = skill.match(/\]\(([^)]+start\.md)\)/)?.[1];
-      expect(reference).toBeDefined();
-      expect(realpathSync(resolve(f.target, name, reference!))).toBe(
-        join(ROOT, 'skills/skillpack-update/references/start.md'));
+      if (name === 'wstack' || name === 'skillpack-update') {
+        expect(reference).toBeDefined();
+        expect(realpathSync(resolve(f.target, name, reference!))).toBe(
+          join(ROOT, 'skills/skillpack-update/references/start.md'));
+      } else {
+        expect(reference).toBeUndefined();
+        expect(skill).not.toMatch(/Before starting the workflow, follow|update fallback|skillpack update check/);
+      }
     }
+    const bootstrap = readFileSync(join(f.target, 'wstack/SKILL.md'), 'utf8');
+    expect(bootstrap).toContain('Once per **interactive session**');
+    expect(bootstrap).toContain('Skip it for delegated/subagent runs, MCP-only consumers');
+    expect(bootstrap).toContain('leaf skills do not run update checks');
   });
 
   it('asks by default, caches checks, and notices commits without a version bump', () => {

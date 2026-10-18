@@ -16,10 +16,8 @@ metadata:
   author: mattpocock
   version: "1.0.0"
   upstream: https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling
-  notes: "Writes GLOSSARY.md and docs/adr/ in the target repo; gstack /sync-gbrain indexes them. gstack's decision log stays the cross-session store, ADRs are the repo-facing record."
+  notes: "Writes GLOSSARY.md and docs/adr/ in the target repo; authorized GBrain tools can index them. ADRs are repo-facing decisions; show-me-your-work holds the task trail."
 ---
-
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
 
 # Domain Modeling
 
