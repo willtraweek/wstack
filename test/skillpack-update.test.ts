@@ -350,6 +350,109 @@ describe('skillpack updater (real local Git remotes)', () => {
     expect(f.git(join(f.repo, 'skills/dependency'), 'rev-parse', 'HEAD')).toBe(pin);
   });
 
+  // Value: protects=retry completes an initialized submodule pin bump without erasing later local work;
+  // fails_when=the old pin wedges recovery or recovery overwrites edits, staged gitlinks, or local commits;
+  // why_new=the earlier setup-failure case only covers a never-initialized submodule;
+  // seam=none; no_claim=all concurrent external Git operations.
+  it('retries an initialized submodule pin bump while preserving work made after failure', () => {
+    const f = fixture();
+    const dependency = join(f.dir, 'dependency');
+    mkdirSync(dependency);
+    f.git(dependency, 'init', '-b', 'trunk');
+    writeFileSync(join(dependency, 'SKILL.md'), 'old pin');
+    const oldPin = f.commit(dependency);
+    f.git(f.upstream, 'submodule', 'add', dependency, 'skills/dependency');
+    f.commit();
+    expect(f.command(['update']).status).toBe('UPDATED');
+    const installed = join(f.repo, 'skills/dependency');
+    writeFileSync(join(dependency, 'SKILL.md'), 'new pin');
+    const newPin = f.commit(dependency);
+    f.git(join(f.upstream, 'skills/dependency'), 'fetch', 'origin');
+    f.git(join(f.upstream, 'skills/dependency'), 'checkout', newPin);
+    const latest = f.commit();
+    const configPath = join(dependency, '.git/config');
+    const config = readFileSync(configPath, 'utf8');
+    writeFileSync(configPath, 'invalid git configuration');
+    f.command(['config', 'auto']);
+    expect(f.command(['session'])).toMatchObject({ status: 'UPDATE_INCOMPLETE', latest });
+    expect(f.git(installed, 'rev-parse', 'HEAD')).toBe(oldPin);
+    writeFileSync(configPath, config);
+
+    writeFileSync(join(installed, 'SKILL.md'), 'my later edit');
+    expect(f.command(['session']).status).toBe('UPDATE_INCOMPLETE');
+    expect(readFileSync(join(installed, 'SKILL.md'), 'utf8')).toBe('my later edit');
+    f.git(installed, 'restore', 'SKILL.md');
+    writeFileSync(join(installed, 'local.txt'), 'keep untracked work');
+    expect(f.command(['session']).status).toBe('UPDATE_INCOMPLETE');
+    expect(readFileSync(join(installed, 'local.txt'), 'utf8')).toBe('keep untracked work');
+    const localPin = f.commit(installed);
+    expect(f.command(['session']).status).toBe('UPDATE_INCOMPLETE');
+    expect(f.git(installed, 'rev-parse', 'HEAD')).toBe(localPin);
+    f.git(installed, 'checkout', oldPin);
+    f.git(f.repo, 'add', 'skills/dependency');
+    expect(f.command(['session']).status).toBe('UPDATE_INCOMPLETE');
+    expect(f.git(f.repo, 'rev-parse', ':skills/dependency')).toBe(oldPin);
+    f.git(f.repo, 'restore', '--staged', 'skills/dependency');
+
+    expect(f.command(['session'])).toMatchObject({ status: 'UPDATED', latest });
+    expect(f.git(installed, 'rev-parse', 'HEAD')).toBe(newPin);
+    expect(readFileSync(join(installed, 'SKILL.md'), 'utf8')).toBe('new pin');
+    expect(f.state().pending).toBeUndefined();
+    expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
+  });
+
+  // Value: protects=recursive recovery recognizes an old nested pin after its parent already advanced;
+  // fails_when=partial recursive setup wedges or overwrites a later nested local commit;
+  // why_new=the direct pin-bump case cannot exercise mixed old/new commits at different depths;
+  // seam=none; no_claim=submodule renames or arbitrary topology changes during failure.
+  it('recovers a nested pin bump after the outer submodule has already advanced', () => {
+    const f = fixture();
+    const leaf = join(f.dir, 'leaf');
+    const outer = join(f.dir, 'outer');
+    for (const repo of [leaf, outer]) {
+      mkdirSync(repo);
+      f.git(repo, 'init', '-b', 'trunk');
+      writeFileSync(join(repo, 'SKILL.md'), 'original');
+      f.commit(repo);
+    }
+    const oldLeaf = f.git(leaf, 'rev-parse', 'HEAD');
+    f.git(outer, 'submodule', 'add', leaf, 'nested');
+    f.commit(outer);
+    f.git(f.upstream, 'submodule', 'add', outer, 'skills/outer');
+    f.commit();
+    expect(f.command(['update']).status).toBe('UPDATED');
+    writeFileSync(join(leaf, 'SKILL.md'), 'latest nested skill');
+    const newLeaf = f.commit(leaf);
+    f.git(join(outer, 'nested'), 'fetch', 'origin');
+    f.git(join(outer, 'nested'), 'checkout', newLeaf);
+    const newOuter = f.commit(outer);
+    f.git(join(f.upstream, 'skills/outer'), 'fetch', 'origin');
+    f.git(join(f.upstream, 'skills/outer'), 'checkout', newOuter);
+    const latest = f.commit();
+    const configPath = join(leaf, '.git/config');
+    const config = readFileSync(configPath, 'utf8');
+    writeFileSync(configPath, 'invalid git configuration');
+    expect(f.command(['update'])).toMatchObject({ status: 'UPDATE_INCOMPLETE', latest });
+    const installedOuter = join(f.repo, 'skills/outer');
+    const installedLeaf = join(installedOuter, 'nested');
+    expect(f.git(installedOuter, 'rev-parse', 'HEAD')).toBe(newOuter);
+    expect(f.git(installedLeaf, 'rev-parse', 'HEAD')).toBe(oldLeaf);
+    writeFileSync(configPath, config);
+    writeFileSync(join(installedLeaf, 'local.txt'), 'local nested commit');
+    const localPin = f.commit(installedLeaf);
+    expect(f.command(['update']).status).toBe('UPDATE_INCOMPLETE');
+    expect(f.git(installedLeaf, 'rev-parse', 'HEAD')).toBe(localPin);
+    f.git(installedLeaf, 'checkout', oldLeaf);
+    f.git(installedOuter, 'add', 'nested');
+    expect(f.command(['update']).status).toBe('UPDATE_INCOMPLETE');
+    expect(f.git(installedOuter, 'rev-parse', ':nested')).toBe(oldLeaf);
+    f.git(installedOuter, 'restore', '--staged', 'nested');
+    expect(f.command(['update'])).toMatchObject({ status: 'UPDATED', latest });
+    expect(f.git(installedLeaf, 'rev-parse', 'HEAD')).toBe(newLeaf);
+    expect(f.state().pending).toBeUndefined();
+    expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
+  });
+
   // Extended by /ship coverage audit.
   // Value: protects=invalid persisted preferences fail closed and preserve the user's consent file;
   // fails_when=invalid modes, negative or boolean snoozes, or non-object state bypass validation;

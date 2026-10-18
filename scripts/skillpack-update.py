@@ -86,12 +86,32 @@ def read_state(path):
     return state
 
 
-def checkout_problem():
-    if git("status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none"):
+def submodule_revisions():
+    # NUL fields preserve spaces/newlines in paths; the initial NUL also keeps
+    # run()'s whitespace trimming from changing a leading-space path.
+    fields = git("submodule", "foreach", "--quiet", "--recursive",
+                 'printf "\\0%s\\0%s\\0%s" "$displaypath" "$(git rev-parse HEAD)" "$sha1"').split("\0")[1:]
+    return {fields[i]: (fields[i + 1], fields[i + 2]) for i in range(0, len(fields), 3)}
+
+
+def checkout_problem(previous_submodules=None):
+    recovering = previous_submodules is not None
+    if recovering and not isinstance(previous_submodules, dict):
+        raise UpdateError("Invalid saved submodule revisions; preserve local work before manual recovery")
+    ignore = "all" if recovering else "none"
+    if (git("status", "--porcelain", "--untracked-files=all", f"--ignore-submodules={ignore}")
+            or git("diff", "--cached", "--name-only", "--ignore-submodules=none")):
         return "Local changes or submodule changes exist; commit or move them before updating."
-    # A clean submodule on an unrecorded commit also represents local work.
-    if any(line.startswith(("+", "U")) for line in git("submodule", "status", "--recursive").splitlines()):
-        return "Submodule commits differ from the pinned revisions; resolve them before updating."
+    for module, (head, pin) in submodule_revisions().items():
+        # After a failed pin bump, the old clean checkout is our unfinished
+        # work. Any other commit or new working/index changes still belong to
+        # the user. Check nested modules independently, including staged pins.
+        previous = previous_submodules.get(module) if recovering else None
+        if head not in (pin, previous):
+            return "Submodule commits differ from the pinned revisions; preserve local work before updating."
+        if (git("-C", module, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=all")
+                or git("-C", module, "diff", "--cached", "--name-only", "--ignore-submodules=none")):
+            return "Local changes exist inside a submodule; preserve them before updating."
     # submodule update cannot forward checkout's --no-overwrite-ignore flag.
     # Refuse ignored local files there rather than risk replacing them at a new pin.
     if git("submodule", "foreach", "--quiet", "--recursive",
@@ -175,8 +195,9 @@ def update(state, path):
     pending = state.get("pending")
     if pending:
         # Do not erase work done after a partially completed installation.
-        problem = checkout_problem()
         head = git("rev-parse", "HEAD")
+        previous = pending.get("submodules") if head == pending["latest"] else None
+        problem = checkout_problem(previous)
         if (head not in (pending["previous"], pending["latest"]) or problem
                 or git("symbolic-ref", "--quiet", "--short", "HEAD", check=False) != pending["branch"]):
             return result("UPDATE_INCOMPLETE", **pending,
@@ -200,7 +221,8 @@ def update(state, path):
             or git("symbolic-ref", "--quiet", "--short", "HEAD", check=False) != identity[1]
             or git("remote", "get-url", "origin") != identity[2]):
         return result("BLOCKED", reason=problem or "Checkout changed during the update; retry.")
-    state["pending"] = {"previous": outcome["current"], "latest": outcome["latest"], "branch": identity[1]}
+    state["pending"] = {"previous": outcome["current"], "latest": outcome["latest"], "branch": identity[1],
+                        "submodules": {module: revisions[0] for module, revisions in submodule_revisions().items()}}
     save(path, state)
     try:
         # Run our linker explicitly after pinned submodules are ready. Skip the
