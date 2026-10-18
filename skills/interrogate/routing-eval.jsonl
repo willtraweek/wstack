@@ -1,0 +1,7 @@
+{"intent": "Run an adversarial code review on this diff", "expected_skill": "interrogate"}
+{"intent": "Use multi-model review to challenge this implementation", "expected_skill": "interrogate"}
+{"intent": "/interrogate the current branch", "expected_skill": "interrogate"}
+{"intent": "Find blind spots in this implementation", "expected_skill": "interrogate"}
+{"intent": "An adversarial code review of the proposed cache design, without applying changes", "expected_skill": "interrogate"}
+{"intent": "Write a birthday card", "expected_skill": null}
+{"intent": "Explain this change plainly", "expected_skill": null}

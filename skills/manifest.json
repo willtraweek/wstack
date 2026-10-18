@@ -45,12 +45,20 @@
       "path": "ingestion-thread/SKILL.md"
     },
     {
+      "name": "interrogate",
+      "path": "interrogate/SKILL.md"
+    },
+    {
       "name": "longform-digest",
       "path": "longform-digest/SKILL.md"
     },
     {
       "name": "loop-me",
       "path": "loop-me/SKILL.md"
+    },
+    {
+      "name": "ship",
+      "path": "ship/SKILL.md"
     },
     {
       "name": "skillpack-update",
