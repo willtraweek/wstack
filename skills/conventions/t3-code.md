@@ -1,0 +1,35 @@
+# T3 Code bindings
+
+Verified against the live MCP catalog on 2026-10-18. Prefixes may be normalized
+(for example `mcp__t3_code__delegate_task`); use the exposed name and schema.
+Presence/schema inspection is not an end-to-end execution claim.
+
+| Operation | Binding and boundary |
+| --- | --- |
+| Discover providers/models | `orchestrator_capabilities({})` returns provider instance IDs, configured custom models, option IDs and capability restrictions. Resolve [model roles](models.md) against this live catalog. |
+| Delegate | Prefer native same-provider delegation only when it supports the chosen model. Otherwise use `delegate_task`, including for same-provider custom models, cross-provider work or explicitly T3-owned children. Supply the scoped [capsule](delegation.md), `target.providerInstanceId`, `target.model` and supported options. |
+| Isolate | `delegate_task` with `isolation: "worktree"` starts at the parent's local commit and runs project setup. Uncommitted changes are not copied. Omitted isolation shares the checkout: assign separate writers/outputs explicitly. |
+| Track/cancel | Retain each `taskId`; use `task_status` when needed mid-turn and `task_cancel` to stop it. Prefer async completion events. A wait timeout does not cancel work; never respawn just because it timed out. Each independent review round uses a new `delegate_task` call and distinct `clientRequestId`, stable on retries of that round. |
+| Ask | Use the active provider's native question tool if exposed, or plain text. Pending-question list/read/respond tools answer existing requests; they do not create a new user question. Do not ask again for an already settled decision. |
+| Schedule | `schedule_task` creates persistent work only when requested. Pass a structured schedule object (for example `{ "type": "interval", "everyMs": 3600000 }`), retain `scheduledTaskId`, and report `nextRunAt`. Use `update_scheduled_task`/`delete_scheduled_task` for the existing schedule; do not implement a polling daemon. |
+| Link PRs | `link_pull_request({url})` immediately after creating or starting work on each PR, including every stack layer. `list_thread_pull_requests` audits links before handoff. Forge writes do not register PRs automatically. Report linking failures honestly. |
+| Watch/unwatch PRs | Parent calls `watch_pull_request`, then ends its turn for events instead of polling or starting another watcher. Handle existing feedback before watching. Children return PR state to the parent; they cannot own the watch. Call `unwatch_pull_request` before handing back so the thread returns to the user's inbox. |
+| Own transcript | Use `t3_thread_read` with the verified current `threadId` and bounded pagination (`afterPosition`, then `nextPosition`). Recover truncated items via `itemId`/`textOffset`. Filter to the identified run and relevant inherited task context; do not browse unrelated threads for a current-run trail. IDs come from the host, not guessed paths or newest timestamps. |
+| Browser | First `preview_status`; if no automation tab is attached, `preview_open`. Then `preview_navigate`, `preview_snapshot`, and focused locator-based tools. Read a human-controlled tab with snapshots; interact only with an agent-owned or unclaimed tab. Use a profile ID only from status. |
+
+`t3_thread_launch` and `create_threads` create ordinary top-level conversations,
+only for an explicit request for separate/new conversations. They are not child
+delegation. A returned `childThreadId` is backing storage: do not send another
+review round to it through `t3_thread_send`. A launch has no retry key; retain its
+thread ID and inspect existing threads after an ambiguous error before retrying.
+
+When MCP attachment is lazy, make one bounded direct capability call before
+declaring T3 absent. If tools are absent and the host supplies `T3_ACP_MCP_NODE`,
+its documented `acp-mcp-call` transport is a supported fallback; do not substitute
+an arbitrary shell-launched agent. Respect the caller's runtime permissions.
+
+If the preview is initially closed, open it before switching browser systems.
+Switch when tools are absent, opening explicitly reports unsupported/unavailable,
+the user/project workflow names another system, or the same step fails twice on
+an open tab. Quote the raw error and use an available supported browser. A failed
+verification still needs real evidence or an honest missing-coverage result.

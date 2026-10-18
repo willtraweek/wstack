@@ -5,6 +5,8 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ## [Unreleased]
 
 ### Added
+- `wstack`: shared policy, host/model/delegation references, owned capability routing and
+  revision-bound GBrain bundle declaration; communication helpers now allow requested natural-language selection.
 - `skillpack-update`: gstack-style update choices with saved opt-in, hourly checks at
   skill startup, escalating snoozes, and an off switch. Updates fast-forward clean
   installs on origin's default branch, sync pinned submodules, and refresh skill links.

@@ -24,7 +24,8 @@
     "skills/tdd",
     "skills/teach",
     "skills/wait-what",
-    "skills/wizard"
+    "skills/wizard",
+    "skills/wstack"
   ],
   "runbooks": {
     "bootstrap": "runbooks/bootstrap.md"
@@ -53,6 +54,7 @@
     "skills/tdd/routing-eval.jsonl",
     "skills/teach/routing-eval.jsonl",
     "skills/wait-what/routing-eval.jsonl",
-    "skills/wizard/routing-eval.jsonl"
+    "skills/wizard/routing-eval.jsonl",
+    "skills/wstack/routing-eval.jsonl"
   ]
 }
