@@ -79,6 +79,10 @@
     {
       "name": "wizard",
       "path": "wizard/SKILL.md"
+    },
+    {
+      "name": "wstack",
+      "path": "wstack/SKILL.md"
     }
   ]
 }

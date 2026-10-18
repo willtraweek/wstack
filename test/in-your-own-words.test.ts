@@ -90,7 +90,7 @@ describe('in-your-own-words vendoring', () => {
     expect(entry?.pinned_commit).toBe(PIN);
     expect(entry?.local_only).toContain('routing-eval.jsonl');
     expect(entry?.local_only).toContain('agents/openai.yaml');
-    expect(files['skills/in-your-own-words/agents/openai.yaml']).toContain('allow_implicit_invocation: false');
+    expect(files['skills/in-your-own-words/agents/openai.yaml']).toContain('allow_implicit_invocation: true');
     expect(entry?.files['pstack/LICENSE']).toBe('LICENSE.md');
   });
 
@@ -98,7 +98,7 @@ describe('in-your-own-words vendoring', () => {
     const skill = files['skills/in-your-own-words/SKILL.md'];
     const fm = frontmatter(skill);
     expect(field(fm, 'name')).toBe(SKILL);
-    expect(fm).toContain('disable-model-invocation: true');
+    expect(fm).not.toContain('disable-model-invocation: true');
     expect(skill).toContain("Restate in your own words what you think the user's goals are and what problem they're trying to solve.");
     expect(files['skills/in-your-own-words/LICENSE.md']).toContain('Copyright (c) 2026 Lauren Tan');
     expect(files['CHANGELOG.md']).toContain(SKILL);
@@ -122,15 +122,16 @@ describe('in-your-own-words vendoring', () => {
       .split('\n')
       .map(line => line.trim())
       .filter(line => line && !line.startsWith('//') && !line.startsWith('#'))
-      .map(line => JSON.parse(line) as { intent: string; expected_skill: string });
+      .map(line => JSON.parse(line) as { intent: string; expected_skill: string | null });
 
-    expect(fixtures.length).toBeGreaterThanOrEqual(5);
+    expect(fixtures.filter(fixture => fixture.expected_skill === SKILL).length).toBeGreaterThanOrEqual(5);
+    expect(fixtures.some(fixture => fixture.expected_skill === null)).toBe(true);
     for (const fixture of fixtures) {
-      expect(fixture.expected_skill).toBe(SKILL);
+      expect([SKILL, null]).toContain(fixture.expected_skill);
       for (const mode of ['space', 'delete'] as const) {
         const normalized = normalize(fixture.intent, mode);
         expect(ownTriggers.some(trigger => normalize(trigger, mode) === normalized)).toBe(false);
-        expect(matchingSkills(fixture.intent, catalog, mode)).toEqual([SKILL]);
+        expect(matchingSkills(fixture.intent, catalog, mode)).toEqual(fixture.expected_skill === null ? [] : [SKILL]);
       }
     }
   });

@@ -5,6 +5,8 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ## [Unreleased]
 
 ### Added
+- `wstack`: shared policy, host/model/delegation references, owned capability routing and
+  revision-bound GBrain bundle declaration; communication helpers now allow requested natural-language selection.
 - `ship` and adapted `interrogate`: independent review, affected documentation, resumable release preparation and PR handoff, with deterministic release/receipt helpers and a proposed owned release policy.
 - Ownership-aware upstream tracking: complete pinned PStack dispositions, comparison-only owned rewrites, local Git fixtures, and honest unattended drift/error status.
 - `skillpack-update`: gstack-style update choices with saved opt-in, hourly checks at

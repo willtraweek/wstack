@@ -1,0 +1,160 @@
+# Capability ownership and routing
+
+`capabilities.json` owns names, availability, owner paths, invocation policy and
+automatic call contracts. `node <resolved-root>/skills/wstack/scripts/help.mjs`
+generates help from that map. Catalog tests require both installation catalogs to
+match available entries, with the intentional `improve` packaging exception.
+`skills/_vendored.json` owns upstream dispositions, source paths and pins; this
+reference uses upstream names rather than maintaining a second registry.
+
+Choose by the **requested result**. A simple task can be completed directly. The
+workflow already in progress keeps ownership; helpers return scoped evidence or
+artifacts, and cannot reopen settled intake, PR or release ownership. Selecting a
+skill does not authorize external writes. An available skill's full outcome
+contract still applies. Planned entries describe future ownership, not callable
+procedures; check the machine map before loading one.
+
+## Available boundaries
+
+| Requested result | Owner and boundary |
+| --- | --- |
+| Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
+| Live reasoning about a difficult decision | `adversarial-thinking`; preserve requested Socratic dialogue. |
+| Unattended decision panel | `auto-council`; reuse a sufficient brief and return dissent/assumptions. Method reuse from adversarial-thinking does not start its live-dialogue workflow. |
+| Deep cited research | `brain-deep-research`; preserve requested depth; save only within the task's authority. |
+| Research and file supplied links | `ingestion-thread`; provenance and retrieval verification matter. |
+| Chaptered nonfiction digest | `longform-digest`; source-faithful neutral synthesis first, application separately. Ordinary filing is not a deep digest. |
+| Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger. |
+| Test-first implementation/regression | `tdd`; reuse known contracts. Useful upstream tdd behavior belongs here, with no second public tdd. |
+| Requested interview | `grilling`; research observable facts independently. Critique alone does not imply an interview. |
+| Interview plus durable design decisions | `grill-with-docs`; composes grilling and domain-modeling only on that combined cue. |
+| Simpler module/interface design | `codebase-design`; a callable vocabulary reference, not a forced architecture campaign. |
+| Changed domain concepts or consequential tradeoffs | `domain-modeling`; glossary/ADRs when warranted, not an interview over every term. |
+| Recurring-work spec | `loop-me`; use known context. A conventions refresh belongs to planned automate-me, not this workflow. |
+| Goal playback requested | `in-your-own-words`; no unsolicited alignment ceremony. |
+| Confusion about the last explanation | `wait-what`; upstream bro's useful repair technique merges here later, with one owner. |
+| Codebase assessment and executor plans | `improve`; separately owned Git submodule, in the host manifest but intentionally absent from skillpack.json. No silent implementation. |
+| Rendered narrated animation | `explainer-video`; verify the delivered audio and visuals. |
+| Guided human-only setup/cutover steps | `wizard`; prepare what the agent can before involving the user. |
+| Installer update/preference | `skillpack-update`; retained public alias. Shared bootstrap uses its existing consent/cache/recovery owner. |
+
+## First-slice and later capabilities
+
+In this lane `ship`, `interrogate` and `show-me-your-work` are **planned**; their
+implementation lanes promote them at integration. `ship` owns review, fixes,
+meaningful verification, the documentation-impact audit, release metadata and a
+merge-ready PR handoff. Its parent owns the PR watcher. Merge, publication and
+deployment need their own requested scope. It calls interrogate for independent
+code/design findings, and show-me-your-work for useful recoverable checkpoints.
+Interrogate and auto-council do not automatically start each other.
+
+Later planned owners in the machine map include:
+
+- `explain-work` for bounded plain code/change explanations, without teach's
+  curriculum or assessment; `how` explains behavior and `why` investigates reasons.
+  Small answers can be direct. `blast-radius` keeps its narrow safety anchor.
+- `architect` for useful design exploration; `arena` only for materially different
+  alternatives against one brief/revision. Never rerun the same settled design
+  exercise merely because a function boundary is crossed. `swarm` partitions
+  useful work through native host operations, with one writer per output.
+- `figure-it-out` for one substantial run and its debugging/reproduction,
+  feature and coordination references; no recursive global router or second runtime.
+- `benchmark-checklist` for fair measurements; `create-verification-skill` and
+  `maintain-verification-skill` for reusable checked journeys. Maintenance does
+  not edit product code. For a consequential weakly tested invariant with a
+  tractable property, discover formal verification and reuse an existing check
+  before generating a maintained skill. A model pass is not whole-system proof.
+- `automate-me`, `reflect` and `correct` for scoped evidence-to-convention refresh,
+  observations/proposals/accepted rules and tested enforcement. Inferences stay
+  inactive proposals. Conventions refresh is not a prerequisite for ordinary work.
+- `technical-writing` for prose after the impact audit; `typescript-best-practices`
+  for correct type guarantees; `no-comments` for supported structural repairs
+  without blanket comment deletion; `recall` for validated pickup; `ketchup` for
+  current progress; `make-bot-ui` within actual network/credential authority.
+
+Never silently send a default task to a similarly named GStack skill. Debugging,
+QA/browser checks and deployment use actual repository tools and shared host
+capabilities today; missing required coverage remains explicit. Historical routes
+in older workflow docs do not override the current task and this owned routing.
+Remaining specialist body adaptations and default cutover are later work.
+
+## Principles are owned references
+
+These upstream names identify techniques, not additional public skills or required
+recitations. Load only useful guidance from its owner. The index below assigns
+ownership; it does not claim every planned specialist reference is implemented.
+
+| Upstream principle | Owner / retained decision rule |
+| --- | --- |
+| principle-attack-the-premise | wstack policy; test a repeatedly failed premise, without a retry-count stop. |
+| principle-boundary-discipline | codebase-design; queues, persistence and authorization may be real boundaries. |
+| principle-build-the-lever | codebase-design; build a reusable artifact only when it earns its place. |
+| principle-encode-lessons-in-structure | correct; tested scoped enforcement, or a judgment example. |
+| principle-exhaust-the-design-space | architect/arena; useful alternatives only; separate taste from facts. |
+| principle-experience-first | codebase-design; evaluate the experience within the authorized scope. |
+| principle-explain-the-number | benchmark-checklist; raw evidence and fair comparisons, not speed alone. |
+| principle-fix-root-causes | figure-it-out debugging; retries/guards may handle legitimate state. |
+| principle-foundational-thinking | codebase-design; model needed state without speculative infrastructure. |
+| principle-guard-the-context-window | shared delegation; delegate when useful, keep small direct reads. |
+| principle-laziness-protocol | codebase-design; simplify while retaining useful compute and verification. |
+| principle-make-operations-idempotent | ship/setup/state owners; implement and check retry behavior. |
+| principle-migrate-callers-then-delete-legacy-apis | codebase-design; coordinate internal migration, preserve public contracts. |
+| principle-minimize-reader-load | codebase-design; useful abstractions survive wrapper-count heuristics. |
+| principle-model-the-domain | domain-modeling; model real concepts without forcing an abstraction. |
+| principle-never-block-on-the-human | common policy; reuse authority, honor actual external-action boundaries. |
+| principle-outcome-oriented-execution | wstack policy; permitted intermediate states and verified final invariants. |
+| principle-prove-it-works | ship/verification; a build, log link or child claim alone is not behavioral evidence. |
+| principle-redesign-from-first-principles | codebase-design; justified increments, not automatic rewrite authority. |
+| principle-separate-before-serializing-shared-state | shared delegation/state; isolate files, ports, caches and external records as well as worktrees. |
+| principle-sequence-verifiable-units | ship; actual branch contracts and useful migration boundaries. |
+| principle-subtract-before-you-add | codebase-design; no deletion of unproven dead or unrelated behavior. |
+| principle-test-behavior-not-implementation | tdd; externally meaningful behavior and independently expected results. |
+| principle-type-system-discipline | typescript-best-practices/codebase-design; correct brands, schemas and transport/domain representations. |
+
+## Playbook and resource ownership
+
+The 23 playbooks remain conditional references. Names below refer to the upstream
+disposition registry; no additional slash commands or copied runtime are implied.
+
+| Playbook | Owner / boundary |
+| --- | --- |
+| authoring-a-skill | loop-me plus portable authoring guidance; advisory drafts do not open PRs. |
+| autonomous-run | figure-it-out; clear outcome, checkpoints and useful-progress rule. |
+| autopilot-full | figure-it-out/swarm coordination; landing requires separately requested scope. |
+| autopilot-stack | ship; one topology owner and dependency order. |
+| babysit | ship; parent watcher, preserve check-only versus repair scope. |
+| bug-fix | figure-it-out; reproduce, diagnose, repair and verify. |
+| eval | benchmark-checklist; fair arms, meaningful outcomes and budgets. |
+| feature | figure-it-out; architect only for real design decisions. |
+| hillclimb | benchmark-checklist; explicit optimization, experimental integrity and useful stopping. |
+| investigation | why/how for code, brain-deep-research for broader questions; requested answer scope. |
+| multi-phase-plan | improve/loop-me; executable plan without implicit implementation. |
+| opening-a-pr | ship; reuse PR, register it, retain receipt. |
+| orchestrate | figure-it-out plus native delegated tasks; retire separate queue/runtime. |
+| pause-safely | recall/show-me-your-work; requested pause only. |
+| perf-issue | benchmark-checklist plus diagnosis; actual baseline and verified metric. |
+| prototype | architect/arena; distinguish disposable evidence from production code. |
+| refactoring | codebase-design and relevant tdd/verification; preserve behavior/contracts. |
+| runtime-forensics | how/why; authorized runtime evidence, diagnosis scope. |
+| session-pickup | recall; validate current state and reuse eligible receipt evidence. |
+| shipping | ship readiness; upstream automatic landing is outside its default scope. |
+| trace-forensics | how/why; raw captures and confirmed cause versus hypothesis. |
+| visual-parity | relevant project verification; agreed target, no global pixel stage. |
+| worktree-cleanup | setup/maintenance; read actual ownership, preserve in-use/uncommitted work. |
+
+Supporting resources have these owners (detailed paths/treatments stay in the registry):
+
+- poteto-agent → shared scoped delegation; Claude harness doc → shared host reference;
+  poteto-help → map-generated help; poteto-mode → this single entrypoint.
+- comment-sicko retires; no-comments retains useful structural checks. Bugbot triage
+  belongs to ship's supported-finding assessment, not automatic acceptance/deletion.
+- Native tasks/events replace the orchestration runtime; native PR watch replaces
+  watch-pr scripts. Retire fixed-ten-lane plan enforcement and the retired runtime's
+  dependency bootstrap. Worktree audit keeps only justified read-only inventory.
+- setup-pstack → owned setup/linker/updater; unslop merges into writing policy;
+  sharpen merges into initial reasoning without a mandatory question round.
+- Benny's setup/triage/reproduce skills and exclusive automation wiring are excluded.
+  Upstream guides/branding are reference material; host packaging is replaced by
+  owned catalogs/setup. Preserve the actual upstream license for adapted content.
+- Other skill-specific assets remain with their capability. Unknown dependencies
+  and unmapped additions cannot be reported as a clean update.

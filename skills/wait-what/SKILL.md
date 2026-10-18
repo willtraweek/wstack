@@ -1,13 +1,15 @@
 ---
 name: wait-what
-version: 1.0.0
-description: "Stop. That last message did not land: re-pitch it."
-disable-model-invocation: true
+version: 1.0.1
+description: "Re-explain the previous answer in plain language with the missing context. Use when the user says they are confused, lost the thread, or wants the explanation pitched again."
 triggers:
   - "wait what"
   - "I don't follow"
   - "re-pitch that"
   - "explain that again simply"
+  - "I lost you"
+  - "I'm confused"
+  - "lost the thread"
 mutating: false
 writes_pages: false
 license: MIT
@@ -15,7 +17,7 @@ metadata:
   author: mattpocock
   version: "1.0.0"
   upstream: https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what
-  notes: "Reads GLOSSARY.md (or GLOSSARY-MAP.md) for vocabulary when present."
+  notes: "Implicitly eligible on clear confusion cues; reads available glossary vocabulary. bro merges here in a later wave."
 ---
 
 Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.

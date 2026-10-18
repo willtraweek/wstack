@@ -4,3 +4,7 @@
 {"intent": "play back my goal and the problem before you start", "expected_skill": "in-your-own-words"}
 {"intent": "play back the problem before you start, then say what you think I'm solving", "expected_skill": "in-your-own-words"}
 {"intent": "restate my goal in your own words before writing any code", "expected_skill": "in-your-own-words"}
+{"intent": "Please restate your understanding of my goal before proceeding.", "expected_skill": "in-your-own-words"}
+{"intent": "The explanation is clear; continue implementing the agreed change.", "expected_skill": null}
+{"intent": "Apply the documented naming decision to this local variable.", "expected_skill": null}
+{"intent": "Return the final artifact using the already supplied requirements.", "expected_skill": null}
