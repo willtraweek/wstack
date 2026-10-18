@@ -18,6 +18,8 @@ metadata:
   notes: "Copies template.sh; never hand-edit the library above the STAGES marker."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Wizard
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.

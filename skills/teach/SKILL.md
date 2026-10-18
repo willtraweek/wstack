@@ -29,6 +29,8 @@ metadata:
   notes: "Upstream treats the current directory as the teaching workspace. This gbrain adaptation adds a mastery graph, review scheduler, and result write-back loop."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Teach
 
 > Started from `mattpocock/skills`, licensed MIT.

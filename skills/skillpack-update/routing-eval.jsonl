@@ -1,0 +1,5 @@
+{"intent":"Please update skillpack on this machine","expected_skill":"skillpack-update"}
+{"intent":"Always keep skillpack up to date for me","expected_skill":"skillpack-update"}
+{"intent":"Turn off skillpack auto updates","expected_skill":"skillpack-update"}
+{"intent":"Can you upgrade skillpack now?","expected_skill":"skillpack-update"}
+{"intent":"Switch skillpack auto updates back to asking first","expected_skill":"skillpack-update"}

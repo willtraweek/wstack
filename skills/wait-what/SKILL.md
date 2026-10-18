@@ -18,6 +18,8 @@ metadata:
   notes: "Reads GLOSSARY.md (or GLOSSARY-MAP.md) for vocabulary when present."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Wait What
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.

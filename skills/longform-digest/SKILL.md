@@ -47,6 +47,8 @@ writes_to:
   - companies/
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # longform-digest — Deep Neutral Nonfiction Long-Form Digestion
 
 > **Convention:** Read `skills/_brain-filing-rules.md` before writing pages.

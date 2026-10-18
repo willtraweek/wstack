@@ -53,6 +53,10 @@
       "path": "loop-me/SKILL.md"
     },
     {
+      "name": "skillpack-update",
+      "path": "skillpack-update/SKILL.md"
+    },
+    {
       "name": "tdd",
       "path": "tdd/SKILL.md"
     },

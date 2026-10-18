@@ -8,6 +8,9 @@ wizards, and the non-code thinking/learning/research skills. Install gstack firs
 
 Checked against gstack v1.91.30 (2026-10-06).
 
+Use `skillpack-update` to update this pack or opt into automatic updates at skill startup.
+It manages this checkout independently of gstack's updater.
+
 ## The rule: ceremony scales with risk
 
 The old full chain (`/office-hours → /plan-ceo-review → /plan-design-review →

@@ -60,7 +60,8 @@ Grouped to match the lanes in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Install (symlinks)
 
-Every agent reads the skills straight out of this checkout, so updating is just `git pull`.
+Every agent reads the skills straight out of this checkout. Use `/skillpack-update`
+to update now or opt into automatic updates; `git pull` also works.
 
 ```bash
 git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/skillpack
@@ -82,6 +83,41 @@ git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/sk
   gstack's `./setup` likewise only removes entries that point into gstack, so the two coexist in `~/.claude/skills`
   and `~/.gemini/antigravity-cli/skills`.
 - New Claude Code / Codex / Antigravity sessions pick the skills up; already-running sessions don't.
+
+## Keeping skillpack up to date
+
+Like gstack, skillpack checks for updates when a local skill starts (once per session,
+with network checks cached for one hour). When there are new commits, it offers
+**Update now**, **Always keep me up to date**, **Not now**, or **Never ask again**.
+Choosing **Always** saves consent for this installation, then future skill runs
+install available updates automatically. **Not now** snoozes for 24 hours, then
+48 hours, then a week; **Never** disables checks. No daemon runs while agents are idle.
+
+`skillpack-update` also works as a standalone skill. For terminal use (Python 3.9+ and Git):
+
+```bash
+python3 ~/skillpack/scripts/skillpack-update.py check --force  # check now, without installing
+python3 ~/skillpack/scripts/skillpack-update.py update         # update once
+python3 ~/skillpack/scripts/skillpack-update.py config auto    # opt into future automatic updates
+python3 ~/skillpack/scripts/skillpack-update.py config ask     # switch back to asking
+python3 ~/skillpack/scripts/skillpack-update.py config off     # disable checks and automatic updates
+```
+
+Updates fast-forward a clean checkout on **origin's default branch**, initialize/update
+pinned submodules, and relink skills, including additions and removals. The check uses
+commit IDs, so changes between version bumps are detected. Local edits, untracked files,
+diverged/local-only commits, detached HEADs, and development worktrees are left for you
+to resolve. Conflicting ignored files are preserved too; ignored files inside submodules
+must be moved before updating. Network/authentication failures are reported without blocking the skill's task.
+If setup fails after Git advances, the result reports an incomplete update and recovery
+instructions; it does not claim a rollback. Preferences, cache, and the updater lock live
+under the installation's `.git/skillpack-update/`, shared by agents using that checkout.
+
+Existing installations need one manual `git pull --ff-only` and `scripts/link-skills.sh`
+to receive this updater. Startup checks cover the local skills maintained here; the
+separate `improve` submodule is updated with the pack but does not run the startup check
+itself. MCP-only clients cannot update the host checkout. New skills may require a new
+agent session to appear. Vendored upstream merges remain a separate reviewed operation.
 
 ## improve (git submodule)
 

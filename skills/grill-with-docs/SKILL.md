@@ -17,6 +17,8 @@ metadata:
   notes: "Composes grilling + domain-modeling; both must be installed alongside."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Grill With Docs
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.

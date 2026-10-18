@@ -9,6 +9,8 @@ triggers:
   - "what would a panel say"
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Auto-Council
 
 The unattended evolution of adversarial-thinking, as `/autoplan` is of the plan reviews: auto-decide replaces Mr. Traweek's answers, never the analysis. Ask once at the start, run alone, ask once at the end, and label everything assumed in his place.

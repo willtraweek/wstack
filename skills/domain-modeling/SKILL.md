@@ -19,6 +19,8 @@ metadata:
   notes: "Writes GLOSSARY.md and docs/adr/ in the target repo; gstack /sync-gbrain indexes them. gstack's decision log stays the cross-session store, ADRs are the repo-facing record."
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # Domain Modeling
 
 > Upstream skill content from `mattpocock/skills`, licensed MIT.

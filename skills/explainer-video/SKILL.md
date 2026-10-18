@@ -22,6 +22,8 @@ mutating: true
 writes_pages: false
 ---
 
+Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
+
 # explainer-video — Bespoke 3Blue1Brown Explainers
 
 Karpathy's 2026-10-02 prompt, made operational:
