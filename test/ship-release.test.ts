@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { applyRelease, detectSources, planRelease } from './release.mjs';
+import { applyRelease, detectSources, planRelease } from '../skills/ship/scripts/release.mjs';
 
 function fixture(run: (f: { repo: string; git: (...args: string[]) => string; write: (p: string, s: string) => void; read: (p: string) => string }) => void) {
   const repo = mkdtempSync(join(tmpdir(), 'wstack-release-'));
@@ -31,6 +31,69 @@ const intent = () => ({ id: 'task-8', date: '2026-10-18', summary: 'Ship the tas
   changelog: { path: 'CHANGELOG.md', target: 'skillpack.json' } });
 
 describe('owned release preparation', () => {
+  it('keeps helper tests out of the delivered skill bundle', () => {
+    expect(readdirSync(join(import.meta.dir, '../skills/ship/scripts')).filter(name => name.endsWith('.test.ts'))).toEqual([]);
+  });
+
+  for (const indent of ['    ', '\t']) for (const newline of ['\n', '\r\n']) {
+    it(`changes only the top-level JSON version with ${JSON.stringify(indent)} indentation and ${JSON.stringify(newline)} newlines`, () => fixture(({ repo, git, read, write }) => {
+      const content = [
+        '{',
+        `${indent}"name" : "fixture",`,
+        `${indent}"nested": [{"version": "8.0.0", "text": "braces { and escaped \\\"version\\\""}],`,
+        `${indent}"scripts": {"version": "echo 1.0.0"},`,
+        `${indent}"ver\\u0073ion"  :  "1.0.0",`,
+        `${indent}"files": ["src", "test"], "number": 1e+04`,
+        '}', '',
+      ].join(newline);
+      write('package.json', content);
+      git('add', '.'); git('commit', '-m', 'formatted package'); git('branch', '-f', 'main', 'HEAD');
+      const plan = planRelease({ repo, base: 'main', intent: { ...intent(), targets: [{ path: 'package.json', level: 'patch' }], changelog: undefined } });
+      expect(applyRelease({ repo, plan }).changed).toEqual(['package.json']);
+      expect(read('package.json')).toBe(content.replace('"1.0.0"', '"1.0.1"'));
+      expect(applyRelease({ repo, plan }).changed).toEqual([]);
+    }));
+  }
+
+  it('preserves compact JSON without adding a final newline', () => fixture(({ repo, read, write }) => {
+    const before = read('skillpack.json').trimEnd();
+    write('skillpack.json', before);
+    const plan = planRelease({ repo, base: 'main', intent: intent() });
+    applyRelease({ repo, plan });
+    expect(read('skillpack.json')).toBe(before.replace('"1.0.0"', '"1.0.1"'));
+  }));
+
+  it('refuses duplicate decoded top-level version keys before changing any file', () => fixture(({ repo, write, read }) => {
+    const plan = planRelease({ repo, base: 'main', intent: intent() });
+    const ambiguous = '{"version":"1.0.0","ver\\u0073ion":"1.0.0"}\n';
+    write('skillpack.json', ambiguous);
+    const skill = read('skills/example/SKILL.md'), changelog = read('CHANGELOG.md');
+    expect(() => applyRelease({ repo, plan })).toThrow('Cannot locate a unique top-level JSON version');
+    expect(read('skillpack.json')).toBe(ambiguous);
+    expect(read('skills/example/SKILL.md')).toBe(skill);
+    expect(read('CHANGELOG.md')).toBe(changelog);
+    expect(() => planRelease({ repo, base: 'main', intent: intent() })).toThrow('Cannot locate a unique top-level JSON version');
+  }));
+
+  it('explains an unintegrated base during planning and application without changing targets', () => fixture(({ repo, git, read, write }) => {
+    git('switch', 'main'); write('base-fix.txt', 'base change\n'); git('add', '.'); git('commit', '-m', 'new base');
+    const plan = planRelease({ repo, base: 'main', intent: intent() });
+    git('switch', 'feature');
+    const before = ['skillpack.json', 'skills/example/SKILL.md', 'CHANGELOG.md'].map(read);
+    for (const run of [() => planRelease({ repo, base: 'main', intent: intent() }), () => applyRelease({ repo, plan })]) {
+      expect(run).toThrow('Integrate the base into HEAD first; nothing was changed');
+      expect(['skillpack.json', 'skills/example/SKILL.md', 'CHANGELOG.md'].map(read)).toEqual(before);
+    }
+  }));
+
+  it('explains that a new version file needs explicit handling', () => fixture(({ repo, write, read }) => {
+    write('package.json', '{"version":"0.1.0"}');
+    const before = read('package.json');
+    expect(() => planRelease({ repo, base: 'main', intent: { ...intent(), changelog: undefined,
+      targets: [{ path: 'package.json', level: 'patch' }] } })).toThrow('Version target package.json is absent from the base; a new version file needs explicit handling; nothing was changed');
+    expect(read('package.json')).toBe(before);
+  }));
+
   it('ships first intent, preserves unrelated entries/provenance and no-ops on unchanged and repair resumes', () => fixture(({ repo, git, read, write }) => {
     const first = planRelease({ repo, base: 'main', intent: intent() });
     expect(first.targets.map(t => t.to)).toEqual(['1.0.1', '0.3.0']);
@@ -156,7 +219,7 @@ describe('owned release preparation', () => {
   }));
 
   it('runs detect/plan/apply through the Node CLI without a forge or local state', () => fixture(({ repo, write }) => {
-    const cli = join(import.meta.dir, 'release.mjs');
+    const cli = join(import.meta.dir, '../skills/ship/scripts/release.mjs');
     const run = (command: string, input: object) => {
       write('input.json', JSON.stringify(input));
       const output = spawnSync('node', [cli, command, join(repo, 'input.json')], { encoding: 'utf8',

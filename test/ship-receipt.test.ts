@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { END, START, parseReceipt, renderReceipt, reusableEvidence, updateReceipt } from './receipt.mjs';
+import { END, START, parseReceipt, renderReceipt, reusableEvidence, updateReceipt } from '../skills/ship/scripts/receipt.mjs';
 
 const receipt = () => ({
   schema: 1, base: 'base-1', head: 'head-1', diff: 'diff-1',
@@ -72,7 +72,7 @@ describe('wstack-ship receipt', () => {
     const dir = mkdtempSync(join(tmpdir(), 'wstack-cold-receipt-'));
     try {
       writeFileSync(join(dir, 'pr.md'), updateReceipt('Human body', receipt()));
-      const proc = spawnSync('node', [join(import.meta.dir, 'receipt.mjs'), 'parse', join(dir, 'pr.md')],
+      const proc = spawnSync('node', [join(import.meta.dir, '../skills/ship/scripts/receipt.mjs'), 'parse', join(dir, 'pr.md')],
         { encoding: 'utf8', env: { ...process.env, HOME: dir, WSTACK_HOME: join(dir, 'absent-state') } });
       expect(proc.status).toBe(0);
       const recovered = JSON.parse(proc.stdout);

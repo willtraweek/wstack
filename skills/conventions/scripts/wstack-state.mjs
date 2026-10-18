@@ -254,7 +254,7 @@ export function hostIdentity(options = {}, env = process.env) {
   for (const [host, threadKey, sessionKey] of [
     ['t3-code', 'T3_THREAD_ID', 'T3_SESSION_ID'],
     ['codex', 'CODEX_THREAD_ID', 'CODEX_SESSION_ID'],
-    ['claude-code', 'CLAUDE_SESSION_ID', 'CLAUDE_SESSION_ID'],
+    ['claude-code', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_SESSION_ID'],
   ]) {
     if (env[threadKey]) return {
       host, thread_id: env[threadKey], ...(env[sessionKey] ? { session_id: env[sessionKey] } : {}),

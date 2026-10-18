@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -82,13 +82,160 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(JSON.stringify(install)).not.toContain('do-not-copy');
     expect(install.unsupported_instruction_bindings.join(' ')).toContain('muse');
     expect(existsSync(join(f.repo, '.git/skillpack-update/state.json'))).toBe(false);
-    for (const rel of ['.claude/CLAUDE.md', '.codex/AGENTS.md', '.grok/rules/wstack.md', '.hermes/SOUL.md']) {
+    expect(install.targets).toEqual(['.claude/skills', '.codex/skills', '.gemini/antigravity-cli/skills'].map(path => join(f.home, path)));
+    expect(install.instruction_providers).toEqual(['claude', 'codex']);
+    for (const rel of ['.claude/CLAUDE.md', '.codex/AGENTS.md']) {
       const text = readFileSync(join(f.home, rel), 'utf8');
       expect(text).toContain(`${f.repo}/skills/wstack/SKILL.md`);
       expect(text).toContain(f.original);
       expect(text).not.toContain('# Common policy');
     }
+    for (const rel of ['.grok/skills', '.hermes/skills', '.grok/rules/wstack.md', '.hermes/SOUL.md']) expect(existsSync(join(f.home, rel))).toBe(false);
+    for (const provider of ['grok', 'hermes']) {
+      const binding = install.host_bindings.find((binding: any) => binding.provider === provider);
+      expect(binding.skill_roots).toContain(join(f.home, `.${provider}/skills`));
+      expect(binding.instruction_surfaces).toEqual([]);
+    }
     expect(f.command(['doctor']).status).toBe(0);
+  });
+
+  it('ordinary relinks leave Grok and Hermes native homes untouched', () => {
+    const f = fixture();
+    for (const provider of ['grok', 'hermes']) mkdirSync(join(f.home, `.${provider}/skills`), { recursive: true });
+    const before = ['grok', 'hermes'].map(provider => contents(join(f.home, `.${provider}`)));
+    expect(f.link().status).toBe(0);
+    expect(['grok', 'hermes'].map(provider => contents(join(f.home, `.${provider}`)))).toEqual(before);
+  });
+
+  for (const provider of ['grok', 'hermes', 'agents']) it(`still detects foreign effective names in the inspection-only ${provider} root`, () => {
+    const f = fixture();
+    const registration = f.occupied('foreign-alias', join(f.home, `.${provider}/skills`));
+    const before = contents(registration);
+    const result = f.link();
+    expect(result.status).toBe(3);
+    expect(result.stderr).toContain(`COLLISION ship: ${registration}`);
+    expect(contents(registration)).toEqual(before);
+    expect(existsSync(join(f.home, '.claude/skills/ship'))).toBe(false);
+  });
+
+  it('registers native Grok and Hermes targets when explicitly selected', () => {
+    const f = fixture();
+    const paths = ['grok', 'hermes'].map(provider => join(f.home, `.${provider}/skills`));
+    const overrides = { SKILLPACK_TARGETS: paths.map(path => JSON.stringify(path)).join(' ') };
+    expect(f.command(['setup'], overrides).status).toBe(0);
+    for (const path of paths) expect(readlinkSync(join(path, 'ship'))).toBe(join(f.repo, 'skills/ship'));
+    expect(f.json(join(f.state, 'install.json')).targets).toEqual(paths);
+    expect(f.command(['doctor'], overrides).status).toBe(0);
+    expect(existsSync(join(f.home, '.claude'))).toBe(false);
+  });
+
+  it('leaves only registrations in provider roots and creates no state just for relink locks', () => {
+    const f = fixture();
+    const target = join(f.home, '.claude/skills');
+    mkdirSync(target, { recursive: true });
+    writeFileSync(join(target, 'user-file'), 'preserved');
+    for (let run = 0; run < 2; run++) {
+      expect(f.link().status).toBe(0);
+      expect(readdirSync(target).sort()).toEqual(['ship', 'tdd', 'user-file', 'wstack']);
+      expect(readdirSync(join(f.home, '.codex/skills')).sort()).toEqual(['ship', 'tdd', 'wstack']);
+      expect(existsSync(f.state)).toBe(false);
+    }
+    expect(f.link(['--unlink']).status).toBe(0);
+    expect(readdirSync(target)).toEqual(['user-file']);
+  });
+
+  it('serializes different clones and state homes on the same resolved target lock', async () => {
+    const f = fixture();
+    const second = join(f.dir, 'another-clone');
+    f.git(f.dir, 'clone', f.repo, second);
+    const target = join(f.dir, 'registrations'), alias = join(f.dir, 'alias');
+    mkdirSync(target);
+    symlinkSync(target, alias);
+    const machineTemp = join(f.dir, 'machine-temp');
+    mkdirSync(machineTemp);
+    const load = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n";
+    const holder = spawn('python3', ['-u', '-c', load + "with m.target_locks():\n print('locked',flush=True)\n sys.stdin.read()\n", join(f.repo, 'scripts/wstack-setup.py')],
+      { env: { ...f.env, TMPDIR: machineTemp, SKILLPACK_TARGETS: JSON.stringify(target) } });
+    try {
+      await new Promise<void>((done, fail) => {
+        const timer = setTimeout(() => fail(new Error('Writer did not acquire its lock')), 2000);
+        holder.stdout.once('data', () => { clearTimeout(timer); done(); });
+        holder.once('error', error => { clearTimeout(timer); fail(error); });
+        holder.once('exit', code => { clearTimeout(timer); fail(new Error(`Writer exited early: ${code}`)); });
+      });
+      const probe = spawnSync('python3', ['-c', load + "flock=m.fcntl.flock\nm.fcntl.flock=lambda stream,mode:flock(stream,mode|m.fcntl.LOCK_NB)\ntry:\n with m.target_locks(): print('unserialized')\nexcept BlockingIOError: print('blocked')\n", join(second, 'scripts/wstack-setup.py')],
+        { env: { ...f.env, TMPDIR: machineTemp, WSTACK_HOME: join(f.dir, 'different-state'), SKILLPACK_TARGETS: JSON.stringify(alias) }, encoding: 'utf8' });
+      expect(probe.stderr).toBe('');
+      expect(probe.status).toBe(0);
+      expect(probe.stdout.trim()).toBe('blocked');
+      expect(readdirSync(target)).toEqual([]);
+    } finally {
+      const exited = new Promise<void>(done => holder.once('exit', () => done()));
+      holder.stdin.end();
+      await exited;
+    }
+  });
+
+  it('cleans temporary registration symlinks if atomic replacement fails', () => {
+    const f = fixture();
+    const target = join(f.dir, 'registration-target');
+    const program = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\ndef fail(*args): raise OSError('injected rename failure')\nm.os.replace=fail\ntry: m.apply(m.Path(sys.argv[2])/'ship',{'kind':'symlink','target':'missing'})\nexcept OSError: pass\n";
+    const result = spawnSync('python3', ['-c', program, join(f.repo, 'scripts/wstack-setup.py'), target], { env: f.env, encoding: 'utf8' });
+    expect(result.status).toBe(0);
+    expect(readdirSync(target)).toEqual([]);
+  });
+
+  for (const command of ['setup', 'instructions']) for (const provider of ['grok', 'hermes']) {
+    it(`opts in to ${provider} instructions through ${command} and retains that choice for setup and relink`, () => {
+      const f = fixture();
+      mkdirSync(join(f.home, '.grok'));
+      mkdirSync(join(f.home, '.hermes'));
+      expect(f.command(['setup']).status).toBe(0);
+      const paths = { grok: join(f.home, '.grok/rules/wstack.md'), hermes: join(f.home, '.hermes/SOUL.md') };
+      const args = command === 'setup' ? ['setup'] : ['instructions', 'write'];
+      const result = f.command([...args, '--enable-instructions', provider]);
+      expect(result.stderr).toBe('');
+      expect(result.status).toBe(0);
+      expect(readFileSync(paths[provider], 'utf8')).toContain('<!-- wstack:begin -->');
+      expect(existsSync(paths[provider === 'grok' ? 'hermes' : 'grok'])).toBe(false);
+      const install = f.json(join(f.state, 'install.json'));
+      expect(install.instruction_providers).toEqual(['claude', 'codex', provider]);
+      expect(install.host_bindings.find((binding: any) => binding.provider === provider).instruction_surfaces).toEqual([paths[provider]]);
+      expect(f.command(['doctor']).status).toBe(0);
+      writeFileSync(join(f.repo, 'revision.txt'), 'new revision');
+      const revision = f.commit();
+      expect(f.link().status).toBe(0);
+      expect(readFileSync(paths[provider], 'utf8')).toContain(revision);
+      expect(f.command(['setup']).status).toBe(0);
+      expect(f.json(join(f.state, 'install.json')).instruction_providers).toEqual(['claude', 'codex', provider]);
+      rmSync(paths[provider]);
+      const doctor = f.command(['doctor']);
+      expect(doctor.status).toBe(1);
+      expect(doctor.stderr).toContain(`managed instruction reference missing or stale: ${paths[provider]}`);
+    });
+  }
+
+  it('ignores disabled instruction surfaces in setup, instruction updates and doctor', () => {
+    const f = fixture();
+    const paths = ['.grok/rules/wstack.md', '.hermes/SOUL.md'].map(path => join(f.home, path));
+    const content = 'user content\r\n<!-- wstack:begin -->\nwithout an end marker';
+    for (const path of paths) { mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, content); }
+    expect(f.command(['setup']).status).toBe(0);
+    expect(f.command(['instructions', 'write']).status).toBe(0);
+    expect(f.command(['doctor']).status).toBe(0);
+    for (const path of paths) expect(readFileSync(path, 'utf8')).toBe(content);
+  });
+
+  it('accepts repeated instruction opt-ins and removes those blocks without disturbing user text', () => {
+    const f = fixture();
+    const path = join(f.home, '.hermes/SOUL.md');
+    mkdirSync(join(path, '..'), { recursive: true });
+    writeFileSync(path, 'Hermes persona\r\n');
+    expect(f.command(['setup', '--enable-instructions', 'grok', '--enable-instructions', 'hermes']).status).toBe(0);
+    expect(f.json(join(f.state, 'install.json')).instruction_providers).toEqual(['claude', 'codex', 'grok', 'hermes']);
+    expect(f.command(['instructions', 'remove']).status).toBe(0);
+    expect(readFileSync(path, 'utf8')).toBe('Hermes persona\r\n');
+    expect(existsSync(join(f.home, '.grok/rules/wstack.md'))).toBe(false);
   });
 
   it('reruns preserve deliberate preferences, unknown config/history and updater consent while repairing broken owned links', () => {

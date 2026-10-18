@@ -70,9 +70,6 @@ def targets():
     if os.environ.get("SKILLPACK_TARGETS"):
         return list(dict.fromkeys(absolute(p) for p in shlex.split(os.environ["SKILLPACK_TARGETS"])))
     paths = [home() / ".claude/skills", home() / ".codex/skills"]
-    for provider in ("grok", "hermes"):
-        if (home() / ("." + provider)).is_dir():
-            paths.append(home() / ("." + provider) / "skills")
     if (home() / ".gemini/antigravity-cli").is_dir():
         paths.append(home() / ".gemini/antigravity-cli/skills")
     return paths
@@ -120,9 +117,18 @@ def hermes_external_roots():
     return [absolute(p) for p in paths]
 
 
-def bindings():
+def instruction_providers(previous=None, enabled=()):
+    previous = load_install() if previous is None else previous
+    providers = previous.get("instruction_providers", [])
+    if not isinstance(providers, list) or any(p not in ("claude", "codex", "grok", "hermes") for p in providers):
+        raise InstallError("Invalid instruction_providers in install.json; preserve and repair it")
+    return list(dict.fromkeys(["claude", "codex", *providers, *enabled]))
+
+
+def bindings(providers=None):
     if os.environ.get("SKILLPACK_TARGETS"):
         return [{"provider": "isolated", "skill_roots": [str(p) for p in targets()], "instruction_surfaces": []}]
+    providers = instruction_providers() if providers is None else providers
     h = home()
     claude, codex, agents, grok = [h / p for p in (".claude/skills", ".codex/skills", ".agents/skills", ".grok/skills")]
     entries = [
@@ -130,22 +136,24 @@ def bindings():
         ("codex", [agents, codex], [h / ".codex/AGENTS.md"]),
         ("muse", [agents, claude, codex], []),
     ]
-    if (h / ".grok").is_dir():
-        entries.append(("grok", [grok, agents, claude], [h / ".grok/rules/wstack.md"]))
+    if (h / ".grok").is_dir() or "grok" in providers:
+        entries.append(("grok", [grok, agents, claude], [h / ".grok/rules/wstack.md"] if "grok" in providers else []))
     if (h / ".gemini/antigravity-cli").is_dir():
         entries.append(("antigravity", [h / ".gemini/antigravity-cli/skills"], []))
-    if (h / ".hermes").is_dir():
-        entries.append(("hermes", [h / ".hermes/skills", *hermes_external_roots()], [h / ".hermes/SOUL.md"]))
+    if (h / ".hermes").is_dir() or "hermes" in providers:
+        entries.append(("hermes", [h / ".hermes/skills", *hermes_external_roots()], [h / ".hermes/SOUL.md"] if "hermes" in providers else []))
     return [{"provider": n, "skill_roots": [str(p) for p in roots], "instruction_surfaces": [str(p) for p in surfaces]} for n, roots, surfaces in entries]
 
 
-def instruction_paths():
-    return list(dict.fromkeys(Path(p) for b in bindings() for p in b["instruction_surfaces"]))
+def instruction_paths(providers=None):
+    return list(dict.fromkeys(Path(p) for b in bindings(providers) for p in b["instruction_surfaces"]))
 
 
 def replaceable_roots():
     # Configured external source trees are read-only, even if they collide.
-    return targets() + ([] if os.environ.get("SKILLPACK_TARGETS") else [home() / ".agents/skills"])
+    # Native Grok/Hermes roots are inspected, and may be replaced only by an
+    # explicit cutover selection. Ordinary relinks register no skills there.
+    return targets() + ([] if os.environ.get("SKILLPACK_TARGETS") else [home() / p for p in (".agents/skills", ".grok/skills", ".hermes/skills")])
 
 
 def identity(root):
@@ -333,7 +341,7 @@ def lock(path):
 @contextmanager
 def target_locks():
     with ExitStack() as stack:
-        roots = sorted(set(replaceable_roots()))
+        roots = sorted({target.resolve() for target in replaceable_roots() if target.is_dir() or target in targets()})
         for target in roots:
             real = target.resolve()
             for parent in (real, *real.parents):
@@ -341,10 +349,12 @@ def target_locks():
                     source = parent / "skills"
                     if real == source or source in real.parents:
                         raise InstallError(f"Registration root points into a skillpack source tree: {target}; use a separate provider registration directory")
+        # Shared across install clones and WSTACK_HOME values, including aliases
+        # of one provider directory. Keep lock files outside provider skill roots
+        # and avoid creating ~/.wstack merely for an ordinary relink.
+        directory = Path(tempfile.gettempdir()) / f"wstack-link-locks-{os.getuid()}"
         for target in roots:
-            # Inspection-only search roots are not created just to lock them.
-            if target.is_dir() or target in targets():
-                stack.enter_context(lock(target / ".wstack-link.lock"))
+            stack.enter_context(lock(directory / (digest(os.fsencode(target)) + ".lock")))
         yield
 
 
@@ -443,10 +453,11 @@ def gbrain_integration():
     return {"detected": True, "config_path": str(path), **fields, "delivery_verified": False}
 
 
-def metadata(source, entries, previous=None):
+def metadata(source, entries, previous=None, providers=None):
+    providers = instruction_providers(previous) if providers is None else providers
     return {**(previous or {}), "schema_version": 1, "source": source,
             "catalog": {"path": str(ROOT / "skills/manifest.json"), "sha256": digest((ROOT / "skills/manifest.json").read_bytes()), "skills": list(entries)},
-            "host_bindings": bindings(), "targets": [str(p) for p in targets()],
+            "host_bindings": bindings(providers), "targets": [str(p) for p in targets()], "instruction_providers": providers,
             "unsupported_instruction_bindings": ["muse: no verified global instruction surface", "gemini/antigravity: only directory-scoped rules verified"],
             "gbrain": gbrain_integration(), "updater_state_dir": str(ROOT / ".git/skillpack-update"), "updated_at": now()}
 
@@ -501,14 +512,14 @@ def validate_designation(previous, adopt=False):
             raise InstallError(f"Designated install clone is {old['path']}; use setup --adopt only to move this same repository's wiring deliberately.")
 
 
-def setup_changes(source, entries, previous, selected=()):
+def setup_changes(source, entries, previous, selected=(), providers=None):
     changes, collisions = wiring(entries, selected)
     block = managed_block(source)
-    for path in instruction_paths():
+    for path in instruction_paths(providers):
         desired = instruction_change(path, block)
         if fingerprint(path) != descriptor_fingerprint(desired):
             changes[path] = desired
-    install = metadata(source, entries, previous)
+    install = metadata(source, entries, previous, providers)
     changes[state_root() / "install.json"] = {"kind": "file", "data": (json.dumps(install, indent=2) + "\n").encode(), "mode": 0o600}
     return changes, collisions
 
@@ -522,7 +533,7 @@ def doctor(source, entries):
     failures = []
     installed = load_install()
     expected = metadata(source, entries, installed)
-    for key in ("source", "catalog", "targets", "host_bindings", "updater_state_dir"):
+    for key in ("source", "catalog", "targets", "host_bindings", "instruction_providers", "updater_state_dir"):
         if installed.get(key) != expected[key]:
             failures.append(f"installation metadata is stale: {key}; rerun setup")
     for target in targets():
@@ -693,6 +704,9 @@ def main():
     back.add_argument("backup", help="BACKUP directory printed by cutover")
     instruction = commands.add_parser("instructions", help="Update or remove managed blocks, preserving user content")
     instruction.add_argument("action", choices=("write", "remove"))
+    for command in (setup, instruction):
+        command.add_argument("--enable-instructions", choices=("grok", "hermes"), action="append", default=[],
+                             help="Opt in to this provider's managed instructions (repeatable; saved in install.json). Defaults: Claude Code and Codex.")
     links = commands.add_parser("link", help="Internal entry for link-skills.sh")
     modes = links.add_mutually_exclusive_group()
     modes.add_argument("--dry-run", action="store_true")
@@ -725,16 +739,18 @@ def main():
     with lock(state_root() / ".setup.lock"):
         initialize()
         previous = load_install()
+        providers = instruction_providers(previous, getattr(args, "enable_instructions", []))
         validate_designation(previous, getattr(args, "adopt", False))
         updater_state()
         if args.command != "instructions" or args.action == "write":
             common_dependencies()
         if args.command == "instructions":
-            for path in instruction_paths():
+            for path in instruction_paths(providers):
                 desired = instruction_change(path, managed_block(source) if args.action == "write" else b"")
                 if fingerprint(path) != descriptor_fingerprint(desired):
                     remember_instruction(path)
                     apply(path, desired)
+            save(state_root() / "install.json", metadata(source, entries, previous, providers))
             log("instructions " + args.action)
             return 0
         with target_locks():
@@ -748,7 +764,7 @@ def main():
                 names = {effective_name(skill) for _, skill in registrations(path.parent) if _ == path}
                 if not names.intersection(entries):
                     raise InstallError(f"--replace does not contain a catalog effective name: {path}")
-            changes, collisions = setup_changes(source, entries, previous, selected)
+            changes, collisions = setup_changes(source, entries, previous, selected, providers)
             report_collisions(collisions)
             if args.command == "cutover":
                 if collisions:
@@ -764,7 +780,7 @@ def main():
                     # atomic move makes interruption recoverable at every step.
                     # Cross-filesystem moves fail safely before changing it.
                     os.rename(path, receipt["entries"][index]["moved"])
-                if path in instruction_paths():
+                if path in instruction_paths(providers):
                     remember_instruction(path)
                 apply(path, desired)
             if args.command == "cutover":
