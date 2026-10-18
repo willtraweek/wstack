@@ -441,7 +441,7 @@
     },
     {
       "name": "interrogate",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/interrogate/SKILL.md",
       "purpose": "Independently review code or design with supported findings tied to the reviewed state.",
       "invocation": {
@@ -610,7 +610,7 @@
     },
     {
       "name": "ship",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/ship/SKILL.md",
       "purpose": "Finish review, verification, affected docs and release metadata, then hand off a merge-ready PR.",
       "invocation": {
