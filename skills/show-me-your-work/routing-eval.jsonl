@@ -1,0 +1,7 @@
+{"intent":"/show-me-your-work while repairing the importer","expected_skill":"show-me-your-work"}
+{"intent":"Please keep a decision trail as you work through this migration","expected_skill":"show-me-your-work"}
+{"intent":"Before handoff, audit the decision trail against the evidence","expected_skill":"show-me-your-work"}
+{"intent":"Checkpoint this unattended task with the decisions and next action","expected_skill":"show-me-your-work"}
+{"intent":"Keep a decision trail for this long repair so I can review it later","expected_skill":"show-me-your-work"}
+{"intent":"Fix the label typo in the settings screen","expected_skill":null}
+{"intent":"What is a TSV file?","expected_skill":null}
