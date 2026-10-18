@@ -177,7 +177,9 @@ def finish_update(state, path):
     try:
         git("submodule", "sync", "--recursive")
         git("submodule", "update", "--init", "--recursive", "--checkout", timeout=60)
-        run(["bash", str(ROOT / "scripts/link-skills.sh")], timeout=30)
+        linked, code = run(["bash", str(ROOT / "scripts/link-skills.sh")], timeout=30, check=False)
+        if code not in (0, 3):
+            raise UpdateError("Skill relinking or managed-reference refresh failed; run scripts/link-skills.sh for diagnostics")
     except (UpdateError, OSError) as error:
         return result("UPDATE_INCOMPLETE", **pending, reason=str(error),
                       recovery="The checkout advanced but setup did not finish. Resolve submodule/access issues, then rerun update. No rollback was performed.")
@@ -190,7 +192,9 @@ def finish_update(state, path):
     state["snooze_until"] = 0
     state["snooze_count"] = 0
     save(path, state)
-    return result("UPDATED", **pending)
+    warnings = (["Unresolved effective skill-name collisions remain. Run wstack setup/doctor and explicit cutover; the update preserved foreign registrations.", linked.splitlines()[-1] if linked else "COLLISIONS"]
+                if code == 3 else [])
+    return result("UPDATED", **pending, **({"warnings": warnings, "wiring_status": "COLLISIONS"} if warnings else {}))
 
 
 def update(state, path):

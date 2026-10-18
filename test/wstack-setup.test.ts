@@ -1,0 +1,382 @@
+import { afterEach, describe, expect, it } from 'bun:test';
+import { spawnSync } from 'node:child_process';
+import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const ROOT = resolve(import.meta.dir, '..');
+const temporary: string[] = [];
+afterEach(() => temporary.splice(0).forEach(path => rmSync(path, { recursive: true, force: true })));
+
+function fixture() {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'wstack-setup-')));
+  temporary.push(dir);
+  const repo = join(dir, 'installed pack');
+  const home = join(dir, 'home with spaces');
+  const state = join(home, '.wstack');
+  const env = { ...process.env, HOME: home, WSTACK_HOME: state, SKILLPACK_TARGETS: '',
+    GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ALLOW_PROTOCOL: 'file',
+    GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com' };
+  mkdirSync(join(repo, 'scripts'), { recursive: true });
+  mkdirSync(home);
+  for (const name of ['wstack-setup.py', 'link-skills.sh', 'skillpack-update.py']) copyFileSync(join(ROOT, 'scripts', name), join(repo, 'scripts', name));
+  const git = (cwd: string, ...args: string[]) => {
+    const p = spawnSync('git', args, { cwd, env, encoding: 'utf8' });
+    if (p.status) throw new Error(`git ${args}: ${p.stderr}`);
+    return p.stdout.trim();
+  };
+  git(repo, 'init', '-b', 'main');
+  git(repo, 'remote', 'add', 'origin', 'https://github.com/willtraweek/skillpack.git');
+  git(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
+  for (const name of ['ship', 'tdd', 'wstack']) {
+    mkdirSync(join(repo, 'skills', name), { recursive: true });
+    writeFileSync(join(repo, 'skills', name, 'SKILL.md'), `---\nname: ${name}\n---\n`);
+  }
+  mkdirSync(join(repo, 'skills/conventions'));
+  writeFileSync(join(repo, 'skills/conventions/policy.md'), '# Common policy');
+  writeFileSync(join(repo, 'skills/manifest.json'), JSON.stringify({ skills: ['ship', 'tdd', 'wstack'].map(name => ({ name, path: `${name}/SKILL.md` })) }));
+  writeFileSync(join(repo, 'skillpack.json'), '{"name":"skillpack"}');
+  const commit = () => { git(repo, 'add', '.'); git(repo, 'commit', '-m', 'fixture'); return git(repo, 'rev-parse', 'HEAD'); };
+  const original = commit();
+  const command = (args: string[], overrides = {}, root = repo) => spawnSync('python3', [join(root, 'scripts/wstack-setup.py'), ...args], { cwd: dir, env: { ...env, ...overrides }, encoding: 'utf8' });
+  const link = (args: string[] = []) => spawnSync('bash', [join(repo, 'scripts/link-skills.sh'), ...args], { cwd: dir, env, encoding: 'utf8' });
+  const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+  const occupied = (name = 'ship', root = join(home, '.claude/skills'), declared = 'ship') => {
+    const path = join(root, name);
+    mkdirSync(path, { recursive: true });
+    writeFileSync(join(path, 'SKILL.md'), `---\nname: ${declared}\n---\nforeign bytes\n`);
+    writeFileSync(join(path, '.gstack-owned'), 'owned upstream\n');
+    return path;
+  };
+  const backup = (stdout: string) => stdout.match(/^BACKUP (.+)$/m)![1];
+  return { dir, repo, home, state, env, git, commit, original, command, link, json, occupied, backup };
+}
+
+function contents(path: string): unknown {
+  const s = lstatSync(path);
+  if (s.isSymbolicLink()) return ['link', readlinkSync(path)];
+  if (s.isDirectory()) return ['dir', s.mode & 0o777, readdirSync(path).sort().map(name => [name, contents(join(path, name))])];
+  return ['file', s.mode & 0o777, readFileSync(path).toString('base64')];
+}
+
+describe('wstack setup, doctor and explicit cutover (isolated user state)', () => {
+  it('creates defaults, registration metadata, thin references, and passes doctor without enabling updates', () => {
+    const f = fixture();
+    mkdirSync(join(f.home, '.grok'));
+    mkdirSync(join(f.home, '.hermes'));
+    mkdirSync(join(f.home, '.gemini/antigravity-cli'), { recursive: true });
+    mkdirSync(join(f.home, '.gbrain'));
+    writeFileSync(join(f.home, '.gbrain/config.json'), JSON.stringify({ mcp: { skills_dir: '/existing/skills', publish_skills: true }, api_key: 'do-not-copy' }));
+    const p = f.command(['setup']);
+    expect(p.stderr).toBe('');
+    expect(p.status).toBe(0);
+    expect(p.stdout).toContain('DOCTOR_OK');
+    expect(f.json(join(f.state, 'config.json'))).toEqual({ schema_version: 1, model_roles: {} });
+    for (const dir of ['projects', 'tmp', 'cache', 'logs']) expect(existsSync(join(f.state, dir))).toBe(true);
+    expect(existsSync(join(f.state, '.git'))).toBe(false);
+    const install = f.json(join(f.state, 'install.json'));
+    expect(install.source).toMatchObject({ path: f.repo, default_branch: 'main', revision: f.original });
+    expect(install.catalog.skills).toEqual(['ship', 'tdd', 'wstack']);
+    expect(install.updater_state_dir).toBe(join(f.repo, '.git/skillpack-update'));
+    expect(install.gbrain).toMatchObject({ skills_dir: '/existing/skills', publish_skills: true, delivery_verified: false });
+    expect(JSON.stringify(install)).not.toContain('do-not-copy');
+    expect(install.unsupported_instruction_bindings.join(' ')).toContain('muse');
+    expect(existsSync(join(f.repo, '.git/skillpack-update/state.json'))).toBe(false);
+    for (const rel of ['.claude/CLAUDE.md', '.codex/AGENTS.md', '.grok/rules/wstack.md', '.hermes/SOUL.md']) {
+      const text = readFileSync(join(f.home, rel), 'utf8');
+      expect(text).toContain(`${f.repo}/skills/wstack/SKILL.md`);
+      expect(text).toContain(f.original);
+      expect(text).not.toContain('# Common policy');
+    }
+    expect(f.command(['doctor']).status).toBe(0);
+  });
+
+  it('reruns preserve deliberate preferences, unknown config/history and updater consent while repairing broken owned links', () => {
+    const f = fixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const config = { schema_version: 5, model_roles: { reviewer: 'chosen' }, future: { keep: true } };
+    writeFileSync(join(f.state, 'config.json'), JSON.stringify(config));
+    writeFileSync(join(f.state, 'preferences.md'), 'user adopted preference\n');
+    writeFileSync(join(f.state, 'projects/history.txt'), 'old task evidence');
+    const log = readFileSync(join(f.state, 'logs/setup.log'), 'utf8');
+    const consent = '{"mode":"off","snooze_until":2000000000,"snooze_count":2,"pending":{}}\n';
+    mkdirSync(join(f.repo, '.git/skillpack-update'));
+    writeFileSync(join(f.repo, '.git/skillpack-update/state.json'), consent);
+    const link = join(f.home, '.claude/skills/ship');
+    rmSync(link);
+    symlinkSync(join(f.repo, 'skills/missing-old-name'), link);
+    expect(f.command(['doctor']).status).toBe(1);
+    expect(f.command(['setup']).status).toBe(0);
+    expect(readlinkSync(link)).toBe(join(f.repo, 'skills/ship'));
+    expect(f.json(join(f.state, 'config.json'))).toEqual(config);
+    expect(readFileSync(join(f.state, 'preferences.md'), 'utf8')).toBe('user adopted preference\n');
+    expect(readFileSync(join(f.state, 'projects/history.txt'), 'utf8')).toBe('old task evidence');
+    expect(readFileSync(join(f.state, 'logs/setup.log'), 'utf8').startsWith(log)).toBe(true);
+    expect(readFileSync(join(f.repo, '.git/skillpack-update/state.json'), 'utf8')).toBe(consent);
+  });
+
+  it('reports missing dependencies and corrupt updater settings without overwriting them', () => {
+    const f = fixture();
+    expect(f.command(['setup']).status).toBe(0);
+    rmSync(join(f.repo, 'skills/conventions/policy.md'));
+    expect(f.command(['doctor']).stderr).toContain('common policy dependency missing');
+    mkdirSync(join(f.repo, '.git/skillpack-update'));
+    const path = join(f.repo, '.git/skillpack-update/state.json');
+    writeFileSync(path, '{"mode":"unsafe"}');
+    expect(f.command(['setup']).status).toBe(1);
+    expect(readFileSync(path, 'utf8')).toBe('{"mode":"unsafe"}');
+  });
+
+  it('refuses global registration from linked worktrees and temporary regular clones before target writes', () => {
+    const f = fixture();
+    const worktree = join(f.dir, 'development');
+    f.git(f.repo, 'worktree', 'add', '-b', 'feature', worktree);
+    // Simulate the OS account home in-process; every real path stays temporary.
+    for (const root of [worktree, f.repo]) {
+      const program = `import importlib.util,pwd,sys,types\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nfake_home=sys.argv[2]\npwd.getpwuid=lambda uid:types.SimpleNamespace(pw_dir=fake_home)\nsys.argv=[sys.argv[1],'link']\nsys.exit(m.main())`;
+      const p = spawnSync('python3', ['-c', program, join(root, 'scripts/wstack-setup.py'), f.home], { env: f.env, encoding: 'utf8' });
+      expect(p.status).toBe(1);
+      expect(p.stderr).toContain(root === worktree ? 'linked worktrees' : 'temporary checkout');
+      expect(existsSync(join(f.home, '.claude'))).toBe(false);
+    }
+    expect(f.command(['setup'], {}, worktree).status).toBe(0); // Isolated HOME remains supported.
+  });
+
+  it('detects effective-name aliases across provider search priority and returns explicit collision status', () => {
+    const f = fixture();
+    const path = f.occupied('gstack-ship', join(f.home, '.agents/skills'));
+    const before = contents(path);
+    const p = f.link();
+    expect(p.status).toBe(3);
+    expect(p.stderr).toContain(`COLLISION ship: ${path}`);
+    expect(p.stderr).toContain('codex');
+    expect(p.stderr).toContain('muse');
+    expect(contents(path)).toEqual(before);
+    expect(f.command(['setup']).status).toBe(1);
+  });
+
+  it('backs up and replaces selected real directories and aliases, then restores registrations and instruction bytes exactly', () => {
+    const f = fixture();
+    const occupied = f.occupied();
+    chmodSync(join(occupied, '.gstack-owned'), 0o640);
+    symlinkSync('SKILL.md', join(occupied, 'relative-link'));
+    const alias = f.occupied('gstack-ship', join(f.home, '.codex/skills'));
+    const unrelated = f.occupied('unrelated', join(f.home, '.claude/skills'), 'unrelated');
+    const old = contents(occupied), oldAlias = contents(alias), oldUnrelated = contents(unrelated);
+    const instruction = join(f.home, '.claude/CLAUDE.md');
+    const user = 'user instructions\r\nwith no trailing newline';
+    writeFileSync(instruction, user);
+    const p = f.command(['cutover', '--replace', occupied, '--replace', alias]);
+    expect(p.status).toBe(0);
+    expect(readlinkSync(occupied)).toBe(join(f.repo, 'skills/ship'));
+    expect(existsSync(alias)).toBe(false);
+    expect(contents(unrelated)).toEqual(oldUnrelated);
+    const backup = f.backup(p.stdout);
+    const receipt = f.json(join(backup, 'rollback.json'));
+    expect(receipt.restore_source.revision).toBe(f.original);
+    expect(receipt).toHaveProperty('dependency_pins');
+    expect(f.command(['rollback', backup]).status).toBe(0);
+    expect(contents(occupied)).toEqual(old);
+    expect(contents(alias)).toEqual(oldAlias);
+    expect(contents(unrelated)).toEqual(oldUnrelated);
+    expect(readFileSync(instruction, 'utf8')).toBe(user);
+    expect(existsSync(join(f.home, '.codex/AGENTS.md'))).toBe(false);
+    expect(existsSync(join(f.state, 'install.json'))).toBe(false);
+    expect(existsSync(join(backup, 'rollback.json'))).toBe(true);
+    expect(f.command(['rollback', backup]).status).toBe(0);
+  });
+
+  it('a skipped required-name collision fails cutover before altering provider content', () => {
+    const f = fixture();
+    const occupied = f.occupied('gstack-ship');
+    const before = contents(occupied);
+    const p = f.command(['cutover']);
+    expect(p.status).toBe(1);
+    expect(p.stderr).toContain('CUTOVER_BLOCKED');
+    expect(p.stderr).toContain('ship');
+    expect(contents(occupied)).toEqual(before);
+    expect(existsSync(join(f.home, '.claude/CLAUDE.md'))).toBe(false);
+    expect(existsSync(join(f.home, '.claude/skills/tdd'))).toBe(false);
+    expect(existsSync(join(f.state, 'backups/instructions'))).toBe(false);
+  });
+
+  it('rollback remains usable when the current checkout has missing catalog dependencies', () => {
+    const f = fixture();
+    const path = f.occupied();
+    const before = contents(path);
+    const p = f.command(['cutover', '--replace', path]);
+    expect(p.status).toBe(0);
+    rmSync(join(f.repo, 'skills/ship/SKILL.md'));
+    rmSync(join(f.repo, 'skills/conventions/policy.md'));
+    expect(f.command(['rollback', f.backup(p.stdout)]).status).toBe(0);
+    expect(contents(path)).toEqual(before);
+  });
+
+  it('rollback refuses later user edits without partially restoring other entries', () => {
+    const f = fixture();
+    const occupied = f.occupied();
+    const p = f.command(['cutover', '--replace', occupied]);
+    expect(p.status).toBe(0);
+    const instruction = join(f.home, '.claude/CLAUDE.md');
+    const installed = readFileSync(instruction, 'utf8');
+    writeFileSync(instruction, installed + 'new user work');
+    const backup = f.backup(p.stdout);
+    expect(f.command(['rollback', backup]).status).toBe(1);
+    expect(readlinkSync(occupied)).toBe(join(f.repo, 'skills/ship'));
+    expect(readFileSync(instruction, 'utf8')).toContain('new user work');
+    writeFileSync(instruction, installed);
+    expect(f.command(['rollback', backup]).status).toBe(0);
+  });
+
+  it('converges older same-repository clone links while preserving different repositories', () => {
+    const f = fixture();
+    const old = join(f.dir, 'old-clone');
+    f.git(f.dir, 'clone', f.repo, old);
+    f.git(old, 'remote', 'set-url', 'origin', 'git@github.com:willtraweek/skillpack.git');
+    const target = join(f.home, '.claude/skills');
+    mkdirSync(target, { recursive: true });
+    symlinkSync(join(old, 'skills/ship'), join(target, 'ship'));
+    expect(f.link().status).toBe(0);
+    expect(readlinkSync(join(target, 'ship'))).toBe(join(f.repo, 'skills/ship'));
+    expect(f.git(old, 'status', '--porcelain')).toBe('');
+    expect(f.git(old, 'rev-parse', 'HEAD')).toBe(f.original);
+    rmSync(join(target, 'ship'));
+    f.git(old, 'remote', 'set-url', 'origin', 'https://github.com/somebody/other.git');
+    symlinkSync(join(old, 'skills/ship'), join(target, 'ship'));
+    expect(f.link().status).toBe(3);
+    expect(readlinkSync(join(target, 'ship'))).toBe(join(old, 'skills/ship'));
+  });
+
+  it('requires deliberate same-repository adoption to move the designated install clone', () => {
+    const f = fixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const next = join(f.dir, 'next durable clone');
+    f.git(f.dir, 'clone', f.repo, next);
+    f.git(next, 'remote', 'set-url', 'origin', 'git@github.com:willtraweek/skillpack.git');
+    expect(f.command(['setup'], {}, next).status).toBe(1);
+    expect(f.command(['setup', '--adopt'], {}, next).status).toBe(0);
+    expect(f.json(join(f.state, 'install.json')).source.path).toBe(next);
+    expect(readlinkSync(join(f.home, '.claude/skills/ship'))).toBe(join(next, 'skills/ship'));
+    expect(f.link().status).toBe(1); // The old clone cannot silently take it back.
+    expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
+  });
+
+  it('refuses a provider root symlink into a source clone before even creating a lock there', () => {
+    const f = fixture();
+    mkdirSync(join(f.home, '.claude'));
+    symlinkSync(join(f.repo, 'skills'), join(f.home, '.claude/skills'));
+    const p = f.link();
+    expect(p.status).toBe(1);
+    expect(p.stderr).toContain('Registration root points into a skillpack source tree');
+    expect(existsSync(join(f.repo, 'skills/.wstack-link.lock'))).toBe(false);
+    expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
+  });
+
+  it('isolates quoted custom targets and does not write provider instruction surfaces', () => {
+    const f = fixture();
+    const target = join(f.dir, 'isolated target with spaces');
+    const env = { SKILLPACK_TARGETS: `"${target}"` };
+    expect(f.command(['setup'], env).status).toBe(0);
+    expect(readlinkSync(join(target, 'ship'))).toBe(join(f.repo, 'skills/ship'));
+    expect(existsSync(join(f.home, '.claude'))).toBe(false);
+    expect(f.command(['doctor'], env).status).toBe(0);
+  });
+
+  it('inspects configured Hermes external roots without modifying their source checkout', () => {
+    const f = fixture();
+    mkdirSync(join(f.home, '.hermes'));
+    const config = join(f.home, '.hermes/config.yaml');
+    writeFileSync(config, `skills:\n  external_dirs:\n    - ${join(f.repo, 'skills')}\n  template_vars: true\n`);
+    expect(f.command(['setup']).status).toBe(0); // Canonical source is an equivalent registration.
+    expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
+    const external = join(f.dir, 'external skills');
+    const collision = f.occupied('other-ship', external);
+    const before = contents(collision);
+    writeFileSync(config, `skills:\n  external_dirs:\n    - '${external}'\n`);
+    const p = f.command(['doctor']);
+    expect(p.status).toBe(1);
+    expect(p.stderr).toContain(collision);
+    expect(f.command(['cutover', '--replace', collision]).status).toBe(1);
+    expect(contents(collision)).toEqual(before);
+    expect(existsSync(join(external, '.wstack-link.lock'))).toBe(false);
+  });
+
+  it('managed block insert/update/remove preserves surrounding bytes and keeps its first backup', () => {
+    const f = fixture();
+    const path = join(f.home, '.claude/CLAUDE.md');
+    mkdirSync(join(f.home, '.claude'));
+    const prefix = 'instructions before without newline';
+    writeFileSync(path, prefix);
+    expect(f.command(['setup']).status).toBe(0);
+    const first = readFileSync(path, 'utf8');
+    writeFileSync(path, first + 'user suffix\r\n');
+    writeFileSync(join(f.repo, 'new.txt'), 'revision');
+    const latest = f.commit();
+    expect(f.command(['instructions', 'write']).status).toBe(0);
+    expect(f.command(['instructions', 'write']).status).toBe(0);
+    const updated = readFileSync(path, 'utf8');
+    expect(updated).toContain(latest);
+    expect(updated.match(/<!-- wstack:begin -->/g)).toHaveLength(1);
+    expect(updated.startsWith(prefix)).toBe(true);
+    expect(updated.endsWith('user suffix\r\n')).toBe(true);
+    expect(f.command(['instructions', 'remove']).status).toBe(0);
+    expect(readFileSync(path, 'utf8')).toBe(prefix + 'user suffix\r\n');
+    const backups = join(f.state, 'backups/instructions');
+    expect(readdirSync(backups).map(p => join(backups, p, 'before')).filter(p => existsSync(p)).map(p => readFileSync(p, 'utf8'))).toEqual([prefix]);
+  });
+
+  it('ordinary relinks refresh an existing designated install and instruction revision without changing consent', () => {
+    const f = fixture();
+    expect(f.command(['setup']).status).toBe(0);
+    writeFileSync(join(f.repo, 'change.txt'), 'new revision');
+    const latest = f.commit();
+    expect(f.command(['doctor']).status).toBe(1);
+    expect(f.link().status).toBe(0);
+    expect(f.json(join(f.state, 'install.json')).source.revision).toBe(latest);
+    expect(readFileSync(join(f.home, '.codex/AGENTS.md'), 'utf8')).toContain(latest);
+    expect(f.command(['doctor']).status).toBe(0);
+  });
+
+  it('owned post-merge hooks surface collisions without failing routine pulls and preserve foreign hooks', () => {
+    const f = fixture();
+    expect(f.link(['--install-hook']).status).toBe(0);
+    const hook = join(f.repo, '.git/hooks/post-merge');
+    const text = readFileSync(hook, 'utf8');
+    expect(text).not.toContain('|| true');
+    f.occupied('gstack-ship', join(f.home, '.agents/skills'));
+    const p = spawnSync('sh', [hook], { cwd: f.repo, env: f.env, encoding: 'utf8' });
+    expect(p.status).toBe(0);
+    expect(p.stderr).toContain('unresolved skill-name collisions');
+    writeFileSync(hook, '#!/bin/sh\necho user-hook\n');
+    expect(f.link(['--install-hook']).status).toBe(3);
+    expect(readFileSync(hook, 'utf8')).toBe('#!/bin/sh\necho user-hook\n');
+  });
+
+  it('refuses malformed managed blocks and symlink instruction surfaces without changing user content', () => {
+    const f = fixture();
+    mkdirSync(join(f.home, '.claude'));
+    const path = join(f.home, '.claude/CLAUDE.md');
+    const invalid = 'prefix\n<!-- wstack:begin -->\nmissing end';
+    writeFileSync(path, invalid);
+    expect(f.command(['setup']).status).toBe(1);
+    expect(readFileSync(path, 'utf8')).toBe(invalid);
+    rmSync(path);
+    const actual = join(f.dir, 'shared-instructions');
+    writeFileSync(actual, 'shared');
+    symlinkSync(actual, path);
+    expect(f.command(['setup']).status).toBe(1);
+    expect(readFileSync(actual, 'utf8')).toBe('shared');
+  });
+
+  for (const failAt of [1, 2]) it(`recovers cutover interrupted at apply ${failAt}, including after moving a real registration`, () => {
+    const f = fixture();
+    const occupied = f.occupied();
+    const before = contents(occupied);
+    const program = `import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\napply=m.apply\ncount=0\ndef fail(path,desired):\n global count\n count+=1\n if count==${failAt}: raise m.InstallError('injected interruption')\n apply(path,desired)\nm.apply=fail\nsys.argv=[sys.argv[1],'cutover','--replace',sys.argv[2]]\nm.main()`;
+    const p = spawnSync('python3', ['-c', program, join(f.repo, 'scripts/wstack-setup.py'), occupied], { env: f.env, encoding: 'utf8' });
+    expect(p.status).toBe(1);
+    expect(f.command(['rollback', f.backup(p.stdout)]).status).toBe(0);
+    expect(contents(occupied)).toEqual(before);
+    expect(existsSync(join(f.home, '.codex/skills/tdd'))).toBe(false);
+  });
+});
