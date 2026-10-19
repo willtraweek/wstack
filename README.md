@@ -157,8 +157,8 @@ hooks or an enabled pull job fail doctor. Fresh Claude Code, Codex and Antigravi
 sessions must verify the effective `ship` source. The [runbook](runbooks/bootstrap.md)
 has the exact sequence and expected output.
 Ambiguous hooks/settings, unverified pull-job guards and external-source ownership
-errors fail doctor even before retirement; only evidenced legacy shadowing is
-informational.
+errors fail doctor even before retirement. Evidenced legacy shadowing and
+name-only ambiguous registrations are informational before retirement.
 
 Keep the printed `BACKUP` path/ID under `$WSTACK_HOME/backups/cutovers/`:
 

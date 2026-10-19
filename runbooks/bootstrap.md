@@ -144,7 +144,12 @@ alias, sharing the designated clone's `.git/skillpack-update/` state.
 ## Complete acceptance separately
 
 Existing isolated acceptance covers two-provider policy loading, targeted skill
-selection, safe behavior, delegated loading and relocated-copy retirement/rollback.
+selection, safe behavior and delegated loading. The relocated-copy
+retirement/rollback rehearsal ran at `342190a`, before journaled recovery.
+Unit fixtures cover the new recovery paths; repeat the relocated-copy rehearsal
+at the intended release revision before the live operation. The journal saves
+the complete receipt around each mutation, so allow extra I/O time and keep
+outside writers quiet throughout.
 The targeted final selection set retains one podcast-saving router mismatch.
 Reuse that recorded evidence within its scope. After live retirement, use disposable
 projects and isolated state for remaining representative behavioral probes

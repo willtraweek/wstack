@@ -11,7 +11,9 @@ bump the separately owned `improve` submodule's version here.
 Bump affected owned skill versions when skill behavior changes. Bump the pack
 version for pack-level changes and releases, including the wstack migration. Use
 a pack patch for a shipped change with no narrower owned version. New skills
-start at `0.1.0`. Moving the update check from leaf startup lines into the shared
+start at `0.1.0`; subsequent work may advance that counter before the first pack
+release. Repairs within a ship run still retain its prepared number. Moving the
+update check from leaf startup lines into the shared
 bootstrap is pack-level wiring and does not bump individual skill versions.
 Follow semantic version intent: patch for compatible fixes,
 minor for compatible capability additions, major for breaking public contracts;
