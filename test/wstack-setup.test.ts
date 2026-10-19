@@ -129,9 +129,28 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     const before = contents(foreign);
     const result = f.link();
     expect(result.status).toBe(0);
-    expect(result.stderr).toContain('WARNING unreadable foreign skill');
+    if (kind === 'broken link') expect(result.stderr).toContain('WARNING unreadable foreign skill');
     expect(readlinkSync(join(f.home, '.claude/skills/ship'))).toBe(join(f.repo, 'skills/ship'));
     expect(contents(foreign)).toEqual(before);
+  });
+
+  it('detects foreign effective-name collisions despite invalid UTF-8 and can explicitly replace them', () => {
+    const f = fixture();
+    const foreign = f.occupied('my-ship');
+    const skill = join(foreign, 'SKILL.md');
+    writeFileSync(skill, Buffer.concat([readFileSync(skill), Buffer.from([0xe9])]));
+    expect(f.link().status).toBe(3);
+    expect(f.command(['setup']).status).toBe(1);
+    expect(f.command(['doctor']).status).toBe(1);
+    expect(f.command(['cutover', '--replace', foreign]).status).toBe(0);
+    expect(f.command(['doctor']).status).toBe(0);
+  });
+
+  it('keeps owned catalog decoding strict when foreign scans accept replacement characters', () => {
+    const f = fixture();
+    const skill = join(f.repo, 'skills/ship/SKILL.md');
+    writeFileSync(skill, Buffer.concat([readFileSync(skill), Buffer.from([0xe9])]));
+    expect(f.link().status).toBe(1);
   });
 
   it('refuses target-only isolation before state-writing commands can touch the real home', () => {
@@ -425,6 +444,22 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(existsSync(join(f.home, '.claude/CLAUDE.md'))).toBe(false);
     expect(existsSync(join(f.home, '.claude/skills/tdd'))).toBe(false);
     expect(existsSync(join(f.state, 'backups/instructions'))).toBe(false);
+  });
+
+  it('retains an already-correct canonical link when the same cutover selection is repeated', () => {
+    const f = fixture();
+    const occupied = f.occupied();
+    const before = contents(occupied);
+    const first = f.command(['cutover', '--replace', occupied]);
+    expect(first.status).toBe(0);
+    const second = f.command(['cutover', '--replace', occupied]);
+    expect(second.status).toBe(0);
+    expect(readlinkSync(occupied)).toBe(join(f.repo, 'skills/ship'));
+    expect(f.command(['doctor']).status).toBe(0);
+    expect(f.command(['rollback', f.backup(second.stdout)]).status).toBe(0);
+    expect(readlinkSync(occupied)).toBe(join(f.repo, 'skills/ship'));
+    expect(f.command(['rollback', f.backup(first.stdout)]).status).toBe(0);
+    expect(contents(occupied)).toEqual(before);
   });
 
   it('keeps a cutover rollback usable after a no-op relink and setup rerun', async () => {

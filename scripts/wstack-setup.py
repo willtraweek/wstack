@@ -198,8 +198,9 @@ def install_source():
     return {"path": str(ROOT), "default_branch": default or branch, "revision": git(ROOT, "rev-parse", "HEAD", optional=True), "repository": identity(ROOT), "dependency_pins": pins}
 
 
-def effective_name(path):
-    text = path.read_text()
+def effective_name(path, foreign=False):
+    # Preserve parseable names in foreign files; validate our catalog strictly.
+    text = path.read_text(encoding="utf-8", errors="replace" if foreign else "strict")
     if not text.startswith("---\n"):
         return path.parent.name
     front = text.split("---", 2)[1]
@@ -269,8 +270,8 @@ def wiring(entries, selected=()):
                 if registration in selected or owned(registration):
                     continue
                 try:
-                    name = effective_name(skill)
-                except (OSError, UnicodeError) as error:
+                    name = effective_name(skill, foreign=True)
+                except OSError as error:
                     print(f"WARNING unreadable foreign skill {skill}: {error}", file=sys.stderr)
                     continue
                 if name in entries and skill.resolve() == (entries[name] / "SKILL.md").resolve():
@@ -292,7 +293,7 @@ def wiring(entries, selected=()):
             if name in blocked and not owned(dst):
                 continue
             desired = {"kind": "symlink", "target": str(src)}
-            if fingerprint(dst) != descriptor_fingerprint(desired):
+            if dst in selected or fingerprint(dst) != descriptor_fingerprint(desired):
                 changes[dst] = desired
     return changes, collisions
 
@@ -784,7 +785,7 @@ def main():
             for path in selected:
                 if path.parent not in roots or path.parent.resolve() not in [r.resolve() for r in roots] or not os.path.lexists(path):
                     raise InstallError(f"--replace must name an existing direct registration in a detected skill root: {path}")
-                names = {effective_name(skill) for _, skill in registrations(path.parent) if _ == path}
+                names = {effective_name(skill, foreign=True) for _, skill in registrations(path.parent) if _ == path}
                 if not names.intersection(entries):
                     raise InstallError(f"--replace does not contain a catalog effective name: {path}")
             changes, collisions = setup_changes(source, entries, previous, selected, providers)
