@@ -78,7 +78,7 @@
     },
     {
       "name": "automate-me",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/automate-me/SKILL.md",
       "purpose": "Refresh scoped working conventions from traced human evidence.",
       "invocation": {
@@ -87,10 +87,10 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A conventions refresh is requested; this is not routine task intake.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Refresh scoped working conventions from traced human evidence.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A working-conventions refresh is requested; never routine task intake.",
+          "input": "Current instructions, existing policy/overrides, scoped human evidence and conflicting claims.",
+          "output": "Scoped policy delta, source/scope/date, rejected claims and inactive proposals.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
         }
       ]
     },
@@ -175,7 +175,7 @@
     },
     {
       "name": "correct",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/correct/SKILL.md",
       "purpose": "Turn a supported lesson into scoped enforcement that catches the old failure.",
       "invocation": {
@@ -184,10 +184,10 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A repeated failure has a supported enforceable correction.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Turn a supported lesson into scoped enforcement that catches the old failure.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "An authorized correction has a supported enforceable invariant.",
+          "input": "Failure evidence, accepted rule, allowed counterexamples and repository scope.",
+          "output": "Scoped enforcement with old-failure rejection and allowed-behavior proof.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
         }
       ]
     },
@@ -466,7 +466,7 @@
     },
     {
       "name": "ketchup",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/ketchup/SKILL.md",
       "purpose": "Summarize progress and available PR/agent state with real user action items.",
       "invocation": {
@@ -475,10 +475,10 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "The user asks for current-thread progress.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Summarize progress and available PR/agent state with real user action items.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "The user asks for current-chat progress or decisions waiting on them.",
+          "input": "Current chat, identified PR/checks, task IDs and pending user decisions.",
+          "output": "Verified progress, exact unknowns, human-only decisions and agent-owned next work.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
         }
       ]
     },
@@ -574,7 +574,7 @@
     },
     {
       "name": "recall",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/recall/SKILL.md",
       "purpose": "Recover task context and validate it against current workspace and PR evidence.",
       "invocation": {
@@ -583,16 +583,16 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A pickup lacks sufficient context; do not repeat adequate recovery.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Recover task context and validate it against current workspace and PR evidence.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A pickup lacks relevant working context; reuse an adequate handoff.",
+          "input": "Verified task/workspace identity, scoped history, GBrain leads and PR/run receipt.",
+          "output": "Recovered decisions, current evidence, inherited/refreshed claims and next action.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
         }
       ]
     },
     {
       "name": "reflect",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/reflect/SKILL.md",
       "purpose": "Separate observations, proposed scoped rules and accepted changes.",
       "invocation": {
@@ -601,10 +601,10 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A retrospective or preference/skill reflection is requested.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Separate observations, proposed scoped rules and accepted changes.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A session retrospective or lessons for agent guidance are requested.",
+          "input": "Identified conversation, artifacts, source corrections and current guidance/checks.",
+          "output": "Observations, inactive proposals, evidenced accepted changes and dropped claims.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
         }
       ]
     },

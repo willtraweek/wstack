@@ -1,0 +1,8 @@
+{"intent": "/ketchup on the work since my last message", "expected_skill": "ketchup"}
+{"intent": "Catch me up on this chat; what actually finished?", "expected_skill": "ketchup"}
+{"intent": "What changed while I was away? Check the agents and PRs", "expected_skill": "ketchup"}
+{"intent": "What is waiting on me, and what can you finish yourself?", "expected_skill": "ketchup"}
+{"intent": "Give me a progress update with the actual check results", "expected_skill": "ketchup"}
+{"intent": "Ship this change and hand me the merge-ready PR", "expected_skill": "ship"}
+{"intent": "Where did we leave off on the API work?", "expected_skill": "recall"}
+{"intent": "Explain this function", "expected_skill": null}

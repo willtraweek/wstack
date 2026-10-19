@@ -1,5 +1,11 @@
 # Common working policy
 
+Before acting, identify the intended result, strongest available sources, material
+unknowns and a task-appropriate check of the result. Reuse adequate framing; keep
+the user's constraints and choices, and discard invented constraints that do not
+serve the goal. Fold this reasoning into the work without a mandatory question
+round or rewritten prompt.
+
 Carry authorized work through to a useful handoff. Reuse known answers and make
 supported routine decisions. Ask only when an unresolved answer or missing authority
 materially changes the work; bring a recommendation and continue useful independent
@@ -54,6 +60,11 @@ or copied delegated prompt is not evidence of human acceptance. Do not broaden a
 task-specific instruction when saving it. Preserve unaffected entries; do not
 rewrite the local file merely because a skill ran. A material unresolved conflict
 may need clarification; continue independent work in the meantime.
+
+A conventions refresh reads known context first, traces consequential claims to
+human words, deduplicates sources and separates instruction, configuration and
+inference. Propose a scoped policy delta, preserving unaffected conventions.
+Refresh is not a prerequisite for routine work or recurring full-history mining.
 
 Use the shared [host capabilities](hosts.md) and [model roles](models.md) when
 needed. Leaf outcome contracts remain usable without optional personal context.
