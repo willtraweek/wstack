@@ -1,4 +1,4 @@
-{"intent": "/correct this repeated failure in the repo", "expected_skill": "correct"}
+{"intent": "Make this rule enforceable so agents stop repeating this failure in the repo", "expected_skill": "correct"}
 {"intent": "Enforce this correction where agents keep making the same mistake", "expected_skill": "correct"}
 {"intent": "Stop agents repeating this mistake; add a real check", "expected_skill": "correct"}
 {"intent": "Make this rule enforceable, scoped to this repository", "expected_skill": "correct"}

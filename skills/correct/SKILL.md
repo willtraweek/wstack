@@ -3,7 +3,6 @@ name: correct
 version: 0.1.0
 description: Turn a supported recurring mistake into a scoped structural fix or check, and prove it catches the old failure. Use to enforce an accepted correction in a repository; use reflect to explore lessons before deciding what to change.
 triggers:
-  - "/correct"
   - "enforce this correction"
   - "stop agents repeating this mistake"
   - "make this rule enforceable"
