@@ -15,6 +15,7 @@ function fixture() {
   const home = join(dir, 'home with spaces');
   const state = join(home, '.wstack');
   const env = { ...process.env, HOME: home, WSTACK_HOME: state, SKILLPACK_TARGETS: '',
+    PYTHONDONTWRITEBYTECODE: '1',
     GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ALLOW_PROTOCOL: 'file',
     GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com' };
   mkdirSync(join(repo, 'scripts'), { recursive: true });
@@ -45,7 +46,6 @@ function fixture() {
     const path = join(root, name);
     mkdirSync(path, { recursive: true });
     writeFileSync(join(path, 'SKILL.md'), `---\nname: ${declared}\n---\nforeign bytes\n`);
-    writeFileSync(join(path, '.gstack-owned'), 'owned upstream\n');
     return path;
   };
   const backup = (stdout: string) => stdout.match(/^BACKUP (.+)$/m)![1];
@@ -58,6 +58,211 @@ function contents(path: string): unknown {
   if (s.isDirectory()) return ['dir', s.mode & 0o777, readdirSync(path).sort().map(name => [name, contents(join(path, name))])];
   return ['file', s.mode & 0o777, readFileSync(path).toString('base64')];
 }
+
+function retirementFixture() {
+  const f = fixture();
+  const roots = ['.claude/skills', '.codex/skills', '.gemini/antigravity-cli/skills', '.agents/skills', '.grok/skills', '.hermes/skills', '.muse/skills'].map(p => join(f.home, p));
+  for (const root of roots) mkdirSync(root, { recursive: true });
+  const install = join(roots[0], 'gstack');
+  for (const path of ['bin', 'hosts/claude/hooks', '.agents/skills/gstack-ship', '.agy/skills/gstack-ship']) mkdirSync(join(install, path), { recursive: true });
+  writeFileSync(join(install, 'package.json'), '{"name":"gstack"}');
+  writeFileSync(join(install, 'bin/gstack-session-update'), 'fixture renderer');
+  writeFileSync(join(install, 'SKILL.md'), '---\nname: gstack\n---\n');
+  for (const host of ['.agents', '.agy']) writeFileSync(join(install, host, 'skills/gstack-ship/SKILL.md'), '---\nname: ship\n---\n');
+  symlinkSync('package.json', join(install, 'relative-link'));
+  const owned = [install];
+  for (const [name, declared] of [['ship', 'ship'], ['investigate', 'investigate'], ['_gstack-command', '_gstack-command']]) {
+    const path = f.occupied(name, roots[0], declared);
+    writeFileSync(join(path, '.gstack-owned'), 'upstream-owned\n');
+    chmodSync(join(path, '.gstack-owned'), 0o640);
+    owned.push(path);
+  }
+  for (const [index, host] of [[1, '.agents'], [2, '.agy']] as const) {
+    const copy = join(roots[index], 'gstack');
+    mkdirSync(join(copy, 'bin'), { recursive: true });
+    writeFileSync(join(copy, 'SKILL.md'), '---\nname: gstack\n---\n');
+    writeFileSync(join(copy, '.source-path'), install + '\n');
+    const alias = join(roots[index], 'gstack-ship');
+    symlinkSync(join(install, host, 'skills/gstack-ship'), alias);
+    owned.push(copy, alias);
+  }
+  for (const root of roots.slice(3)) {
+    const alias = join(root, 'legacy-router');
+    symlinkSync(install, alias);
+    owned.push(alias);
+  }
+  const unrelated = f.occupied('gstack-lookalike', roots[0], 'unrelated');
+  const synced = f.occupied('synced', roots[0], 'synced');
+  mkdirSync(join(f.home, '.gstack/history'), { recursive: true });
+  writeFileSync(join(f.home, '.gstack/history/keep'), 'analytics, learnings and brain sync stay');
+  const settings = join(f.home, '.claude/settings.json');
+  const hooks = {
+    SessionStart: [{ hooks: [{ type: 'command', command: `"${install}/bin/gstack-session-update"` }], _gstack_source: 'session' }],
+    PreToolUse: [{ matcher: 'AskUserQuestion|mcp__.*__AskUserQuestion', hooks: [
+      { type: 'command', command: `"${install}/hosts/claude/hooks/question-preference-hook"`, timeout: 5 },
+      { type: 'command', command: '/usr/bin/true', timeout: 2 },
+    ], extra: 'preserve group metadata' }],
+    PostToolUse: [{ hooks: [{ type: 'command', command: `"${install}/hosts/claude/hooks/question-log-hook"` }] }],
+    Stop: [{ hooks: [{ type: 'command', command: `"${install}/hosts/claude/hooks/timeline-stop-hook"` }] },
+      { hooks: [{ type: 'command', command: '/usr/bin/true' }], custom: true }],
+  };
+  const settingsObject = { permissions: { allow: ['Read'] }, userSetting: [1, 2], hooks };
+  writeFileSync(settings, JSON.stringify(settingsObject, null, 4).replace(/\n/g, '\r\n') + '\r\n');
+  chmodSync(settings, 0o640);
+  const script = join(f.home, '.gbrain/will-gstack-pull.sh');
+  mkdirSync(join(script, '..'), { recursive: true });
+  writeFileSync(script, '#!/bin/bash\n[ -e "$HOME/.gbrain/will-gstack-pull-disabled" ] && exit 0\nexit 1\n');
+  const agent = join(f.home, 'Library/LaunchAgents/com.gbrain.will-gstack-pull.plist');
+  mkdirSync(join(agent, '..'), { recursive: true });
+  writeFileSync(agent, `<?xml version="1.0"?><plist version="1.0"><dict><key>Label</key><string>com.gbrain.will-gstack-pull</string><key>ProgramArguments</key><array><string>${script}</string></array></dict></plist>`);
+  const disable = join(f.home, '.gbrain/will-gstack-pull-disabled');
+  const preserved = () => [unrelated, synced, join(f.home, '.gstack'), script, agent].map(p => contents(p));
+  const providerState = () => [roots.map(p => contents(p)), contents(settings), preserved()];
+  return { ...f, roots, install, owned, settings, settingsObject, disable, preserved, providerState };
+}
+
+describe('complete GStack retirement (isolated real-layout fixtures)', () => {
+  it('plans exactly evidenced registrations and hooks without creating state or changing anything', () => {
+    const f = retirementFixture();
+    const before = contents(f.home);
+    const p = f.command(['retire-gstack']);
+    expect(p.status).toBe(0);
+    const plan = JSON.parse(p.stdout);
+    expect(plan.registrations.map((r: any) => r.path).sort()).toEqual(f.owned.sort());
+    expect(plan.hooks).toHaveLength(4);
+    expect(plan.errors).toEqual([]);
+    expect(plan.ambiguous.map((r: any) => r.path)).toEqual([join(f.roots[0], 'gstack-lookalike')]);
+    expect(contents(f.home)).toEqual(before);
+  });
+
+  it('treats evidenced legacy collisions as information until retirement, then restores all original objects exactly', () => {
+    const f = retirementFixture();
+    const setup = f.command(['setup']);
+    expect(setup.status).toBe(0);
+    expect(setup.stderr).toContain('INFO GSTACK_COLLISION ship:');
+    expect(f.command(['doctor']).stdout).toContain('DOCTOR_OK');
+    const before = f.providerState();
+    const installBytes = readFileSync(join(f.state, 'install.json'));
+    const originalInodes = f.owned.map(p => lstatSync(p).ino);
+    const p = f.command(['retire-gstack', '--apply']);
+    expect(p.stderr).not.toContain('FAIL ');
+    expect(p.status).toBe(0);
+    expect(p.stdout).toContain('GSTACK_RETIRED');
+    const backup = f.backup(p.stdout);
+    const receipt = f.json(join(backup, 'rollback.json'));
+    expect(receipt.operation).toBe('retire-gstack');
+    for (const original of f.owned) {
+      const item = receipt.entries.find((r: any) => r.path === original);
+      expect(lstatSync(item.moved).ino).toBe(originalInodes[f.owned.indexOf(original)]);
+      expect(contents(item.moved)).toEqual(contents(item.backup));
+    }
+    for (const root of f.roots.slice(0, 3)) expect(readlinkSync(join(root, 'ship'))).toBe(join(f.repo, 'skills/ship'));
+    for (const p of f.owned.filter(p => p !== join(f.roots[0], 'ship'))) expect(existsSync(p)).toBe(false);
+    const settings = f.json(f.settings);
+    expect(settings.permissions).toEqual(f.settingsObject.permissions);
+    expect(settings.userSetting).toEqual(f.settingsObject.userSetting);
+    expect(settings.hooks.PreToolUse).toEqual([{ ...f.settingsObject.hooks.PreToolUse[0], hooks: [{ type: 'command', command: '/usr/bin/true', timeout: 2 }] }]);
+    expect(settings.hooks.Stop).toEqual([f.settingsObject.hooks.Stop[1]]);
+    expect(existsSync(f.disable)).toBe(true);
+    expect(f.preserved()).toEqual(before[2]);
+    expect(f.command(['doctor']).status).toBe(0);
+    const after = contents(f.home);
+    const repeated = f.command(['retire-gstack', '--apply']);
+    expect(repeated.status).toBe(0);
+    expect(repeated.stdout).toContain('GSTACK_ALREADY_RETIRED');
+    expect(contents(f.home)).toEqual(after);
+    expect(f.command(['rollback', backup.split('/').at(-1)!]).status).toBe(0);
+    expect(f.providerState()).toEqual(before);
+    expect(f.owned.map(p => lstatSync(p).ino)).toEqual(originalInodes);
+    expect(readFileSync(join(f.state, 'install.json'))).toEqual(installBytes);
+    expect(existsSync(f.disable)).toBe(false);
+    expect(f.command(['rollback', backup]).status).toBe(0);
+  });
+
+  it('preserves a disable marker that existed before retirement and rollback', () => {
+    const f = retirementFixture();
+    writeFileSync(f.disable, 'disabled deliberately before migration\n');
+    chmodSync(f.disable, 0o640);
+    const old = contents(f.disable);
+    expect(f.command(['setup']).status).toBe(0);
+    const p = f.command(['retire-gstack', '--apply']);
+    expect(p.status).toBe(0);
+    expect(contents(f.disable)).toEqual(old);
+    expect(f.command(['rollback', f.backup(p.stdout)]).status).toBe(0);
+    expect(contents(f.disable)).toEqual(old);
+  });
+
+  for (const problem of ['missing setup', 'broken owned link', 'foreign collision', 'ambiguous hook', 'invalid settings', 'unverified job']) {
+    it(`refuses ${problem} before any retirement changes`, () => {
+      const f = retirementFixture();
+      if (problem !== 'missing setup') expect(f.command(['setup']).status).toBe(0);
+      if (problem === 'broken owned link') rmSync(join(f.roots[0], 'tdd'));
+      if (problem === 'foreign collision') f.occupied('foreign-tdd', f.roots[0], 'tdd');
+      if (problem === 'ambiguous hook') {
+        const data = f.json(f.settings);
+        data.hooks.Stop.push({ hooks: [{ type: 'command', command: `/bin/sh -c '"${f.install}/bin/gstack-session-update"'` }] });
+        writeFileSync(f.settings, JSON.stringify(data));
+      }
+      if (problem === 'invalid settings') writeFileSync(f.settings, '{invalid');
+      if (problem === 'unverified job') writeFileSync(join(f.home, '.gbrain/will-gstack-pull.sh'), '#!/bin/bash\nexit 0\n');
+      const before = contents(f.home);
+      const result = f.command(['retire-gstack', '--apply']);
+      expect(result.status).toBe(1);
+      expect(contents(f.home)).toEqual(before);
+    });
+  }
+
+  for (const regression of ['registration', 'broken alias', 'hook', 'pull job']) {
+    it(`names a returning ${regression} as a post-retirement doctor failure`, () => {
+      const f = retirementFixture();
+      expect(f.command(['setup']).status).toBe(0);
+      expect(f.command(['retire-gstack', '--apply']).status).toBe(0);
+      if (regression === 'registration') {
+        const p = f.occupied('regenerated', f.roots[0], 'regenerated');
+        writeFileSync(join(p, '.gstack-owned'), 'rendered again');
+      }
+      if (regression === 'broken alias') symlinkSync(join(f.install, '.agents/skills/gstack-ship'), join(f.roots[1], 'gstack-returned'));
+      if (regression === 'hook') {
+        const data = f.json(f.settings);
+        data.hooks.SessionStart = f.settingsObject.hooks.SessionStart;
+        writeFileSync(f.settings, JSON.stringify(data));
+      }
+      if (regression === 'pull job') rmSync(f.disable);
+      const result = f.command(['doctor']);
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain(regression === 'hook' ? 'GSTACK_HOOK_REMAINING' : regression === 'pull job' ? 'GSTACK_PULL_JOB_ENABLED' : 'GSTACK_REGISTRATION_REMAINING');
+    });
+  }
+
+  for (const stage of ['move', 'settings']) it(`rolls back an interruption during ${stage} without losing original metadata`, () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const before = f.providerState();
+    const injection = stage === 'move'
+      ? "original=m.os.rename\ncount=0\ndef fail(*args):\n global count\n count+=1\n if count==3: raise OSError('injected move interruption')\n return original(*args)\nm.os.rename=fail\n"
+      : "original=m.apply\ndef fail(path,desired):\n original(path,desired)\n if path.name=='settings.json': raise OSError('injected settings interruption')\nm.apply=fail\n";
+    const code = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n" + injection + "sys.argv=[sys.argv[1],'retire-gstack','--apply']\nm.main()\n";
+    const p = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py')], { env: f.env, encoding: 'utf8' });
+    expect(p.status).toBe(1);
+    const backup = f.backup(p.stdout);
+    expect(f.json(join(backup, 'rollback.json')).status).toBe('incomplete');
+    expect(f.command(['retire-gstack', '--apply']).status).toBe(1);
+    expect(f.command(['rollback', backup]).status).toBe(0);
+    expect(f.providerState()).toEqual(before);
+    expect(existsSync(f.disable)).toBe(false);
+  });
+
+  it('refuses rollback after later settings edits before restoring any registrations', () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const p = f.command(['retire-gstack', '--apply']);
+    expect(p.status).toBe(0);
+    writeFileSync(f.settings, readFileSync(f.settings, 'utf8') + ' ');
+    const before = f.providerState();
+    expect(f.command(['rollback', f.backup(p.stdout)]).status).toBe(1);
+    expect(f.providerState()).toEqual(before);
+  });
+});
 
 describe('wstack setup, doctor and explicit cutover (isolated user state)', () => {
   it('creates defaults, registration metadata, thin references, and passes doctor without enabling updates', () => {
@@ -404,6 +609,7 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
   it('backs up and replaces selected real directories and aliases, then restores registrations and instruction bytes exactly', () => {
     const f = fixture();
     const occupied = f.occupied();
+    writeFileSync(join(occupied, '.gstack-owned'), 'owned upstream\n');
     chmodSync(join(occupied, '.gstack-owned'), 0o640);
     symlinkSync('SKILL.md', join(occupied, 'relative-link'));
     const alias = f.occupied('gstack-ship', join(f.home, '.codex/skills'));

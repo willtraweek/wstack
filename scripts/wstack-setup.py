@@ -5,6 +5,9 @@ Use a durable regular clone on origin's default branch for global registration.
 Isolate HOME, or pair SKILLPACK_TARGETS with WSTACK_HOME for state-writing commands.
 Ordinary linking exits 3 for foreign collisions, 1 for broken owned dependencies.
 Cutover requires explicit --replace paths; backups are retained indefinitely.
+retire-gstack plans by default; --apply requires an already healthy setup.
+Before retirement, doctor reports evidenced legacy shadowing as information.
+After retirement, any returning legacy registration or hook fails doctor.
 """
 import argparse
 from contextlib import ExitStack, contextmanager
@@ -15,6 +18,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import plistlib
 import pwd
 import re
 import shlex
@@ -349,9 +353,9 @@ def lock(path):
 
 
 @contextmanager
-def target_locks():
+def target_locks(extra=()):
     with ExitStack() as stack:
-        roots = sorted({target.resolve() for target in replaceable_roots() if target.is_dir() or target in targets()})
+        roots = sorted({target.resolve() for target in [*replaceable_roots(), *extra] if target.is_dir() or target in targets()})
         for target in roots:
             real = target.resolve()
             for parent in (real, *real.parents):
@@ -546,9 +550,157 @@ def report_collisions(collisions):
         print(f"COLLISION {c['name']}: {c['path']} ({c['provider']}; effective skill name)", file=sys.stderr)
 
 
+def within(path, roots):
+    real = path.resolve()
+    return any(real == root or root in real.parents for root in roots)
+
+
+def retirement_roots():
+    if os.environ.get("SKILLPACK_TARGETS"):
+        return targets()
+    return list(dict.fromkeys([*replaceable_roots(), home() / ".muse/skills"]))
+
+
+def gstack_inventory(installed=None):
+    """Read evidence only; a directory name never establishes ownership."""
+    installed = load_install() if installed is None else installed
+    roots = retirement_roots()
+    external = [] if os.environ.get("SKILLPACK_TARGETS") else hermes_external_roots()
+    candidates = sorted({p for root in [*roots, *external] if root.is_dir() for p in root.iterdir() if not p.name.startswith(".")})
+    installs = {Path(p).resolve() for p in installed.get("gstack_retirement", {}).get("install_roots", [])}
+    evidence, ambiguous, errors = {}, [], []
+    for path in candidates:
+        if path.is_symlink() or not path.is_dir():
+            continue
+        package = path / "package.json"
+        try:
+            package_name = json.loads(package.read_text()).get("name") if package.is_file() else None
+        except (ValueError, AttributeError):
+            package_name = None
+        # The source install and generated host copies have different layouts.
+        if package_name == "gstack" and (path / "bin/gstack-session-update").is_file() and (path / "hosts/claude/hooks").is_dir():
+            installs.add(path.resolve())
+            evidence[path] = "install: package name plus session updater and hook tree"
+    for path in candidates:
+        pointer, skill = path / ".source-path", path / "SKILL.md"
+        if not path.is_symlink() and pointer.is_file() and skill.is_file() and (path / "bin").is_dir():
+            source = pointer.read_text().strip()
+            if source.startswith(("/", "~/")) and absolute(source).resolve() in installs and effective_name(skill, foreign=True) == "gstack":
+                evidence[path] = "host copy: .source-path to verified install plus router and bin"
+    installs.update(p.resolve() for p in evidence)
+    for path in candidates:
+        marker = path / ".gstack-owned"
+        if path.is_symlink() and within(path, installs):
+            evidence[path] = "symlink into verified install"
+        elif not path.is_symlink() and marker.is_file() and not marker.is_symlink():
+            evidence[path] = ".gstack-owned marker"
+        elif path not in evidence and "gstack" in path.name.lower():
+            ambiguous.append({"path": str(path), "reason": "name alone is not ownership evidence"})
+    registrations_found = []
+    seen = set()
+    for path, reason in sorted(evidence.items()):
+        if path.parent not in roots:
+            # Configured external directories may be source trees. Never move them.
+            errors.append(f"GStack in read-only configured external root: {path}")
+            continue
+        alias = (str(path.parent.resolve()), path.name)
+        if alias not in seen:
+            registrations_found.append({"path": str(path), "evidence": reason})
+            seen.add(alias)
+
+    settings = None if os.environ.get("SKILLPACK_TARGETS") else home() / ".claude/settings.json"
+    hooks, settings_after = [], None
+    if settings and os.path.lexists(settings):
+        if settings.is_symlink() or not settings.is_file():
+            errors.append(f"Claude settings must be a regular file: {settings}")
+        else:
+            def unique(pairs):
+                obj = {}
+                for key, value in pairs:
+                    if key in obj:
+                        raise ValueError(f"duplicate key {key}")
+                    obj[key] = value
+                return obj
+            try:
+                data = json.loads(settings.read_bytes(), object_pairs_hook=unique)
+                groups = data.get("hooks", {})
+                if not isinstance(groups, dict):
+                    raise ValueError("hooks must be an object")
+                for event, entries in list(groups.items()):
+                    if not isinstance(entries, list):
+                        raise ValueError(f"hooks.{event} must be an array")
+                    kept_groups = []
+                    for group in entries:
+                        if not isinstance(group, dict) or not isinstance(group.get("hooks"), list):
+                            raise ValueError(f"hooks.{event} group must contain a hooks array")
+                        kept = []
+                        for hook in group["hooks"]:
+                            command = hook.get("command", "") if isinstance(hook, dict) else ""
+                            tokens = shlex.split(command) if isinstance(command, str) else []
+                            if tokens and tokens[0] == "exec":
+                                tokens = tokens[1:]
+                            executable = tokens[0] if tokens else ""
+                            executable = executable.replace("${HOME}/", str(home()) + "/").replace("$HOME/", str(home()) + "/")
+                            is_owned = executable.startswith(("/", "~/")) and within(absolute(executable), installs)
+                            if is_owned and hook.get("type") == "command" and not any(re.search(r"[;&|<>`\n]|\$\(", t) for t in tokens):
+                                hooks.append({"event": event, "command": command, "evidence": "executable under verified install"})
+                            else:
+                                kept.append(hook)
+                                if isinstance(command, str) and ("gstack" in command.lower() or is_owned):
+                                    ambiguous.append({"path": str(settings), "event": event, "reason": "hook command not safely attributable", "command": command})
+                                    errors.append(f"Ambiguous GStack hook in {settings}: {event}; preserve and resolve it explicitly")
+                        if kept or not group["hooks"]:
+                            kept_groups.append({**group, "hooks": kept})
+                    groups[event] = kept_groups
+                if hooks:
+                    settings_after = (json.dumps(data, indent=2) + "\n").encode()
+            except (ValueError, TypeError, AttributeError) as error:
+                errors.append(f"Cannot inventory Claude hooks in {settings}: {error}")
+
+    job = {"detected": False}
+    if not os.environ.get("SKILLPACK_TARGETS"):
+        script = home() / ".gbrain/will-gstack-pull.sh"
+        agent = home() / "Library/LaunchAgents/com.gbrain.will-gstack-pull.plist"
+        disable = home() / ".gbrain/will-gstack-pull-disabled"
+        job = {"detected": script.exists() or agent.exists(), "disable_file": str(disable), "disabled": disable.exists()}
+        if job["detected"]:
+            # Validate the observed opt-out contract; never execute the script or launchctl.
+            if not script.is_file() or not re.search(r'\[\s+-e\s+"\$HOME/\.gbrain/will-gstack-pull-disabled"\s+\]\s*&&', script.read_text()):
+                errors.append(f"Unverified pull-job disable guard: {script}")
+            if agent.exists():
+                try:
+                    plist = plistlib.loads(agent.read_bytes())
+                    if plist.get("Label") != "com.gbrain.will-gstack-pull" or plist.get("ProgramArguments") != [str(script)]:
+                        errors.append(f"Unverified pull-job LaunchAgent: {agent}")
+                except (ValueError, plistlib.InvalidFileException):
+                    errors.append(f"Unreadable pull-job LaunchAgent: {agent}")
+            if os.path.lexists(disable) and (disable.is_symlink() or not disable.is_file()):
+                errors.append(f"Pull-job disable marker must be a regular file: {disable}")
+    return {"registrations": registrations_found, "install_roots": sorted(map(str, installs)), "hooks": hooks,
+            "settings": str(settings) if settings else None, "job": job, "ambiguous": ambiguous, "errors": errors}, settings_after
+
+
 def doctor(source, entries):
     failures = []
     installed = load_install()
+    inventory, _ = gstack_inventory(installed)
+    retired = bool(installed.get("gstack_retirement"))
+    gstack_paths = {r["path"] for r in inventory["registrations"]}
+    _, collisions = wiring(entries)
+    informational = [c for c in collisions if not retired and c["path"] in gstack_paths]
+    blocking = [c for c in collisions if c not in informational]
+    if retired or gstack_paths or inventory["hooks"]:
+        print(f"INFO GSTACK_{'RETIRED' if retired else 'PRESENT'}: {len(gstack_paths)} registrations, {len(inventory['hooks'])} hooks", file=sys.stderr)
+    for collision in informational:
+        print(f"INFO GSTACK_COLLISION {collision['name']}: {collision['path']}", file=sys.stderr)
+    for item in inventory["ambiguous"]:
+        print(f"INFO GSTACK_AMBIGUOUS: {item['path']} ({item['reason']})", file=sys.stderr)
+    if retired:
+        failures.extend(f"GSTACK_REGISTRATION_REMAINING: {p}" for p in sorted(gstack_paths))
+        failures.extend(f"GSTACK_HOOK_REMAINING: {h['event']} {h['command']}" for h in inventory["hooks"])
+        if inventory["job"]["detected"] and not inventory["job"]["disabled"]:
+            failures.append("GSTACK_PULL_JOB_ENABLED: disable file is missing")
+    failures.extend(inventory["errors"])
     expected = metadata(source, entries, installed)
     for key in ("source", "catalog", "targets", "host_bindings", "instruction_providers", "updater_state_dir"):
         if installed.get(key) != expected[key]:
@@ -557,10 +709,12 @@ def doctor(source, entries):
         for name, src in entries.items():
             dst = target / name
             if not dst.is_symlink() or dst.resolve() != src.resolve():
+                # Only evidenced legacy shadowing is informational before retirement.
+                if not retired and any(c["name"] == name for c in informational) and (not os.path.lexists(dst) or str(dst) in gstack_paths):
+                    continue
                 failures.append(f"owned link missing or wrong: {dst} -> {src}")
-    _, collisions = wiring(entries)
-    report_collisions(collisions)
-    failures.extend(f"effective-name collision: {c['name']} at {c['path']}" for c in collisions)
+    report_collisions(blocking)
+    failures.extend(f"effective-name collision: {c['name']} at {c['path']}" for c in blocking)
     for path in instruction_paths():
         if not path.is_file() or managed_block(source) not in path.read_bytes():
             failures.append(f"managed instruction reference missing or stale: {path}")
@@ -585,7 +739,7 @@ def doctor(source, entries):
     return 1 if failures else 0
 
 
-def checkpoint(changes, source):
+def checkpoint(changes, source, move_paths=(), operation="cutover"):
     directory = state_root() / "backups/cutovers" / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8])
     directory.mkdir(parents=True)
     records = []
@@ -598,10 +752,10 @@ def checkpoint(changes, source):
             shutil.copy2(path, saved)
         elif before["kind"] == "symlink":
             saved.symlink_to(before["target"])
-        moved = str(directory / f"{index}.original") if before["kind"] in ("directory", "file") and desired["kind"] in ("absent", "symlink") else None
+        moved = str(directory / f"{index}.original") if path in move_paths or (before["kind"] in ("directory", "file") and desired["kind"] in ("absent", "symlink")) else None
         records.append({"path": str(path), "parent": str(path.parent.resolve()), "backup": str(saved), "moved": moved, "before": before, "after": descriptor_fingerprint(desired)})
     previous = load_install()
-    receipt = {"schema_version": 1, "at": now(), "status": "prepared", "source": source,
+    receipt = {"schema_version": 1, "at": now(), "status": "prepared", "operation": operation, "source": source,
                "previous_install": previous, "dependency_pins": git(ROOT, "submodule", "status", "--recursive", optional=True),
                "restore_source": previous.get("source", source), "entries": records}
     save(directory / "rollback.json", receipt)
@@ -610,6 +764,8 @@ def checkpoint(changes, source):
 
 
 def rollback(directory):
+    if len(Path(directory).parts) == 1:
+        directory = state_root() / "backups/cutovers" / directory
     directory = absolute(directory)
     backup_root = state_root() / "backups/cutovers"
     if directory.parent.resolve() != backup_root.resolve():
@@ -652,6 +808,84 @@ def rollback(directory):
     log(f"rollback restored {directory}")
     print(f"ROLLED_BACK {directory}; source revision/pins are recorded in rollback.json; Git work was preserved")
     return 0
+
+
+def unfinished_retirement():
+    backups = state_root() / "backups/cutovers"
+    if backups.is_dir():
+        for path in sorted(backups.glob("*/rollback.json")):
+            saved = json.loads(path.read_text())
+            if saved.get("operation") == "retire-gstack" and saved["status"] not in ("applied", "rolled_back"):
+                raise InstallError(f"RETIREMENT_INCOMPLETE: rollback {path.parent} before retrying")
+
+
+def retire_gstack(source, entries):
+    previous = load_install()
+    validate_designation(previous)
+    unfinished_retirement()
+    inventory, settings_after = gstack_inventory(previous)
+    if inventory["errors"]:
+        raise InstallError("RETIREMENT_BLOCKED: " + "; ".join(inventory["errors"]))
+    if doctor(source, entries):
+        raise InstallError("RETIREMENT_BLOCKED: run setup and repair doctor failures first; nothing was retired")
+    if previous.get("gstack_retirement"):
+        print("GSTACK_ALREADY_RETIRED: doctor is healthy; no changes")
+        return 0
+    selected = [Path(item["path"]) for item in inventory["registrations"]]
+    changes, collisions = wiring(entries, selected)
+    report_collisions(collisions)
+    if collisions:
+        raise InstallError("RETIREMENT_BLOCKED: unrelated collisions remain; nothing was retired")
+    # All selected registrations precede the hook/job edits and normal relink.
+    changes = {**{p: {"kind": "absent"} for p in selected}, **changes}
+    settings = Path(inventory["settings"]) if settings_after is not None else None
+    edits = {}
+    if settings:
+        edits[settings] = {"kind": "file", "data": settings_after, "mode": stat.S_IMODE(settings.stat().st_mode)}
+    job = inventory["job"]
+    if job["detected"] and not job["disabled"]:
+        edits[Path(job["disable_file"])] = {"kind": "file", "data": b"Disabled by wstack retire-gstack; see its rollback receipt.\n", "mode": 0o600}
+    install = {**previous, "gstack_retirement": {"status": "retired", "install_roots": inventory["install_roots"]}}
+    changes.update(edits)
+    changes[state_root() / "install.json"] = {"kind": "file", "data": (json.dumps(install, indent=2) + "\n").encode(), "mode": 0o600}
+    # Atomic moves require the same device; refuse all before moving any.
+    for path in selected:
+        if path.lstat().st_dev != state_root().stat().st_dev:
+            raise InstallError(f"RETIREMENT_BLOCKED: backup and registration are on different filesystems: {path}")
+    directory, receipt = checkpoint(changes, source, selected, "retire-gstack")
+    receipt["status"] = "applying"
+    save(directory / "rollback.json", receipt)
+    try:
+        for item in receipt["entries"]:
+            path = Path(item["path"])
+            if fingerprint(path) != item["before"]:
+                raise InstallError(f"Retirement target changed after backup: {path}")
+        for item in receipt["entries"]:
+            if Path(item["path"]) in selected:
+                os.rename(item["path"], item["moved"])
+        for path, desired in edits.items():
+            if fingerprint(path) != next(item["before"] for item in receipt["entries"] if item["path"] == str(path)):
+                raise InstallError(f"Retirement target changed before write: {path}")
+            apply(path, desired)
+        # Use the same link entrypoint as updates and the shell alias. Its state
+        # refresh is disabled because install.json is part of this transaction.
+        planned, collisions = wiring(entries)
+        if collisions or any(path not in changes or desired != changes[path] for path, desired in planned.items()):
+            raise InstallError("Registration roots changed during retirement; rollback before retrying")
+        if link(argparse.Namespace(install_hook=False, unlink=False, dry_run=False, refresh_allowed=False)):
+            raise InstallError("Normal relink did not complete")
+        apply(state_root() / "install.json", changes[state_root() / "install.json"])
+        if doctor(source, entries):
+            raise InstallError("Post-retirement doctor failed")
+        receipt["status"] = "applied"
+        save(directory / "rollback.json", receipt)
+        log(f"retire-gstack backup={directory} registrations={len(selected)} hooks={len(inventory['hooks'])}")
+        print(f"GSTACK_RETIRED: {len(selected)} registrations, {len(inventory['hooks'])} hooks; rollback {directory.name}")
+        return 0
+    except (InstallError, OSError, ValueError, RuntimeError) as error:
+        receipt["status"] = "incomplete"
+        save(directory / "rollback.json", receipt)
+        raise InstallError(f"RETIREMENT_INCOMPLETE: {error}; rollback {directory}") from error
 
 
 def install_hook():
@@ -719,10 +953,14 @@ def main():
     setup = commands.add_parser("setup", help="Create missing state, repair owned wiring and run doctor")
     setup.add_argument("--adopt", action="store_true", help="Designate this same-repository clone instead of a previous install")
     commands.add_parser("doctor", help="Read-only wiring/catalog/access checks")
+    retire = commands.add_parser("retire-gstack", help="Print an evidence-based JSON plan; --apply backs up and retires registrations/hooks")
+    retire.add_argument("--apply", action="store_true", help="Retire only after setup and doctor are healthy")
+    updates = commands.add_parser("update", help="Installed skillpack updates and saved consent (skillpack-update alias)")
+    updates.add_argument("update_args", nargs=argparse.REMAINDER, help="session, check [--force], update (default), config [ask|auto|off], or snooze")
     cutover = commands.add_parser("cutover", help="Back up and replace only explicitly selected registrations")
     cutover.add_argument("--replace", action="append", default=[], help="Exact registration path to replace; repeat as needed")
-    back = commands.add_parser("rollback", help="Restore a cutover's exact registrations and instructions")
-    back.add_argument("backup", help="BACKUP directory printed by cutover")
+    back = commands.add_parser("rollback", help="Restore exact cutover/retirement registrations, hooks and state")
+    back.add_argument("backup", help="BACKUP directory or its ID printed by cutover/retire-gstack")
     instruction = commands.add_parser("instructions", help="Update or remove managed blocks, preserving user content")
     instruction.add_argument("action", choices=("write", "remove"))
     for command in (setup, instruction):
@@ -734,14 +972,22 @@ def main():
     modes.add_argument("--unlink", action="store_true")
     modes.add_argument("--install-hook", action="store_true")
     args = parser.parse_args()
+    if args.command == "update":
+        # Do not acquire setup's locks: the updater acquires its own consent lock,
+        # then invokes the normal linker. Both command names share one state file.
+        os.execv(sys.executable, [sys.executable, str(ROOT / "scripts/skillpack-update.py"), *(args.update_args or ["update"])])
     if (args.command not in ("link", "doctor") and os.environ.get("SKILLPACK_TARGETS")
             and not os.environ.get("WSTACK_HOME") and not isolated_home()):
         raise InstallError("SKILLPACK_TARGETS changes registration targets only; set WSTACK_HOME or isolate HOME before state-writing commands.")
     # Recovery must work even when the current catalog, dependencies or branch
     # are broken. The receipt contains the exact objects and paths to restore.
     if args.command == "rollback":
-        with lock(state_root() / ".setup.lock"), target_locks():
+        with lock(state_root() / ".setup.lock"), target_locks(retirement_roots()):
             return rollback(args.backup)
+    if args.command == "retire-gstack" and not args.apply:
+        inventory, _ = gstack_inventory()
+        print(json.dumps({"command": "retire-gstack", "apply": False, **inventory}, indent=2))
+        return 0
     if args.command == "link":
         install_source()  # Refuse before creating even a target lock directory.
         may_refresh = not os.environ.get("SKILLPACK_TARGETS") or os.environ.get("WSTACK_HOME")
@@ -760,6 +1006,13 @@ def main():
     entries = catalog()
     if args.command == "doctor":
         return doctor(source, entries)
+    if args.command == "retire-gstack":
+        # Refuse a missing/broken setup before creating state or lock files.
+        unfinished_retirement()
+        if doctor(source, entries):
+            raise InstallError("RETIREMENT_BLOCKED: run setup and repair doctor failures first; nothing was retired")
+        with lock(state_root() / ".setup.lock"), target_locks(retirement_roots()):
+            return retire_gstack(install_source(), catalog())
     with lock(state_root() / ".setup.lock"):
         initialize()
         previous = load_install()

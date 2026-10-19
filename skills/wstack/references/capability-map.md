@@ -36,7 +36,7 @@ procedures; check the machine map before loading one.
 | Codebase assessment and executor plans | `improve`; separately owned Git submodule, in the host manifest but intentionally absent from skillpack.json. No silent implementation. |
 | Rendered narrated animation | `explainer-video`; verify the delivered audio and visuals. |
 | Guided human-only setup/cutover steps | `wizard`; prepare what the agent can before involving the user. |
-| Installer update/preference | `skillpack-update`; retained public alias. Shared bootstrap uses its existing consent/cache/recovery owner. |
+| Installer update/preference | Setup/update owns this path; `skillpack-update` remains the public alias. Both use the existing consent/cache/recovery owner and continue ordinary work while an optional update decision is pending. |
 
 Host-selection case: “Grill me and record the big design decisions” belongs to
 `grill-with-docs` because it requests both an interview and durable decisions.

@@ -9,6 +9,9 @@
 # Space-separated targets accept shell quotes for paths containing spaces.
 # Global registration requires a durable regular clone on origin's default branch.
 # For explicit migration/backups: python3 scripts/wstack-setup.py cutover --help.
+# Full legacy retirement is separate and opt-in: wstack-setup.py retire-gstack
+# prints a JSON inventory; only retire-gstack --apply moves registrations/hooks.
+# Updates and saved preferences: wstack-setup.py update [update|session|config ...].
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 exec python3 "$REPO/scripts/wstack-setup.py" link "$@"

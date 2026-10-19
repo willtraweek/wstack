@@ -166,6 +166,24 @@ describe('skillpack updater (real local Git remotes)', () => {
     expect(f.git(f.repo, 'rev-parse', 'HEAD')).toBe(latest);
   });
 
+  it('setup/update and the legacy command share saved consent, snooze, cache and update recovery', () => {
+    const f = fixture();
+    const setup = join(f.repo, 'scripts/wstack-setup.py');
+    expect(f.command(['update', 'config', 'off'], {}, setup)).toMatchObject({ status: 'CONFIG', mode: 'off' });
+    expect(f.command(['config']).mode).toBe('off');
+    const saved = readFileSync(f.statePath, 'utf8');
+    expect(f.command(['update', 'session'], {}, setup).status).toBe('DISABLED');
+    expect(readFileSync(f.statePath, 'utf8')).toBe(saved);
+    const latest = f.advance();
+    expect(f.command(['update', 'check', '--force'], {}, setup)).toMatchObject({ status: 'UPDATE_AVAILABLE', latest });
+    expect(f.command(['session']).status).toBe('DISABLED');
+    expect(f.command(['update'], {}, setup)).toMatchObject({ status: 'UPDATED', latest });
+    expect(f.command(['config']).mode).toBe('off');
+    expect(f.command(['update', 'snooze'], {}, setup)).toMatchObject({ status: 'SNOOZED', hours: 24 });
+    expect(f.state().snooze_count).toBe(1);
+    expect(existsSync(join(f.env.WSTACK_HOME, 'install.json'))).toBe(false);
+  });
+
   it('completes a routine update with named collision warnings while preserving foreign registrations', () => {
     const f = fixture();
     const occupied = join(f.target, 'gstack-ship');

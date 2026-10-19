@@ -7,13 +7,13 @@ reading, reviewing, or editing a skill. If served over MCP without local filesys
 access, continue the requested workflow; updates run on the machine that owns the checkout.
 
 Resolve the invoking `SKILL.md` through symlinks, then find its enclosing skillpack
-checkout (the root containing `skillpack.json` and `scripts/skillpack-update.py`).
+checkout (the root containing `skillpack.json` and `scripts/wstack-setup.py`).
 Use that root, **not the task's current working directory** or a guessed install.
 If no such local installation exists, skip the check. Substitute its absolute
 path for `<skillpack-root>` below; quote paths, including paths with spaces.
 
 ```bash
-python3 "<skillpack-root>/scripts/skillpack-update.py" session
+python3 "<skillpack-root>/scripts/wstack-setup.py" update session
 ```
 
 The helper prints JSON. In `auto` mode, `session` installs available updates using
@@ -31,10 +31,15 @@ How would you like to update?"
 - **Not now** → run `snooze`. Report its duration (24h, then 48h, then 7 days).
 - **Never ask again** → run `config off`. Mention `/skillpack-update` can re-enable.
 
-Each command uses the same `python3 "<skillpack-root>/scripts/skillpack-update.py"`
-prefix. Save a preference only after the user chooses it; an unanswered prompt
+Each command uses the same `python3 "<skillpack-root>/scripts/wstack-setup.py" update`
+prefix. The previous `scripts/skillpack-update.py` command remains an equivalent
+alias with the same saved consent, cache, lock and recovery under the install
+clone's `.git/skillpack-update/`; no preference migration is needed.
+Save a preference only after the user chooses it; an unanswered prompt
 does not authorize an update. Continue independent task work while awaiting an
-answer. Do not ask again within the same session. If the user already authorized
+answer. If the host cannot leave a question pending, defer this optional decision
+and continue the original task; never turn it into a final blocking question.
+Do not ask again within the same session. If the user already authorized
 one of these choices, execute it directly.
 
 - `UPDATED`: report the short previous/latest hashes and any `warnings` or

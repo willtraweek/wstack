@@ -655,14 +655,14 @@
       "name": "skillpack-update",
       "status": "available",
       "owner": "skills/skillpack-update/SKILL.md",
-      "purpose": "Update the installed skillpack or manage its saved update preference.",
+      "purpose": "Update the installed skillpack or manage its saved update preference through setup/update; retain the public alias.",
       "invocation": {
         "mode": "implicit"
       },
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "An update/preference change is requested; bootstrap reuses the helper.",
+          "when": "An update/preference change is requested; bootstrap uses setup/update with the existing consent/cache/recovery owner and continues ordinary work while an optional decision is pending.",
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Update the installed skillpack or manage its saved update preference.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
