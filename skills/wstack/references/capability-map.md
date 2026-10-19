@@ -11,14 +11,17 @@ Choose by the **requested result**. A simple task can be completed directly. The
 workflow already in progress keeps ownership; helpers return scoped evidence or
 artifacts, and cannot reopen settled intake, PR or release ownership. Selecting a
 skill does not authorize external writes. An available skill's full outcome
-contract still applies. Planned entries describe future ownership, not callable
-procedures; check the machine map before loading one.
+contract still applies. All current entries are available; consult the machine
+map for the exact owner and incoming helper contract.
 
 ## Available boundaries
 
 | Requested result | Owner and boundary |
 | --- | --- |
 | Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
+| Reviewed change and merge-ready PR | `ship`; owns review, repairs, verification, affected docs, release metadata and the existing PR. Merge/deploy need their own requested scope. |
+| Independent code or design findings | `interrogate`; verifies objections and returns supported findings to the caller. |
+| Recoverable run trail and handoff | `show-me-your-work`; owns state identity, namespaced run data and append-only decisions. Recall validates pickup. |
 | Live reasoning about a difficult decision | `adversarial-thinking`; preserve requested Socratic dialogue. |
 | Unattended decision panel | `auto-council`; reuse a sufficient brief and return dissent/assumptions. Load adversarial-thinking/references/method.md for method reuse, without starting its live-dialogue workflow. |
 | Deep cited research | `brain-deep-research`; preserve requested depth; save only within the task's authority. |
@@ -65,32 +68,34 @@ Grilling's phrase triggers exclude the bare “grill me” catchall to keep thes
 fixtures distinct; semantic selection still uses the requested result. A critique
 alone can be direct or use adversarial-thinking. Confusion about the last answer
 belongs to wait-what, requested goal playback to in-your-own-words, and a code/change
-explanation to explain-work when available.
+explanation to explain-work.
 
-## First-slice and later capabilities
+## PR completion and replacement limits
 
-`ship`, `interrogate` and `show-me-your-work` are **available**.
-`ship` owns review, fixes,
-meaningful verification, the documentation-impact audit, release metadata and a
+`ship` owns review, fixes, meaningful verification, the documentation-impact
+audit, release metadata and a
 merge-ready PR handoff. Its parent owns the PR watcher. Merge, publication and
 deployment need their own requested scope. It calls interrogate for independent
 code/design findings, and show-me-your-work for useful recoverable checkpoints.
-After the documentation-impact audit, it can call available `technical-writing`
+After the documentation-impact audit, it can call `technical-writing`
 for substantial prose and retain ownership of the release and PR.
 Interrogate and auto-council do not automatically start each other.
 
-Never silently send a default task to a retired skill. Debugging uses
-`figure-it-out`; QA/browser checks and deployment use actual repository tools
-and shared host capabilities; missing required coverage remains explicit. Historical routes
-in older workflow docs do not override the current task and this owned routing.
-Remaining specialist body adaptations and default cutover are later work.
+GStack is retired from this workflow. Debugging uses `figure-it-out`; reusable
+QA uses the verification owners and actual project tools. Shared host bindings
+supply browser operations. No owned deploy/canary, security-audit, engineering-retro,
+guard, iOS, diagram-export or general PDF workflow is claimed. See the
+[retired-route mapping](../../../docs/WORKFLOW.md#gstack-is-retired) for details.
+Historical instructions do not override current ownership. Live retirement,
+fresh-host selection and GBrain publication/delivery remain acceptance work;
+implemented skills and fixture tests do not establish those outcomes.
 
 ## Principles are owned references
 
 All 24 principles live in the owned [principles library](../../conventions/principles/index.md).
 These upstream names identify techniques, not additional public skills or required
-recitations. Load only the useful reference. The table names intended consumers;
-their implementation status remains in the machine map.
+recitations. Load only the useful reference. The table names primary consumers;
+the library owns the text and the machine map owns skill availability.
 
 | Upstream principle | Primary consumer / retained decision rule |
 | --- | --- |
@@ -121,8 +126,9 @@ their implementation status remains in the machine map.
 
 ## Playbook and resource ownership
 
-The 23 playbooks remain conditional references. Names below refer to the upstream
-disposition registry; no additional slash commands or copied runtime are implied.
+The retained playbooks are conditional references; worktree-cleanup is retired.
+The 23 names below refer to the upstream disposition registry; no additional
+slash commands or copied runtime are implied.
 
 | Playbook | Owner / boundary |
 | --- | --- |
@@ -148,7 +154,7 @@ disposition registry; no additional slash commands or copied runtime are implied
 | shipping | ship readiness; upstream automatic landing is outside its default scope. |
 | trace-forensics | how/why; raw captures and confirmed cause versus hypothesis. |
 | visual-parity | create-verification-skill owns the conditional reference; maintain-verification-skill reuses it. Agreed target, no global pixel stage. |
-| worktree-cleanup | setup/maintenance; read actual ownership, preserve in-use/uncommitted work. |
+| worktree-cleanup | Retired with no owned replacement; native Git/host inventories do not authorize deleting worktrees. |
 
 Supporting resources have these owners (detailed paths/treatments stay in the registry):
 
@@ -158,7 +164,8 @@ Supporting resources have these owners (detailed paths/treatments stay in the re
   belongs to ship's supported-finding assessment, not automatic acceptance/deletion.
 - Native tasks/events replace the orchestration runtime; native PR watch replaces
   watch-pr scripts. Retire fixed-ten-lane plan enforcement and the retired runtime's
-  dependency bootstrap. Worktree audit keeps only justified read-only inventory.
+  dependency bootstrap. The upstream worktree-audit script is retired with no
+  owned replacement; use native Git/host inventories when needed.
 - setup-pstack → owned setup/linker/updater; unslop merges into writing policy;
   sharpen merges into initial reasoning without a mandatory question round.
 - Benny's setup/triage/reproduce skills and exclusive automation wiring are excluded.

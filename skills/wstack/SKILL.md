@@ -39,7 +39,7 @@ Once per **interactive session**, follow the existing
 resolved root's `skills/skillpack-update/references/start.md`:
 
 ```bash
-python3 "<skillpack-root>/scripts/skillpack-update.py" session
+python3 "<skillpack-root>/scripts/wstack-setup.py" update session
 ```
 
 That reference owns saved consent, update choices, caching and refusal/recovery.
@@ -54,9 +54,16 @@ Use [references/capability-map.md](references/capability-map.md) for routing and
 overlap boundaries; [references/capabilities.json](references/capabilities.json)
 is the authoritative availability/ownership map. Load only relevant procedures.
 Help comes from that map (locally, `node "<skillpack-root>/skills/wstack/scripts/help.mjs"`).
-Entries marked `planned` are unavailable; use supported direct work and state any
-missing outcome instead of pretending to invoke them. Simple work needs no new
+Every capability currently listed is available. Simple work needs no new
 workflow. An existing parent keeps ownership when it calls a helper.
+
+Use `figure-it-out` for repairs, `how`/`why` for code questions, and
+`architect`/`arena` for unsettled designs or compared artifacts. `ship` owns PR
+completion, including `interrogate`, verification, docs and release preparation;
+`technical-writing` owns standalone docs. Reuse project checks before creating
+verification skills. `recall` recovers context; `show-me-your-work` preserves it.
+The map covers the remaining specialists and helper return boundaries. GStack
+is retired; missing replacement outcomes stay explicit rather than invoking it.
 
 For host operations, read `skills/conventions/hosts.md` once and its applicable
 binding. Resolve model roles only when needed. Send the scoped capsule from
