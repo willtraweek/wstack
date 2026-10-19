@@ -1,11 +1,13 @@
-// Routing eval fixtures for skills/teach.
 {"intent":"teach me about how transformers work, I want to really understand it","expected_skill":"teach"}
 {"intent":"I want to learn Rust properly over the next few weeks","expected_skill":"teach"}
 {"intent":"quiz me on what I've learned about calculus so far","expected_skill":"teach"}
 {"intent":"start a lesson on option pricing for me","expected_skill":"teach"}
 {"intent":"what's due for review in my linear algebra learning workspace","expected_skill":"teach"}
 {"intent":"what should I learn next from my mastery graph","expected_skill":"teach"}
-{"intent":"update my teach graph with this TEACH-RESULT node=ownership score=4/5 mode=lesson closed_book=true timed=false missed=none exercised=borrowing hints=0 date=2026-07-07","expected_skill":"teach"}
+{"intent":"update my teach graph with this TEACH-RESULT attempt_id=550e8400-e29b-41d4-a716-446655440000 node=ownership score=4/5 mode=lesson closed_book=true timed=false missed=none exercised=borrowing hints=0 date=2026-07-07","expected_skill":"teach"}
 {"intent":"build a knowledge frontier for learning compilers","expected_skill":"teach"}
 {"intent":"what do I need to practice today","expected_skill":"teach"}
 {"intent":"scan my learning workspaces and tell me which reviews are due","expected_skill":"teach"}
+{"intent":"Continue my Rust course and show what's due.","expected_skill":"teach"}
+{"intent":"Explain this function in plain English, no curriculum or quiz.","expected_skill":null}
+{"intent":"Apply this TEACH-RESULT paste from the existing workspace without a new lesson.","expected_skill":"teach"}

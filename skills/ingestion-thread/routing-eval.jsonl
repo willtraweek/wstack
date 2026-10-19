@@ -3,3 +3,6 @@
 {"intent":"Add this link to gbrain with a proper page and backlinks","expected_skill":"ingestion-thread"}
 {"intent":"Save this link to brain, I'll keep dropping more URLs in this chat","expected_skill":"ingestion-thread"}
 {"intent":"Research and file this article so I can find it later","expected_skill":"ingestion-thread"}
+{"intent":"This ingestion thread already has a target brain; file these two links separately.","expected_skill":"ingestion-thread"}
+{"intent":"Write a research brief comparing these explanations; I only need the answer in chat.","expected_skill":"brain-deep-research"}
+{"intent":"Here is a URL for reference; please answer my question without saving it.","expected_skill":null}

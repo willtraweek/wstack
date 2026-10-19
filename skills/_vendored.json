@@ -27,10 +27,13 @@
         "LICENSE": "LICENSE.md"
       },
       "local_only": [
+        "agents/openai.yaml",
+        "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "The vendored *-FORMAT.md templates ship with no YAML frontmatter, so gbrain would title every workspace's MISSION.md/RESOURCES.md/GLOSSARY.md/NOTES.md identically from the filename (title = frontmatter.title || filename, no H1 fallback -- see markdown.ts:111). SKILL.md's local 'GBrain workspace convention' section instructs the agent to add title/type frontmatter itself rather than patching the upstream templates (keeps 3-way merges clean). If upstream ever adds frontmatter to these templates, that instruction becomes redundant, not wrong.",
-      "treatment": "tracked"
+      "notes": "Owned wstack mastery workspace and immutable assessment engine. Upstream templates retain MIT provenance. Conditional operation references preserve schema/ledger guarantees; apply reviewed upstream comparisons without automatic overwrite. Brain-synced Markdown gets distinct title/type frontmatter.",
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
     },
     {
       "name": "loop-me",
@@ -43,9 +46,13 @@
         "LICENSE": "LICENSE.md"
       },
       "local_only": [
+        "agents/openai.yaml",
+        "references/",
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked"
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack rewrite preserves the workflow lens without compulsory grilling; PStack authoring/planning references have separate pinned package mappings and license. Upstream changes are comparison material, never automatic merges."
     },
     {
       "name": "grilling",
@@ -565,12 +572,15 @@
           "id": "playbook-authoring-a-skill",
           "path": "pstack/skills/poteto-mode/playbooks/authoring-a-skill.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/loop-me"
           ],
           "reason": "`loop-me` plus portable authoring guidance; remove the built-in Cursor author dependency and automatic PR creation for an advisory draft.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/authoring-a-skill.md": "skills/loop-me/references/authoring-a-skill.md"
+          }
         },
         {
           "id": "playbook-autonomous-run",
@@ -672,26 +682,32 @@
           "id": "playbook-investigation",
           "path": "pstack/skills/poteto-mode/playbooks/investigation.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/why",
             "skills/how",
             "skills/brain-deep-research"
           ],
           "reason": "`why`/`how` for code questions, `brain-deep-research` for broader research; route by requested answer and return scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/investigation.md": "skills/brain-deep-research/references/research.md"
+          }
         },
         {
           "id": "playbook-multi-phase-plan",
           "path": "pstack/skills/poteto-mode/playbooks/multi-phase-plan.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/improve",
             "skills/loop-me"
           ],
           "reason": "`improve`/`loop-me` planning reference; deliver an executable plan without silently starting implementation.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/multi-phase-plan.md": "skills/loop-me/references/multi-phase-plan.md"
+          }
         },
         {
           "id": "playbook-opening-a-pr",

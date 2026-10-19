@@ -1,8 +1,7 @@
 #!/usr/bin/env bun
 // Deterministic intake helper for the brain-deep-research skill.
 // It does not perform research. It turns a raw topic into a compact
-// clarification scaffold and output plan so agents do not skip the
-// required interrogative phase.
+// optional clarification scaffold and output plan; it performs no external work.
 
 const CLASSIFIERS = [
   { kind: 'medical/scientific', terms: ['bpc', 'tendon', 'clinical', 'trial', 'mechanism', 'peptide', 'disease', 'therapy', 'repair'] },
@@ -45,13 +44,13 @@ export function buildClarifyingQuestions(topic, opts = {}) {
 
 export function buildPdfStyleProfile(opts = {}) {
   return {
-    required: true,
-    rendererSkill: 'brain-html primary; brain-pdf optional when visually acceptable',
+    required: false,
+    rendererSkill: 'host HTML rendering when useful; PDF optional when visually acceptable',
     visualLineage: 'Willipedia / Wikiwand-style responsive reading room',
     pageMood: 'warm paper, bistre ink, oxblood accents, dense-but-readable scholarly layout',
     bodyCandidates: opts.bodyCandidates ?? ['Source Serif 4', 'Fraunces', 'EB Garamond', 'Iowan Old Style', 'Charter'],
     displayCandidates: opts.displayCandidates ?? ['Fraunces', 'Source Serif 4 Display'],
-    monoSource: opts.monoSource ?? '/Users/willtraweek/.openclaw/workspace-clawdius-maximus/fonts/mono/BerkeleyMono-*.otf',
+    monoSource: opts.monoSource ?? 'available licensed BerkeleyMono; system monospace fallback',
     monoUsage: 'code blocks, citations/debug blocks, data snippets, and command transcripts only',
     layout: {
       proseWidth: '68-72ch equivalent',
@@ -74,8 +73,8 @@ export function buildResearchPlan(topic, opts = {}) {
   return {
     topic: String(topic ?? '').trim(),
     kind,
-    clarificationBudgetMinutes: '2-5',
-    questions: buildClarifyingQuestions(topic, opts),
+    clarificationMode: 'only material unresolved gaps; reuse a sufficient brief',
+    questions: opts.briefComplete ? [] : buildClarifyingQuestions(topic, opts),
     sourceLayers: [
       'brain-first lookup with gbrain search/query',
       'primary or high-authority sources',
@@ -96,8 +95,9 @@ export function buildResearchPlan(topic, opts = {}) {
       'Practical Implications',
       'Further Reading',
     ],
-    defaultWritesTo: 'research/ as Markdown only',
-    brainRepoInvariant: 'Do not leave generated HTML/PDF/scripts/images in the brain repo; store reading artifacts outside ~/brain.',
+    saveToBrain: opts.saveToBrain === true,
+    defaultWritesTo: 'when authorized, file by primary subject; research/ fallback as Markdown only',
+    brainRepoInvariant: 'Do not leave generated HTML/PDF/scripts/images in the brain repo; store reading artifacts outside the resolved brain repository.',
     backlinking: {
       required: true,
       intent: 'force possible backlinking after the Markdown report is complete so it joins the brain graph',
@@ -108,15 +108,17 @@ export function buildResearchPlan(topic, opts = {}) {
         'run gbrain check-backlinks fix --dry-run, then apply safe fixes or report blockers',
       ],
     },
-    executionMode: 'non-blocking Gemma4 subagent minion after clarification',
-    minionModel: opts.minionModel ?? 'gemma4:26b-mlx-bf16',
+    executionMode: 'owner-led research; optionally delegate bounded source gathering through the host',
+    modelRole: 'researcher',
+    modelOverride: opts.model ?? opts.minionModel ?? null,
     browserResearch: {
-      requiredForWebResearch: true,
-      toolPreference: 'browser-use / browser-harness',
+      requiredForWebResearch: false,
+      requiredForDynamicEvidence: true,
+      toolPreference: 'available host browser when rendered or authenticated evidence requires it',
       purpose: 'inspect rendered pages, follow source trails, capture citation metadata, and verify important web claims beyond static fetches',
     },
-    minionHandoff: 'After the 2-5 minute interrogation, dispatch deep research + Markdown brain-page write + HTML render outside the brain repo, plus optional PDF only if visually acceptable and also outside the brain repo, to a Gemma4 subagent minion with browser-use/browser-harness access and return a concise job acknowledgement in chat.',
-    finalArtifact: 'beautiful HTML reading copy plus source Markdown; PDF optional only when visually acceptable',
+    delegation: 'Resolve researcher through shared models.md and hosts.md; pass the scoped delegation capsule. The owner verifies sources, synthesizes, and saves only when requested or already authorized.',
+    finalArtifact: 'cited Markdown brief/report; HTML reading copy for substantial or requested work; PDF optional only when visually acceptable',
     pdfStyle: buildPdfStyleProfile(opts.pdfStyle ?? {}),
   };
 }

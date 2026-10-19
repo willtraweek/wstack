@@ -74,7 +74,7 @@
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         }
       ],
-      "method_reference": "adversarial-thinking; method reuse only, no automatic live-dialogue invocation"
+      "method_reference": "skills/adversarial-thinking/references/method.md; method reuse only, no automatic live-dialogue invocation"
     },
     {
       "name": "automate-me",
@@ -497,6 +497,13 @@
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Create source-faithful chapter notes and whole-work synthesis from long-form nonfiction.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ingestion-thread",
+          "when": "An ingested nonfiction source needs substantive chapter notes and whole-work synthesis.",
+          "input": "Canonical source, user scope, read-only source access and draft return contract.",
+          "output": "Validated neutral chapter drafts, synthesis, provenance and QA artifacts; separate requested lenses.",
+          "return_to_parent": "Return the draft bundle without GBrain writes; ingestion-thread retains persistence and final reporting."
         }
       ]
     },

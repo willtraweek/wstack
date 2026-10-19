@@ -1,6 +1,8 @@
-// Routing eval fixtures for skills/loop-me.
 {"intent":"what loops in my life could I delegate to an agent instead of doing myself","expected_skill":"loop-me"}
 {"intent":"spec out this workflow for my morning email triage","expected_skill":"loop-me"}
 {"intent":"design a workflow for how I want to handle new github issues as they land","expected_skill":"loop-me"}
 {"intent":"write a workflow spec for the weekly household report loop","expected_skill":"loop-me"}
 {"intent":"loop me — find loops worth automating in how I run my week","expected_skill":"loop-me"}
+{"intent":"Write a workflow spec from the brief above; the inputs and exceptions are already answered.","expected_skill":"loop-me"}
+{"intent":"Please identify the bottleneck in this single API request.","expected_skill":null}
+{"intent":"Refresh my working conventions from the evidence we already have.","expected_skill":null}

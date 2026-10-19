@@ -34,23 +34,31 @@ describe('brain-deep-research intake helper', () => {
     expect(plan.perplexityRole).toContain('freshness deltas');
   });
 
-  it('plans a non-blocking Gemma4 minion with browser research and beautiful HTML as the final artifact', () => {
+  it('plans source-first research through shared roles with conditional browser and presentation', () => {
     const plan = buildResearchPlan('The Bretton Woods Conference');
-    expect(plan.executionMode).toContain('non-blocking Gemma4 subagent minion');
-    expect(plan.minionModel).toBe('gemma4:26b-mlx-bf16');
-    expect(plan.browserResearch.requiredForWebResearch).toBe(true);
-    expect(plan.browserResearch.toolPreference).toContain('browser-use');
-    expect(plan.minionHandoff).toContain('After the 2-5 minute interrogation');
-    expect(plan.minionHandoff).toContain('Gemma4 subagent minion');
-    expect(plan.minionHandoff).toContain('HTML render outside the brain repo');
-    expect(plan.finalArtifact).toContain('beautiful HTML');
-    expect(plan.finalArtifact).toContain('PDF optional');
-    expect(plan.pdfStyle.rendererSkill).toContain('brain-html primary');
+    expect(plan.modelRole).toBe('researcher');
+    expect(plan.modelOverride).toBeNull();
+    expect(plan.browserResearch.requiredForWebResearch).toBe(false);
+    expect(plan.browserResearch.requiredForDynamicEvidence).toBe(true);
+    expect(plan.pdfStyle.required).toBe(false);
     expect(plan.pdfStyle.visualLineage).toContain('Willipedia');
     expect(plan.pdfStyle.layout.htmlShell).toContain('responsive article shell');
     expect(plan.pdfStyle.layout.pdfMargins).toContain('0.55-0.70in');
     expect(plan.pdfStyle.citationStyle.inline).toContain('not full URLs');
     expect(plan.pdfStyle.citationStyle.registry).toContain('Source Registry');
+  });
+
+  it('reuses a complete brief without asking another questionnaire or authorizing a save', () => {
+    const plan = buildResearchPlan('Bretton Woods', { briefComplete: true });
+    expect(plan.questions).toEqual([]);
+    expect(plan.saveToBrain).toBe(false);
+    expect(buildResearchPlan('Bretton Woods', { saveToBrain: true }).saveToBrain).toBe(true);
+  });
+
+  it('preserves explicit model overrides without making a provider a default', () => {
+    expect(buildResearchPlan('topic', { model: 'explicit-model' }).modelOverride).toBe('explicit-model');
+    expect(buildResearchPlan('topic', { minionModel: 'legacy-explicit-model' }).modelOverride).toBe('legacy-explicit-model');
+    expect(buildResearchPlan('topic', { model: 'current', minionModel: 'legacy' }).modelOverride).toBe('current');
   });
 
   it('keeps Berkeley Mono scoped to mono blocks', () => {
@@ -59,7 +67,7 @@ describe('brain-deep-research intake helper', () => {
     expect(profile.monoUsage).toContain('code blocks');
   });
 
-  it('includes Sir\'s recommended risk posture defaults', () => {
+  it('includes the scoped research risk posture defaults', () => {
     const questions = buildClarifyingQuestions('current state of a private credit market', { maxQuestions: 6 });
     const riskQuestion = questions.find((q) => q.includes('risk posture'));
     expect(riskQuestion).toContain('medical/legal/financial caution');

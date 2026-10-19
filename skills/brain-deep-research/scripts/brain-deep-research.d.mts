@@ -16,7 +16,7 @@ export interface PdfStyleProfileOptions {
 }
 
 export interface PdfStyleProfile {
-  required: true;
+  required: false;
   rendererSkill: string;
   visualLineage: string;
   pageMood: string;
@@ -32,6 +32,10 @@ export interface PdfStyleProfile {
 export interface ResearchPlanOptions extends ClarifyingQuestionOptions {
   recency?: string;
   forcePerplexity?: boolean;
+  briefComplete?: boolean;
+  saveToBrain?: boolean;
+  model?: string;
+  /** Legacy caller override; never a default model. Prefer model. */
   minionModel?: string;
   pdfStyle?: PdfStyleProfileOptions;
 }
@@ -39,12 +43,13 @@ export interface ResearchPlanOptions extends ClarifyingQuestionOptions {
 export interface ResearchPlan {
   topic: string;
   kind: string;
-  clarificationBudgetMinutes: string;
+  clarificationMode: string;
   questions: string[];
   sourceLayers: string[];
   usePerplexityResearch: boolean;
   perplexityRole: string;
   outputSections: string[];
+  saveToBrain: boolean;
   defaultWritesTo: string;
   brainRepoInvariant: string;
   backlinking: {
@@ -53,9 +58,10 @@ export interface ResearchPlan {
     steps: string[];
   };
   executionMode: string;
-  minionModel: string;
+  modelRole: 'researcher';
+  modelOverride: string | null;
   browserResearch: Record<string, string | boolean>;
-  minionHandoff: string;
+  delegation: string;
   finalArtifact: string;
   pdfStyle: PdfStyleProfile;
 }

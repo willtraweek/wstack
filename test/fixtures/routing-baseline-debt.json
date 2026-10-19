@@ -3,34 +3,6 @@
   "provenance": "Lane H r2-check5-baseline-comparison.json: pre-existing debt at 319428a; current outcomes retained, improvements allowed. No new exceptions without evidence.",
   "nonpassing": [
     {
-      "source": "skills/explainer-video/routing-eval.jsonl",
-      "intent": "Deep digest this three hour podcast section by section",
-      "expected_skill": "longform-digest",
-      "outcome": "missed",
-      "matchedSkills": []
-    },
-    {
-      "source": "skills/auto-council/routing-eval.jsonl",
-      "intent": "Run the council on this unattended and show me the artifact when I'm back",
-      "expected_skill": "auto-council",
-      "outcome": "missed",
-      "matchedSkills": []
-    },
-    {
-      "source": "skills/auto-council/routing-eval.jsonl",
-      "intent": "What would a panel of people with different stakes say about this plan?",
-      "expected_skill": "auto-council",
-      "outcome": "missed",
-      "matchedSkills": []
-    },
-    {
-      "source": "skills/auto-council/routing-eval.jsonl",
-      "intent": "Cast a few perspectives on this, run them without me, and come back with the questions only I can answer",
-      "expected_skill": "auto-council",
-      "outcome": "missed",
-      "matchedSkills": []
-    },
-    {
       "source": "skills/grill-with-docs/routing-eval.jsonl",
       "intent": "grill me and write the glossary as we go",
       "expected_skill": "grill-with-docs",
@@ -51,20 +23,6 @@
       ]
     },
     {
-      "source": "skills/longform-digest/routing-eval.jsonl",
-      "intent": "Just save this podcast transcript and give me highlights",
-      "expected_skill": "media-ingest",
-      "outcome": "missed",
-      "matchedSkills": []
-    },
-    {
-      "source": "skills/longform-digest/routing-eval.jsonl",
-      "intent": "Make a personalized version of this book for my life",
-      "expected_skill": "book-mirror",
-      "outcome": "missed",
-      "matchedSkills": []
-    },
-    {
       "source": "skills/tdd/routing-eval.jsonl",
       "intent": "build the new sync command test-driven, one slice at a time",
       "expected_skill": "tdd",
@@ -72,18 +30,5 @@
       "matchedSkills": []
     }
   ],
-  "lint": [
-    {
-      "source": "skills/longform-digest/routing-eval.jsonl",
-      "intent": "Just save this podcast transcript and give me highlights",
-      "expected_skill": "media-ingest",
-      "reason": "unknown_expected_skill"
-    },
-    {
-      "source": "skills/longform-digest/routing-eval.jsonl",
-      "intent": "Make a personalized version of this book for my life",
-      "expected_skill": "book-mirror",
-      "reason": "unknown_expected_skill"
-    }
-  ]
+  "lint": []
 }
