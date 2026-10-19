@@ -75,6 +75,18 @@ describe('wstack project identity and isolated state root', () => {
     expect(p.record.identity.strategy).toBe('root-commits');
   });
 
+  it('observes the same snapshot as a run, from a subdirectory, without creating state', async () => {
+    const f = fixture();
+    mkdirSync(join(f.workspace, 'nested'));
+    const observed = JSON.parse(spawnSync('node', [HELPER, 'snapshot', '--workspace', join(f.workspace, 'nested')],
+      { env: f.env, encoding: 'utf8' }).stdout);
+    expect(existsSync(f.home)).toBe(false);
+    const started = await f.start();
+    expect(observed.path).toBe(started.run.workspace.path);
+    expect(observed.head).toBe(started.run.workspace.head);
+    expect(observed.working_diff).toEqual(started.run.workspace.working_diff);
+  });
+
   it('groups two worktrees and a clone, recording each workspace without mixing runs', async () => {
     const f = fixture();
     const worktree = join(f.dir, 'other-worktree');

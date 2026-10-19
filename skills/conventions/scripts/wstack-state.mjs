@@ -219,6 +219,12 @@ async function workspaceSnapshot(workspace) {
   };
 }
 
+// Observe Git state without resolving/creating a project or run.
+export async function snapshot({ workspace = process.cwd() } = {}) {
+  const root = await fs.realpath(gitText(resolve(workspace), ['rev-parse', '--show-toplevel']));
+  return workspaceSnapshot(root);
+}
+
 async function skillRevision(name) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error('Invalid skill name');
   let root = dirname(SELF);
@@ -461,12 +467,12 @@ export async function readRun(options = {}) {
   });
 }
 
-const COMMANDS = { project, start: startRun, resolve: resolveRun, update: updateRun, handoff: writeHandoff, log: logDecision, read: readRun };
+const COMMANDS = { snapshot, project, start: startRun, resolve: resolveRun, update: updateRun, handoff: writeHandoff, log: logDecision, read: readRun };
 const FLAGS = new Set(['workspace', 'run', 'task', 'task-id', 'host', 'thread-id', 'agent-id', 'skill', 'predecessor',
   'namespace', 'json', 'status', 'phase', 'decision', 'why', 'evidence', 'result', 'supersedes', 'tail']);
 export async function main(args = process.argv.slice(2)) {
   const [command, ...flags] = args;
-  if (!Object.hasOwn(COMMANDS, command)) throw new Error('Usage: wstack-state.mjs project|start|resolve|update|handoff|log|read [--flag value]');
+  if (!Object.hasOwn(COMMANDS, command)) throw new Error('Usage: wstack-state.mjs snapshot|project|start|resolve|update|handoff|log|read [--flag value]');
   const options = {};
   for (let index = 0; index < flags.length; index += 2) {
     const key = flags[index].replace(/^--/, '');

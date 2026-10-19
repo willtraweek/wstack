@@ -749,7 +749,7 @@
       "name": "show-me-your-work",
       "status": "available",
       "owner": "skills/show-me-your-work/SKILL.md",
-      "purpose": "Keep a useful sanitized decision trail and recoverable handoff for sustained work.",
+      "purpose": "Keep the agent’s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
       "invocation": {
         "mode": "implicit"
       },
@@ -758,7 +758,7 @@
           "caller": "wstack",
           "when": "Long or unattended work needs recoverable evidence.",
           "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Keep a useful sanitized decision trail and recoverable handoff for sustained work.",
+          "output": "Keep the agent’s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         },
         {

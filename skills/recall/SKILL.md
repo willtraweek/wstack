@@ -1,6 +1,6 @@
 ---
 name: recall
-version: 0.1.1
+version: 0.2.0
 description: Recover the relevant decisions and resume point from scoped history, GBrain, and current workspace or PR evidence. Use when prior work is missing from context or a cold agent needs to pick it up; reuse an adequate handoff.
 triggers:
   - "where did we leave off"
@@ -54,6 +54,12 @@ evidence index, not authority to skip checks, push, merge or deploy.
 
 Return the goal, relevant decisions with source pointers, current verified state,
 inherited versus refreshed evidence, uncertainty and the next useful action.
-Continue already authorized execution after recovery. Recall alone does not
-authorize new implementation. Use [pause safely](references/pause-safely.md) only
-for a requested pause; "keep going" never triggers it.
+A pickup or continuation request resumes execution already authorized by the
+human records, even on a second machine without local state. Continue that work
+through its existing owner without another launch confirmation. A recall-only
+request such as "where did we leave off" returns the recovered state and stops.
+Raise a genuinely new decision, conflicting limit or missing authority only when
+it controls the next action. Missing tools are an execution limitation to report,
+not a reason to ask permission again for authorized work.
+Use [pause safely](references/pause-safely.md) only for a requested pause;
+"keep going" never triggers it.

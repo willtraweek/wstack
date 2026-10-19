@@ -1,7 +1,7 @@
 ---
 name: ingestion-thread
-version: 1.1.1
-description: Research supplied links and save useful, cited knowledge to GBrain with provenance and retrieval checks. Use when the user asks to ingest or file links, including an ongoing link-drop thread.
+version: 1.1.2
+description: Research supplied links and save useful, cited knowledge to GBrain with provenance and retrieval checks. Use when the user asks to research and file supplied URLs, including an ongoing link-drop thread. Plain transcript saving with highlights belongs to GBrain ingest.
 triggers:
   - "ingestion thread"
   - "ingest this link"
@@ -23,7 +23,10 @@ writes_to:
 
 Research supplied links into useful knowledge that can actually be retrieved.
 A standing link-drop thread supplies ingestion intent for later links; a URL in
-an ordinary conversation alone does not. Topic research without filing belongs
+an ordinary conversation alone does not. Plain media/transcript saving with a few
+highlights belongs to GBrain's `ingest` router (`media-ingest`, or
+`conversation-archive` for chat/session exports), not this research workflow.
+Topic research without filing belongs
 to `brain-deep-research`. Invoking this workflow authorizes filing to Will's
 configured brain repo, including scoped commit, push and retrieval/remote checks,
 unless he says "don't save" or requests a draft only. Other external side effects

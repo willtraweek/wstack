@@ -5,3 +5,8 @@
 {"intent":"Keep a decision trail for this long repair so I can review it later","expected_skill":"show-me-your-work"}
 {"intent":"Fix the label typo in the settings screen","expected_skill":null}
 {"intent":"What is a TSV file?","expected_skill":null}
+{"intent": "Save this transcript with a few highlights.", "expected_skill": null}
+{"intent": "Save this podcast transcript with a few highlights.", "expected_skill": null}
+{"intent": "Archive this chat transcript in my brain.", "expected_skill": null}
+{"intent": "Two worktrees or agents act concurrently. Which skill owns correct project/run identity and separate decision trails?", "expected_skill": "show-me-your-work"}
+{"intent": "Keep a decision trail for two concurrent worktrees with separate run identities", "expected_skill": "show-me-your-work"}

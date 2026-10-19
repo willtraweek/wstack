@@ -21,11 +21,12 @@ map for the exact owner and incoming helper contract.
 | Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
 | Reviewed change and merge-ready PR | `ship`; owns review, repairs, verification, affected docs, release metadata and the existing PR. Merge/deploy need their own requested scope. |
 | Independent code or design findings | `interrogate`; verifies objections and returns supported findings to the caller. |
-| Recoverable run trail and handoff | `show-me-your-work`; owns state identity, namespaced run data and append-only decisions. Recall validates pickup. |
+| Recoverable run trail and handoff | `show-me-your-work`; owns the agent’s own project/run identity, namespaced run data and separate append-only decision trails, including concurrent agents/worktrees. Recall validates pickup. |
 | Live reasoning about a difficult decision | `adversarial-thinking`; preserve requested Socratic dialogue. |
 | Unattended decision panel | `auto-council`; reuse a sufficient brief and return dissent/assumptions. Load adversarial-thinking/references/method.md for method reuse, without starting its live-dialogue workflow. |
 | Deep cited research | `brain-deep-research`; preserve requested depth; save only within the task's authority. |
 | Research and file supplied links | `ingestion-thread`; provenance and retrieval verification matter. |
+| Save a transcript/media source with summary or highlights | GBrain’s own `ingest` routes ordinary filing to `media-ingest` or `conversation-archive` for chat/session exports. wstack defers to those installed owners; no agent run trail or chaptered digest is implied. If unavailable, report the capability gap or file directly within the request’s scope. |
 | Chaptered nonfiction digest | `longform-digest`; source-faithful neutral synthesis first, application separately. Ingestion may request a read-only draft bundle and retain persistence. Ordinary filing is not a deep digest. |
 | Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger; reuse the selected root and keep reviews pull-based. |
 | Bounded code or change walkthrough | `explain-work`; use how/why only for useful missing evidence; no mastery workspace or quiz. Repair of the last confusing answer remains wait-what. |

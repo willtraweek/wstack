@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -66,6 +66,58 @@ describe('wstack-ship receipt', () => {
     expect(() => reusableEvidence(dotted, current())).toThrow();
     const invalidSkip = receipt(); invalidSkip.skipped[0].source = '';
     expect(() => renderReceipt(invalidSkip)).toThrow();
+  });
+
+  it('reuses state-helper identities on a cold machine and invalidates changed inputs', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'wstack-state-receipt-'));
+    const workspace = join(dir, 'repo');
+    const env = { ...process.env, HOME: dir, WSTACK_HOME: join(dir, 'absent-state'),
+      GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1',
+      GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com',
+      GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com' };
+    const command = (args: string[], cwd = dir) => {
+      const result = spawnSync(args[0], args.slice(1), { cwd, env, encoding: 'utf8' });
+      if (result.status !== 0) throw new Error(result.stderr);
+      return result.stdout.trim();
+    };
+    const snapshot = () => JSON.parse(command(['node',
+      join(import.meta.dir, '../skills/conventions/scripts/wstack-state.mjs'), 'snapshot', '--workspace', workspace]));
+    try {
+      command(['git', 'init', '-q', workspace]);
+      writeFileSync(join(workspace, 'code.mjs'), 'export const value = 1;\n');
+      command(['git', 'add', '.'], workspace);
+      command(['git', 'commit', '-qm', 'baseline'], workspace);
+      const base = command(['git', 'rev-parse', 'HEAD'], workspace);
+      writeFileSync(join(workspace, 'code.mjs'), 'export const value = 2;\n');
+      const before = snapshot();
+      const identity = { base, head: before.head, diff: before.working_diff.sha256,
+        environment: `node=${process.version};platform=${process.platform};deps=none` };
+      const saved = receipt();
+      Object.assign(saved, identity);
+      for (const item of [...saved.checks, ...saved.reviews]) {
+        Object.assign(item, { base, revision: identity.head, diff: identity.diff,
+          environment: identity.environment, scope: ['code.mjs'] });
+      }
+      Object.assign(saved.reviews[0], { reviewer: 'independent-session-42', model: 'catalog-model',
+        evidence: 'accessible-review-artifact', coverage: 'code.mjs and callers' });
+      const body = join(dir, 'pr.md');
+      const parsed = join(dir, 'receipt.json');
+      const currentFile = join(dir, 'current.json');
+      const helper = join(import.meta.dir, '../skills/ship/scripts/receipt.mjs');
+      writeFileSync(body, updateReceipt('Human PR body', saved));
+      writeFileSync(parsed, command(['node', helper, 'parse', body]));
+      const reuse = () => {
+        const fresh = snapshot();
+        writeFileSync(currentFile, JSON.stringify({ ...identity, head: fresh.head, diff: fresh.working_diff.sha256 }));
+        return JSON.parse(command(['node', helper, 'reuse', parsed, currentFile]));
+      };
+      expect(reuse().map(item => item.reusable)).toEqual([true, true]);
+      expect(existsSync(env.WSTACK_HOME)).toBe(false);
+      // Same HEAD, changed bytes: neither checks nor review may be reused.
+      writeFileSync(join(workspace, 'code.mjs'), 'export const value = 3;\n');
+      expect(reuse().map(item => item.reusable)).toEqual([false, false]);
+      expect(existsSync(env.WSTACK_HOME)).toBe(false);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 
   it('cold resumes through the CLI from a PR body with no local run folder', () => {
