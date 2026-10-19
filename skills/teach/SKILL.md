@@ -1,6 +1,6 @@
 ---
 name: teach
-version: 1.2.0
+version: 1.2.1
 description: Build and continue a learning program with practice, spaced review, and evidence of mastery. Use for ongoing study, lessons, due reviews, learning-workspace progress, or TEACH-RESULT submissions.
 triggers:
   - "teach me"
@@ -53,7 +53,8 @@ Choose the action:
   for cross-topic status, or `frontier <workspace>` for one topic. Report the
   recommended review, lesson, remediation, wait or completion. Review is
   pull-based; no reminders or scheduled jobs without a request.
-- **Lesson or practice:** read [lesson and review design](references/lessons.md).
+- **Lesson or practice:** read [lesson and review design](references/lessons.md)
+  and [graph operations](references/graph-operations.md) before issuing its check.
   Compute the frontier, open with capped interleaved due review, and teach only
   nodes with mastered prerequisites. Ground claims in trusted `RESOURCES.md`.
   Preserve the distinction between familiarity, assisted success and mastery.
@@ -66,7 +67,9 @@ Choose the action:
 - **New graph, migration or expansion:** read [graph operations](references/graph-operations.md),
   [TOPIC-GRAPH-FORMAT.md](TOPIC-GRAPH-FORMAT.md) and
   [ASSESSMENT-LEDGER-FORMAT.md](ASSESSMENT-LEDGER-FORMAT.md). Preserve staged
-  migrations and locked append-only expansion. After issuance/history, never
+  migrations and locked append-only expansion. When prior knowledge is unknown,
+  use self-report plus a few quick closed-book diagnostic probes; familiarity
+  alone cannot establish mastery. After issuance/history, never
   hand-edit topology or ledger metadata. Evidence and filesystem checks fail
   closed; there is no silent rebuild or implicit migration.
 

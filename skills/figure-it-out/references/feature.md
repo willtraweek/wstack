@@ -9,11 +9,9 @@ would change the result. Use `arena` only for materially different alternatives
 worth comparing against the same brief. Mechanical work, a function boundary,
 or multiple possible spellings do not require another design exercise.
 
-Sequence verifiable units around dependency boundaries and riskiest unknowns.
-Declare any temporarily broken intermediate states and the checks/boundaries
-at which they must be restored. Intermediate breakage must be planned, isolated
-and reversible; it does not relax final acceptance or justify breaking a shared
-working branch. Avoid compatibility machinery without a real consumer.
+For a migration, load
+[outcome-oriented execution](../../conventions/principles/outcome-oriented-execution.md)
+and use its permitted-state contract to sequence the implementation units.
 
 Delegate independent seams only when useful; follow [orchestrate](orchestrate.md).
 Coupled changes stay with one owner. Include known concepts, contracts and test

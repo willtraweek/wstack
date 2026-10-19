@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-version: 0.1.0
+version: 0.1.1
 description: "Keep a reviewable decision trail and a useful handoff for substantial work. Use when asked to show your work, keep a decision trail, checkpoint an unattended task, or audit the decisions behind a result."
 triggers:
   - "/show-me-your-work"
@@ -19,7 +19,8 @@ metadata:
 # Show me your work
 
 Keep one useful trail for substantial work. Trivial tasks need no run or log.
-Load the applicable wstack conventions.
+Load `skills/conventions/policy.md` and its selected host guidance once; remote
+consumers use revision-bound delivered assets.
 
 Resolve this `SKILL.md` through symlinks and walk to the root containing
 `skillpack.json`. Resolve helpers and shared references from that real root,

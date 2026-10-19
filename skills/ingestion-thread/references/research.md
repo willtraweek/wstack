@@ -16,7 +16,7 @@ For media, preserve exact source/time references and required timed transcript
 artifacts before analysis. Deep chaptered material uses `longform-digest`.
 
 Use host delegation and isolation through the shared references, with model role
-`researcher` or `x_research`, no fixed provider subprocess or separate queue.
+`source_analyst` or `x_research`, no fixed provider subprocess or separate queue.
 The parent may coordinate chapters directly or give a coordinator only the
 lifecycle the host can actually complete. Never let a one-shot coordinator exit
 while it still owns unawaited children. A missing optional worker does not stop

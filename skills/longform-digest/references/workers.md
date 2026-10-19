@@ -1,6 +1,6 @@
 # Coordination and artifact recovery
 
-Use shared `models.md` roles `researcher` for source/chapter analysis and
+Use shared `models.md` roles `source_analyst` for coordination and source/chapter analysis and
 `reviewer` for a fresh boundary check; use `x_research` if the source needs actual
 X access. Explicit task choices win. Read shared host/delegation guidance before
 launching workers; do not embed a provider command or assume nested task routing.

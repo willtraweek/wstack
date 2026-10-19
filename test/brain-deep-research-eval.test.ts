@@ -61,7 +61,7 @@ describe('brain-deep-research planning and documented contract', () => {
     expect(skillText).toContain('For each clarifying question, provide a recommendation or default');
     expect(researchText).toContain('professional oversight are present');
     expect(researchText).toContain('Do not add boilerplate');
-    expect(researchText).toContain('relevant private brain context');
+    expect(researchText).toContain('Include relevant private brain context by default');
     expect(researchText).toContain('informed speculation is welcome');
   });
 

@@ -13,7 +13,8 @@ the **live host catalog**, including configured custom models and restrictions:
 | `reviewer` | An independent context on a permitted model; no fixed provider or family. |
 | `council_seat` | A permitted model suited to the seat. GPT-6-Astra is acceptable; no mandatory cast. |
 | `researcher` | An available model with the required source/tool access; no fixed family. |
-| `x_research` | Grok with actual X access; resolve the current Grok model from the live catalog. |
+| `source_analyst` | A current high-reasoning Grok for non-trivial ingestion and longform coordination/chapter analysis; resolve model and highest available reasoning option from the live catalog. |
+| `x_research` | A current high-reasoning Grok with actual X access; resolve model and highest available reasoning option from the live catalog. |
 
 Optional local values are objects with `provider`, `model`, and `options`. `provider`
 names a provider instance in the live catalog; omit it to use the current provider.

@@ -1,6 +1,6 @@
 ---
 name: adversarial-thinking
-version: 0.5.0
+version: 0.5.1
 description: Pressure-test a difficult decision through a live Socratic dialogue, exposing assumptions, counterarguments, and stronger options. Use when the user wants to reason together; use auto-council for an unattended panel.
 triggers:
   - "think through a hard problem"
@@ -49,7 +49,8 @@ that reference with unattended work; do not import live dialogue into it.
   or answers stop adding signal. No numbered-tier ceremony, readiness score,
   answered-set quota or permission gate is required. Honor a requested pace,
   explicit tier skip or named lens without forcing missing ceremonial rounds.
-- **Draft the yield.** Give the smallest artifact that keeps the insight, with
+- **Draft the yield.** For Taste Extraction mode, follow the method's taste
+  extraction guidance. Give the smallest artifact that keeps the insight, with
   assumptions, dissent, what would flip it and a concrete next test. Do not
   summarize before there is worked thinking, or demand a confirmation answer
   merely to finish. Ask about a genuine remaining ambiguity if it matters.

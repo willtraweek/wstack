@@ -1,9 +1,8 @@
 ---
 name: automate-me
-version: 0.1.0
+version: 0.1.1
 description: Update the instructions agents follow from your actual words and working preferences. Use to refresh working conventions or capture a change in how you want agents to work, while preserving rules that still apply.
 triggers:
-  - "/automate-me"
   - "refresh my working conventions"
   - "update how agents work with me"
   - "capture my working preferences"

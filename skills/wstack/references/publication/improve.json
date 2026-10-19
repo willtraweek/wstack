@@ -1,0 +1,49 @@
+{
+  "name": "improve",
+  "files": [
+    {
+      "path": "skills/improve/SKILL.md",
+      "file_class": "prose",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [
+        "skills/improve/references/closing-the-loop.md",
+        "skills/improve/references/plan-template.md",
+        "skills/improve/references/shared/improve/LICENSE.md"
+      ],
+      "source_path": "skills/improve/skills/improve/SKILL.md"
+    },
+    {
+      "path": "skills/improve/references/closing-the-loop.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [],
+      "source_path": "skills/improve/skills/improve/references/closing-the-loop.md"
+    },
+    {
+      "path": "skills/improve/references/plan-template.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [],
+      "source_path": "skills/improve/skills/improve/references/plan-template.md"
+    },
+    {
+      "path": "skills/improve/references/shared/improve/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [],
+      "source_path": "skills/improve/LICENSE.md"
+    }
+  ]
+}

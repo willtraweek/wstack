@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-version: 0.1.0
+version: 0.1.1
 description: Check what a change could break beyond its diff and test the facts its safety depends on. Use for a focused impact assessment, hidden consumers, or a small change whose safety needs proof.
 triggers:
   - "blast radius"

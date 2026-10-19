@@ -12,11 +12,9 @@ confirm their identity. If isolation is unavailable, choose genuinely disjoint
 outputs or serial work and report the limitation. Do not create a new runtime or
 pretend a shell directory change moved the host's task binding.
 
-Audit mutable resources beyond Git: ports, build directories, test databases,
-browser profiles, caches, credentials and external records. Separate independent
-state. Where one shared writer is a real invariant, use structural exclusion or
-one coordinator; a prose ownership note alone does not make conflicting writes
-safe. Preserve human-owned sessions and unrelated work.
+Load [separate before serializing shared state](../../conventions/principles/separate-before-serializing-shared-state.md)
+when assigning shared resources. Put the resulting resource ownership and actual
+isolation checks in each worker brief; preserve human-owned sessions.
 
 For multi-phase work, the parent owns the dependency order and integration state.
 Workers return bounded artifacts; they do not push, open PRs, merge or deploy

@@ -1,6 +1,6 @@
 ---
 name: longform-digest
-version: 0.4.0
+version: 0.4.1
 description: Create source-faithful chapter notes and a whole-work synthesis from long-form nonfiction books, podcasts, or videos. Use for deep digests and timestamped breakdowns; preserve provenance and keep personal application separate.
 triggers:
   - "long form digest"
@@ -44,7 +44,10 @@ Preserve what a substantial nonfiction work says, chapter by chapter, before
 applying it. Keep raw provenance, source structure, timestamp/speaker accuracy,
 atomic notes and whole-work synthesis. Ordinary media filing or a few highlights
 belongs to installed media ingestion; a personalized book mirror is a different
-request. Fiction is outside this skill's scope.
+request. Fiction is outside this skill's scope. Invoking this workflow, including
+a drop into its podcast/book queue, authorizes filing to Will's configured brain
+repo, scoped commit/push and retrieval/remote checks unless he says "don't save"
+or requests a draft only. Other external side effects need their own authority.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`
 before opening sibling resources. Load `skills/conventions/policy.md` and its
@@ -86,8 +89,8 @@ to guess an installed path.
    explicit artifact manifests; the parent is the sole durable writer. Verify
    artifact existence, parseability, source ranges and completeness. Missing
    chapters yield a labeled partial digest, never invented coverage.
-   When GBrain saving is requested or already authorized, read
-   [persistence](references/persistence.md) before writing. Preserve source-level
+   Filing is part of a completed digest unless explicitly narrowed to local-only;
+   read [persistence](references/persistence.md) before writing. Preserve source-level
    synthesis and durable chapter pages, raw/filtered transcripts, excluded ranges,
    chapter map and QA evidence, plus substantive links and retrieval checks.
    A local-only request returns the same substantive artifacts without filing.

@@ -27,4 +27,5 @@ screenshots or other render artifacts inside it. Reading copies go to the agent
 workspace or managed artifact area. Commit/push only when the current task or
 established target workflow authorizes those actions; saving a page is not a
 blanket instruction to publish. Return the saved path/slug and actual check
-results, or distinguish the draft from a saved but incompletely indexed page.
+results and confirmation that no render artifacts remain in the brain repo,
+or distinguish the draft from a saved but incompletely indexed page.

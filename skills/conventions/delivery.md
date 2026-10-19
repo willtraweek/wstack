@@ -5,12 +5,17 @@ serves the catalog and entrypoint prose. It does **not** package sibling assets 
 declare revision-bound dependencies. A remote client cannot resolve a local
 Markdown path. GBrain v2 shared-skill publication is the existing delivery path:
 
-1. Use `skills/wstack/references/gbrain-files.json` as the `files` declaration.
-   `node "<skillpack-root>/skills/wstack/scripts/publication.mjs"` emits the
-   `name` and complete `files` payload with content from this checkout, without
-   publishing or writing state. Each file uses GBrain's existing `file_class`,
-   `audience`, `media_type` and `depends_on` fields. Convention files are allowed
-   under `skills/conventions/`; there is no conventions skill/catalog entry.
+1. Each skill has a generated `references/gbrain-files.json` declaration.
+   From the resolved pack root, run `node skills/wstack/scripts/publication.mjs --write` after changing loaded assets; `--check` reports stale declarations.
+   `node skills/wstack/scripts/publication.mjs <skill-name>` emits the `name` and
+   complete v2 `files` payload without publishing or writing state. Omit the name
+   for wstack. The read-only improve submodule's declaration lives outside it at
+   `skills/wstack/references/publication/improve.json`.
+   Declarations inventory the skill's runtime files and follow its concrete
+   convention/reference links; routing fixtures, tests and generated declarations
+   are excluded. Conditional files are delivered without requiring eager loading.
+   File fields are GBrain's `file_class`, `audience`, `media_type` and `depends_on`.
+   Shared conventions are allowed under `skills/conventions/`; they are no skill.
 2. An authorized publisher uses the existing v2 publication operation with its
    source/pack identity, request ID, policy and expected revision. The emitted
    payload alone is **not** authority or a complete publication request. Do not
@@ -28,8 +33,18 @@ The entrypoint declares all policy, model, host, delegation, delivery and routin
 assets it needs. Detailed references can still be loaded conditionally. Deliberate
 local preferences/configuration are private machine state, not published assets;
 the parent supplies applicable scoped overrides explicitly to remote children.
-Leaf skills published later must declare their own convention closure; adding
-dependencies to wstack does not silently fix every existing leaf.
+Every leaf's declaration includes its own closure; adding a dependency to
+wstack alone does not fix another leaf.
+
+GBrain rejects raw sibling-skill asset paths. For an asset loaded by another
+skill, replace its canonical `skills/` prefix with
+`skills/<consumer>/references/shared/` to find the published alias. The generated
+declaration records its canonical input as local-only `source_path`.
+The publisher reads those canonical bytes and strips `source_path` before sending
+any API payload. Consumers resolve a sibling file through that deterministic alias
+at the same qualified ID/revision. Interpret relative links inside aliased prose
+against its canonical source path, then use the same alias rule. The underlying
+file is maintained once; there is no copied source or API extension.
 
 If v2 is rejected or assets are missing/prose-only, report that exact gap and use
 a supplied inline capsule for a child, or continue an independently usable leaf

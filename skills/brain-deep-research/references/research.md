@@ -21,8 +21,8 @@ disclaimers. State concrete safety/regulatory constraints and evidence limits;
 separate mechanisms, animal/preclinical work and human clinical evidence. Do not
 promote conjecture or a source's assertion into an established fact.
 
-Private reports may include relevant private brain context for the intended
-trusted audience. Redact for a requested public/external version and do not send
+Include relevant private brain context by default in private reports for the
+intended trusted audience; redact only when asked. Redact for a requested public/external version and do not send
 unrelated private history to workers or external services. Refer to the user as
 Will in durable artifacts; informed speculation is welcome when labeled as
 speculation, inference or hypothesis.

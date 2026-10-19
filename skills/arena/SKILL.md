@@ -1,6 +1,6 @@
 ---
 name: arena
-version: 0.1.0
+version: 0.1.1
 description: Compare isolated candidate artifacts against one brief and revision, obtain independent judgment, and verify a coherent synthesis. Use when materially different implementations, designs or drafts are worth producing and comparing.
 triggers:
   - "arena this"
@@ -60,10 +60,9 @@ caller without taking over its PR, implementation or release. If a throwaway
 prototype is useful, load the single owned
 [prototype reference](../architect/references/prototype.md) from the resolved pack;
 remote publication exposes the same canonical bytes at
-`references/shared-prototype.md` through the declaration's `source_path` mapping.
+`references/shared/architect/references/prototype.md` through the declaration's `source_path` mapping.
 
 Remote publication uses the dependency declaration in
 `references/gbrain-files.json`; it does not publish or grant external authority.
-Materialize content from `source_path` when present (otherwise `path`), publish
-under `path`, and omit `source_path` from the v2 file payload. Read canonical
-sources from this same checkout/revision; no second maintained copy is created.
+Use `publication.mjs arena` from the resolved wstack scripts to materialize
+this same checkout, including shared aliases; no second maintained copy is created.

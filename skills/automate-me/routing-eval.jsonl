@@ -1,4 +1,4 @@
-{"intent": "Automate me: use what I actually said, and preserve the rest of the policy", "expected_skill": "automate-me"}
+{"intent": "Refresh my working conventions: use what I actually said, and preserve the rest of the policy", "expected_skill": "automate-me"}
 {"intent": "Refresh my working conventions from the evidence we already have", "expected_skill": "automate-me"}
 {"intent": "Update how agents work with me after that change in preference", "expected_skill": "automate-me"}
 {"intent": "Capture my working preferences without another questionnaire", "expected_skill": "automate-me"}
@@ -6,3 +6,4 @@
 {"intent": "Turn this recurring workflow into an executable spec", "expected_skill": null}
 {"intent": "Reflect on this session and tell me what went wrong", "expected_skill": "reflect"}
 {"intent": "Fix this label typo", "expected_skill": null}
+{"intent": "Please automate merges after the checks pass", "expected_skill": null}

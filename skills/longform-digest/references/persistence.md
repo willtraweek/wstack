@@ -88,7 +88,10 @@ Run lint and citation/link checks, sync and stale embedding in the pinned target
 then verify exact source/chapter slug retrieval, relevant semantic retrieval and
 substantive backlinks. Read saved content and confirm registered raw-storage
 references; local `.raw/` presence alone is insufficient. Report indexing lag or
-unavailable checks as incomplete verification. Commit/push only within existing
-task or target workflow authority, scoped to changed paths; verify an authorized
-remote write. A requested digest alone is not authority to publish or repair
-unrelated brain state.
+unavailable checks as incomplete verification. Will's configured brain repo is
+the established digest workflow: after meaningful writes, commit only scoped
+changed paths, push to its configured remote and verify the remote contains that
+commit. Invocation authorizes these filing steps unless Will says "don't save"
+or requests a draft only. If the target has no remote, report that limit. Do not
+create a PR, publish to another audience or repair unrelated brain state; those
+actions need their own authority.

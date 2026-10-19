@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-version: 1.1.0
+version: 1.1.1
 description: "Clarify domain concepts and relationships, maintain GLOSSARY.md, and record consequential tradeoffs in ADRs. Use when changing the domain model or documenting an architectural decision."
 triggers:
   - "update the glossary"
@@ -50,10 +50,8 @@ an interview. Ask only when a remaining ambiguity changes the actual model.
    do not label an agent inference as an accepted human decision. Routine naming
    choices do not need an ADR or another permission round.
 
-When changing code, choose structures that express the real invariants: a state
-machine, discriminated union or ownership-focused module can remove conflicting
-booleans and duplicated rules. Keep clear local code when an abstraction adds
-indirection without removing invalid states or repeated knowledge. Consult
+When changing code, load [model the domain](../conventions/principles/model-the-domain.md)
+for choosing a structure that expresses the resolved concepts. Consult
 `codebase-design` only for a material interface question; verify changed behavior
 through the caller's relevant checks.
 

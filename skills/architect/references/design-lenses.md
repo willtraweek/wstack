@@ -1,8 +1,7 @@
 # Design lenses
 
-Use the caller's experience to judge the shape: realistic usage, errors, recovery
-and the next maintainer's ability to make a correct local change. This lens does
-not authorize new product scope or removing requested features for neatness.
+Load [experience first](../../conventions/principles/experience-first.md) when
+judging the interface from its caller's perspective.
 
 Screen for these consequential risks, with code or a concrete usage example:
 
@@ -18,12 +17,9 @@ Screen for these consequential risks, with code or a concrete usage example:
 - Workarounds repeat across otherwise separate call sites, suggesting the same
   missing concept. A long call chain or changed signature alone is not a defect.
 
-Compare alternatives when a novel constraint, interaction or ownership choice
-could materially change the result. Separate taste from empirical facts. One
-viable shape with a clear reason is enough when constraints settle the answer.
-
-When a requirement undermines the design, consider the shape that would have
-treated it as an original constraint. That thought experiment grants no rewrite
-authority: retain valuable behavior and deliver justified increments. Revisit
-the load-bearing assumption instead of adding a universal layer or a speculative
-cache merely to absorb repeated friction.
+For materially unsettled choices, load
+[exhaust the design space](../../conventions/principles/exhaust-the-design-space.md).
+When a new requirement strains the current shape, load
+[redesign from first principles](../../conventions/principles/redesign-from-first-principles.md).
+The checklist above is the architecture-specific screen; these shared principles
+supply the decision rules without starting another workflow.

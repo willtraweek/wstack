@@ -1,6 +1,6 @@
 ---
 name: maintain-verification-skill
-version: 0.1.0
+version: 0.1.1
 description: Keep an existing project's verification skill, harness and journey map accurate through affected-journey maintenance or a full audit. Use for stale QA recipes, visual checks or changed user flows; report product regressions without editing product code.
 triggers:
   - "/maintain-verification-skill"
@@ -50,7 +50,7 @@ and `reviewer` or `researcher` from `skills/conventions/models.md`; no fixed fan
    visual comparison, use the single owned
    [visual parity reference](../create-verification-skill/references/visual-parity.md)
    from the resolved pack. Remote publication exposes its canonical bytes at
-   `references/shared-visual-parity.md` through the declaration's `source_path` mapping.
+   `references/shared/create-verification-skill/references/visual-parity.md` through the declaration's `source_path` mapping.
 5. Correct proven documentation, map or harness drift and re-drive affected checks.
    Retain expected behavior when the product is broken. Unreachable prerequisites,
    missing tools and failed checks stay named gaps. Cleanup owned runtime residue
@@ -64,6 +64,5 @@ to the calling owner or its already authorized handoff workflow.
 
 Remote publication uses the dependency declaration in
 `references/gbrain-files.json`; it does not publish or grant external authority.
-Materialize content from `source_path` when present (otherwise `path`), publish
-under `path`, and omit `source_path` from the v2 file payload. Read canonical
-sources from this same checkout/revision; no second maintained copy is created.
+Use `publication.mjs maintain-verification-skill` from the resolved wstack scripts to materialize
+this same checkout, including shared aliases; no second maintained copy is created.

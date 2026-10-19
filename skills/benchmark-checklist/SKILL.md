@@ -1,6 +1,6 @@
 ---
 name: benchmark-checklist
-version: 0.1.0
+version: 0.1.1
 description: Design and vet measurements using the project's existing harness, with correct-work and error checks alongside speed or quality. Use for performance regressions, page speed, benchmark claims or measured optimization and experiment comparisons.
 triggers:
   - "/benchmark-checklist"
@@ -31,7 +31,8 @@ consumers use the supplied revision-bound conventions capsule. Report missing
 delivery. Any useful delegated measurements use `skills/conventions/delegation.md`
 and roles from `skills/conventions/models.md`, with exact revisions and method.
 
-Before acting on a number, establish:
+Load [explain the number](../conventions/principles/explain-the-number.md) when
+evaluating a measurement claim. Apply it with these benchmark-specific checks:
 
 - **Work and correctness.** Inputs reach the intended path inside the measured
   region; async/lazy work is consumed. Count completed work, failures, rejected

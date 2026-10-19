@@ -1,14 +1,14 @@
 ---
 name: why
-version: 0.1.0
+version: 0.1.1
 description: Investigate the reasons behind code or a design decision across relevant history, GBrain and available workspace sources. Return cited rationale, competing explanations and explicit coverage gaps. Use for motivation and tradeoff questions; use figure-it-out for requested repairs.
 triggers:
   - "why does this code"
   - "why is this code"
-  - "why do we"
-  - "why did we"
-  - "why we picked"
-  - "rationale behind"
+  - "why do we keep this code"
+  - "why did we choose this code"
+  - "why we picked this implementation"
+  - "rationale behind this code"
 mutating: false
 writes_pages: false
 license: MIT

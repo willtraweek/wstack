@@ -1,0 +1,73 @@
+import { expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const read = (path: string) => readFileSync(resolve(import.meta.dir, '../skills', path), 'utf8');
+
+// Static loss-prevention contracts, not live skill execution or model evals.
+test('ingestion and longform declare the established filing authority with explicit overrides', () => {
+  for (const name of ['ingestion-thread', 'longform-digest']) {
+    const entry = read(`${name}/SKILL.md`);
+    const persistence = read(`${name}/references/persistence.md`);
+    expect(entry).toMatch(/authorizes filing to Will's\s+configured brain\s+repo/);
+    expect(entry).toContain('"don\'t save"');
+    expect(entry).toMatch(/draft only/);
+    expect(persistence).toMatch(/commit only scoped\s+changed paths/);
+    expect(persistence).toMatch(/push to its configured\s+remote and verify the remote contains that\s+commit/);
+    expect(persistence).toContain('target has no remote');
+    expect(persistence).toMatch(/other audience|another audience/);
+  }
+  expect(read('brain-deep-research/SKILL.md')).toContain('save to GBrain when requested or already authorized');
+});
+
+test('source analysis and X roles preserve the Grok quality default with task precedence', () => {
+  const models = read('conventions/models.md');
+  expect(models).toMatch(/`source_analyst`.*high-reasoning Grok.*highest available reasoning/);
+  expect(models).toMatch(/`x_research`.*high-reasoning Grok.*actual X access/);
+  expect(models.indexOf('Explicit task model/provider')).toBeLessThan(models.indexOf('Repo default'));
+  expect(read('ingestion-thread/SKILL.md')).toContain('`source_analyst`');
+  expect(read('longform-digest/references/workers.md')).toContain('`source_analyst`');
+});
+
+test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {
+  const entry = read('auto-council/SKILL.md');
+  const panel = read('auto-council/references/panel.md');
+  expect(entry).toMatch(/panel procedure.*\n.*before drafting the brief or intake/);
+  expect(entry).toContain('A view he holds is context, not evidence');
+  const synthesis = panel.split('### 7. Synthesize')[1].split('### 8.')[0];
+  for (const required of ['fresh agent', 'common brief', 'intake answers', 'seat briefs', 'outputs', 'replies', 'sources', 'shared method', 'this section', '§8', 'never sits']) expect(synthesis).toContain(required);
+});
+
+test('teaching diagnoses unknown prior knowledge and loads issuance rules before lesson checks', () => {
+  const entry = read('teach/SKILL.md');
+  expect(entry).toMatch(/prior knowledge is unknown[\s\S]*self-report[\s\S]*closed-book diagnostic probes/);
+  const lesson = entry.split('**Lesson or practice:**')[1].split('- **Assessment')[0];
+  expect(lesson).toContain('references/graph-operations.md');
+  expect(lesson).toContain('before issuing its check');
+});
+
+test('taste extraction and research privacy/delivery guarantees stay discoverable', () => {
+  expect(read('adversarial-thinking/SKILL.md')).toContain('Taste Extraction mode');
+  expect(read('adversarial-thinking/references/method.md')).toMatch(/Taste Extraction mode[\s\S]*durable preferences, standards, language and\s+thinking patterns/);
+  expect(read('brain-deep-research/references/research.md')).toContain('Include relevant private brain context by default');
+  expect(read('brain-deep-research/SKILL.md')).toMatch(/Confirm that no render\s+artifacts remain in the brain repo/);
+});
+
+test('principle consumers load the canonical library while keeping their workflow references', () => {
+  const consumers: Record<string, string[]> = {
+    'figure-it-out/references/bug-fix.md': ['attack-the-premise', 'fix-root-causes'],
+    'figure-it-out/references/feature.md': ['outcome-oriented-execution'],
+    'architect/references/design-lenses.md': ['experience-first', 'exhaust-the-design-space', 'redesign-from-first-principles'],
+    'swarm/references/isolation.md': ['separate-before-serializing-shared-state'],
+    'benchmark-checklist/SKILL.md': ['explain-the-number'],
+    'correct/SKILL.md': ['encode-lessons-in-structure'],
+    'codebase-design/references/design-rules.md': ['boundary-discipline', 'foundational-thinking', 'make-operations-idempotent', 'migrate-callers-then-delete-legacy-apis', 'subtract-before-you-add'],
+    'domain-modeling/SKILL.md': ['model-the-domain'],
+    'tdd/SKILL.md': ['test-behavior-not-implementation'],
+  };
+  for (const [consumer, principles] of Object.entries(consumers)) {
+    for (const principle of principles) {
+      expect(read(consumer), consumer).toContain(`conventions/principles/${principle}.md`);
+      expect(read(`conventions/principles/${principle}.md`).length).toBeGreaterThan(0);
+    }
+  }
+});

@@ -1,7 +1,11 @@
 # Release preparation
 
 Read the target repository's release policy, version sources, CI and recent
-changelog. Do not assume a VERSION file exists. For this repository, use
+changelog. When the repository provides a release/restamp command, that command
+owns release preparation; prefer it to this helper. Use the helper only for
+remaining sources the repository command does not own, or when no command exists.
+
+Do not assume a VERSION file exists. For this repository, use
 `docs/RELEASING.md`: owned skill frontmatter and `skillpack.json` are authoritative;
 upstream `metadata.version` is provenance. Other repositories may use other sources
 or require generated lockfiles. Choose increment and target scope from behavior.
@@ -26,8 +30,7 @@ node "<real-skill-dir>/scripts/release.mjs" apply /tmp/apply-input.json
 
 `detect` input is `{"repo":"/absolute/target/repo"}`. It inventories tracked and
 unignored files: package/skillpack JSON `version`, top-level SKILL.md frontmatter,
-VERSION, explicit JSON plugin manifests, a leading `gbrain-runbook-stamp` in
-BOOTSTRAP_FOR_AGENTS.md, and CHANGELOG.md with `[Unreleased]` or dated
+VERSION, explicit JSON plugin manifests, and CHANGELOG.md with `[Unreleased]` or dated
 `## [version] - YYYY-MM-DD` headings. Templates, fixtures, examples, test trees,
 dependencies and generated plugin trees are excluded by default; `includeCopies:
 true` inventories them when needed without choosing release targets. An owned
@@ -64,7 +67,9 @@ Companions take the primary's chosen number, including after contention; they do
 not allocate their own bump. Their base versions must agree. The helper refuses
 base drift, missing/chained primaries and a companion with its own increment.
 Other files are unchanged even if their versions happen to match. Declare every
-required JSON manifest or runbook stamp; detection never silently adds targets.
+required numeric source not owned by a repository command; detection never
+silently adds targets.
+Custom/generated stamps are unsupported and stay with the repository command.
 
 Without `changelog.target`, the identified entry stays under Unreleased; with it,
 use the chosen target's dated release section. The helper inserts an Added entry;
@@ -106,8 +111,9 @@ reconcile required generated metadata, and run affected checks before publicatio
 For repositories with an owned restamp/generation command, use it at the point
 their policy requires rather than duplicating migration numbering or generators.
 For example, gbrain's `release:restamp` owns next-to-merge integration, migration
-renumbering and generation; the helper covers numeric sources and its runbook
-stamp, not that whole process. Preserve the logical intent and record the
+renumbering, numeric sources, runbook stamps and generation. Defer that whole
+release to the repository command instead of making a competing helper plan.
+Preserve the logical intent and record the
 restamp's resulting version/plan in the receipt instead of applying an older plan
 after it. Refresh lockfiles, generated templates/plugin trees, documentation
 bundles and required stamps with repository commands; inspect the result and run

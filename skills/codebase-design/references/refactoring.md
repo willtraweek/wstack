@@ -19,14 +19,12 @@ rather than claiming equivalence.
 3. State the target interface and why it reduces repeated knowledge, indirection
    or hidden state. Explore alternatives with `architect` only if the unresolved
    design warrants it. Crossing a function boundary alone is insufficient.
-4. Move in small steps and keep the pin green. Delete only code demonstrated to be
-   unnecessary within scope. One caller, apparent redundancy or a broad cleanup
-   request is not proof of dead behavior. Keep authorization, persistence and
-   concurrency checks that enforce real invariants.
-5. For a coordinated internal migration, update callers, tests, string references,
-   docs and examples, then remove the unused old API. Public or independently
-   deployed clients may need a compatibility path and staged rollout; preserve
-   that contract. A rename requires checking actual references, not just symbols.
+4. Move in small steps and keep the pin green. For deletion decisions, load
+   [subtract before you add](../../conventions/principles/subtract-before-you-add.md).
+5. For an interface replacement, load
+   [migrate callers, then delete legacy APIs](../../conventions/principles/migrate-callers-then-delete-legacy-apis.md).
+   Include string references, docs and examples in the caller inventory; a rename
+   requires checking actual references, not just symbols.
 6. Rerun the pin and affected repository checks. For a substantial reshape, compare
    old and new behavior on representative inputs or replay a recorded baseline.
    Use the relevant browser/runtime surface when the artifact's behavior needs it.

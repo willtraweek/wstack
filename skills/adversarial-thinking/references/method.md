@@ -129,6 +129,10 @@ Use a diagram only when the thinking has structure prose handles poorly — deci
 
 Markdown is the source of truth in every case; mermaid is just text and renders natively in mermaid-aware stores. When Mr. Traweek wants a standalone document to keep or share, render the distillation as a PDF-clean file with any diagram pre-rendered to embedded SVG — no client-side script, since PDF can't run it and an archival file shouldn't depend on a CDN — and only if the runtime has mermaid tooling; otherwise leave the mermaid source inline. Filed into a markdown store instead, it stays markdown with the mermaid source. The rendered document is a view, never the stored copy.
 
+**Taste Extraction mode:** focus on durable preferences, standards, language and
+thinking patterns revealed by the worked session. Separate expressed taste from
+inferred proposals; keep source, scope and date without inventing human adoption.
+
 **Taste update:**
 
 ```markdown

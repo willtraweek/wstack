@@ -1,7 +1,7 @@
-{"intent": "how does auth work in this repo", "expected_skill": "how"}
-{"intent": "how does the sync command move data through the packages", "expected_skill": "how"}
-{"intent": "where is the retry handled", "expected_skill": "how"}
-{"intent": "where are the request limits enforced", "expected_skill": "how"}
+{"intent": "how does this code implement auth", "expected_skill": "how"}
+{"intent": "how does this subsystem move data through the sync packages", "expected_skill": "how"}
+{"intent": "where is this handled in code: the retry", "expected_skill": "how"}
+{"intent": "where are these enforced in code: the request limits", "expected_skill": "how"}
 {"intent": "which package owns the event buffer", "expected_skill": "how"}
 {"intent": "walk me through the runtime path for checkout", "expected_skill": "how"}
 {"intent": "debug why the sync pipeline loses data", "expected_skill": "figure-it-out"}
@@ -12,3 +12,6 @@
 {"intent": "Use red-green-refactor for this handler", "expected_skill": "tdd"}
 {"intent": "Deep research this topic", "expected_skill": "brain-deep-research"}
 {"intent": "Write a birthday card", "expected_skill": null}
+{"intent": "where is the meeting link", "expected_skill": null}
+{"intent": "where are the coffee mugs", "expected_skill": null}
+{"intent": "how does Claude pricing work", "expected_skill": null}

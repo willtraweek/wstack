@@ -6,3 +6,5 @@
 {"intent": "Reflect on this session; I want observations before deciding what to enforce", "expected_skill": "reflect"}
 {"intent": "Is this a pattern or just a one-off?", "expected_skill": null}
 {"intent": "Explain the repository lint configuration", "expected_skill": null}
+{"intent": "is this correct?", "expected_skill": null}
+{"intent": "this answer is incorrect", "expected_skill": null}
