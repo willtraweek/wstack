@@ -9,7 +9,9 @@ Automatic skill selection grants no new authority. External messages, publicatio
 network exposure and destructive operations follow the task's actual permissions;
 ask only for missing authority, without re-asking already authorized actions.
 Silence is not approval. Honor requested dialogue and user-set pauses or limits.
-When a decision really changes product direction or an irreversible outcome,
-identify exactly what the human must resolve and keep other useful work moving.
+For an authorized reversible choice with a recommendation, decide and keep going.
+For other decisions that really change product direction or an irreversible
+outcome, identify exactly what the human must resolve and keep other useful work
+moving.
 
 Adapted from Lauren Tan's PStack `principle-never-block-on-the-human`; see [provenance](index.md#provenance).

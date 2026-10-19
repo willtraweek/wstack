@@ -7,7 +7,9 @@ serve the goal. Fold this reasoning into the work without a mandatory question
 round or rewritten prompt.
 
 Carry authorized work through to a useful handoff. Reuse known answers and make
-supported routine decisions. Ask only when an unresolved answer or missing authority
+supported routine decisions. When a choice is reversible and you have a
+recommendation, make it and keep going instead of asking. Ask only when an
+unresolved answer or missing authority
 materially changes the work; bring a recommendation and continue useful independent
 work. Honor requested dialogue and user-set limits. Once requested alignment is
 satisfied, continue without another generic launch gate. Apply a resource limit to
@@ -80,3 +82,5 @@ This owned synthesis is grounded in the two 2026-10-18 conventions reports,
 `people/will-traweek-working-conventions-laptop-live-2026-10-19` (L01–L43).
 The supplement corroborates this policy and adds no standing rule. Their
 source-scope distinctions apply; historical configurations are not global rules.
+The reversible-choice rule is Will's explicit instruction in the wstack
+integration thread, 2026-10-19; scope: global.

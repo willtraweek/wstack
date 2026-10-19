@@ -59,6 +59,7 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   remain pending; history, the pull script and LaunchAgent are preserved.
 
 ### Changed
+- Shared policy: decide and continue on reversible choices with a recommendation, within existing authority.
 - `adversarial-thinking` 0.5.1: description names the hand-off to `auto-council` for unattended runs, so the two
   skills don't route on the same job.
 - `tdd` 1.1.1 reuses accepted plans/public contracts without requiring a GStack Test
