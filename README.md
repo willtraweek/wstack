@@ -11,6 +11,28 @@ retirement tooling are implemented; live retirement, fresh-host selection and
 GBrain publication still need acceptance. Run the [bootstrap runbook](runbooks/bootstrap.md)
 only after these changes reach `master` and Will authorizes the live operation.
 
+## How work flows
+
+Start with the result wanted. For a code change, the path ends with a reviewed
+PR for Will to merge. Answers and research return their requested artifact.
+
+```mermaid
+flowchart TD
+    request["Request"] --> route["wstack: route by result"]
+    route --> implement["figure-it-out or direct implementation"]
+    route --> design["architect: settle the design"]
+    design -->|"Implementation requested"| implement
+    route --> decide["adversarial-thinking or auto-council"]
+    route --> knowledge["Research, explanation or context owners"]
+    decide --> answer["Requested answer or artifact"]
+    knowledge --> answer
+    implement -->|"PR requested"| ship["ship: review, verify, docs and release metadata"]
+    ship --> pr["PR ready to merge"]
+    pr --> will["Will merges"]
+```
+
+See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules.
+
 ## Skills by job
 
 <!-- wstack-catalog:start -->

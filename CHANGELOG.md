@@ -7,6 +7,7 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ## [0.6.0] - 2026-10-19
 
 ### Added
+- Add Mermaid guides to the README, workflow reference and bootstrap runbook for routing, PR completion, decisions, context and live cutover recovery.
 - Make wstack the owned workflow for review, verified repairs, documentation, recoverable release preparation and PR handoff, with reversible GStack retirement. <!-- wstack-release:wstack-first-slice -->
   Shared host/model/delegation guidance and map-generated help preserve one task
   owner. `ship` and `interrogate` include deterministic release/receipt helpers,

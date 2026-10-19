@@ -11,6 +11,27 @@ that clone or deliberately adopt this same-repository clone with `setup --adopt`
 The default state root is `~/.wstack`. Setup/update needs Python 3.9+ and Git;
 helpers use Node or Bun.
 
+The live path below follows the commands in this runbook. Stop on failed
+preconditions or plan errors before applying; keep agent sessions quiet during
+retirement. Retain the printed rollback ID for recovery.
+
+```mermaid
+flowchart TD
+    authority["Merged to master; Will authorizes live operation"] --> update["Update the designated clean clone and pinned submodules"]
+    update --> setup["setup"]
+    setup --> before["doctor: inspect pre-retirement state"]
+    before --> plan["retire-gstack: inspect plan and resolve errors"]
+    plan --> quiet["Keep agent sessions quiet"]
+    quiet --> apply["retire-gstack --apply"]
+    apply --> backup["Keep the printed BACKUP path and rollback ID"]
+    backup --> after["doctor and resolved ship links"]
+    after --> fresh["Fresh host sessions: skill and policy loading; doctor and plan again"]
+    fresh --> healthy{"Checks healthy?"}
+    healthy -->|"Yes"| keep["Keep the cutover"]
+    healthy -->|"No; preserve and reconcile later edits"| rollback["Quiet sessions; rollback by printed ID"]
+    rollback --> restored["doctor; start fresh sessions again"]
+```
+
 ## Prepare the designated clone
 
 Finish or close agent sessions that could write registrations/settings and avoid

@@ -13,6 +13,22 @@ setup/update and its `skillpack-update` alias share saved consent and recovery.
 
 ## Choose by result
 
+These are the main routes. The table below includes the narrower cases.
+
+```mermaid
+flowchart TD
+    result{"What result is wanted?"}
+    result -->|"Bug or unfinished work"| repair["figure-it-out"]
+    result -->|"Clear feature"| implement["Implement directly; tdd for useful test-first slices"]
+    result -->|"Unsettled design"| design["architect; arena when competing artifacts help"]
+    result -->|"Hard decision"| decision{"Live or unattended?"}
+    decision -->|"Live dialogue"| live["adversarial-thinking"]
+    decision -->|"Unattended panel"| panel["auto-council"]
+    result -->|"Research or saved links"| research["brain-deep-research for research; ingestion-thread for links"]
+    result -->|"Explain code"| explain["how for behavior; why for reasons; explain-work for a walkthrough"]
+    result -->|"Where are we or pick up?"| context["ketchup for status; recall for validated pickup"]
+```
+
 | Situation | Route |
 | --- | --- |
 | Typo, config tweak, obvious edit | Edit directly; `ship` when a PR is requested. |
@@ -62,6 +78,65 @@ The parent links and watches the PR through the host, addresses actionable feedb
 and unwatches before handoff. External approval/service gaps remain explicit.
 Merge, publication and deployment require their own requested scope.
 
+The repair loop follows useful evidence, with no cycle counter. Validate findings
+before acting; renew independent review for changed claims or missing coverage.
+Recheck affected inputs after docs or release edits. A remaining approval or
+service gap stays explicit and prevents an unqualified ready claim.
+
+```mermaid
+flowchart TD
+    candidate["Establish candidate and existing PR"] --> review["interrogate: independent review"]
+    review --> verify["Verify affected behavior"]
+    verify --> assess["Validate findings and check results"]
+    assess -->|"Supported defect"| fix["Fix within scope"]
+    fix --> verify
+    verify -->|"Changed claims need review"| review
+    assess -->|"Clear"| docs["Docs audit; technical-writing when prose is needed"]
+    docs --> release["Version and changelog under repo policy"]
+    release -->|"Changed inputs need checks"| verify
+    release --> commit["Commit"]
+    commit --> push["Push"]
+    push --> pr["Open or update a non-draft PR"]
+    pr --> watch["Parent links and watches checks and feedback"]
+    watch -->|"Failure, feedback or conflict"| triage["Validate the finding or blocker"]
+    triage -->|"Supported repair"| fix
+    triage -->|"Unsupported; record evidence"| watch
+    watch -->|"Required conditions met; unwatch"| ready["Handoff: ready to merge"]
+    ready --> will["Will merges"]
+```
+
+## Decisions while working
+
+The [shared policy](../skills/conventions/policy.md) says:
+
+> When a choice is reversible and you have a recommendation, make it and keep going instead of asking.
+
+Reuse known answers and existing authority. Ask only when an unresolved answer
+or missing authority materially changes the work; bring a recommendation and
+continue useful independent work. Raise an unresolved consequential or
+irreversible decision once, then reuse its answer. Honor requested dialogue and
+user-set limits. Merge, publication, deployment and live machine changes need
+their own authority; choosing a skill grants none.
+
+```mermaid
+flowchart TD
+    authority{"Within established authority?"}
+    authority -->|"No; missing authority changes the work"| ask["Raise once with a recommendation"]
+    authority -->|"Yes"| known{"Answer already known?"}
+    known -->|"Yes"| reuse["Reuse the answer"]
+    known -->|"No"| reversible{"Reversible choice with a recommendation?"}
+    reversible -->|"Yes"| decide["Make it and keep going"]
+    reversible -->|"No"| material{"Material unresolved answer or irreversible decision?"}
+    material -->|"Yes"| ask
+    material -->|"No"| routine["Make supported routine decisions"]
+    ask --> independent["Continue useful independent work while waiting"]
+    reuse --> proceed["Continue authorized work"]
+    decide --> proceed
+    routine --> proceed
+```
+
+## Keep context recoverable
+
 `show-me-your-work` keeps decisions and handoffs under
 `$WSTACK_HOME/projects/.../runs/...` (default root `~/.wstack`). Ship state lives
 at `run.json` → `state.ship`, written through `update --namespace ship`. `recall`
@@ -69,6 +144,15 @@ uses the identified run or scoped history and validates current state; it does
 not guess the newest folder. Requested pauses preserve a checkpoint; “keep going”
 continues authorized work. ADRs hold repo-facing decisions, GBrain holds durable
 knowledge, and hosts own transcripts and scheduling.
+
+```mermaid
+flowchart LR
+    trail["show-me-your-work: decisions, evidence and handoff"] --> pickup["recall: validate against current state"]
+    pickup --> work["Resume authorized work"]
+    work --> trail
+    work --> status["ketchup: current status and waiting decisions"]
+    status --> work
+```
 
 ## GStack is retired
 
