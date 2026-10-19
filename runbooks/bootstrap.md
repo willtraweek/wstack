@@ -150,6 +150,26 @@ Unit fixtures cover the new recovery paths; repeat the relocated-copy rehearsal
 at the intended release revision before the live operation. The journal saves
 the complete receipt around each mutation, so allow extra I/O time and keep
 outside writers quiet throughout.
+
+For that rehearsal, use an isolated temporary HOME and deny writes outside it
+and the evidence folder, except fixture-specific hashed registration locks in
+the private `/tmp/wstack-link-locks-<uid>` directory. Never allow live-root lock
+names. Copy only the three provider registration roots,
+Claude settings, the pull-job script and its plist with bytes, modes and literal
+links preserved. Create temporary designated/older clones at the intended
+revision on the origin's default branch, retaining their real origin URLs and
+pinned submodules. Relocate only
+the original home prefix in registration symlink targets, `.source-path` files,
+hook commands and the plist's ProgramArguments; record every rewrite and verify
+no other copied entry changed. Never execute the copied job or load its plist.
+With HOME set to that copy and WSTACK_HOME/SKILLPACK_TARGETS unset, run setup,
+doctor, retirement plan/apply, doctor, repeated apply, rollback by its printed ID,
+then doctor. Compare the plan with the saved read-only live inventory, prove the
+repeated apply changes nothing, and compare pre-apply/restored registration,
+settings, instruction, install-state and disable-marker fingerprints exactly.
+Retain logs and compare protected live fingerprints before/after; local links
+that still name the real home or a clone with a different origin invalidate the
+rehearsal. A custom-target-only setup is not this full-machine rehearsal.
 The targeted final selection set retains one podcast-saving router mismatch.
 Reuse that recorded evidence within its scope. After live retirement, use disposable
 projects and isolated state for remaining representative behavioral probes

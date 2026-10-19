@@ -891,7 +891,7 @@ def retire_gstack(source, entries):
         if collisions or any(path not in changes or desired != changes[path] for path, desired in planned.items()):
             raise InstallError("Registration roots changed during retirement; rollback before retrying")
         def relink(path, desired):
-            if path not in records:
+            if path not in records or descriptor_fingerprint(desired) != records[path]["after"]:
                 raise InstallError("Registration roots changed during retirement; rollback before retrying")
             mutate(path, lambda: apply(path, desired))
 

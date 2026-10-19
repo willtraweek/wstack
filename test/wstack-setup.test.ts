@@ -323,17 +323,20 @@ describe('complete GStack retirement (isolated real-layout fixtures)', () => {
     expect(f.providerState()).toEqual(before);
   });
 
-  it('reports a catalog change during relink with the supported rollback handle', () => {
+  for (const change of ['new path', 'changed target']) it(`reports a ${change} catalog change during relink with the supported rollback handle`, () => {
     const f = retirementFixture();
     expect(f.command(['setup']).status).toBe(0);
     const before = f.providerState();
-    const code = "import importlib.util,sys,json\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\noriginal=m.link\ndef changed(args,apply_change=None):\n skill=m.ROOT/'skills/late'\n skill.mkdir()\n (skill/'SKILL.md').write_text('---\\nname: late\\n---\\n')\n manifest=m.ROOT/'skills/manifest.json'\n data=json.loads(manifest.read_text())\n data['skills'].append({'name':'late','path':'late/SKILL.md'})\n manifest.write_text(json.dumps(data))\n return original(args,apply_change=apply_change)\nm.link=changed\nsys.argv=[sys.argv[1],'retire-gstack','--apply']\nm.main()\n";
+    const mutation = change === 'new path'
+      ? " skill=m.ROOT/'skills/late'\n skill.mkdir()\n (skill/'SKILL.md').write_text('---\\nname: late\\n---\\n')\n data['skills'].append({'name':'late','path':'late/SKILL.md'})\n"
+      : " m.shutil.copytree(m.ROOT/'skills/ship',m.ROOT/'skills/ship2')\n next(entry for entry in data['skills'] if entry['name']=='ship')['path']='ship2/SKILL.md'\n";
+    const code = "import importlib.util,sys,json\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\noriginal=m.link\ndef changed(args,apply_change=None):\n manifest=m.ROOT/'skills/manifest.json'\n data=json.loads(manifest.read_text())\n" + mutation + " manifest.write_text(json.dumps(data))\n return original(args,apply_change=apply_change)\nm.link=changed\nsys.argv=[sys.argv[1],'retire-gstack','--apply']\nm.main()\n";
     const p = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py')], { env: f.env, encoding: 'utf8' });
     expect(p.status).toBe(1);
-    expect(p.stderr).toContain('RETIREMENT_INCOMPLETE: Registration roots changed during retirement; rollback before retrying');
     const backup = f.backup(p.stdout);
     expect(f.json(join(backup, 'rollback.json')).status).toBe('incomplete');
     expect(f.command(['rollback', backup]).status).toBe(0);
+    expect(p.stderr).toContain('RETIREMENT_INCOMPLETE: Registration roots changed during retirement; rollback before retrying');
     expect(f.providerState()).toEqual(before);
   });
 });
