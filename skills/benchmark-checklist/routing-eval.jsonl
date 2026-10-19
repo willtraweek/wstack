@@ -1,0 +1,7 @@
+{"intent": "Vet this benchmark before we put the number in the PR.", "expected_skill": "benchmark-checklist"}
+{"intent": "Check this performance claim against completed work and errors.", "expected_skill": "benchmark-checklist"}
+{"intent": "Measure the speedup with the existing harness and realistic data.", "expected_skill": "benchmark-checklist"}
+{"intent": "Design a fair experiment for these configurations.", "expected_skill": "benchmark-checklist"}
+{"intent": "Check page speed before and after, including failed loads.", "expected_skill": "benchmark-checklist"}
+{"intent": "Rename the page title.", "expected_skill": null}
+{"intent": "What does latency mean?", "expected_skill": null}

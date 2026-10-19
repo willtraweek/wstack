@@ -1,0 +1,9 @@
+{"intent": "Swarm this audit across the independent packages.", "expected_skill": "swarm"}
+{"intent": "Split this into parallel workers with one writer per output.", "expected_skill": "swarm"}
+{"intent": "I want parallel coverage of these areas against the same commit.", "expected_skill": "swarm"}
+{"intent": "Race workers on this task; select the first verified success.", "expected_skill": "swarm"}
+{"intent": "Swarm this investigation and tell me what coverage is missing.", "expected_skill": "swarm"}
+{"intent": "Check this small diff directly.", "expected_skill": null}
+{"intent": "Explain parallel computing to me briefly.", "expected_skill": null}
+{"intent": "Why do bees form a swarm?", "expected_skill": null}
+{"intent": "Compare isolated alternatives and select a coherent synthesis.", "expected_skill": "arena"}

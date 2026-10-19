@@ -343,23 +343,32 @@
           "id": "architect",
           "path": "pstack/skills/architect/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/architect"
           ],
           "reason": "Adapt: Keep competing designs when useful; do not rerun merely because code crosses any function boundary. Respect sketch-only callers.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/architect/SKILL.md": "skills/architect/SKILL.md",
+            "pstack/skills/architect/references/runner-prompt.md": "skills/architect/references/candidate-brief.md",
+            "pstack/skills/architect/references/rationale-template.md": "skills/architect/references/rationale.md",
+            "pstack/skills/architect/references/design-red-flags.md": "skills/architect/references/design-lenses.md"
+          }
         },
         {
           "id": "arena",
           "path": "pstack/skills/arena/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/arena"
           ],
           "reason": "Adapt: Retain isolated arms and independent judgment; bind artifacts to the same brief and revision.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/arena/SKILL.md": "skills/arena/SKILL.md"
+          }
         },
         {
           "id": "automate-me",
@@ -376,12 +385,15 @@
           "id": "benchmark-checklist",
           "path": "pstack/skills/benchmark-checklist/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/benchmark-checklist"
           ],
           "reason": "Adapt: Use the existing harness/platform and appropriate measurement design; keep work-completed/error checks, not raw throughput alone.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/benchmark-checklist/SKILL.md": "skills/benchmark-checklist/SKILL.md"
+          }
         },
         {
           "id": "blast-radius",
@@ -420,23 +432,32 @@
           "id": "create-formal-verification-skill",
           "path": "pstack/skills/create-formal-verification-skill/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/create-formal-verification-skill"
           ],
           "reason": "Specialist, adapt: Automatically eligible for a consequential property poorly covered by tests when a bounded check is feasible. Reuse existing checks; generate a project skill when maintained reuse warrants it. Keep code/model correspondence, deliberate failing variants, reproducible reruns and explicit bounds; a model pass is not whole-system correctness.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/create-formal-verification-skill/SKILL.md": "skills/create-formal-verification-skill/SKILL.md"
+          }
         },
         {
           "id": "create-verification-skill",
           "path": "pstack/skills/create-verification-skill/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/create-verification-skill"
           ],
           "reason": "Adapt: Discover existing tools first; run the generated skill before calling it ready. Register it for future automatic use.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/create-verification-skill/SKILL.md": "skills/create-verification-skill/SKILL.md",
+            "pstack/skills/create-verification-skill/references/feature-map-example/README.md": "skills/create-verification-skill/references/generated-skill-contract.md",
+            "pstack/skills/create-verification-skill/references/feature-map-example/create-note.md": "skills/create-verification-skill/references/generated-skill-contract.md",
+            "pstack/skills/create-verification-skill/references/feature-map-example/search.md": "skills/create-verification-skill/references/generated-skill-contract.md"
+          }
         },
         {
           "id": "figure-it-out",
@@ -504,12 +525,15 @@
           "id": "maintain-verification-skill",
           "path": "pstack/skills/maintain-verification-skill/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/maintain-verification-skill"
           ],
           "reason": "Adapt: Upstream audits every feature with workers plus a live pass. Keep full-audit mode, add affected-journey maintenance; do not change product code under this role.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/maintain-verification-skill/SKILL.md": "skills/maintain-verification-skill/SKILL.md"
+          }
         },
         {
           "id": "make-bot-ui",
@@ -638,12 +662,15 @@
           "id": "playbook-eval",
           "path": "pstack/skills/poteto-mode/playbooks/eval.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/benchmark-checklist"
           ],
           "reason": "`benchmark-checklist` experiment reference: fair arms, meaningful outcome measures and stated budgets.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/eval.md": "skills/benchmark-checklist/references/eval.md"
+          }
         },
         {
           "id": "playbook-feature",
@@ -661,12 +688,15 @@
           "id": "playbook-hillclimb",
           "path": "pstack/skills/poteto-mode/playbooks/hillclimb.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/benchmark-checklist"
           ],
           "reason": "Optional `benchmark-checklist` reference for explicit measurable optimization; preserve experimental integrity and useful stopping.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/hillclimb.md": "skills/benchmark-checklist/references/hillclimb.md"
+          }
         },
         {
           "id": "playbook-investigation",
@@ -734,24 +764,29 @@
           "id": "playbook-perf-issue",
           "path": "pstack/skills/poteto-mode/playbooks/perf-issue.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/benchmark-checklist"
           ],
           "reason": "`benchmark-checklist` plus diagnosis: actual baseline, affected metric and verified result.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/perf-issue.md": "skills/benchmark-checklist/references/perf-issue.md"
+          }
         },
         {
           "id": "playbook-prototype",
           "path": "pstack/skills/poteto-mode/playbooks/prototype.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/architect",
-            "skills/arena"
+            "skills/architect"
           ],
-          "reason": "`architect`/`arena` exploration when alternatives matter; distinguish disposable evidence from production implementation.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "`architect`/`arena` exploration when alternatives matter; distinguish disposable evidence from production implementation. Architect owns the reference; arena loads it conditionally.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/prototype.md": "skills/architect/references/prototype.md"
+          }
         },
         {
           "id": "playbook-refactoring",
@@ -818,13 +853,15 @@
           "id": "playbook-visual-parity",
           "path": "pstack/skills/poteto-mode/playbooks/visual-parity.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/create-verification-skill",
-            "skills/maintain-verification-skill"
+            "skills/create-verification-skill"
           ],
-          "reason": "Relevant verification reference: agreed visual target and reliable comparisons; no global pixel-parity stage.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Relevant verification reference: agreed visual target and reliable comparisons; no global pixel-parity stage. Generation owns the reference; maintenance loads it conditionally.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/visual-parity.md": "skills/create-verification-skill/references/visual-parity.md"
+          }
         },
         {
           "id": "playbook-worktree-cleanup",
@@ -966,34 +1003,43 @@
           "id": "principle-exhaust-the-design-space",
           "path": "pstack/skills/principle-exhaust-the-design-space/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/architect"
           ],
           "reason": "Keep: No variants for an already settled or obvious choice; human taste remains distinct from empirical facts.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-exhaust-the-design-space/SKILL.md": "skills/architect/references/design-lenses.md"
+          }
         },
         {
           "id": "principle-experience-first",
           "path": "pstack/skills/principle-experience-first/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/architect"
           ],
           "reason": "Keep: This lens does not grant new product scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-experience-first/SKILL.md": "skills/architect/references/design-lenses.md"
+          }
         },
         {
           "id": "principle-explain-the-number",
           "path": "pstack/skills/principle-explain-the-number/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/benchmark-checklist"
           ],
           "reason": "Keep: Preserve raw run evidence and fair comparisons; speed alone is not success.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-explain-the-number/SKILL.md": "skills/benchmark-checklist/SKILL.md"
+          }
         },
         {
           "id": "principle-fix-root-causes",
@@ -1120,23 +1166,29 @@
           "id": "principle-redesign-from-first-principles",
           "path": "pstack/skills/principle-redesign-from-first-principles/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/architect"
           ],
           "reason": "Keep: Consideration is not permission for a wholesale rewrite; implement in justified increments.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-redesign-from-first-principles/SKILL.md": "skills/architect/references/design-lenses.md"
+          }
         },
         {
           "id": "principle-separate-before-serializing-shared-state",
           "path": "pstack/skills/principle-separate-before-serializing-shared-state/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/swarm"
           ],
           "reason": "Keep: Cover branches, files, ports, caches and external records; worktrees alone do not isolate everything.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md": "skills/swarm/references/isolation.md"
+          }
         },
         {
           "id": "principle-sequence-verifiable-units",
@@ -1249,12 +1301,15 @@
           "id": "swarm",
           "path": "pstack/skills/swarm/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/swarm"
           ],
           "reason": "Adapt: Use host-native delegation and worktrees; retain exact revisions, one writer per output and explicit missing coverage.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/swarm/SKILL.md": "skills/swarm/SKILL.md"
+          }
         },
         {
           "id": "tdd",

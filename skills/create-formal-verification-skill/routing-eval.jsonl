@@ -1,0 +1,10 @@
+{"intent": "Model-check this race in the retry coordinator.", "expected_skill": "create-formal-verification-skill"}
+{"intent": "Prove this invariant: a retry cannot commit the same payment twice.", "expected_skill": "create-formal-verification-skill"}
+{"intent": "Do bounded verification of this lease state machine; reuse the existing checker.", "expected_skill": "create-formal-verification-skill"}
+{"intent": "We need formal verification for this consequential retry property that tests keep missing.", "expected_skill": "create-formal-verification-skill"}
+{"intent": "Prove this invariant and show the check fails when the guard is removed.", "expected_skill": "create-formal-verification-skill"}
+{"intent": "The retry invariant is consequential and ordinary tests miss ordering bugs; see whether the existing bounded checker covers this change.", "expected_skill": "create-formal-verification-skill"}
+{"intent": "Fix a spelling mistake in the retry documentation.", "expected_skill": null}
+{"intent": "Run the existing unit suite for the label change.", "expected_skill": null}
+{"intent": "Explain the retry code in plain language.", "expected_skill": null}
+{"intent": "Create a verification skill to drive the checkout UI.", "expected_skill": "create-verification-skill"}

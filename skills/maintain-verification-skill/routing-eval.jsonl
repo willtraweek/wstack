@@ -1,0 +1,8 @@
+{"intent": "Maintain the verification skill for the changed checkout journey.", "expected_skill": "maintain-verification-skill"}
+{"intent": "Audit the verify skill across the whole feature map.", "expected_skill": "maintain-verification-skill"}
+{"intent": "Refresh the verification journeys affected by the new login flow.", "expected_skill": "maintain-verification-skill"}
+{"intent": "The verification skill is stale; correct the harness, not the product.", "expected_skill": "maintain-verification-skill"}
+{"intent": "Maintain the verification skill and report any product regression you find.", "expected_skill": "maintain-verification-skill"}
+{"intent": "We have no reusable QA recipe; add one for this CLI.", "expected_skill": null}
+{"intent": "Fix the broken product checkout code.", "expected_skill": null}
+{"intent": "Create a verification skill for a project that has none.", "expected_skill": "create-verification-skill"}
