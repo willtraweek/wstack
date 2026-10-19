@@ -5,10 +5,13 @@ import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, readF
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+// Long-lived release histories can exceed Node's default 1 MiB stdout buffer.
+const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], {
+  encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024,
+}).trim();
 const read = path => readFileSync(path, 'utf8');
 const semver = value => {
-  if (typeof value !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value)) {
+  if (typeof value !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?$/.test(value)) {
     throw new Error(`Unsupported version ${JSON.stringify(value)}; handle this project's version policy explicitly`);
   }
   const parts = value.split('.').map(Number);
@@ -17,17 +20,18 @@ const semver = value => {
 };
 function bump(version, level) {
   const parts = semver(version);
-  const index = ['major', 'minor', 'patch'].indexOf(level);
-  if (index < 0) throw new Error(`Unsupported increment ${level}`);
+  const index = ['major', 'minor', 'patch', 'micro'].indexOf(level);
+  if (index < 0 || index >= parts.length) throw new Error(`Unsupported increment ${level} for ${version}`);
   parts[index]++;
-  for (let i = index + 1; i < 3; i++) parts[i] = 0;
+  for (let i = index + 1; i < parts.length; i++) parts[i] = 0;
   const result = parts.join('.');
   semver(result);
   return result;
 }
 function compare(a, b) {
   const av = semver(a), bv = semver(b);
-  for (let i = 0; i < 3; i++) if (av[i] !== bv[i]) return av[i] - bv[i];
+  if (av.length !== bv.length) throw new Error('Version shape changed; handle the format migration explicitly');
+  for (let i = 0; i < av.length; i++) if (av[i] !== bv[i]) return av[i] - bv[i];
   return 0;
 }
 
@@ -77,6 +81,14 @@ function versionSource(path, content) {
     semver(content.trim());
     return { kind: 'version', version: content.trim() };
   }
+  if (path.split('/').at(-1) === 'BOOTSTRAP_FOR_AGENTS.md') {
+    const stamp = /^<!-- gbrain-runbook-stamp: ([^\s]+) -->(?=\r?\n|$)/.exec(content);
+    if (!stamp || (content.match(/<!-- gbrain-runbook-stamp:/g) || []).length !== 1) {
+      throw new Error(`No unique leading runbook version stamp in ${path}`);
+    }
+    semver(stamp[1]);
+    return { kind: 'runbook', version: stamp[1] };
+  }
   throw new Error(`Unsupported version source: ${path}`);
 }
 
@@ -87,15 +99,20 @@ function setVersion(path, content, version) {
     return content.slice(0, source.value.start) + JSON.stringify(version) + content.slice(source.value.start + source.value.length);
   }
   if (source.kind === 'version') return content.replace(source.version, version);
+  if (source.kind === 'runbook') return content.replace(`<!-- gbrain-runbook-stamp: ${source.version} -->`, `<!-- gbrain-runbook-stamp: ${version} -->`);
   return content.replace(/^---\r?\n[\s\S]*?\r?\n---/, fm =>
     fm.replace(/^version:([^\r\n]*)/m, line => line.replace(source.version, version)));
 }
 
-export function detectSources(repo) {
+export function detectSources(repo, { includeCopies = false } = {}) {
   const files = git(repo, ['ls-files', '--cached', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean);
-  const supported = [], unsupported = [];
+  const supported = [], unsupported = [], excluded = [];
   for (const path of [...new Set(files)]) {
-    if (/(^|\/)(package\.json|skillpack\.json|SKILL\.md|VERSION)$/.test(path)) {
+    if (!includeCopies && !/^skills\/[^/]+\/SKILL\.md$/.test(path) && /(^|\/)(templates?|fixtures?|examples?|__fixtures__|__tests__|tests?|vendor|node_modules|plugin|plugin-variants)(\/|$)/i.test(path)) {
+      if (/(^|\/)([^/]*\.json|SKILL\.md|VERSION|CHANGELOG\.md|pyproject\.toml)$/.test(path)) excluded.push({ path, reason: 'Copy, test, dependency or generated tree; opt in to inventory only' });
+      continue;
+    }
+    if (/(^|\/)(package\.json|skillpack\.json|openclaw\.plugin\.json|plugin\.json|SKILL\.md|VERSION|BOOTSTRAP_FOR_AGENTS\.md)$/.test(path)) {
       try { supported.push({ path, ...versionSource(path, read(safePath(repo, path))) }); }
       catch (error) { unsupported.push({ path, reason: error.message }); }
     } else if (/(^|\/)(Cargo\.toml|pyproject\.toml|[^/]*\.csproj|[^/]*\.gemspec|version\.[^/]+)$/i.test(path)) {
@@ -103,28 +120,43 @@ export function detectSources(repo) {
     }
     if (/(^|\/)CHANGELOG\.md$/.test(path)) {
       const content = read(safePath(repo, path));
-      (hasUnreleased(content) ? supported : unsupported).push({ path, kind: 'changelog',
-        ...(hasUnreleased(content) ? {} : { reason: 'No Keep a Changelog Unreleased heading' }) });
+      const known = hasUnreleased(content) || datedHeadings(content).length > 0;
+      (known ? supported : unsupported).push({ path, kind: 'changelog',
+        ...(known ? {} : { reason: 'No supported Unreleased or dated [version] heading' }) });
     }
   }
-  return { supported, unsupported, note: 'Inventory is not release policy; inspect other authoritative sources and generated metadata.' };
+  const primary = ['VERSION', 'skillpack.json', 'package.json'].map(path => supported.find(s => s.path === path)).find(Boolean);
+  const companions = primary ? supported.filter(s => s.path !== primary.path && s.version === primary.version &&
+    ['json', 'runbook'].includes(s.kind)).map(s => ({ path: s.path, syncWith: primary.path })) : [];
+  return { supported, unsupported, excluded, suggested: { primary: primary?.path ?? null, companions },
+    note: 'Inventory and equal versions are proposals, not release policy; confirm lockstep from instructions/history and declare every target. Inspect generated metadata separately.' };
 }
 
 const hasUnreleased = content => /^## \[Unreleased\][^\r\n]*\r?$/m.test(content);
+const datedHeadings = content => [...content.matchAll(/^## \[(\d+\.\d+\.\d+(?:\.\d+)?)\] - \d{4}-\d{2}-\d{2}[^\r\n]*\r?$/gm)];
 function validateIntent(intent) {
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(intent?.id || '')) throw new Error('Intent id must be a stable simple identifier');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(intent.date || '') || typeof intent.summary !== 'string' ||
       !intent.summary.trim() || /[\r\n]|<!--/.test(intent.summary)) throw new Error('Intent needs date and a single-line summary');
   if (!Array.isArray(intent.targets) || !intent.targets.length ||
       new Set(intent.targets.map(t => t.path)).size !== intent.targets.length) throw new Error('Intent needs distinct authoritative targets');
+  for (const target of intent.targets) {
+    if (target.syncWith !== undefined) {
+      if (target.level !== undefined || typeof target.syncWith !== 'string' || target.syncWith === target.path ||
+          !intent.targets.some(t => t.path === target.syncWith && t.syncWith === undefined)) {
+        throw new Error('A synchronized target needs a distinct primary target and no increment level');
+      }
+    } else if (!['major', 'minor', 'patch', 'micro'].includes(target.level)) throw new Error(`Unsupported increment ${target.level}`);
+  }
   if (intent.changelog?.target && !intent.targets.some(t => t.path === intent.changelog.target)) throw new Error('Changelog target must be a version target');
 }
 
 export function planRelease({ repo, base, intent, previous }) {
   validateIntent(intent);
   if (previous && (previous.schema !== 1 || previous.id !== intent.id)) throw new Error('Previous plan belongs to another intent/schema');
-  if (previous && JSON.stringify(previous.targets.map(t => [t.path, t.level])) !==
-    JSON.stringify(intent.targets.map(t => [t.path, t.level]))) throw new Error('Release targets/levels changed; explicitly revise the logical intent');
+  const targetIdentity = targets => targets.map(t => [t.path, t.level, t.syncWith ?? null]);
+  if (previous && JSON.stringify(targetIdentity(previous.targets)) !==
+    JSON.stringify(targetIdentity(intent.targets))) throw new Error('Release targets/levels changed; explicitly revise the logical intent');
   const baseSha = git(repo, ['rev-parse', '--verify', `${base}^{commit}`]);
   // A release helper must not silently drop a competing release's files/entry.
   requireIntegratedBase(repo, baseSha);
@@ -132,13 +164,20 @@ export function planRelease({ repo, base, intent, previous }) {
     safePath(repo, intent.changelog.path);
     let baseChangelog;
     try { baseChangelog = git(repo, ['show', `${baseSha}:${intent.changelog.path}`]); }
-    catch { throw new Error('Changelog absent from base; handle its initial release explicitly'); }
+    catch (error) {
+      if (!git(repo, ['ls-tree', baseSha, '--', intent.changelog.path])) {
+        throw new Error('Changelog absent from base; handle its initial release explicitly');
+      }
+      throw error;
+    }
     if (baseChangelog.includes(`<!-- wstack-release:${intent.id} -->`)) {
       throw new Error('This intent is already on the base; do not release it again');
     }
   }
   let reconciled = false;
-  const targets = intent.targets.map(target => {
+  const planned = new Map();
+  // Resolve primaries first; companion order in the intent is immaterial.
+  for (const target of [...intent.targets].sort((a, b) => Number(a.syncWith !== undefined) - Number(b.syncWith !== undefined))) {
     const path = safePath(repo, target.path);
     const current = versionSource(target.path, read(path));
     const old = previous?.targets.find(t => t.path === target.path);
@@ -151,18 +190,25 @@ export function planRelease({ repo, base, intent, previous }) {
       throw error;
     }
     const from = versionSource(target.path, baseContent).version;
-    const initial = bump(from, target.level);
-    const to = old && compare(old.to, from) > 0 ? old.to : initial;
+    compare(current.version, from);
+    const primary = target.syncWith === undefined ? null : planned.get(target.syncWith);
+    if (primary && from !== primary.from) throw new Error(`Synchronized version ${target.path} differs from ${target.syncWith} on base; reconcile explicitly`);
+    const initial = primary ? primary.to : bump(from, target.level);
+    const to = primary ? primary.to : old && compare(old.to, from) > 0 ? old.to : initial;
     if (old && to !== old.to) reconciled = true;
     if (current.version !== from && current.version !== to && current.version !== old?.to) {
       throw new Error(`Unrelated version edit in ${target.path}: ${current.version}`);
     }
-    return { path: target.path, kind: current.kind, level: target.level, from, before: current.version, to };
-  });
+    planned.set(target.path, { path: target.path, kind: current.kind,
+      ...(primary ? { syncWith: target.syncWith } : { level: target.level }), from, before: current.version, to });
+  }
+  const targets = intent.targets.map(t => planned.get(t.path));
   let changelog = null;
   if (intent.changelog) {
     const content = read(safePath(repo, intent.changelog.path));
-    if (!hasUnreleased(content)) throw new Error('Expected Keep a Changelog [Unreleased] heading');
+    if (!hasUnreleased(content) && (!datedHeadings(content).length || !intent.changelog.target)) {
+      throw new Error('Expected [Unreleased] or dated [version] headings with an explicit changelog target');
+    }
     if (targets.some(t => t.path === intent.changelog.path)) throw new Error('Changelog cannot also be a version source');
     changelog = { ...intent.changelog,
       version: intent.changelog.target ? targets.find(t => t.path === intent.changelog.target).to : null,
@@ -174,7 +220,9 @@ export function planRelease({ repo, base, intent, previous }) {
 
 function updateChangelog(content, plan) {
   if (content.includes('\r\n')) return updateChangelog(content.replaceAll('\r\n', '\n'), plan).replaceAll('\n', '\r\n');
-  if (!hasUnreleased(content)) throw new Error('Expected Keep a Changelog [Unreleased] heading');
+  if (!hasUnreleased(content) && (!datedHeadings(content).length || !plan.changelog.version)) {
+    throw new Error('Expected [Unreleased] or dated [version] headings with an explicit changelog target');
+  }
   const marker = `<!-- wstack-release:${plan.id} -->`;
   const lines = content.split('\n');
   const matches = lines.filter(line => line.includes(marker));
@@ -196,9 +244,11 @@ function updateChangelog(content, plan) {
     new RegExp(`^## \\[${plan.changelog.version.replaceAll('.', '\\.')}\\][^\\n]*$`, 'm') : /^## \[Unreleased\][^\n]*$/m;
   if (!headingPattern.test(result)) {
     const unreleased = /^## \[Unreleased\][^\n]*(?:\n|$)/m.exec(result);
-    const next = result.indexOf('\n## ', unreleased.index + unreleased[0].length - 1);
-    const insert = next < 0 ? result.length : next + 1;
-    result = result.slice(0, insert).trimEnd() + `\n\n${heading}\n\n` + result.slice(insert);
+    const next = unreleased ? result.indexOf('\n## ', unreleased.index + unreleased[0].length - 1) : -1;
+    const insert = unreleased ? (next < 0 ? result.length : next + 1) : datedHeadings(result)[0].index;
+    const prefix = result.slice(0, insert);
+    const spacing = prefix.endsWith('\n\n') ? '' : prefix.endsWith('\n') ? '\n' : '\n\n';
+    result = prefix + spacing + `${heading}\n\n` + result.slice(insert);
   }
   const match = headingPattern.exec(result);
   const start = match.index + match[0].length;
@@ -243,6 +293,10 @@ export function applyRelease({ repo, plan }) {
   try {
     if (git(repo, ['rev-parse', '--verify', `${plan.baseRef}^{commit}`]) !== plan.base) throw new Error('Base moved; replan this intent before applying');
     requireIntegratedBase(repo, plan.base);
+    for (const target of plan.targets.filter(t => t.syncWith !== undefined)) {
+      const primary = plan.targets.find(t => t.path === target.syncWith);
+      if (target.to !== primary.to || target.from !== primary.from) throw new Error('Synchronized plan versions differ; replan explicitly');
+    }
     const updates = plan.targets.map(target => {
       semver(target.to);
       if (compare(target.to, target.from) <= 0) throw new Error('Planned version must exceed base');
@@ -269,7 +323,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const [command, file] = process.argv.slice(2);
     const input = JSON.parse(read(file));
-    const output = command === 'detect' ? detectSources(input.repo) : command === 'plan' ? planRelease(input) :
+    const output = command === 'detect' ? detectSources(input.repo, input) : command === 'plan' ? planRelease(input) :
       command === 'apply' ? applyRelease(input) : (() => { throw new Error('Usage: release.mjs detect|plan|apply INPUT_JSON'); })();
     process.stdout.write(JSON.stringify(output, null, 2) + '\n');
   } catch (error) { process.stderr.write(`${error.message}\n`); process.exitCode = 1; }

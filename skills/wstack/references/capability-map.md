@@ -51,6 +51,8 @@ meaningful verification, the documentation-impact audit, release metadata and a
 merge-ready PR handoff. Its parent owns the PR watcher. Merge, publication and
 deployment need their own requested scope. It calls interrogate for independent
 code/design findings, and show-me-your-work for useful recoverable checkpoints.
+After the documentation-impact audit, it can call available `technical-writing`
+for substantial prose and retain ownership of the release and PR.
 Interrogate and auto-council do not automatically start each other.
 
 Later planned owners in the machine map include:

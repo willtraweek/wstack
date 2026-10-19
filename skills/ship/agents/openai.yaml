@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ship"
+  short_description: "Review, finish release metadata, and hand off a PR for merge"
+policy:
+  allow_implicit_invocation: true

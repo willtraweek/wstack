@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.1.0
+version: 0.2.0
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -23,6 +23,10 @@ before opening sibling resources. Load `skills/conventions/policy.md` and its
 selected host guidance once; remote consumers use the supplied revision-bound
 conventions capsule. Missing delivery is a reported limitation, never a reason
 to guess an installed path. This skill also works on repositories other than skillpack.
+Invoke it by name (`/ship` in Claude Code, `$ship` in Codex), or select it from
+the shipping intent. Repository instructions to use `/ship` are satisfied by
+this workflow. Preserve the repository's release requirements; stale references
+to retired tooling are handoff findings, never a reason to invoke that tooling.
 
 1. **Establish the candidate.** Resolve the task's scope, worktree, base branch,
    existing PR and release policy from the conversation, Git and forge. Verify
