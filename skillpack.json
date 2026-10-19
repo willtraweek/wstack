@@ -10,12 +10,15 @@
   "skills": [
     "skills/adversarial-thinking",
     "skills/auto-council",
+    "skills/blast-radius",
     "skills/brain-deep-research",
     "skills/codebase-design",
     "skills/domain-modeling",
     "skills/explainer-video",
+    "skills/figure-it-out",
     "skills/grill-with-docs",
     "skills/grilling",
+    "skills/how",
     "skills/in-your-own-words",
     "skills/ingestion-thread",
     "skills/interrogate",
@@ -27,6 +30,7 @@
     "skills/tdd",
     "skills/teach",
     "skills/wait-what",
+    "skills/why",
     "skills/wizard",
     "skills/wstack"
   ],
@@ -43,12 +47,15 @@
   "routing_evals": [
     "skills/adversarial-thinking/routing-eval.jsonl",
     "skills/auto-council/routing-eval.jsonl",
+    "skills/blast-radius/routing-eval.jsonl",
     "skills/brain-deep-research/routing-eval.jsonl",
     "skills/codebase-design/routing-eval.jsonl",
     "skills/domain-modeling/routing-eval.jsonl",
     "skills/explainer-video/routing-eval.jsonl",
+    "skills/figure-it-out/routing-eval.jsonl",
     "skills/grill-with-docs/routing-eval.jsonl",
     "skills/grilling/routing-eval.jsonl",
+    "skills/how/routing-eval.jsonl",
     "skills/in-your-own-words/routing-eval.jsonl",
     "skills/ingestion-thread/routing-eval.jsonl",
     "skills/interrogate/routing-eval.jsonl",
@@ -60,6 +67,7 @@
     "skills/tdd/routing-eval.jsonl",
     "skills/teach/routing-eval.jsonl",
     "skills/wait-what/routing-eval.jsonl",
+    "skills/why/routing-eval.jsonl",
     "skills/wizard/routing-eval.jsonl",
     "skills/wstack/routing-eval.jsonl"
   ]

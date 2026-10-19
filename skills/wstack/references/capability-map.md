@@ -37,6 +37,10 @@ procedures; check the machine map before loading one.
 | Rendered narrated animation | `explainer-video`; verify the delivered audio and visuals. |
 | Guided human-only setup/cutover steps | `wizard`; prepare what the agent can before involving the user. |
 | Installer update/preference | `skillpack-update`; retained public alias. Shared bootstrap uses its existing consent/cache/recovery owner. |
+| Find and fix a bug/error, or finish one substantial run | `figure-it-out`; reproduce, test hypotheses, repair within scope and verify. Checkpoints inform; no recursive global routing. |
+| Code behavior, runtime flow or ownership | `how`; direct answers for small questions, exploration then synthesis for substantial scope. Owns shared investigation/runtime/trace references. |
+| Code or design rationale | `why`; relevant available history/GBrain/workspace evidence, calibrated confidence and explicit coverage/privacy gaps. |
+| Hidden impact of a change | `blast-radius`; narrow code/history safety anchor and executable evidence when feasible. A broad rationale hunt or alternatives exercise needs a reason. |
 
 Host-selection case: “Grill me and record the big design decisions” belongs to
 `grill-with-docs` because it requests both an interview and durable decisions.
@@ -56,14 +60,12 @@ Interrogate and auto-council do not automatically start each other.
 Later planned owners in the machine map include:
 
 - `explain-work` for bounded plain code/change explanations, without teach's
-  curriculum or assessment; `how` explains behavior and `why` investigates reasons.
-  Small answers can be direct. `blast-radius` keeps its narrow safety anchor.
+  curriculum or assessment. The available `how` and `why` handle behavior and
+  rationale; `blast-radius` handles focused change safety. Small answers can be direct.
 - `architect` for useful design exploration; `arena` only for materially different
   alternatives against one brief/revision. Never rerun the same settled design
   exercise merely because a function boundary is crossed. `swarm` partitions
   useful work through native host operations, with one writer per output.
-- `figure-it-out` for one substantial run and its debugging/reproduction,
-  feature and coordination references; no recursive global router or second runtime.
 - `benchmark-checklist` for fair measurements; `create-verification-skill` and
   `maintain-verification-skill` for reusable checked journeys. Maintenance does
   not edit product code. For a consequential weakly tested invariant with a
@@ -77,9 +79,9 @@ Later planned owners in the machine map include:
   without blanket comment deletion; `recall` for validated pickup; `ketchup` for
   current progress; `make-bot-ui` within actual network/credential authority.
 
-Never silently send a default task to a similarly named GStack skill. Debugging,
-QA/browser checks and deployment use actual repository tools and shared host
-capabilities today; missing required coverage remains explicit. Historical routes
+Never silently send a default task to a retired skill. Debugging uses
+`figure-it-out`; QA/browser checks and deployment use actual repository tools
+and shared host capabilities; missing required coverage remains explicit. Historical routes
 in older workflow docs do not override the current task and this owned routing.
 Remaining specialist body adaptations and default cutover are later work.
 

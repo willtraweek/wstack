@@ -9,6 +9,10 @@
       "path": "auto-council/SKILL.md"
     },
     {
+      "name": "blast-radius",
+      "path": "blast-radius/SKILL.md"
+    },
+    {
       "name": "brain-deep-research",
       "path": "brain-deep-research/SKILL.md"
     },
@@ -25,12 +29,20 @@
       "path": "explainer-video/SKILL.md"
     },
     {
+      "name": "figure-it-out",
+      "path": "figure-it-out/SKILL.md"
+    },
+    {
       "name": "grill-with-docs",
       "path": "grill-with-docs/SKILL.md"
     },
     {
       "name": "grilling",
       "path": "grilling/SKILL.md"
+    },
+    {
+      "name": "how",
+      "path": "how/SKILL.md"
     },
     {
       "name": "in-your-own-words",
@@ -79,6 +91,10 @@
     {
       "name": "wait-what",
       "path": "wait-what/SKILL.md"
+    },
+    {
+      "name": "why",
+      "path": "why/SKILL.md"
     },
     {
       "name": "wizard",

@@ -1,0 +1,15 @@
+{"intent": "why does this code retry three times", "expected_skill": "why"}
+{"intent": "why did we pick sqlite here", "expected_skill": "why"}
+{"intent": "why do we keep this compatibility path", "expected_skill": "why"}
+{"intent": "find the rationale behind this threshold", "expected_skill": "why"}
+{"intent": "remind me why we picked a separate event buffer", "expected_skill": "why"}
+{"intent": "why is this code handling null, what decision led to it", "expected_skill": "why"}
+{"intent": "debug why the null case crashes and fix it", "expected_skill": "figure-it-out"}
+{"intent": "investigate this bug in auth", "expected_skill": "figure-it-out"}
+{"intent": "how does the compatibility path work", "expected_skill": "how"}
+{"intent": "blast radius of removing the retry", "expected_skill": "blast-radius"}
+{"intent": "ship this change to the existing PR", "expected_skill": "ship"}
+{"intent": "adversarial code review of this design", "expected_skill": "interrogate"}
+{"intent": "Use red-green-refactor for this handler", "expected_skill": "tdd"}
+{"intent": "Deep research this topic", "expected_skill": "brain-deep-research"}
+{"intent": "Explain the motivation for a fictional villain", "expected_skill": null}
