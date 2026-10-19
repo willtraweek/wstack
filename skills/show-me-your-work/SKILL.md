@@ -1,12 +1,13 @@
 ---
 name: show-me-your-work
-version: 0.1.1
-description: "Keep a reviewable decision trail and a useful handoff for substantial work. Use when asked to show your work, keep a decision trail, checkpoint an unattended task, or audit the decisions behind a result."
+version: 0.1.2
+description: "Keep the agent’s own decision trail and handoff for substantial implementation or investigation. Owns project/run identity and separate trails when agents or worktrees act concurrently. Use for agent-work checkpoints and trail audits; plain transcript saving belongs to GBrain ingest."
 triggers:
   - "/show-me-your-work"
   - "keep a decision trail"
   - "audit the decision trail"
   - "checkpoint this unattended task"
+  - "project/run identity"
 mutating: true
 writes_pages: false
 license: MIT
@@ -18,7 +19,12 @@ metadata:
 
 # Show me your work
 
-Keep one useful trail for substantial work. Trivial tasks need no run or log.
+Keep the agent's own trail for substantial work. Own correct project/run identity
+and separate decision trails when worktrees or agents act concurrently; this is
+not the generic wstack router's responsibility. Trivial tasks need no run or log.
+For ordinary transcript saving with highlights, defer to GBrain's `ingest` owner
+(`media-ingest` for media, `conversation-archive` for chat/session archives).
+A request to preserve a transcript does not request an audit of the agent's work.
 Load `skills/conventions/policy.md` and its selected host guidance once; remote
 consumers use revision-bound delivered assets.
 

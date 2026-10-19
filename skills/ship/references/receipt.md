@@ -31,7 +31,7 @@ resume. Never require the previous machine's run directory.
 
 The release object carries the stable logical intent, target list and full saved
 helper plan (an object, not the illustrative string). Reviews use the same evidence
-identity fields as checks; include model, coverage and dispositions in their
+identity fields as checks; include reviewer identity, model, coverage and dispositions in their
 additional fields. Unresolved items include claim, disposition, attempts and missing
 evidence/capability. Keep large logs in linked artifacts. Explicit skipped steps
 carry source, scope and reason, and are never listed as passing checks.
@@ -59,3 +59,41 @@ for all inputs; empty scope is unknown. Include transitive dependencies. Base or
 environment drift and unknown changes are stale. Changed files intersecting scope
 are stale; disjoint complete comparisons are reusable. Results remain pass, fail
 or unavailable: reuse does not promote them to success or satisfy forge rules.
+
+## Capture identities that a cold host can reproduce
+
+Before each check or review, while the candidate is stable, run the shared state
+helper's read-only `snapshot --workspace <repo>` command. This works without a
+local run and creates no state folder. Keep generated logs and identity JSON outside
+the observed workspace or in ignored artifact paths to avoid changing the inputs
+by recording evidence. Use its literal `head` as `revision` and
+`working_diff.sha256` as `diff`; use the verified target SHA as `base`. Do not
+append prose such as "(working diff)" to a revision. Capture again after the
+check/review; candidate drift makes the result historical until reconciled.
+
+Record exact repository-relative input scope, including callers, tests, scripts,
+lockfiles and generated inputs as applicable. Record the execution environment in
+one reproducible string shared by matching checks/reviews and cold-host input:
+for example `node=v22.23.1;platform=darwin;deps=none`. Include relevant tool
+versions and configuration/flags; unknown execution inputs remain unknown.
+Keep provider/model/session identity in review fields `reviewer` and `model`,
+with `coverage`, `dispositions` and an accessible `evidence` pointer. Do not append
+"read-only reviewer" or host/session labels to the execution environment.
+
+Store those complete evidence objects in the shared helper's existing
+`state.ship` namespace (`update --namespace ship --json @ship.json`), and copy
+them unchanged into receipt `checks`/`reviews`. The receipt's top-level `head` and
+`diff` describe the final candidate; each evidence item's identities describe
+what it actually covered. A commit, staging change or later edit may change the
+snapshot fingerprint: never relabel old evidence with final candidate identities.
+Retain the old result and establish the documented complete comparison or refresh
+only the affected evidence.
+
+On cold resume, parse the receipt and obtain a new read-only snapshot. Build
+`current.json` with the verified `base`, snapshot `head`, literal
+`working_diff.sha256` as `diff`, and the independently verified matching
+`environment`. Run `reuse` before starting another review/check. Reuse unchanged
+eligible results with their original reviewer and evidence pointers. An edit to
+covered code, base/environment drift or an unestablished comparison invalidates
+them; record that reason and perform the affected work. This never skips required
+checks on the latest pushed forge head.

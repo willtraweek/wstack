@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.2.1
+version: 0.3.0
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -35,7 +35,8 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    Preserve unrelated files and commits. On resume, read the PR's
    `wstack-ship` receipt alongside current Git/forge state; follow
    [resume and evidence](references/evidence.md).
-2. **Review independently.** Use `interrogate` against the actual diff and relevant
+2. **Review independently.** Reuse eligible recorded reviews first; use
+   `interrogate` for remaining coverage of the actual diff and relevant
    callers/invariants, with reviewer models from `skills/conventions/models.md`.
    Extra seats need a distinct purpose. Validate objections; fix supported defects,
    dismiss unsupported claims with evidence, and retain unresolved findings.
@@ -43,8 +44,9 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    useful, but give an incomplete handoff unless a scoped user waiver applies.
    Reviewer agreement is not proof. Read [finding triage](references/finding-triage.md)
    when handling findings or forge feedback.
-3. **Verify affected behavior.** Run appropriate repository checks and meaningful
-   regression, integration or browser tests. Bind evidence to base, commit or
+3. **Verify affected behavior.** Reuse eligible recorded checks; run remaining
+   appropriate repository checks and meaningful regression, integration or browser
+   tests. Bind evidence to base, commit or
    working-diff identity, scope and environment. Recheck changed claims and
    invalidated evidence, whoever authored the change; reuse unaffected evidence.
    A docs edit or mechanical version update does not restart every reviewer.

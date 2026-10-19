@@ -24,6 +24,7 @@ the working directory differs from the project. Quote literal arguments safely;
 `--json @/absolute/path.json` avoids shell escaping for structured input.
 
 ```bash
+node "<helper>" snapshot --workspace "/path/to/repo"
 node "<helper>" project --workspace "/path/to/repo"
 node "<helper>" resolve --workspace "/path/to/repo" --run "<run>"
 node "<helper>" log --run "<run>" --phase repair \
@@ -59,6 +60,12 @@ An old handoff is explicitly stale after `run.json` changes or new trail rows. A
 incomplete evidence, never authority. Inspect it if useful; the previous or new
 published snapshot remains valid. Preserve a partial trail as evidence before
 manual recovery; the helper refuses to append behind an unterminated row.
+
+`snapshot --workspace <repo>` returns the same workspace observation used in
+`run.json` without creating a project/run/state root. Use its literal `head` and
+`working_diff.sha256` for receipt `revision`/`diff` and cold-host comparison.
+Take snapshots while the workspace is stable. This is a working-state identity,
+not a base-to-head patch ID; staging or committing may change it.
 
 `update` serializes read/modify/write, refreshes the Git snapshot and atomically
 renames `run.json`. Status is one of `active`, `paused`, `blocked`, `completed`,
