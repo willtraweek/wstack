@@ -99,7 +99,7 @@ acceptance. There is no dependency on GStack's hooks or runtime.
 | `cso` | No replacement. Required security tools/audit coverage remain explicit. |
 | `retro` | No replacement for engineering retrospectives. `reflect` covers agent-session lessons. |
 | `careful`, `guard`, `freeze`, `unfreeze` | No replacement. Use actual host/repository safeguards and explicit edit scope. |
-| `diagram` | No dedicated diagram-export replacement. |
+| `diagram` | In T3, [show diagrams inline](../skills/conventions/t3-code.md) with `html_preview` then `html_render`. Editable diagram-file export is not replaced. |
 | `ios-*` | No replacement for iOS device QA, repair or debug-bridge tooling. |
 | `make-pdf` | No general PDF-export replacement. |
 | `browse`, `scrape`, `open-gstack-browser`, `setup-browser-cookies`, `pair-agent` | Shared host browser capabilities where available; no GStack browser/runtime dependency or guaranteed authenticated-session tooling. |

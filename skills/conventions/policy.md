@@ -75,5 +75,8 @@ needed. Leaf outcome contracts remain usable without optional personal context.
 
 This owned synthesis is grounded in the two 2026-10-18 conventions reports,
 `people/will-traweek-working-conventions-wstack-2026-10-18` (S01–S15) and
-`people/will-traweek-working-conventions-macbook-2026-10-18` (M01–M08). Their
+`people/will-traweek-working-conventions-macbook-2026-10-18` (M01–M08), plus the
+2026-10-19 laptop supplement,
+`people/will-traweek-working-conventions-laptop-live-2026-10-19` (L01–L43).
+The supplement corroborates this policy and adds no standing rule. Their
 source-scope distinctions apply; historical configurations are not global rules.

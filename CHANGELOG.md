@@ -83,6 +83,9 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   the upstream worktree-deletion/audit playbook without a replacement.
 - Document every available owner and the GStack replacement gaps, with the live
   retirement/fresh-session/rollback sequence reserved for merge and Will's go.
+- Ground conventions in the live laptop audit without adding a standing rule,
+  retaining its source limits and inactive proposals. Document T3's inline HTML
+  visuals; editable diagram-file export remains a gap.
 
 ### Fixed
 - Recover retirement safely when an outside writer changes a target after backup:

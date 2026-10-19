@@ -1,6 +1,7 @@
 # T3 Code bindings
 
-Verified against the live MCP catalog on 2026-10-18. Prefixes may be normalized
+Verified against the live MCP catalog on 2026-10-18; the visual binding was
+verified by schema inspection on 2026-10-19. Prefixes may be normalized
 (for example `mcp__t3_code__delegate_task`); use the exposed name and schema.
 Presence/schema inspection is not an end-to-end execution claim.
 
@@ -16,6 +17,7 @@ Presence/schema inspection is not an end-to-end execution claim.
 | Watch/unwatch PRs | Parent calls `watch_pull_request`, then ends its turn for events instead of polling or starting another watcher. Handle existing feedback before watching. Children return PR state to the parent; they cannot own the watch. Call `unwatch_pull_request` before handing back so the thread returns to the user's inbox. |
 | Own transcript | Use `t3_thread_read` with the verified current `threadId` and bounded pagination (`afterPosition`, then `nextPosition`). Recover truncated items via `itemId`/`textOffset`. Filter to the identified run and relevant inherited task context; do not browse unrelated threads for a current-run trail. IDs come from the host, not guessed paths or newest timestamps. |
 | Browser | First `preview_status`; if no automation tab is attached, `preview_open`. Then `preview_navigate`, `preview_snapshot`, and focused locator-based tools. Read a human-controlled tab with snapshots; interact only with an agent-owned or unclaimed tab. Use a profile ID only from status. |
+| Show a visual | Use a self-contained HTML document for a diagram, chart, table or mockup that says more than prose. `html_preview({html})` renders it in T3's headless browser and returns a PNG screenshot, `contentHeight` and console output. Check it, then use `html_render({html, title, height})` to show the finished page inline above the final reply; `height` is 80–2000 pixels. Use inline style and script; local absolute image paths are inlined and T3 injects theme CSS variables. This binding does not provide an editable diagram file or image export. |
 
 T3 exposes no thread environment variable to child processes. Obtain this run's
 current thread ID from `orchestrator_capabilities({}).parentThreadId` and pass it
