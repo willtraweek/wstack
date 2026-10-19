@@ -2,6 +2,15 @@
   "name": "benchmark-checklist",
   "files": [
     {
+      "path": "skills/benchmark-checklist/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
       "path": "skills/benchmark-checklist/SKILL.md",
       "file_class": "prose",
       "audience": [
@@ -10,24 +19,28 @@
       "media_type": "text/markdown",
       "depends_on": [
         "skills/benchmark-checklist/LICENSE.md",
+        "skills/benchmark-checklist/agents/openai.yaml",
         "skills/benchmark-checklist/references/eval.md",
         "skills/benchmark-checklist/references/hillclimb.md",
         "skills/benchmark-checklist/references/perf-issue.md",
-        "skills/conventions/policy.md",
-        "skills/conventions/hosts.md",
-        "skills/conventions/t3-code.md",
-        "skills/conventions/models.md",
         "skills/conventions/delegation.md",
-        "skills/conventions/delivery.md"
+        "skills/conventions/delivery.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/models.md",
+        "skills/conventions/policy.md",
+        "skills/conventions/principles/LICENSE.md",
+        "skills/conventions/principles/explain-the-number.md",
+        "skills/conventions/principles/index.md",
+        "skills/conventions/t3-code.md"
       ]
     },
     {
-      "path": "skills/benchmark-checklist/LICENSE.md",
+      "path": "skills/benchmark-checklist/agents/openai.yaml",
       "file_class": "reference",
       "audience": [
         "readers"
       ],
-      "media_type": "text/markdown",
+      "media_type": "text/plain",
       "depends_on": []
     },
     {
@@ -58,7 +71,16 @@
       "depends_on": []
     },
     {
-      "path": "skills/conventions/policy.md",
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
       "file_class": "reference",
       "audience": [
         "readers"
@@ -76,15 +98,6 @@
       "depends_on": []
     },
     {
-      "path": "skills/conventions/t3-code.md",
-      "file_class": "reference",
-      "audience": [
-        "readers"
-      ],
-      "media_type": "text/markdown",
-      "depends_on": []
-    },
-    {
       "path": "skills/conventions/models.md",
       "file_class": "reference",
       "audience": [
@@ -94,7 +107,7 @@
       "depends_on": []
     },
     {
-      "path": "skills/conventions/delegation.md",
+      "path": "skills/conventions/policy.md",
       "file_class": "reference",
       "audience": [
         "readers"
@@ -103,7 +116,34 @@
       "depends_on": []
     },
     {
-      "path": "skills/conventions/delivery.md",
+      "path": "skills/conventions/principles/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/explain-the-number.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/index.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/t3-code.md",
       "file_class": "reference",
       "audience": [
         "readers"

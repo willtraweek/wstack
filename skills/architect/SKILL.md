@@ -1,6 +1,6 @@
 ---
 name: architect
-version: 0.1.0
+version: 0.1.1
 description: Sketch interfaces, module ownership and data flow, compare useful alternatives, and review an architecture plan before implementation. Use when a consequential design choice is unsettled; preserve sketch-only requests and adequate existing plans.
 triggers:
   - "architect this"

@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-version: 1.1.0
+version: 1.1.1
 description: "Design simpler module interfaces and choose where behavior belongs. Use when restructuring code, removing shallow wrappers, comparing interfaces, or making public behavior easier to test."
 triggers:
   - "deep module"

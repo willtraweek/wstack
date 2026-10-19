@@ -1,6 +1,6 @@
 ---
 name: auto-council
-version: 0.3.0
+version: 0.3.1
 description: Run an independent panel on a difficult decision and return a recommendation with evidence, dissent, assumptions, and unresolved questions. Use for auto-council or a council that should work without ongoing user participation.
 triggers:
   - "auto-council"
@@ -32,9 +32,10 @@ questions, five pressure direction sets, repair, artifact formats and capture.
 It does not start the live skill. If unavailable, disclose the missing method at
 intake and run only on confirmation; unattended, report the dependency gap.
 Never reconstruct it from memory. Read [the panel procedure](references/panel.md)
-before dispatch; load [second-pass rules](references/second-pass.md) only on a reply.
+before drafting the brief or intake; load [second-pass rules](references/second-pass.md) only on a reply.
 
-The parent alone owns the method and synthesis. Four isolated seats by default,
+The parent alone owns the method and final handoff; a fresh synthesizer may
+work from the full packet under the panel procedure. Four isolated seats by default,
 up to eight with reasons, represent different information and incentives; one
 attacks the framing. Offer mixed model families at intake when available, never
 require them. Resolve `council_seat` through shared model policy. Each seat gets
@@ -66,8 +67,8 @@ Preserve these run guarantees:
   it and reserve late results for a requested next pass. At least three seats and
   their round replies support synthesis; fewer means explicitly incomplete.
 - **Evidence-led judgment.** Audit uncovered directions and shared undefended
-  premises. Weigh evidence rather than votes. Mechanical calls cite evidence and
-  a constraint; Taste calls preserve an alternative/tradeoff; Will-only calls
+  premises. A view he holds is context, not evidence. Weigh evidence rather than
+  votes. Mechanical calls cite evidence and a constraint; Taste calls preserve an alternative/tradeoff; Will-only calls
   stay conditional and become final questions. No readiness scores. A surviving
   framing attack yields a reframe with evidence and questions, no forced artifact.
 - **Final gate.** Post the seat record first in its own message, then assumptions

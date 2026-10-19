@@ -1,9 +1,8 @@
 ---
 name: recall
-version: 0.1.0
+version: 0.1.1
 description: Recover the relevant decisions and resume point from scoped history, GBrain, and current workspace or PR evidence. Use when prior work is missing from context or a cold agent needs to pick it up; reuse an adequate handoff.
 triggers:
-  - "/recall"
   - "where did we leave off"
   - "recover the context for"
   - "pick up the prior session"

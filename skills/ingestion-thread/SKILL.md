@@ -1,6 +1,6 @@
 ---
 name: ingestion-thread
-version: 1.1.0
+version: 1.1.1
 description: Research supplied links and save useful, cited knowledge to GBrain with provenance and retrieval checks. Use when the user asks to ingest or file links, including an ongoing link-drop thread.
 triggers:
   - "ingestion thread"
@@ -24,7 +24,10 @@ writes_to:
 Research supplied links into useful knowledge that can actually be retrieved.
 A standing link-drop thread supplies ingestion intent for later links; a URL in
 an ordinary conversation alone does not. Topic research without filing belongs
-to `brain-deep-research`.
+to `brain-deep-research`. Invoking this workflow authorizes filing to Will's
+configured brain repo, including scoped commit, push and retrieval/remote checks,
+unless he says "don't save" or requests a draft only. Other external side effects
+need their own authority.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`
 before opening sibling resources. Load `skills/conventions/policy.md` and its
@@ -41,7 +44,7 @@ to guess an installed path.
    existing URL/title/slug matches before writing. Missing access or ambiguous
    routing leaves a draft and a precise blocker, not a guessed destination.
 2. **Research.** Read [research and worker contract](references/research.md).
-   Use `researcher` through shared `models.md`; use `x_research` when actual X
+   Use `source_analyst` through shared `models.md`; use `x_research` when actual X
    access matters. An explicit task model choice wins. Non-trivial independent
    sources benefit from isolated workers; trivial work can stay inline with
    that choice recorded. Each unrelated source gets a separate bounded packet;

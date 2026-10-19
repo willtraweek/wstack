@@ -2,6 +2,15 @@
   "name": "arena",
   "files": [
     {
+      "path": "skills/arena/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
       "path": "skills/arena/SKILL.md",
       "file_class": "prose",
       "audience": [
@@ -10,23 +19,24 @@
       "media_type": "text/markdown",
       "depends_on": [
         "skills/arena/LICENSE.md",
+        "skills/arena/agents/openai.yaml",
         "skills/arena/references/arm-contract.md",
-        "skills/arena/references/shared-prototype.md",
-        "skills/conventions/policy.md",
-        "skills/conventions/hosts.md",
-        "skills/conventions/t3-code.md",
-        "skills/conventions/models.md",
+        "skills/arena/references/shared/architect/references/prototype.md",
         "skills/conventions/delegation.md",
-        "skills/conventions/delivery.md"
+        "skills/conventions/delivery.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/models.md",
+        "skills/conventions/policy.md",
+        "skills/conventions/t3-code.md"
       ]
     },
     {
-      "path": "skills/arena/LICENSE.md",
+      "path": "skills/arena/agents/openai.yaml",
       "file_class": "reference",
       "audience": [
         "readers"
       ],
-      "media_type": "text/markdown",
+      "media_type": "text/plain",
       "depends_on": []
     },
     {
@@ -39,7 +49,7 @@
       "depends_on": []
     },
     {
-      "path": "skills/arena/references/shared-prototype.md",
+      "path": "skills/arena/references/shared/architect/references/prototype.md",
       "file_class": "reference",
       "audience": [
         "readers"
@@ -49,7 +59,16 @@
       "source_path": "skills/architect/references/prototype.md"
     },
     {
-      "path": "skills/conventions/policy.md",
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
       "file_class": "reference",
       "audience": [
         "readers"
@@ -67,15 +86,6 @@
       "depends_on": []
     },
     {
-      "path": "skills/conventions/t3-code.md",
-      "file_class": "reference",
-      "audience": [
-        "readers"
-      ],
-      "media_type": "text/markdown",
-      "depends_on": []
-    },
-    {
       "path": "skills/conventions/models.md",
       "file_class": "reference",
       "audience": [
@@ -85,7 +95,7 @@
       "depends_on": []
     },
     {
-      "path": "skills/conventions/delegation.md",
+      "path": "skills/conventions/policy.md",
       "file_class": "reference",
       "audience": [
         "readers"
@@ -94,7 +104,7 @@
       "depends_on": []
     },
     {
-      "path": "skills/conventions/delivery.md",
+      "path": "skills/conventions/t3-code.md",
       "file_class": "reference",
       "audience": [
         "readers"

@@ -1,6 +1,6 @@
 ---
 name: brain-deep-research
-version: 0.2.0
+version: 0.2.1
 description: Research a question using GBrain context and current sources, producing a cited brief or report. Use for deep research, dossiers, and evidence-backed comparisons; save to GBrain when requested or already authorized.
 triggers:
   - "deep research"
@@ -65,6 +65,7 @@ to guess an installed path.
    outside the brain repository. A brief answer needs no design phase.
 
 Return the main findings and readable report, citations, any saved slug, optional
-reading-copy path, actual verification and material gaps. Missing optional tools
+reading-copy path, actual verification and material gaps. Confirm that no render
+artifacts remain in the brain repo. Missing optional tools
 are limitations; an explicitly required unavailable model or source remains a
 named gap under shared model/host policy.

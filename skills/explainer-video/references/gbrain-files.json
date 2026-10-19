@@ -1,0 +1,125 @@
+{
+  "name": "explainer-video",
+  "files": [
+    {
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/hosts.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/policy.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/t3-code.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/explainer-video/SKILL.md",
+      "file_class": "prose",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [
+        "skills/conventions/delegation.md",
+        "skills/conventions/delivery.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/models.md",
+        "skills/conventions/policy.md",
+        "skills/conventions/t3-code.md",
+        "skills/explainer-video/agents/openai.yaml",
+        "skills/explainer-video/references/3b1b-style.md",
+        "skills/explainer-video/references/production.md",
+        "skills/explainer-video/references/scene-plan.md",
+        "skills/explainer-video/scripts/explainer-video.mjs"
+      ]
+    },
+    {
+      "path": "skills/explainer-video/agents/openai.yaml",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/explainer-video/references/3b1b-style.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/explainer-video/references/production.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/explainer-video/references/scene-plan.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/explainer-video/scripts/explainer-video.mjs",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/javascript",
+      "depends_on": []
+    }
+  ]
+}

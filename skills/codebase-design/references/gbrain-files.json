@@ -1,0 +1,225 @@
+{
+  "name": "codebase-design",
+  "files": [
+    {
+      "path": "skills/codebase-design/DEEPENING.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/codebase-design/DESIGN-IT-TWICE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/codebase-design/LICENSE-mattpocock.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/codebase-design/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/codebase-design/SKILL.md",
+      "file_class": "prose",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [
+        "skills/codebase-design/DEEPENING.md",
+        "skills/codebase-design/DESIGN-IT-TWICE.md",
+        "skills/codebase-design/LICENSE-mattpocock.md",
+        "skills/codebase-design/LICENSE.md",
+        "skills/codebase-design/agents/openai.yaml",
+        "skills/codebase-design/references/design-rules.md",
+        "skills/codebase-design/references/refactoring.md",
+        "skills/conventions/delegation.md",
+        "skills/conventions/delivery.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/models.md",
+        "skills/conventions/policy.md",
+        "skills/conventions/principles/LICENSE.md",
+        "skills/conventions/principles/boundary-discipline.md",
+        "skills/conventions/principles/foundational-thinking.md",
+        "skills/conventions/principles/index.md",
+        "skills/conventions/principles/make-operations-idempotent.md",
+        "skills/conventions/principles/migrate-callers-then-delete-legacy-apis.md",
+        "skills/conventions/principles/model-the-domain.md",
+        "skills/conventions/principles/subtract-before-you-add.md",
+        "skills/conventions/t3-code.md"
+      ]
+    },
+    {
+      "path": "skills/codebase-design/agents/openai.yaml",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/codebase-design/references/design-rules.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/codebase-design/references/refactoring.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/hosts.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/policy.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/boundary-discipline.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/foundational-thinking.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/index.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/make-operations-idempotent.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/migrate-callers-then-delete-legacy-apis.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/model-the-domain.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/principles/subtract-before-you-add.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/t3-code.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    }
+  ]
+}

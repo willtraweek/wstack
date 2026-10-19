@@ -1,9 +1,8 @@
 ---
 name: grilling
-version: 1.1.0
+version: 1.1.1
 description: "Interview the user to clarify a plan or decision, asking focused questions with recommended answers. Use when they ask to be grilled or interviewed; research facts independently."
 triggers:
-  - "/grilling"
   - "grill me on"
   - "grill me through"
   - "stress-test my plan"

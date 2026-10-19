@@ -81,14 +81,6 @@ function versionSource(path, content) {
     semver(content.trim());
     return { kind: 'version', version: content.trim() };
   }
-  if (path.split('/').at(-1) === 'BOOTSTRAP_FOR_AGENTS.md') {
-    const stamp = /^<!-- gbrain-runbook-stamp: ([^\s]+) -->(?=\r?\n|$)/.exec(content);
-    if (!stamp || (content.match(/<!-- gbrain-runbook-stamp:/g) || []).length !== 1) {
-      throw new Error(`No unique leading runbook version stamp in ${path}`);
-    }
-    semver(stamp[1]);
-    return { kind: 'runbook', version: stamp[1] };
-  }
   throw new Error(`Unsupported version source: ${path}`);
 }
 
@@ -99,7 +91,6 @@ function setVersion(path, content, version) {
     return content.slice(0, source.value.start) + JSON.stringify(version) + content.slice(source.value.start + source.value.length);
   }
   if (source.kind === 'version') return content.replace(source.version, version);
-  if (source.kind === 'runbook') return content.replace(`<!-- gbrain-runbook-stamp: ${source.version} -->`, `<!-- gbrain-runbook-stamp: ${version} -->`);
   return content.replace(/^---\r?\n[\s\S]*?\r?\n---/, fm =>
     fm.replace(/^version:([^\r\n]*)/m, line => line.replace(source.version, version)));
 }
@@ -127,7 +118,7 @@ export function detectSources(repo, { includeCopies = false } = {}) {
   }
   const primary = ['VERSION', 'skillpack.json', 'package.json'].map(path => supported.find(s => s.path === path)).find(Boolean);
   const companions = primary ? supported.filter(s => s.path !== primary.path && s.version === primary.version &&
-    ['json', 'runbook'].includes(s.kind)).map(s => ({ path: s.path, syncWith: primary.path })) : [];
+    s.kind === 'json').map(s => ({ path: s.path, syncWith: primary.path })) : [];
   return { supported, unsupported, excluded, suggested: { primary: primary?.path ?? null, companions },
     note: 'Inventory and equal versions are proposals, not release policy; confirm lockstep from instructions/history and declare every target. Inspect generated metadata separately.' };
 }
@@ -260,7 +251,7 @@ function updateChangelog(content, plan) {
   const bullet = `- ${plan.summary} ${marker}\n`;
   const sectionStart = added ? start + added.index + added[0].length : start;
   result = added ? result.slice(0, sectionStart) + bullet + result.slice(sectionStart) :
-    result.slice(0, start) + `\n\n### Added\n${bullet}` + result.slice(start);
+    result.slice(0, start) + `\n\n### Added\n${bullet}` + result.slice(start).replace(/^\n+/, '\n');
   return result;
 }
 

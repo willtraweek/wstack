@@ -1,6 +1,6 @@
 ---
 name: swarm
-version: 0.1.0
+version: 0.1.1
 description: Coordinate useful parallel workers with exact revisions, isolated outputs and a consolidated coverage report. Use for partitioned investigation, independent verification slices or explicitly requested worker races.
 triggers:
   - "swarm this"

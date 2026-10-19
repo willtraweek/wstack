@@ -38,7 +38,11 @@ Follow the host's instruction hierarchy first. Within user-owned guidance, curre
 explicit task direction takes precedence over standing defaults. Apply repository
 requirements and local overrides within their stated scope. A child procedure
 inherits the task's authority; it cannot add redundant approval gates or grant new
-external-action authority. Skill selection itself grants no additional permission.
+external-action authority. Skill selection itself grants no additional permission
+beyond the user's established workflow. Will's ingestion-thread and longform-digest requests
+authorize their declared brain filing, scoped commit/push and verification;
+an explicit draft-only or "don't save" request overrides that default. Other
+external actions still need their own authority.
 
 Use deliberate overrides in `$WSTACK_HOME/preferences.md` (default
 `~/.wstack/preferences.md`) when present. Missing optional preferences do not block

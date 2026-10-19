@@ -1,11 +1,12 @@
 ---
 name: how
-version: 0.1.0
+version: 0.1.1
 description: Trace code and runtime flow into a cited explanation of how a subsystem works, where behavior lives, and which boundaries it crosses. Use for code walkthroughs, ownership questions, or diagnosis without a requested repair.
 triggers:
-  - "how does"
-  - "where is"
-  - "where are"
+  - "how does this code"
+  - "how does this subsystem"
+  - "where is this handled in code"
+  - "where are these enforced in code"
   - "which package owns"
   - "walk me through the runtime"
 mutating: false

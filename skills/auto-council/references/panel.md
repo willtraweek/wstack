@@ -1,6 +1,6 @@
 # Panel procedure
 
-Read before dispatching seats. The calling parent is the sole method owner.
+Read before drafting the brief or intake. The calling parent is the sole method owner.
 
 ### 1. Brief
 
@@ -45,7 +45,7 @@ Count completions by handle against the launch count, on the host's completion e
 
 ### 7. Synthesize
 
-The parent synthesizes from the brief, intake answers, seat briefs, outputs, replies, sources and shared method. Apply the method’s crux, pressure and repair purposes, not their answered-set exits or scores; emit no X/10 anywhere:
+Synthesize in the parent, or in one fresh agent given the full packet: the common brief, intake answers, seat briefs, outputs, replies, sources, shared method, this section and §8. The fresh synthesizer never sits; the parent retains method ownership and final handoff. Apply the method’s crux, pressure and repair purposes, not their answered-set exits or scores; emit no X/10 anywhere:
 
 - **Cruxes:** what the answer turns on, not merely where seats disagree, each with what resolves it, plus any premise all seats share that none defended.
 - **Coverage:** the pressure directions no seat instantiated, listed, not claimed.

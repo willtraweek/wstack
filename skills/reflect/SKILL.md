@@ -1,9 +1,8 @@
 ---
 name: reflect
-version: 0.1.0
+version: 0.1.1
 description: Extract useful lessons from a conversation and separate observed failures, proposed changes, and accepted changes. Use for a session retrospective or to improve agent guidance from what happened; implementation of enforcement belongs to correct.
 triggers:
-  - "/reflect"
   - "reflect on this session"
   - "what should we learn from this conversation"
   - "review the lessons from this session"

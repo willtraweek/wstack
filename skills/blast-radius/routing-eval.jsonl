@@ -4,8 +4,8 @@
 {"intent": "prove this change is safe before we hand it off", "expected_skill": "blast-radius"}
 {"intent": "impact of this diff on serialized jobs", "expected_skill": "blast-radius"}
 {"intent": "this patch is tiny but i dont trust it, what could this break", "expected_skill": "blast-radius"}
-{"intent": "why did we choose this cache key format", "expected_skill": "why"}
-{"intent": "how does the job serializer work", "expected_skill": "how"}
+{"intent": "why did we choose this code for the cache key format", "expected_skill": "why"}
+{"intent": "how does this code serialize a job", "expected_skill": "how"}
 {"intent": "debug this deserialization error and fix it", "expected_skill": "figure-it-out"}
 {"intent": "prepare a PR for the serializer fix", "expected_skill": "ship"}
 {"intent": "adversarial code review of the serializer", "expected_skill": "interrogate"}

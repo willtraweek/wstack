@@ -23,10 +23,13 @@ another audience.
    slug retrieval and a meaningful semantic query, then check backlinks. Inspect
    the saved content, not just command exit status. Scope repairs to this ingest.
    If indexing lags or a check is unavailable, distinguish saved from verified.
-5. Follow target commit/push policy when already authorized by the task or its
-   established ingestion workflow. Commit only scoped changed paths; verify any
-   authorized remote push. A skill invocation alone does not grant forge or
-   publication authority. Never create a PR for routine ingestion.
+5. Will's configured brain repo is the established ingestion workflow: after
+   meaningful writes, commit only scoped changed paths, push to its configured
+   remote and verify the remote contains that commit. Invocation authorizes these
+   filing steps unless Will says "don't save" or requests a draft only. If the
+   target has no remote, report that limit rather than claiming remote completion.
+   Do not create a PR or publish to another audience; other external actions
+   require their own authority.
 
 Preserve per-link outcomes and the same idempotency keys on recovery. Re-read
 saved content and current storage/index status before replaying partial writes;

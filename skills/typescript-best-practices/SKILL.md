@@ -1,6 +1,6 @@
 ---
 name: typescript-best-practices
-version: 0.1.0
+version: 0.1.1
 description: Improve TypeScript models, signatures and validation so their guarantees match runtime behavior. Use when designing TS or TSX types, separating transport and domain models, or replacing unsafe assertions and invalid state combinations.
 triggers:
   - "/typescript-best-practices"
@@ -61,8 +61,8 @@ do not add a dependency or rewrite every type because a `.ts` file is open.
 
 Read [patterns.md](references/patterns.md) for the duration, array-index and
 transport/domain examples. For boundary or invariant decisions, load the relevant
-owned references under `skills/conventions/principles/`:
-`type-system-discipline.md` and `boundary-discipline.md`.
+owned references [type system discipline](../conventions/principles/type-system-discipline.md)
+and [boundary discipline](../conventions/principles/boundary-discipline.md).
 
 Verify changed types with the actual compiler and meaningful boundary cases.
 Compiler success proves assignability under those settings; runtime checks and

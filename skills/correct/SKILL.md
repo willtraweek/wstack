@@ -1,6 +1,6 @@
 ---
 name: correct
-version: 0.1.0
+version: 0.1.1
 description: Turn a supported recurring mistake into a scoped structural fix or check, and prove it catches the old failure. Use to enforce an accepted correction in a repository; use reflect to explore lessons before deciding what to change.
 triggers:
   - "enforce this correction"
@@ -38,7 +38,7 @@ instead of encoding a guess.
 Choose the highest useful level: one owner/interface that removes invalid paths;
 types that actually exclude invalid states; lint/runtime validation with an
 actionable error; then behavior tests. Prefer an existing check to a new tool.
-Use [encode lessons in structure](references/encode-lessons-in-structure.md) for
+Load [encode lessons in structure](../conventions/principles/encode-lessons-in-structure.md) for
 the boundary between enforceable invariants and judgment. Do not rewrite unrelated
 architecture, remove valid public paths or impose blanket exception approval.
 

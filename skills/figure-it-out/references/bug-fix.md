@@ -41,20 +41,18 @@ a confirmed cause from a mitigation or remaining hypothesis.
   raised timeout or skip is not a cause or repair.
 - **Restart/state failures:** inspect persisted configuration, cache, serialization
   and lock ownership. Preserve the failing state in a disposable copy before tests.
-- **Repeated failed premise:** name the premise shared by unsuccessful attempts
-  and choose an observation that differs if it is false. Follow that result before
-  another variant. No fixed number of failed hypotheses requires stopping, and no
-  counter licenses repeating an experiment with no new information.
+- **Repeated failed premise:** load
+  [attack the premise](../../conventions/principles/attack-the-premise.md) before
+  designing the next discriminating check.
 - **External dependency:** confirm the actual version and official behavior. Search
   with sanitized error classes and library context when needed; do not send private
   logs, tokens, queries or customer data to public search.
 
 ## Repair and regress
 
-Apply the smallest change justified by the confirmed mechanism. A guard or retry
-can be the right fix when the state is legitimate; do not hide an invalid state's
-producer with a blanket catch or retry. Search for the same defect in other scoped
-consumers; record out-of-scope findings instead of silently expanding ownership.
+Load [fix root causes](../../conventions/principles/fix-root-causes.md) when
+choosing the repair from the confirmed mechanism. Search scoped consumers for
+the same defect and bind the regression to that mechanism.
 Remove only this run's disproven changes and temporary instrumentation, preserving
 unrelated work. `architect` is useful for an actual unresolved design choice,
 not every function boundary.

@@ -37,7 +37,7 @@ const gbrain = {
 };
 const intent = (level = 'patch') => ({ id: 'repo-shape', date: '2026-10-18', summary: 'Read the new release safely.',
   targets: [{ path: 'VERSION', level }, ...['package.json', 'openclaw.plugin.json', '.codex-plugin/plugin.json',
-    '.claude-plugin/plugin.json', 'BOOTSTRAP_FOR_AGENTS.md'].map(path => ({ path, syncWith: 'VERSION' }))],
+    '.claude-plugin/plugin.json'].map(path => ({ path, syncWith: 'VERSION' }))],
   changelog: { path: 'CHANGELOG.md', target: 'VERSION' } });
 
 function resume(repo: string, release: any, first: any) {
@@ -67,16 +67,32 @@ describe('release shapes from real repositories', () => {
     expect(read('CHANGELOG.md')).toContain('- Queued work.'); resume(repo, release, plan);
   }));
 
+  for (const newline of ['\n', '\r\n']) {
+    it(`inserts exactly one blank line before dated history (${JSON.stringify(newline)})`, () => repository({
+      VERSION: '1.2.3\n',
+      'CHANGELOG.md': ('# Changelog\n\n## [Unreleased]\n\n- Queued work.\n\n## [1.2.3] - 2026-10-01\n\n- Old release.\n').replaceAll('\n', newline),
+    }, ({ repo, read }) => {
+      const release = { ...intent(), targets: [{ path: 'VERSION', level: 'patch' }] };
+      const plan = planRelease({ repo, base: 'main', intent: release });
+      applyRelease({ repo, plan });
+      const changelog = read('CHANGELOG.md').replaceAll('\r\n', '\n');
+      expect(changelog).toContain('<!-- wstack-release:repo-shape -->\n\n## [1.2.3]');
+      expect(changelog).not.toContain('\n\n\n');
+      expect(changelog).toContain('- Queued work.');
+      resume(repo, release, plan);
+    }));
+  }
+
   for (const [level, version] of [['micro', '0.60.94.2'], ['patch', '0.60.95.0'], ['minor', '0.61.0.0'], ['major', '1.0.0.0']]) {
     it(`preserves the gbrain four-part shape with a ${level} increment and explicit companions`, () => repository(gbrain, ({ repo, read }) => {
       const detected = detectSources(repo);
       expect(detected.supported.find((s: any) => s.path === 'CHANGELOG.md')?.kind).toBe('changelog');
-      expect(detected.suggested.companions).toHaveLength(5);
+      expect(detected.suggested.companions).toHaveLength(4);
       const plan = planRelease({ repo, base: 'main', intent: intent(level) });
       expect(plan.targets.every((t: any) => t.to === version)).toBe(true);
-      expect(applyRelease({ repo, plan }).changed).toHaveLength(7);
+      expect(applyRelease({ repo, plan }).changed).toHaveLength(6);
       expect(read('package.json')).toBe(json.replace('"0.60.94.1"', `"${version}"`));
-      expect(read('BOOTSTRAP_FOR_AGENTS.md')).toBe(gbrain['BOOTSTRAP_FOR_AGENTS.md'].replace('0.60.94.1', version));
+      expect(read('BOOTSTRAP_FOR_AGENTS.md')).toBe(gbrain['BOOTSTRAP_FOR_AGENTS.md']);
       expect(read('CHANGELOG.md')).toStartWith(dated.split('## [')[0] + `## [${version}] - 2026-10-18`);
       expect(read('CHANGELOG.md')).toEndWith(dated.slice(dated.indexOf('## [')));
       expect(read('CHANGELOG.md')).not.toContain('Unreleased');
@@ -127,7 +143,7 @@ describe('release shapes from real repositories', () => {
     write('CHANGELOG.md', dated.replaceAll('\n', '\r\n'));
     const plan = planRelease({ repo, base: 'main', intent: intent() });
     write('VERSION', '0.60.95.0\n'); write('package.json', json.replace('"0.60.94.1"', '"0.60.95.0"'));
-    expect(applyRelease({ repo, plan }).changed).toHaveLength(5);
+    expect(applyRelease({ repo, plan }).changed).toHaveLength(4);
     write('CHANGELOG.md', read('CHANGELOG.md').replace('### Added', '### Fixed'));
     const before = read('CHANGELOG.md'); resume(repo, intent(), plan);
     expect(read('CHANGELOG.md')).toBe(before); expect(before.replaceAll('\r\n', '')).not.toContain('\n');
@@ -156,11 +172,14 @@ describe('release shapes from real repositories', () => {
     expect(read('VERSION')).toBe('0.60.94.1\n');
   }));
 
-  it('preflights malformed runbook stamps without partially bumping other targets', () => repository(gbrain, ({ repo, read, write }) => {
-    const first = planRelease({ repo, base: 'main', intent: intent() });
-    write('BOOTSTRAP_FOR_AGENTS.md', read('BOOTSTRAP_FOR_AGENTS.md') + '<!-- gbrain-runbook-stamp: 0.60.94.1 -->\n');
-    expect(() => applyRelease({ repo, plan: first })).toThrow('unique leading runbook version stamp');
-    expect(read('VERSION')).toBe('0.60.94.1\n'); expect(read('package.json')).toBe(json);
+  it('leaves custom runbook stamps to the repository release command and rejects helper enrollment', () => repository(gbrain, ({ repo, read }) => {
+    const detected = detectSources(repo);
+    expect(detected.unsupported.find((source: any) => source.path === 'BOOTSTRAP_FOR_AGENTS.md')).toBeDefined();
+    expect(detected.suggested.companions.some((source: any) => source.path === 'BOOTSTRAP_FOR_AGENTS.md')).toBe(false);
+    const custom = { ...intent(), targets: [...intent().targets, { path: 'BOOTSTRAP_FOR_AGENTS.md', syncWith: 'VERSION' }] };
+    expect(() => planRelease({ repo, base: 'main', intent: custom })).toThrow('Unsupported version source');
+    expect(read('VERSION')).toBe('0.60.94.1\n');
+    expect(read('BOOTSTRAP_FOR_AGENTS.md')).toBe(gbrain['BOOTSTRAP_FOR_AGENTS.md']);
   }));
 
   it('reads a changelog larger than the default Git-output buffer and preserves the published history', () => {

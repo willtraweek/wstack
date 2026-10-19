@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: 1.1.0
+version: 1.1.1
 description: "Implement a feature or fix through a failing behavior test followed by the smallest passing change. Use for test-first work or a valuable regression test; focus on public behavior and independent expected results."
 triggers:
   - "test-first"
@@ -62,10 +62,8 @@ failure. Reuse evidence that still matches the code, contract and environment.
 
 ## What to keep
 
-A valuable test catches a wrong result, omitted effect or duplicate effect and
-survives an internal rearrangement that preserves behavior. External calls can
-be behavior: an empty cart must never charge, and a positive case proves the test
-can observe a charge. Internal helper call order usually is not a contract.
+Load [test behavior, not implementation](../conventions/principles/test-behavior-not-implementation.md)
+when choosing assertions or evaluating whether an existing test is valuable.
 Do not weaken assertions to fit wrong code or replace unique coverage with a
 broad smoke test. See [tests.md](tests.md) for examples and
 [mocking.md](mocking.md) when choosing doubles.
