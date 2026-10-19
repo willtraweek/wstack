@@ -1,0 +1,95 @@
+{
+  "name": "swarm",
+  "files": [
+    {
+      "path": "skills/swarm/SKILL.md",
+      "file_class": "prose",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [
+        "skills/swarm/LICENSE.md",
+        "skills/swarm/references/isolation.md",
+        "skills/conventions/policy.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/t3-code.md",
+        "skills/conventions/models.md",
+        "skills/conventions/delegation.md",
+        "skills/conventions/delivery.md"
+      ]
+    },
+    {
+      "path": "skills/swarm/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/swarm/references/isolation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/policy.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/hosts.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/t3-code.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    }
+  ]
+}

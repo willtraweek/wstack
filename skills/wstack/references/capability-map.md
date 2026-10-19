@@ -46,6 +46,13 @@ procedures; check the machine map before loading one.
 | Code behavior, runtime flow or ownership | `how`; direct answers for small questions, exploration then synthesis for substantial scope. Owns shared investigation/runtime/trace references. |
 | Code or design rationale | `why`; relevant available history/GBrain/workspace evidence, calibrated confidence and explicit coverage/privacy gaps. |
 | Hidden impact of a change | `blast-radius`; narrow code/history safety anchor and executable evidence when feasible. A broad rationale hunt or alternatives exercise needs a reason. |
+| Architecture sketch or plan review | `architect`; useful design alternatives and ownership/data-flow decisions. Preserve sketch-only scope; a function boundary alone does not restart design. |
+| Competing artifact comparison | `arena`; isolated candidates, common brief/revision, independent judgment and verified synthesis. A decision panel remains auto-council's scope. |
+| Parallel work coverage | `swarm`; host-native workers/worktrees, exact revisions and one writer per output. Missing slices remain gaps. |
+| Reusable UI, CLI or service QA | `create-verification-skill`; discover and reuse existing tools first. Generate only when maintained reuse warrants it; execute and register through the project. |
+| Existing verification upkeep or audit | `maintain-verification-skill`; affected journeys or a requested full audit, with live evidence. Never edit product code or hide regressions in the map. |
+| Consequential invariant beyond ordinary tests | `create-formal-verification-skill`; reuse existing checks before proportionate bounded verification. Explicit code correspondence, failing variants and bounds; a model pass is not whole-system correctness. |
+| Fair performance or experimental measurement | `benchmark-checklist`; existing harness, meaningful work/error/correctness checks and workload-appropriate design. A number alone does not establish an improvement. |
 
 Host-selection case: “Grill me and record the big design decisions” belongs to
 `grill-with-docs` because it requests both an interview and durable decisions.
@@ -69,15 +76,6 @@ Later planned owners in the machine map include:
 - `explain-work` for bounded plain code/change explanations, without teach's
   curriculum or assessment. The available `how` and `why` handle behavior and
   rationale; `blast-radius` handles focused change safety. Small answers can be direct.
-- `architect` for useful design exploration; `arena` only for materially different
-  alternatives against one brief/revision. Never rerun the same settled design
-  exercise merely because a function boundary is crossed. `swarm` partitions
-  useful work through native host operations, with one writer per output.
-- `benchmark-checklist` for fair measurements; `create-verification-skill` and
-  `maintain-verification-skill` for reusable checked journeys. Maintenance does
-  not edit product code. For a consequential weakly tested invariant with a
-  tractable property, discover formal verification and reuse an existing check
-  before generating a maintained skill. A model pass is not whole-system proof.
 - `technical-writing` for prose after the impact audit; `typescript-best-practices`
   for correct type guarantees; `no-comments` for supported structural repairs
   without blanket comment deletion; `make-bot-ui` within actual network/credential
@@ -144,13 +142,13 @@ disposition registry; no additional slash commands or copied runtime are implied
 | orchestrate | figure-it-out plus native delegated tasks; retire separate queue/runtime. |
 | pause-safely | recall/show-me-your-work; requested pause only. |
 | perf-issue | benchmark-checklist plus diagnosis; actual baseline and verified metric. |
-| prototype | architect/arena; distinguish disposable evidence from production code. |
+| prototype | architect owns the conditional reference; arena reuses it. Disposable evidence requires separate production verification. |
 | refactoring | codebase-design and relevant tdd/verification; preserve behavior/contracts. |
 | runtime-forensics | how/why; authorized runtime evidence, diagnosis scope. |
 | session-pickup | recall; validate current state and reuse eligible receipt evidence. |
 | shipping | ship readiness; upstream automatic landing is outside its default scope. |
 | trace-forensics | how/why; raw captures and confirmed cause versus hypothesis. |
-| visual-parity | relevant project verification; agreed target, no global pixel stage. |
+| visual-parity | create-verification-skill owns the conditional reference; maintain-verification-skill reuses it. Agreed target, no global pixel stage. |
 | worktree-cleanup | setup/maintenance; read actual ownership, preserve in-use/uncommitted work. |
 
 Supporting resources have these owners (detailed paths/treatments stay in the registry):

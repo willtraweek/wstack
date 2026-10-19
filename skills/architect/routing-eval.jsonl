@@ -1,0 +1,10 @@
+{"intent": "Architect this sync redesign, but stop at a sketch.", "expected_skill": "architect"}
+{"intent": "Sketch the module boundaries before we commit to this shape.", "expected_skill": "architect"}
+{"intent": "Review the architecture plan and the tradeoffs before implementation.", "expected_skill": "architect"}
+{"intent": "Design the interfaces for the retry coordinator.", "expected_skill": "architect"}
+{"intent": "Architect this around the caller experience; reuse the plan if it still fits.", "expected_skill": "architect"}
+{"intent": "Fix this label typo.", "expected_skill": null}
+{"intent": "Explain the current module ownership in one paragraph.", "expected_skill": null}
+{"intent": "The plan is settled; implement the approved shape.", "expected_skill": null}
+{"intent": "Compare isolated alternatives for the new persistence layout.", "expected_skill": "arena"}
+{"intent": "Run the council unattended on the product decision.", "expected_skill": "auto-council"}

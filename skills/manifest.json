@@ -5,12 +5,24 @@
       "path": "adversarial-thinking/SKILL.md"
     },
     {
+      "name": "architect",
+      "path": "architect/SKILL.md"
+    },
+    {
+      "name": "arena",
+      "path": "arena/SKILL.md"
+    },
+    {
       "name": "auto-council",
       "path": "auto-council/SKILL.md"
     },
     {
       "name": "automate-me",
       "path": "automate-me/SKILL.md"
+    },
+    {
+      "name": "benchmark-checklist",
+      "path": "benchmark-checklist/SKILL.md"
     },
     {
       "name": "blast-radius",
@@ -27,6 +39,14 @@
     {
       "name": "correct",
       "path": "correct/SKILL.md"
+    },
+    {
+      "name": "create-formal-verification-skill",
+      "path": "create-formal-verification-skill/SKILL.md"
+    },
+    {
+      "name": "create-verification-skill",
+      "path": "create-verification-skill/SKILL.md"
     },
     {
       "name": "domain-modeling",
@@ -81,6 +101,10 @@
       "path": "loop-me/SKILL.md"
     },
     {
+      "name": "maintain-verification-skill",
+      "path": "maintain-verification-skill/SKILL.md"
+    },
+    {
       "name": "recall",
       "path": "recall/SKILL.md"
     },
@@ -99,6 +123,10 @@
     {
       "name": "skillpack-update",
       "path": "skillpack-update/SKILL.md"
+    },
+    {
+      "name": "swarm",
+      "path": "swarm/SKILL.md"
     },
     {
       "name": "tdd",

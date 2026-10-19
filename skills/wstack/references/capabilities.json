@@ -23,7 +23,7 @@
     },
     {
       "name": "architect",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/architect/SKILL.md",
       "purpose": "Explore materially different designs when useful; respect sketch-only callers.",
       "invocation": {
@@ -32,16 +32,30 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A real unsettled design choice warrants exploration.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Explore materially different designs when useful; respect sketch-only callers.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A material design choice remains unsettled.",
+          "input": "Task, adequate existing plan, callers, invariants and exact source state.",
+          "output": "Scoped architecture sketch and supported alternatives.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Implementation needs a real unresolved interface or ownership decision.",
+          "input": "Known requirements, implementation scope and relevant source evidence.",
+          "output": "Chosen shape or sketch-only design, preserving caller authority.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "no-comments",
+          "when": "A supported structural repair needs a sketch-only design.",
+          "input": "Concrete structural finding, code and sketch-only boundary.",
+          "output": "Scoped sketch; no automatic implementation.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         }
       ]
     },
     {
       "name": "arena",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/arena/SKILL.md",
       "purpose": "Compare isolated alternatives against the same brief and revision.",
       "invocation": {
@@ -50,10 +64,17 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "Material alternatives warrant comparison; avoid a second exercise on settled evidence.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Compare isolated alternatives against the same brief and revision.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "Producing materially different artifacts can resolve a consequential choice.",
+          "input": "Frozen brief, source state, acceptance constraints and permitted resources.",
+          "output": "Verified coherent synthesis with independent judgment and explicit gaps.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "architect",
+          "when": "Isolated candidate designs add evidence beyond the existing sketch.",
+          "input": "Common design brief, grounding, source revision and candidate constraints.",
+          "output": "Compared candidates and synthesis rationale; no second architecture owner.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         }
       ]
     },
@@ -96,7 +117,7 @@
     },
     {
       "name": "benchmark-checklist",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/benchmark-checklist/SKILL.md",
       "purpose": "Design fair measurements with existing harnesses and meaningful outcome checks.",
       "invocation": {
@@ -105,10 +126,24 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "An experimental claim needs defensible measurement.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Design fair measurements with existing harnesses and meaningful outcome checks.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "An experimental or performance claim needs defensible measurement.",
+          "input": "Claim, workload, existing harness, exact revisions and resource limits.",
+          "output": "Fair measurement with work/error/correctness checks and uncertainty.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A performance diagnosis or authorized optimization needs measured evidence.",
+          "input": "Actual symptom, baseline/candidate state, workload and available harness.",
+          "output": "Reproducible measurement and supported effect or inconclusive verdict.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "ship",
+          "when": "A PR makes a performance or experimental claim requiring evidence.",
+          "input": "Claim, measured revisions, workload, raw results and harness.",
+          "output": "Vetted numbers, completed work/errors and practical limits.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         }
       ]
     },
@@ -207,7 +242,7 @@
     },
     {
       "name": "create-formal-verification-skill",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/create-formal-verification-skill/SKILL.md",
       "purpose": "Bound a consequential property with reproducible checks and deliberate failing variants.",
       "invocation": {
@@ -216,23 +251,30 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A consequential invariant has weak tests and a tractable bounded property; reuse checks first.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Bound a consequential property with reproducible checks and deliberate failing variants.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A consequential invariant has weak tests and a feasible proportionate bounded check.",
+          "input": "Property, relevant change, existing checks, code mapping and bounds.",
+          "output": "Reused check or justified generated skill, sensitivity evidence and limits.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         },
         {
           "caller": "ship",
           "when": "A consequential weakly tested property permits a proportionate bounded check.",
           "input": "Invariant, implementation correspondence, existing checks and bounds.",
-          "output": "Reusable check or explicit limits; not whole-system correctness.",
-          "return_to_parent": "Return to ship; no rerouting, competing PR/release or new interview."
+          "output": "Revision-bound check or explicit limits; not whole-system correctness.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A consequential race/retry property tests cover poorly has a tractable bounded check.",
+          "input": "Concrete property, changed implementation, existing checks and allowed scope.",
+          "output": "Check/counterexample and limits; no automatic tooling project.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         }
       ]
     },
     {
       "name": "create-verification-skill",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/create-verification-skill/SKILL.md",
       "purpose": "Discover tools and create a reusable verification skill proven by running it.",
       "invocation": {
@@ -241,10 +283,24 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "Repeated meaningful verification warrants a maintained project capability.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Discover tools and create a reusable verification skill proven by running it.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "Repeated meaningful user-path checks warrant a maintained skill and none is adequate.",
+          "input": "Target project, existing harness discovery, needed journeys and generation scope.",
+          "output": "Executed project skill, effective registration and explicit coverage.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "ship",
+          "when": "The authorized change needs missing reusable verification and generation is proportionate.",
+          "input": "Relevant behavior, existing checks, target environment and allowed scope.",
+          "output": "Checked project skill or draft with exact missing capability.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Needed repeated verification lacks an adequate project skill.",
+          "input": "Affected journey, discovered tools and authorized generation scope.",
+          "output": "Executed reusable check and project registration, or a named gap.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         }
       ]
     },
@@ -548,7 +604,7 @@
     },
     {
       "name": "maintain-verification-skill",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/maintain-verification-skill/SKILL.md",
       "purpose": "Maintain affected verification journeys or perform a requested full audit.",
       "invocation": {
@@ -557,10 +613,24 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "Relevant behavior changed; this role does not edit product code.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Maintain affected verification journeys or perform a requested full audit.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "An existing verification skill needs affected-journey upkeep or a full audit.",
+          "input": "Target skill, change evidence, intended behavior and audit mode.",
+          "output": "Verification-only corrections, live evidence and product findings.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "ship",
+          "when": "The change invalidates existing project verification instructions.",
+          "input": "Target project skill, affected behavior and current revision/working state.",
+          "output": "Updated and re-driven affected journeys; no product edits.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Relevant behavior changes expose stale project verification journeys.",
+          "input": "Target skill and affected paths, intended behavior and source evidence.",
+          "output": "Checked maintenance corrections with explicit unverified paths.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         }
       ]
     },
@@ -699,7 +769,7 @@
     },
     {
       "name": "swarm",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/swarm/SKILL.md",
       "purpose": "Partition useful delegated work with explicit ownership and revision-bound evidence.",
       "invocation": {
@@ -708,10 +778,17 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "Distinct coverage or isolated work warrants delegation.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Partition useful delegated work with explicit ownership and revision-bound evidence.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "Distinct work slices or a justified race benefit from parallel workers.",
+          "input": "Done predicate, exact revisions, owned outputs and race rule if relevant.",
+          "output": "Consolidated revision-bound coverage, issues and missing slices.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Authorized work has independently useful slices with separable outputs.",
+          "input": "Scoped worker briefs, exact revisions, dependency order and checks.",
+          "output": "Bounded artifacts and combined verification gaps for the parent.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
         }
       ]
     },
