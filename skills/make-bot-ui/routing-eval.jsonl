@@ -1,0 +1,7 @@
+{"intent": "Build a bot UI with buttons for the approved actions.", "expected_skill": "make-bot-ui"}
+{"intent": "Make a bot dashboard that sends the selected job to the webhook.", "expected_skill": "make-bot-ui"}
+{"intent": "I want buttons that wake my bot when I click them.", "expected_skill": "make-bot-ui"}
+{"intent": "Build a webhook control panel for this existing routine.", "expected_skill": "make-bot-ui"}
+{"intent": "Make a page that sends actions to my bot, with the key on the server.", "expected_skill": "make-bot-ui"}
+{"intent": "Add a static status card to this page.", "expected_skill": null}
+{"intent": "Change the title in the existing dashboard.", "expected_skill": null}

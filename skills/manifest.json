@@ -53,6 +53,10 @@
       "path": "domain-modeling/SKILL.md"
     },
     {
+      "name": "explain-work",
+      "path": "explain-work/SKILL.md"
+    },
+    {
       "name": "explainer-video",
       "path": "explainer-video/SKILL.md"
     },
@@ -105,6 +109,14 @@
       "path": "maintain-verification-skill/SKILL.md"
     },
     {
+      "name": "make-bot-ui",
+      "path": "make-bot-ui/SKILL.md"
+    },
+    {
+      "name": "no-comments",
+      "path": "no-comments/SKILL.md"
+    },
+    {
       "name": "recall",
       "path": "recall/SKILL.md"
     },
@@ -135,6 +147,14 @@
     {
       "name": "teach",
       "path": "teach/SKILL.md"
+    },
+    {
+      "name": "technical-writing",
+      "path": "technical-writing/SKILL.md"
+    },
+    {
+      "name": "typescript-best-practices",
+      "path": "typescript-best-practices/SKILL.md"
     },
     {
       "name": "wait-what",

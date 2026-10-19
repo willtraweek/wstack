@@ -25,6 +25,11 @@ procedures; check the machine map before loading one.
 | Research and file supplied links | `ingestion-thread`; provenance and retrieval verification matter. |
 | Chaptered nonfiction digest | `longform-digest`; source-faithful neutral synthesis first, application separately. Ordinary filing is not a deep digest. |
 | Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger. |
+| Bounded code or change walkthrough | `explain-work`; use how/why only for useful missing evidence; no mastery workspace or quiz. Repair of the last confusing answer remains wait-what. |
+| Standalone documentation or technical prose | `technical-writing`; check documentation impact for change-driven work, then write and verify. Inside ship, return scoped docs work to its owner. |
+| TypeScript model or validation guarantees | `typescript-best-practices`; distinguish transport from domain and validate runtime invariants. |
+| Focused comment and suppression audit | `no-comments`; preserve unresolved safety intent and repair supported structural issues; no automatic deletion before review. |
+| Custom controls for bot webhook actions | `make-bot-ui`; local server owns credentials; live networking and delivery follow actual authorization. |
 | Test-first implementation/regression | `tdd`; reuse known contracts. Useful upstream tdd behavior belongs here, with no second public tdd. |
 | Requested interview | `grilling`; research observable facts independently. Critique alone does not imply an interview. |
 | Interview plus durable design decisions | `grill-with-docs`; composes grilling and domain-modeling only on that combined cue. |
@@ -71,16 +76,6 @@ After the documentation-impact audit, it can call available `technical-writing`
 for substantial prose and retain ownership of the release and PR.
 Interrogate and auto-council do not automatically start each other.
 
-Later planned owners in the machine map include:
-
-- `explain-work` for bounded plain code/change explanations, without teach's
-  curriculum or assessment. The available `how` and `why` handle behavior and
-  rationale; `blast-radius` handles focused change safety. Small answers can be direct.
-- `technical-writing` for prose after the impact audit; `typescript-best-practices`
-  for correct type guarantees; `no-comments` for supported structural repairs
-  without blanket comment deletion; `make-bot-ui` within actual network/credential
-  authority.
-
 Never silently send a default task to a retired skill. Debugging uses
 `figure-it-out`; QA/browser checks and deployment use actual repository tools
 and shared host capabilities; missing required coverage remains explicit. Historical routes
@@ -89,11 +84,12 @@ Remaining specialist body adaptations and default cutover are later work.
 
 ## Principles are owned references
 
+All 24 principles live in the owned [principles library](../../conventions/principles/index.md).
 These upstream names identify techniques, not additional public skills or required
-recitations. Load only useful guidance from its owner. The index below assigns
-ownership; it does not claim every planned specialist reference is implemented.
+recitations. Load only the useful reference. The table names intended consumers;
+their implementation status remains in the machine map.
 
-| Upstream principle | Owner / retained decision rule |
+| Upstream principle | Primary consumer / retained decision rule |
 | --- | --- |
 | principle-attack-the-premise | wstack policy; test a repeatedly failed premise, without a retry-count stop. |
 | principle-boundary-discipline | codebase-design; queues, persistence and authorization may be real boundaries. |
