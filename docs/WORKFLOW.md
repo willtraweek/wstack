@@ -16,7 +16,7 @@ setup/update and its `skillpack-update` alias share saved consent and recovery.
 These are the main routes. The table below includes the narrower cases.
 
 ```mermaid
-flowchart TD
+flowchart LR
     result{"What result is wanted?"}
     result -->|"Bug or unfinished work"| repair["figure-it-out"]
     result -->|"Clear feature"| implement["Implement directly; tdd for useful test-first slices"]
