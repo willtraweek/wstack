@@ -9,12 +9,20 @@
       "path": "auto-council/SKILL.md"
     },
     {
+      "name": "automate-me",
+      "path": "automate-me/SKILL.md"
+    },
+    {
       "name": "brain-deep-research",
       "path": "brain-deep-research/SKILL.md"
     },
     {
       "name": "codebase-design",
       "path": "codebase-design/SKILL.md"
+    },
+    {
+      "name": "correct",
+      "path": "correct/SKILL.md"
     },
     {
       "name": "domain-modeling",
@@ -49,12 +57,24 @@
       "path": "interrogate/SKILL.md"
     },
     {
+      "name": "ketchup",
+      "path": "ketchup/SKILL.md"
+    },
+    {
       "name": "longform-digest",
       "path": "longform-digest/SKILL.md"
     },
     {
       "name": "loop-me",
       "path": "loop-me/SKILL.md"
+    },
+    {
+      "name": "recall",
+      "path": "recall/SKILL.md"
+    },
+    {
+      "name": "reflect",
+      "path": "reflect/SKILL.md"
     },
     {
       "name": "ship",

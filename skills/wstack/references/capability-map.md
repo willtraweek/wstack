@@ -30,7 +30,12 @@ procedures; check the machine map before loading one.
 | Interview plus durable design decisions | `grill-with-docs`; composes grilling and domain-modeling only on that combined cue. |
 | Simpler module/interface design | `codebase-design`; a callable vocabulary reference, not a forced architecture campaign. |
 | Changed domain concepts or consequential tradeoffs | `domain-modeling`; glossary/ADRs when warranted, not an interview over every term. |
-| Recurring-work spec | `loop-me`; use known context. A conventions refresh belongs to planned automate-me, not this workflow. |
+| Recurring-work spec | `loop-me`; use known context. A conventions refresh belongs to automate-me, not this workflow. |
+| Update the instructions agents follow | `automate-me`; trace human evidence, preserve unaffected conventions, keep inferences inactive. No routine questionnaire. |
+| Recover prior working context | `recall`; scoped history/GBrain plus current Git/PR evidence. Reuse an adequate pickup; requested pauses use its checkpoint reference. |
+| Lessons from a session | `reflect`; separate observations, proposed rules and evidenced accepted changes. No automatic external backlog filing. |
+| Enforce a supported correction | `correct`; scoped rule-to-enforcement table and proof the check rejects the old failure. |
+| Current-chat progress and waiting decisions | `ketchup`; check available PR/agent state, distinguish human decisions from agent work, return to the task owner. |
 | Goal playback requested | `in-your-own-words`; no unsolicited alignment ceremony. |
 | Confusion about the last explanation | `wait-what`; upstream bro's useful repair technique merges here later, with one owner. |
 | Codebase assessment and executor plans | `improve`; separately owned Git submodule, in the host manifest but intentionally absent from skillpack.json. No silent implementation. |
@@ -69,13 +74,10 @@ Later planned owners in the machine map include:
   not edit product code. For a consequential weakly tested invariant with a
   tractable property, discover formal verification and reuse an existing check
   before generating a maintained skill. A model pass is not whole-system proof.
-- `automate-me`, `reflect` and `correct` for scoped evidence-to-convention refresh,
-  observations/proposals/accepted rules and tested enforcement. Inferences stay
-  inactive proposals. Conventions refresh is not a prerequisite for ordinary work.
 - `technical-writing` for prose after the impact audit; `typescript-best-practices`
   for correct type guarantees; `no-comments` for supported structural repairs
-  without blanket comment deletion; `recall` for validated pickup; `ketchup` for
-  current progress; `make-bot-ui` within actual network/credential authority.
+  without blanket comment deletion; `make-bot-ui` within actual network/credential
+  authority.
 
 Never silently send a default task to a similarly named GStack skill. Debugging,
 QA/browser checks and deployment use actual repository tools and shared host

@@ -365,12 +365,15 @@
           "id": "automate-me",
           "path": "pstack/skills/automate-me/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/wstack"
+            "skills/automate-me"
           ],
           "reason": "Adapt; foundation first: Establish and refresh the user's concise working conventions from scoped history/GBrain and explicit instructions. The initial pass informs all skill adaptations. Reuse known answers, distinguish evidence from inference, and author through the owned portable workflow.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/automate-me/SKILL.md": "skills/automate-me/SKILL.md"
+          }
         },
         {
           "id": "benchmark-checklist",
@@ -409,12 +412,15 @@
           "id": "correct",
           "path": "pstack/skills/correct/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/correct"
           ],
           "reason": "Adapt: Preserve the rule-to-enforcement table and prove checks catch the old failure. Do not turn a scoped preference into a universal rule.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/correct/SKILL.md": "skills/correct/SKILL.md"
+          }
         },
         {
           "id": "create-formal-verification-skill",
@@ -493,12 +499,15 @@
           "id": "ketchup",
           "path": "pstack/skills/ketchup/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/ketchup"
           ],
           "reason": "Adapt: Automatically check available PR/agent state; work the agent can do is not a user action item. Keep useful evidence and plain language.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/ketchup/SKILL.md": "skills/ketchup/SKILL.md"
+          }
         },
         {
           "id": "maintain-verification-skill",
@@ -722,13 +731,16 @@
           "id": "playbook-pause-safely",
           "path": "pstack/skills/poteto-mode/playbooks/pause-safely.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/recall",
             "skills/show-me-your-work"
           ],
           "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; \u201ckeep going\u201d does not trigger it.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/pause-safely.md": "skills/recall/references/pause-safely.md"
+          }
         },
         {
           "id": "playbook-perf-issue",
@@ -781,12 +793,15 @@
           "id": "playbook-session-pickup",
           "path": "pstack/skills/poteto-mode/playbooks/session-pickup.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/recall"
           ],
           "reason": "`recall`: recover decisions and PR receipt, validate current state, reuse evidence whose conditions still hold.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/session-pickup.md": "skills/recall/references/session-pickup.md"
+          }
         },
         {
           "id": "playbook-shipping",
@@ -955,12 +970,15 @@
           "id": "principle-encode-lessons-in-structure",
           "path": "pstack/skills/principle-encode-lessons-in-structure/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/correct"
           ],
           "reason": "Keep: Keep context-specific preferences scoped; document an example when judgment cannot be encoded.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": "skills/correct/references/encode-lessons-in-structure.md"
+          }
         },
         {
           "id": "principle-exhaust-the-design-space",
@@ -1186,23 +1204,29 @@
           "id": "recall",
           "path": "pstack/skills/recall/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/recall"
           ],
           "reason": "Adapt: Use scoped host transcripts plus GBrain; treat old summaries as leads, validate current code/PR state, and avoid repeating an adequate pickup.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/recall/SKILL.md": "skills/recall/SKILL.md"
+          }
         },
         {
           "id": "reflect",
           "path": "pstack/skills/reflect/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/reflect"
           ],
           "reason": "Adapt: Distinguish observations, proposed policy changes and accepted changes. Remove automatic external backlog filing without authorization.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/reflect/SKILL.md": "skills/reflect/SKILL.md"
+          }
         },
         {
           "id": "setup-pstack",
@@ -1222,12 +1246,15 @@
           "id": "sharpen",
           "path": "pstack/skills/sharpen/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/conventions"
           ],
           "reason": "Merge: Incorporate into initial reasoning without a mandatory question round. Latest pin removed the ban on returning a rewritten prompt.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/sharpen/SKILL.md": "skills/conventions/policy.md"
+          }
         },
         {
           "id": "show-me-your-work",
