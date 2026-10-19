@@ -61,7 +61,10 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 ### Fixed
 - Preserve unrelated foreign skill names during setup, require isolated state for
   custom-target setup, share registration locks across temporary roots, and keep
-  no-op relinks/setup from invalidating cutover rollback. Ship verifies remote base
+  no-op relinks/setup from invalidating cutover rollback. Unchanged rollback
+  entries preserve later work; unreadable foreign skills warn without blocking
+  owned links, and shared locks reject unsafe directories and symlinks. Ship verifies
+  remote base
   freshness and reports unavailable independent review before a merge-ready handoff.
 
 ## [0.5.0] - 2026-10-06

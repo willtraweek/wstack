@@ -2,7 +2,7 @@
 """Set up, inspect and roll back wstack wiring (Python 3.9+, no dependencies).
 
 Use a durable regular clone on origin's default branch for global registration.
-HOME and SKILLPACK_TARGETS support isolated installs; WSTACK_HOME owns local state.
+Isolate HOME, or pair SKILLPACK_TARGETS with WSTACK_HOME for state-writing commands.
 Ordinary linking exits 3 for foreign collisions, 1 for broken owned dependencies.
 Cutover requires explicit --replace paths; backups are retained indefinitely.
 """
@@ -268,7 +268,11 @@ def wiring(entries, selected=()):
             for registration, skill in registrations(Path(root)):
                 if registration in selected or owned(registration):
                     continue
-                name = effective_name(skill)
+                try:
+                    name = effective_name(skill)
+                except (OSError, UnicodeError) as error:
+                    print(f"WARNING unreadable foreign skill {skill}: {error}", file=sys.stderr)
+                    continue
                 if name in entries and skill.resolve() == (entries[name] / "SKILL.md").resolve():
                     continue
                 if name in entries:
@@ -337,7 +341,8 @@ def save(path, data):
 @contextmanager
 def lock(path):
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with path.open("a") as stream:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "a") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
         yield
 
@@ -357,6 +362,10 @@ def target_locks():
         # of one provider directory. Keep lock files outside provider skill roots
         # and avoid creating ~/.wstack merely for an ordinary relink.
         directory = Path("/tmp") / f"wstack-link-locks-{os.getuid()}"
+        directory.mkdir(mode=0o700, exist_ok=True)
+        info = directory.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+            raise InstallError(f"Unsafe registration lock directory: {directory}; require a private directory owned by the current user")
         for target in roots:
             stack.enter_context(lock(directory / (digest(os.fsencode(target)) + ".lock")))
         yield
@@ -608,8 +617,10 @@ def rollback(directory):
     if receipt["status"] == "rolled_back":
         print(f"ROLLED_BACK {directory} (already restored)")
         return 0
-    # Preflight every entry before changing anything, preserving edits since cutover.
+    # Preflight changed entries before restoring anything, preserving later edits.
     for item in receipt["entries"]:
+        if item["before"] == item["after"]:
+            continue  # This transaction never changed the entry; preserve later work.
         path, saved = Path(item["path"]), Path(item["backup"])
         if str(path.parent.resolve()) != item["parent"]:
             raise InstallError(f"Rollback refuses a moved registration parent: {path.parent}")
@@ -621,6 +632,8 @@ def rollback(directory):
         if item["before"]["kind"] != "absent" and fingerprint(saved) != item["before"]:
             raise InstallError(f"Rollback backup is damaged: {saved}")
     for item in reversed(receipt["entries"]):
+        if item["before"] == item["after"]:
+            continue
         path, before, saved = Path(item["path"]), item["before"], Path(item["backup"])
         if fingerprint(path) == before:
             continue

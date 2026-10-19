@@ -117,10 +117,11 @@ python3 "<install-root>/scripts/wstack-setup.py" rollback "<printed-BACKUP-direc
 
 The receipt retains prior registration/instruction/install bytes, modes, symlink
 text, expected installed fingerprints, revision and dependency pins. Rollback
-preflights all entries and refuses later edits; backups remain. Moving real
+preflights changed entries and refuses later edits to them; backups remain. Moving real
 registrations requires the backup and provider root on the same filesystem.
-No-op relinks and setup reruns retain rollback eligibility. Later source updates
-can change managed references and metadata; rollback refuses those changes too.
+No-op relinks and setup reruns retain rollback eligibility. Unchanged receipt
+entries are left alone; later updates block rollback only where they changed an
+entry the cutover modified.
 Wiring rollback preserves Git work. For source/pin recovery, read the receipt's
 `restore_source.path`, `restore_source.revision`, `restore_source.dependency_pins`
 and `dependency_pins`, preserve local work, then run:

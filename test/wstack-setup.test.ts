@@ -118,6 +118,22 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(readlinkSync(join(f.home, '.claude/skills/ship'))).toBe(join(f.repo, 'skills/ship'));
   });
 
+  for (const kind of ['broken link', 'non-UTF8']) it(`reports an unreadable foreign skill (${kind}) without blocking owned links`, () => {
+    const f = fixture();
+    const foreign = f.occupied('unrelated');
+    const skill = join(foreign, 'SKILL.md');
+    if (kind === 'broken link') {
+      rmSync(skill);
+      symlinkSync('missing-skill', skill);
+    } else writeFileSync(skill, Buffer.from([0xff]));
+    const before = contents(foreign);
+    const result = f.link();
+    expect(result.status).toBe(0);
+    expect(result.stderr).toContain('WARNING unreadable foreign skill');
+    expect(readlinkSync(join(f.home, '.claude/skills/ship'))).toBe(join(f.repo, 'skills/ship'));
+    expect(contents(foreign)).toEqual(before);
+  });
+
   it('refuses target-only isolation before state-writing commands can touch the real home', () => {
     const f = fixture();
     const env: Record<string, string | undefined> = { ...f.env, SKILLPACK_TARGETS: JSON.stringify(join(f.dir, 'custom targets')) };
@@ -216,6 +232,37 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     const result = spawnSync('python3', ['-c', program, join(f.repo, 'scripts/wstack-setup.py'), target], { env: f.env, encoding: 'utf8' });
     expect(result.status).toBe(0);
     expect(readdirSync(target)).toEqual([]);
+  });
+
+  for (const kind of ['mode', 'owner', 'symlink']) it(`refuses an unsafe shared lock directory (${kind}) before taking target locks`, () => {
+    const f = fixture();
+    const scratch = join(f.dir, 'lock-root');
+    mkdirSync(scratch);
+    const code = "import importlib.util,sys,os\nfrom pathlib import Path\n" +
+      "s=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n" +
+      "root=Path(sys.argv[2]);kind=sys.argv[3];uid=os.getuid()\n" +
+      "if kind=='owner': m.os.getuid=lambda:uid+1\n" +
+      "directory=root/('wstack-link-locks-'+str(m.os.getuid()))\n" +
+      "if kind=='symlink':\n outside=root/'outside';outside.mkdir();directory.symlink_to(outside,target_is_directory=True)\n" +
+      "else:\n directory.mkdir();directory.chmod(0o755 if kind=='mode' else 0o700)\n" +
+      "m.Path=lambda value:root if str(value)=='/tmp' else Path(value)\n" +
+      "try:\n with m.target_locks(): pass\nexcept m.InstallError as error: print(str(error),file=sys.stderr);sys.exit(1)\n";
+    const result = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py'), scratch, kind],
+      { env: { ...f.env, SKILLPACK_TARGETS: JSON.stringify(join(f.dir, 'target')) }, encoding: 'utf8' });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('Unsafe registration lock directory');
+  });
+
+  it('refuses a symlink lock without creating its destination', () => {
+    const f = fixture();
+    const path = join(f.dir, 'foreign.lock'), destination = join(f.dir, 'unintended-file');
+    symlinkSync(destination, path);
+    const code = "import importlib.util,sys\nfrom pathlib import Path\n" +
+      "s=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n" +
+      "try:\n with m.lock(Path(sys.argv[2])): pass\nexcept OSError: sys.exit(1)\n";
+    const result = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py'), path], { env: f.env });
+    expect(result.status).toBe(1);
+    expect(existsSync(destination)).toBe(false);
   });
 
   for (const command of ['setup', 'instructions']) for (const provider of ['grok', 'hermes']) {
@@ -408,6 +455,25 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(rollback.stderr).toContain('Rollback refuses changed registration/instructions');
     expect(readlinkSync(occupied)).toBe(join(f.repo, 'skills/ship'));
     expect(f.json(join(f.state, 'install.json')).source.revision).toBe(updated);
+  });
+
+  it('restores cutover wiring after a source update without reverting metadata the cutover left unchanged', () => {
+    const f = fixture();
+    const occupied = f.occupied();
+    const before = contents(occupied);
+    expect(f.command(['setup']).status).toBe(1); // Records the collision without replacing it.
+    const result = f.command(['cutover', '--replace', occupied]);
+    expect(result.status).toBe(0);
+    const backup = f.backup(result.stdout);
+    const entry = f.json(join(backup, 'rollback.json')).entries.find((item: any) => item.path === join(f.state, 'install.json'));
+    expect(entry.before).toEqual(entry.after);
+    writeFileSync(join(f.repo, 'new-source.txt'), 'later authorized source update');
+    const updated = f.commit();
+    expect(f.link().status).toBe(0);
+    expect(f.command(['rollback', backup]).status).toBe(0);
+    expect(contents(occupied)).toEqual(before);
+    expect(f.json(join(f.state, 'install.json')).source.revision).toBe(updated);
+    expect(readFileSync(join(f.home, '.claude/CLAUDE.md'), 'utf8')).toContain(updated);
   });
 
   it('rollback remains usable when the current checkout has missing catalog dependencies', () => {
