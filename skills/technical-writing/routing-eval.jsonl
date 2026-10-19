@@ -1,0 +1,10 @@
+{"intent": "Do a standalone docs pass for this feature; the code is done.", "expected_skill": "technical-writing"}
+{"intent": "Can you sync documentation with the new config defaults?", "expected_skill": "technical-writing"}
+{"intent": "Write the README so someone can actually run this.", "expected_skill": "technical-writing"}
+{"intent": "Clean up this prose without changing what the API promises.", "expected_skill": "technical-writing"}
+{"intent": "Write technical docs for the new import command.", "expected_skill": "technical-writing"}
+{"intent": "Update the docs for this PR as a standalone docs pass; no release work.", "expected_skill": "technical-writing"}
+{"intent": "Update the docs for this PR as part of ship this change and hand me the result.", "expected_skill": "ship"}
+{"intent": "Please prepare a PR, including its documentation updates.", "expected_skill": "ship"}
+{"intent": "Change the default timeout in the code.", "expected_skill": null}
+{"intent": "Tell me which config value is used here.", "expected_skill": null}

@@ -515,23 +515,29 @@
           "id": "make-bot-ui",
           "path": "pstack/skills/make-bot-ui/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/make-bot-ui"
           ],
           "reason": "Specialist: Retain the pattern, replace Cursor Grok Bot/update_state/secret handoff/Tailscale assumptions with host capabilities. Network exposure and credentials need real authorization.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/make-bot-ui/SKILL.md": "skills/make-bot-ui/SKILL.md"
+          }
         },
         {
           "id": "no-comments",
           "path": "pstack/skills/no-comments/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/no-comments"
           ],
           "reason": "Rewrite: Do not automatically strip comments before every review. Preserve unresolved safety intent; accepted structural fixes can call architect in sketch-only mode.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/no-comments/SKILL.md": "skills/no-comments/SKILL.md"
+          }
         },
         {
           "id": "poteto-help",
@@ -922,265 +928,337 @@
           "id": "principle-attack-the-premise",
           "path": "pstack/skills/principle-attack-the-premise/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/figure-it-out"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Track premise and failed gate, not a universal retry-count stop.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-attack-the-premise/SKILL.md": "skills/conventions/principles/attack-the-premise.md"
+          }
         },
         {
           "id": "principle-boundary-discipline",
           "path": "pstack/skills/principle-boundary-discipline/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/codebase-design"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Internal queues, persistence and authorization can still be boundaries; do not remove valid checks indiscriminately.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-boundary-discipline/SKILL.md": "skills/conventions/principles/boundary-discipline.md"
+          }
         },
         {
           "id": "principle-build-the-lever",
           "path": "pstack/skills/principle-build-the-lever/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/conventions"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: A useful reusable artifact matters more than producing a file for every minor task.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-build-the-lever/SKILL.md": "skills/conventions/principles/build-the-lever.md"
+          }
         },
         {
           "id": "principle-encode-lessons-in-structure",
           "path": "pstack/skills/principle-encode-lessons-in-structure/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/correct"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Keep context-specific preferences scoped; document an example when judgment cannot be encoded.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": "skills/conventions/principles/encode-lessons-in-structure.md"
+          }
         },
         {
           "id": "principle-exhaust-the-design-space",
           "path": "pstack/skills/principle-exhaust-the-design-space/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/architect"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: No variants for an already settled or obvious choice; human taste remains distinct from empirical facts.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-exhaust-the-design-space/SKILL.md": "skills/conventions/principles/exhaust-the-design-space.md"
+          }
         },
         {
           "id": "principle-experience-first",
           "path": "pstack/skills/principle-experience-first/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/architect"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: This lens does not grant new product scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-experience-first/SKILL.md": "skills/conventions/principles/experience-first.md"
+          }
         },
         {
           "id": "principle-explain-the-number",
           "path": "pstack/skills/principle-explain-the-number/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/benchmark-checklist"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Preserve raw run evidence and fair comparisons; speed alone is not success.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-explain-the-number/SKILL.md": "skills/conventions/principles/explain-the-number.md"
+          }
         },
         {
           "id": "principle-fix-root-causes",
           "path": "pstack/skills/principle-fix-root-causes/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/figure-it-out"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Retries and guards are valid when the underlying state is legitimate.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-fix-root-causes/SKILL.md": "skills/conventions/principles/fix-root-causes.md"
+          }
         },
         {
           "id": "principle-foundational-thinking",
           "path": "pstack/skills/principle-foundational-thinking/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/codebase-design"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Avoid speculative infrastructure that the task does not need.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-foundational-thinking/SKILL.md": "skills/conventions/principles/foundational-thinking.md"
+          }
         },
         {
           "id": "principle-guard-the-context-window",
           "path": "pstack/skills/principle-guard-the-context-window/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/conventions"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Choose delegation when useful; small direct reads remain appropriate.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-guard-the-context-window/SKILL.md": "skills/conventions/principles/guard-the-context-window.md"
+          }
         },
         {
           "id": "principle-laziness-protocol",
           "path": "pstack/skills/principle-laziness-protocol/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/conventions"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Does not mean minimizing useful skills, compute or verification.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-laziness-protocol/SKILL.md": "skills/conventions/principles/laziness-protocol.md"
+          }
         },
         {
           "id": "principle-make-operations-idempotent",
           "path": "pstack/skills/principle-make-operations-idempotent/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/codebase-design"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Needs implemented state handling, not just prose saying retries are safe.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-make-operations-idempotent/SKILL.md": "skills/conventions/principles/make-operations-idempotent.md"
+          }
         },
         {
           "id": "principle-migrate-callers-then-delete-legacy-apis",
           "path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/codebase-design"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Respect public/backward-compatibility contracts; scope is internal coordinated change.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md": "skills/conventions/principles/migrate-callers-then-delete-legacy-apis.md"
+          }
         },
         {
           "id": "principle-minimize-reader-load",
           "path": "pstack/skills/principle-minimize-reader-load/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/technical-writing"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Keep useful abstractions; wrapper count is a heuristic, not a quality score.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-minimize-reader-load/SKILL.md": "skills/conventions/principles/minimize-reader-load.md"
+          }
         },
         {
           "id": "principle-model-the-domain",
           "path": "pstack/skills/principle-model-the-domain/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/domain-modeling"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Compose with existing domain-modeling; do not force an abstraction on clear local code.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-model-the-domain/SKILL.md": "skills/conventions/principles/model-the-domain.md"
+          }
         },
         {
           "id": "principle-never-block-on-the-human",
           "path": "pstack/skills/principle-never-block-on-the-human/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/conventions"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Existing authorization persists. Keep explicit external-action permissions separate from automatic selection.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-never-block-on-the-human/SKILL.md": "skills/conventions/principles/never-block-on-the-human.md"
+          }
         },
         {
           "id": "principle-outcome-oriented-execution",
           "path": "pstack/skills/principle-outcome-oriented-execution/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/figure-it-out"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Define permitted intermediate states and verify boundary invariants; final completion still needs real checks.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-outcome-oriented-execution/SKILL.md": "skills/conventions/principles/outcome-oriented-execution.md"
+          }
         },
         {
           "id": "principle-prove-it-works",
           "path": "pstack/skills/principle-prove-it-works/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/ship"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: A log link, compile result or worker claim alone is not behavioral proof.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-prove-it-works/SKILL.md": "skills/conventions/principles/prove-it-works.md"
+          }
         },
         {
           "id": "principle-redesign-from-first-principles",
           "path": "pstack/skills/principle-redesign-from-first-principles/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/architect"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Consideration is not permission for a wholesale rewrite; implement in justified increments.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-redesign-from-first-principles/SKILL.md": "skills/conventions/principles/redesign-from-first-principles.md"
+          }
         },
         {
           "id": "principle-separate-before-serializing-shared-state",
           "path": "pstack/skills/principle-separate-before-serializing-shared-state/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/swarm"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Cover branches, files, ports, caches and external records; worktrees alone do not isolate everything.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md": "skills/conventions/principles/separate-before-serializing-shared-state.md"
+          }
         },
         {
           "id": "principle-sequence-verifiable-units",
           "path": "pstack/skills/principle-sequence-verifiable-units/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/ship"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Adapt rebase instructions to the actual branch/worktree contract and planned migration boundaries.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-sequence-verifiable-units/SKILL.md": "skills/conventions/principles/sequence-verifiable-units.md"
+          }
         },
         {
           "id": "principle-subtract-before-you-add",
           "path": "pstack/skills/principle-subtract-before-you-add/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/codebase-design"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Do not delete unproven dead behavior or unrelated skills under a broad simplification mandate.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-subtract-before-you-add/SKILL.md": "skills/conventions/principles/subtract-before-you-add.md"
+          }
         },
         {
           "id": "principle-test-behavior-not-implementation",
           "path": "pstack/skills/principle-test-behavior-not-implementation/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/tdd"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Keep assertions about meaningful external calls; avoid pinning irrelevant private structure.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-test-behavior-not-implementation/SKILL.md": "skills/conventions/principles/test-behavior-not-implementation.md"
+          }
         },
         {
           "id": "principle-type-system-discipline",
           "path": "pstack/skills/principle-type-system-discipline/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/typescript-best-practices"
+            "skills/conventions/principles"
           ],
           "reason": "Keep: Use meaningful brands and schemas; reconcile transport representations with domain interfaces.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-type-system-discipline/SKILL.md": "skills/conventions/principles/type-system-discipline.md"
+          }
         },
         {
           "id": "recall",
@@ -1271,45 +1349,59 @@
           "id": "teach",
           "path": "pstack/skills/teach/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/explain-work"
           ],
           "reason": "Merge: Keep current mastery-workspace teach; adapt PStack's plain code-explanation procedure as explain-work, with how/why called only where useful.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/teach/SKILL.md": "skills/explain-work/SKILL.md"
+          }
         },
         {
           "id": "technical-writing",
           "path": "pstack/skills/technical-writing/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/technical-writing"
           ],
           "reason": "Adapt: Pair with a documentation-impact check; prose quality alone does not replace GStack's docs coverage audit. Repository style wins.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/technical-writing/SKILL.md": "skills/technical-writing/SKILL.md"
+          }
         },
         {
           "id": "typescript-best-practices",
           "path": "pstack/skills/typescript-best-practices/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/typescript-best-practices"
           ],
           "reason": "Adapt: Fix incorrect example guarantees: plain numeric duration can be negative; nonempty does not make every index valid. Separate transport from domain types.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/typescript-best-practices/SKILL.md": "skills/typescript-best-practices/SKILL.md",
+            "pstack/skills/typescript-best-practices/references/patterns.md": "skills/typescript-best-practices/references/patterns.md"
+          }
         },
         {
           "id": "unslop",
           "path": "pstack/skills/unslop/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/conventions"
+            "skills/conventions",
+            "skills/technical-writing"
           ],
-          "reason": "Merge: Merge with your existing writing policy; avoid separate agents and arbitrary punctuation bans.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Merge: Technical-writing uses the common policy for prose and folds concrete-claim, stable-term and attribution checks into its editing pass. No separate public skill, agent or punctuation bans; broader policy wording is proposed to its owner.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/unslop/SKILL.md": "skills/technical-writing/SKILL.md"
+          }
         },
         {
           "id": "why",

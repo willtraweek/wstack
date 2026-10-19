@@ -1,0 +1,7 @@
+{"intent": "Tighten these TypeScript types; the optional fields allow nonsense.", "expected_skill": "typescript-best-practices"}
+{"intent": "Review the TypeScript model for this job lifecycle.", "expected_skill": "typescript-best-practices"}
+{"intent": "Separate transport and domain types for this endpoint.", "expected_skill": "typescript-best-practices"}
+{"intent": "Replace these unsafe assertions at the JSON boundary.", "expected_skill": "typescript-best-practices"}
+{"intent": "Model this state in TypeScript so the queued and done cases are distinct.", "expected_skill": "typescript-best-practices"}
+{"intent": "Change the button label in this TSX file.", "expected_skill": null}
+{"intent": "How many files are in src?", "expected_skill": null}

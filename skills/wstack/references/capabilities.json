@@ -261,7 +261,7 @@
     },
     {
       "name": "explain-work",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/explain-work/SKILL.md",
       "purpose": "Explain code or a change plainly without creating a learning workspace.",
       "invocation": {
@@ -538,7 +538,7 @@
     },
     {
       "name": "make-bot-ui",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/make-bot-ui/SKILL.md",
       "purpose": "Build a UI backed by authorized host automation and credential handling.",
       "invocation": {
@@ -547,16 +547,16 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A bot UI is requested with needed network/credential authority.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Build a UI backed by authorized host automation and credential handling.",
+          "when": "A custom UI for bot webhook actions is requested.",
+          "input": "Requested actions, receiver contract, workspace and existing network/credential authority.",
+          "output": "Local UI/server and verification, plus live setup or authority gaps.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         }
       ]
     },
     {
       "name": "no-comments",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/no-comments/SKILL.md",
       "purpose": "Review structural alternatives while preserving unresolved safety intent.",
       "invocation": {
@@ -732,32 +732,32 @@
     },
     {
       "name": "technical-writing",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/technical-writing/SKILL.md",
-      "purpose": "Improve prose after checking the actual documentation impact.",
+      "purpose": "Write or update technical docs, checking coverage against actual behavior.",
       "invocation": {
         "mode": "implicit"
       },
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "Affected docs or substantial writing need prose work.",
+          "when": "Standalone documentation updates or substantial technical writing are requested.",
           "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Improve prose after checking the actual documentation impact.",
+          "output": "Write or update technical docs, checking coverage against actual behavior.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         },
         {
           "caller": "ship",
           "when": "The impact audit finds affected prose.",
-          "input": "Actual behavior and affected docs.",
-          "output": "Checked prose; does not replace the impact audit.",
+          "input": "Exact candidate, existing impact audit, affected docs and scoped writing task.",
+          "output": "Checked docs, newly discovered coverage gaps and verification limits; ship retains the impact audit.",
           "return_to_parent": "Return to ship; no rerouting, competing PR/release or new interview."
         }
       ]
     },
     {
       "name": "typescript-best-practices",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/typescript-best-practices/SKILL.md",
       "purpose": "Model transport and domain types with correct runtime guarantees.",
       "invocation": {
