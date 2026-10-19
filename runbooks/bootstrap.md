@@ -15,7 +15,11 @@ worktree. Setup requires Python 3.9+ and Git; helpers use Node or Bun.
 3. Resolve reported effective-name collisions explicitly. The known shape is
    `python3 ~/skillpack/scripts/wstack-setup.py cutover --replace "$HOME/.claude/skills/ship" --replace "$HOME/.codex/skills/gstack-ship"`.
    Select only the paths actually reported. Retain the printed `BACKUP` directory;
-   unresolved collisions fail cutover. Run doctor again.
+   unresolved collisions fail cutover. GStack's Claude `SessionStart` hook
+   (`~/.claude/skills/gstack/bin/gstack-session-update`, configured in
+   `~/.claude/settings.json`) re-renders its registrations, including `ship`.
+   Start a fresh Claude session and rerun doctor before trusting the route.
+   GStack's render set, a prefix install, or removing its `ship` is Will's decision.
 4. Default links cover Claude Code, Codex and `~/.gemini/antigravity-cli/skills/`
    when Antigravity is present. Grok and Muse need no extra step for skill links:
    both read `~/.claude/skills/`; Grok needs Claude compatibility enabled, and

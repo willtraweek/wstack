@@ -67,6 +67,10 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   repeated cutover selections preserve correct owned links. Shared locks reject
   unsafe directories and symlinks. Ship verifies remote base freshness and reports
   unavailable independent review before a merge-ready handoff.
+- Narrow ship's phrase triggers to avoid matching unrelated words, rephrase routing
+  fixtures, and guard routing/lint regressions with GBrain's resolver against recorded
+  baseline debt. Cutover guidance requires a fresh Claude session and doctor check
+  after GStack's SessionStart hook re-renders registrations.
 
 ## [0.5.0] - 2026-10-06
 

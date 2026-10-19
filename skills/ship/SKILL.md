@@ -3,7 +3,6 @@ name: ship
 version: 0.1.0
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
-  - "/ship"
   - "ship this change"
   - "prepare a PR"
   - "finish a change for merge"

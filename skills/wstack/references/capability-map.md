@@ -38,6 +38,11 @@ procedures; check the machine map before loading one.
 | Guided human-only setup/cutover steps | `wizard`; prepare what the agent can before involving the user. |
 | Installer update/preference | `skillpack-update`; retained public alias. Shared bootstrap uses its existing consent/cache/recovery owner. |
 
+Host-selection case: “Grill me and record the big design decisions” belongs to
+`grill-with-docs` because it requests both an interview and durable decisions.
+GBrain's substring phrase matcher also matches `grilling` on “grill me”; structural
+routing eval cannot settle this overlap. Verify the owner in a fresh host session.
+
 ## First-slice and later capabilities
 
 `ship`, `interrogate` and `show-me-your-work` are **available**.

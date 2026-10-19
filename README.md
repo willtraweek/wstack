@@ -108,6 +108,12 @@ python3 ~/skillpack/scripts/wstack-setup.py cutover \
 python3 ~/skillpack/scripts/wstack-setup.py doctor
 ```
 
+GStack's Claude `SessionStart` hook (`~/.claude/skills/gstack/bin/gstack-session-update`,
+configured in `~/.claude/settings.json`) re-renders GStack-owned registrations,
+including `~/.claude/skills/ship`. After cutover, start a fresh Claude session and
+rerun doctor before trusting the route. Changing GStack's render set, using a
+prefix install, or removing GStack's `ship` is Will's decision.
+
 Use the printed `BACKUP` directory, retained under
 `$WSTACK_HOME/backups/cutovers/<timestamp-id>`, for exact wiring rollback:
 
