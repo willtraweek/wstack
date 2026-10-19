@@ -1,59 +1,194 @@
 # Bootstrap wstack
 
-This runbook is displayed, never auto-executed. Use the actual durable install
-clone path instead of `~/skillpack` below. Do not globally register a development
-worktree. Setup requires Python 3.9+ and Git; helpers use Node or Bun.
+This runbook is displayed, never auto-executed. **Run the live sequence only
+once this work is merged to `master` and Will says go.** Live retirement,
+fresh-host selection and a live rollback exercise remain pending.
 
-1. New machine: `git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/skillpack`.
-   Existing installation: `git -C ~/skillpack pull --ff-only`, then
-   `git -C ~/skillpack submodule update --init --recursive`.
-2. Run `python3 ~/skillpack/scripts/wstack-setup.py setup`, then
-   `python3 ~/skillpack/scripts/wstack-setup.py doctor`.
-   Setup preserves `$WSTACK_HOME` (default `~/.wstack`) preferences/history and
-   records the designated source. `setup --adopt` deliberately changes it to a
-   new same-repository regular clone on origin's default branch.
-3. Resolve reported effective-name collisions explicitly. The known shape is
-   `python3 ~/skillpack/scripts/wstack-setup.py cutover --replace "$HOME/.claude/skills/ship" --replace "$HOME/.codex/skills/gstack-ship"`.
-   Select only the paths actually reported. Retain the printed `BACKUP` directory;
-   unresolved collisions fail cutover. GStack's Claude `SessionStart` hook
-   (`~/.claude/skills/gstack/bin/gstack-session-update`, configured in
-   `~/.claude/settings.json`) re-renders its registrations, including `ship`.
-   Start a fresh Claude session and rerun doctor before trusting the route.
-   GStack's render set, a prefix install, or removing its `ship` is Will's decision.
-4. Default links cover Claude Code, Codex and `~/.gemini/antigravity-cli/skills/`
-   when Antigravity is present. Grok and Muse need no extra step for skill links:
-   both read `~/.claude/skills/`; Grok needs Claude compatibility enabled, and
-   Muse's higher-priority `~/.agents/skills` must have no shadowing registrations.
-   Setup inspects these roots, plus Grok/Hermes roots, for collisions without
-   adding native Grok/Hermes links or locks in provider roots. For custom targets,
-   use a whitespace-separated `SKILLPACK_TARGETS` value with shell-quoted paths
-   (for example `SKILLPACK_TARGETS="'/tmp/test skills'"`).
-   For setup/cutover experiments, also isolate `WSTACK_HOME` or `HOME`.
-5. Managed policy pointers default to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
-   Grok/Hermes instruction surfaces are opt-in through setup/instructions
-   (see their `--help`); Muse/Antigravity global bindings are unsupported.
-   Hermes users: configure the designated clone's `skills/` in `skills.external_dirs`
-   in `~/.hermes/config.yaml`, then restart the gateway. Setup only reads this config.
-6. On a GBrain host, deliberately configure `mcp.skills_dir` to the designated
-   clone's `skills/` and enable `mcp.publish_skills` if desired; restart its server.
-   Filesystem MCP serves entrypoint prose only. The v2 closure is declared but
-   unpublished; do not claim remote shared-policy/helper delivery until tested.
-7. Run `~/skillpack/scripts/link-skills.sh --install-hook` for post-pull relinking.
-   wstack's shared bootstrap checks updates once per interactive session; leaves
-   do not. `/skillpack-update` remains the explicit command. Choose **Always keep
-   me up to date** only to opt in, or retain default reminders. Terminal equivalent:
-   `python3 ~/skillpack/scripts/skillpack-update.py config auto`.
-8. Start fresh sessions on two providers. Confirm the physical wstack/policy/ship
-   paths and revision, scoped preferences and delegated capsule; check that an
-   older GStack route or duplicate `ship` cannot win. Exercise representative
-   work and rollback before calling the live migration complete.
-   Run `gbrain skillpack doctor ~/skillpack` as a separate catalog check.
+Use the designated durable regular clone, not a development worktree. The commands
+below use `/Users/willtraweek/skillpack`, the clone identified during read-only
+inspection. If `$WSTACK_HOME/install.json` already designates another clone, use
+that clone or deliberately adopt this same-repository clone with `setup --adopt`.
+The default state root is `~/.wstack`. Setup/update needs Python 3.9+ and Git;
+helpers use Node or Bun.
 
-Rollback wiring with
-`python3 "<install-root>/scripts/wstack-setup.py" rollback "<printed-BACKUP-directory>"`.
-It refuses unexpected later edits and retains the backup. To restore source bytes
-and pins too, preserve local Git work, read `restore_source.path`,
-`restore_source.revision`, `restore_source.dependency_pins` and `dependency_pins`
-from the receipt, then follow the exact Git sequence in [README](../README.md#explicit-cutover-and-rollback).
-Detached recovery intentionally blocks automatic updates. `instructions remove`
-separately removes managed pointers while retaining first-modification backups.
+## Prepare the designated clone
+
+Finish or close agent sessions that could write registrations/settings and avoid
+launching new ones during retirement. Use the real account HOME and unset any
+experimental `WSTACK_HOME`/`SKILLPACK_TARGETS` overrides. The source must be clean
+and on origin's default branch. Preserve existing work before proceeding; record
+the pre-pull revision if source recovery may be needed.
+
+For a new machine, first clone with
+`git clone --recurse-submodules https://github.com/willtraweek/skillpack.git ~/skillpack`.
+For the designated installation:
+
+```bash
+cd /Users/willtraweek/skillpack
+git status --short
+git rev-parse HEAD
+git -c core.hooksPath=/dev/null pull --ff-only --no-autostash --no-overwrite-ignore origin master
+git -c core.hooksPath=/dev/null submodule update --init --recursive
+```
+
+Stop on an unexpected branch, dirty tree or pull refusal. Do not reset, stash,
+force-update or switch branches to bypass it. Disabling hooks for the pull avoids
+running the old post-merge linker before the replacement setup is ready.
+
+## Set up and inspect the retirement plan
+
+```bash
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py setup
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py doctor
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py retire-gstack
+```
+
+Setup preserves preferences/history, creates missing configuration and records
+the designated source. Before retirement, doctor may show `INFO GSTACK_PRESENT`
+and `INFO GSTACK_COLLISION`, then `DOCTOR_OK: <N> skills, <T> targets, 0 failures`.
+That proves a healthy scaffold, not which duplicate `ship` a host will choose.
+Other missing links, unrelated collisions and invalid state still fail.
+
+The retirement plan is JSON with `apply: false`, `registrations`, `install_roots`,
+`hooks`, `job`, `ambiguous` and `errors`. Inspect the exact paths and evidence.
+Resolve all errors before applying. Only marker-owned registrations, links into
+verified GStack installs or evidenced generated copies are selected. Ambiguous
+name-only entries stay in place; this pack's links, unrelated synced skills and
+`~/.gstack` history must not be selections. Complex hooks, unverified job guards
+and configured Hermes external sources can require explicit resolution.
+
+## Apply and keep the rollback handle
+
+```bash
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py retire-gstack --apply
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py doctor
+readlink /Users/willtraweek/.claude/skills/ship
+readlink /Users/willtraweek/.codex/skills/ship
+readlink /Users/willtraweek/.gemini/antigravity-cli/skills/ship
+```
+
+Run the Antigravity link check when that host is installed. Expected output:
+
+```text
+BACKUP /Users/willtraweek/.wstack/backups/cutovers/<id>
+GSTACK_RETIRED: <R> registrations, <H> hooks; rollback <id>
+DOCTOR_OK: <N> skills, <T> targets, 0 failures
+```
+
+Each checked `ship` link must print `/Users/willtraweek/skillpack/skills/ship`.
+Retain the actual printed BACKUP path/ID. Original registrations are moved there;
+backups and registrations must share a filesystem and have room for retained
+snapshots. Apply removes evidenced hook commands, reformats Claude settings JSON
+while preserving unrelated values, and creates
+`~/.gbrain/will-gstack-pull-disabled` when the verified job needs disabling.
+
+`~/.gstack` history, `~/.gbrain/will-gstack-pull.sh`, its
+`~/Library/LaunchAgents/com.gbrain.will-gstack-pull.plist` and recovery backups
+remain. Retirement neither unloads/deletes the LaunchAgent nor cancels a pull
+already running. Backups are not garbage-collected. A repeated healthy apply
+reports `GSTACK_ALREADY_RETIRED: doctor is healthy; no changes`.
+
+If retirement is interrupted, preserve the printed `RETIREMENT_INCOMPLETE`
+backup handle and roll back before attempting another apply.
+
+## Verify fresh host loading
+
+Start a **fresh Claude Code session**. Inspect exposed `ship` metadata and its
+resolved source without running a ship workflow. It must be
+`/Users/willtraweek/skillpack/skills/ship/SKILL.md`, with wstack's PR-handoff
+description. Inspect the resolved wstack/policy path and revision too.
+
+After startup, rerun:
+
+```bash
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py doctor
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py retire-gstack
+```
+
+The plan must contain no GStack registrations/hooks, and doctor must report no
+failures. Post-retirement diagnostics `GSTACK_REGISTRATION_REMAINING`,
+`GSTACK_HOOK_REMAINING` or `GSTACK_PULL_JOB_ENABLED` mean something returned.
+Repeat the fresh metadata/source checks in **Codex** and **Antigravity** when
+installed. Existing sessions retain old catalogs and do not prove fresh discovery.
+
+Default links cover `~/.claude/skills`, `~/.codex/skills` and
+`~/.gemini/antigravity-cli/skills/` when present. Grok and Muse need no extra step
+for links: Grok needs Claude compatibility enabled; Muse reads `~/.agents/skills`,
+`~/.claude/skills`, then `~/.codex/skills`, so check for higher-priority shadowing.
+Hermes needs the designated clone's `skills/` in `skills.external_dirs` in
+`~/.hermes/config.yaml`; setup reads but does not change it. Restart its gateway
+when that configuration changes.
+
+Managed policy references default to `~/.claude/CLAUDE.md` and
+`~/.codex/AGENTS.md`. Grok/Hermes references are opt-in through setup/instructions
+(see `--help`); Muse/Antigravity global bindings are unsupported. Verify actual
+policy loading and the scoped capsule passed to delegated children, including
+applicable deliberate preferences. A symlink alone proves neither.
+
+For ongoing updates, `scripts/link-skills.sh --install-hook` enables post-pull
+relinking. The shared bootstrap checks once per interactive session; leaves do
+not. `python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py update` updates
+once; append `config auto` only to opt in. `skillpack-update` remains the public
+alias, sharing the designated clone's `.git/skillpack-update/` state.
+
+## Complete acceptance separately
+
+Use disposable projects and isolated state for representative behavioral probes
+on two providers: named/implicit ship and standalone docs; reproduced bug repair;
+small how/why answers; interview versus playback; context recovery; and sufficient
+research/workflow briefs without another intake. Replay the memory fixtures,
+check revision-bound helper references and record outcomes rather than treating
+phrase-routing tests as live behavior. Keep actual repository gates and generators.
+
+`gbrain skillpack doctor /Users/willtraweek/skillpack` checks the catalog separately
+from setup doctor. Use temporary HOME, GBRAIN_HOME and GBRAIN_AUDIT_DIR for an
+isolated audit; the existing missing `manifest.llm_evals` badge yields 9/10 and exit
+1 even with all five core checks passing.
+
+On GBrain hosts, filesystem MCP (`mcp.skills_dir` and `mcp.publish_skills=true`)
+serves entrypoint prose only. Authorized v2 publication must deliver each leaf's
+reference/conventions closure, followed by a no-checkout same-revision retrieval
+probe. No publication or remote delivery is established by this runbook. See
+[delivery guidance](../skills/conventions/delivery.md). Live retirement and a
+rollback exercise also need recorded results before the migration is complete.
+
+For setup/retirement experiments, use a temporary HOME and WSTACK_HOME. Custom
+registration roots use shell-quoted paths in `SKILLPACK_TARGETS` (for example
+`SKILLPACK_TARGETS="'/tmp/test skills'"`); custom targets suppress native settings
+and pull-job inspection, so they cannot prove full-machine retirement.
+
+## Rollback
+
+Use the actual printed ID or full BACKUP directory, never a guessed latest backup:
+
+```bash
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py rollback '<printed-id>'
+python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py doctor
+```
+
+Expected: `ROLLED_BACK ...; source revision/pins are recorded in rollback.json;
+Git work was preserved`. Repeating rollback reports `(already restored)`.
+Original directories/literal links and settings bytes/mode return; only an unchanged
+disable marker created by this retirement is removed. A pre-existing disable marker
+stays. Doctor returns to the pre-retirement informational GStack state. Start fresh
+sessions again. Backups remain.
+
+Changed objects, a moved parent or a damaged backup make rollback restore
+**nothing**. Preserve newer work and compare it with the receipt fingerprints;
+never erase later settings edits just to bypass the refusal.
+
+Wiring rollback does not restore Git revisions or submodule pins. For separately
+intended source recovery, preserve local work, inspect `rollback.json`'s
+`restore_source` and `dependency_pins`, and use those recorded values:
+
+```bash
+git -C '<restore_source.path>' status --porcelain
+git -C '<restore_source.path>' switch --detach '<restore_source.revision>'
+git -C '<restore_source.path>' submodule sync --recursive
+git -C '<restore_source.path>' submodule update --init --recursive --checkout
+```
+
+The retirement receipt records source **after setup**; the pre-pull revision is
+separate. Detached recovery blocks automatic updates until deliberately returned
+to the intended default-branch installation. `instructions remove` separately
+removes managed policy pointers and retains first-modification instruction backups.

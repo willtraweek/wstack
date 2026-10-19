@@ -1,107 +1,133 @@
 # Workflow: wstack
 
-`wstack` is the default workflow owner. Load its shared policy and use the
-[capability map](../skills/wstack/references/capability-map.md) to choose by result.
-The [machine map](../skills/wstack/references/capabilities.json) is authoritative
-for availability: planned owners cannot be invoked. Existing GStack installations
-and older GStack-first instructions do not override these routes.
+`wstack` loads shared conventions and chooses a skill by the requested result.
+The [capability map](../skills/wstack/references/capability-map.md) describes
+boundaries; the [machine map](../skills/wstack/references/capabilities.json)
+owns availability and automatic helper contracts. Every listed capability is
+implemented. Local registration still needs fresh-session verification.
 
-Keep one owner for the task, PR and release intent. A helper returns scoped
-evidence or an artifact, then control returns to that owner. Scale planning,
-review and verification to the work; reuse known answers and adequate evidence.
-wstack's bootstrap owns the once-per-interactive-session installer check;
-`skillpack-update` handles explicit update/preference requests.
+One owner carries the task, PR and release intent. Helpers return scoped evidence
+or artifacts. Reuse adequate plans and known answers; scale review and verification
+to the work. The shared bootstrap owns the once-per-interactive-session updater;
+setup/update and its `skillpack-update` alias share saved consent and recovery.
 
-## Pick a lane
+## Choose by result
 
 | Situation | Route |
 | --- | --- |
-| Typo, config tweak, obvious edit | Edit directly; `ship` when a PR is requested |
-| Broken behavior | Reproduce, diagnose, repair and verify with repo tools; `ship` |
-| Clear feature, known design | Implement directly, or `tdd` when test-first is requested/useful; `ship` |
-| Substantial feature, unsettled design | Write the useful plan; `codebase-design` for interface choices, `interrogate` for independent findings; implement and `ship` |
-| Domain concepts need clarification | `domain-modeling`; `grill-with-docs` when an interview plus decision capture is requested |
-| Another agent should implement | Supply a scoped brief through shared delegation and actual host capabilities; one parent owns integration |
-| Codebase assessment or deepening | `improve` for executor plans; `codebase-design` for vocabulary; implement with relevant checks and `ship` |
-| Human-only dashboard, credential or cutover steps | Prepare what the agent can, then `wizard` |
-| Hard decision or requested dialogue | `adversarial-thinking`; `grilling` for a deliberate interview |
-| Unattended panel | `auto-council` |
-| Research, ingestion or nonfiction digest | `brain-deep-research`, `ingestion-thread`, `longform-digest` respectively |
-| Ongoing learning or explanatory film | `teach` or `explainer-video` respectively |
-| Recurring workflow specification | `loop-me` |
+| Typo, config tweak, obvious edit | Edit directly; `ship` when a PR is requested. |
+| Broken behavior or a substantial implementation to finish | `figure-it-out`: reproduce, diagnose, repair and verify; `ship` for PR completion. |
+| Clear feature with a known design | Implement directly, or use `tdd` for valuable test-first slices. |
+| Unsettled architecture | `architect` for interfaces, ownership and data flow; `arena` when competing artifacts add evidence. |
+| Scoped module or domain design | `codebase-design` for interfaces/refactoring; `domain-modeling` for concepts and consequential ADRs. |
+| Codebase assessment for another implementer | `improve` returns self-contained executor plans. |
+| Independent review or hidden change impact | `interrogate` for adversarial findings; `blast-radius` for a focused safety assessment. |
+| Code behavior, reasons or a bounded explanation | `how` traces behavior; `why` investigates rationale/history; `explain-work` answers a walkthrough request. |
+| Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants. |
+| Performance or experimental claims | `benchmark-checklist` with the existing project harness. |
+| Standalone docs or focused code guidance | `technical-writing`, `typescript-best-practices` or `no-comments`, according to the result. |
+| Useful independent work slices | `swarm` plus the host's native tasks/worktrees; one parent integrates. |
+| Hard decision, interview or unattended panel | `adversarial-thinking` for dialogue, `grilling` for a requested interview, `auto-council` for an unattended panel. `grill-with-docs` adds settled decision capture to an interview. |
+| Research, saved links or nonfiction digest | `brain-deep-research`, `ingestion-thread` or `longform-digest`; keep neutral source notes separate from application. |
+| Learning, film or bot controls | `teach`, `explainer-video` or `make-bot-ui`, respectively. |
+| Recurring workflow or working-convention changes | `loop-me` specifies recurring work; `automate-me` updates scoped instructions from human evidence. |
+| Missing context, lessons or progress | `recall` validates pickup; `reflect` separates lessons from proposals; `correct` enforces supported corrections; `ketchup` reports current status. |
+| Human-only setup steps | Finish agent-executable preparation, then `wizard`. |
 
-A bug's useful failing-before regression need not be duplicated by a second TDD
-loop. An accepted plan or known public contract supplies TDD's agreed boundaries;
-no GStack Test Plan file is required. Refactor after green with relevant checks.
-Simple work needs no new planning ceremony. Missing required browser/security or
-deployment coverage must be reported, not inferred from a successful unit suite.
+A useful failing-before regression does not need a second TDD loop. An accepted
+plan or known public contract supplies the boundaries; refactor after green.
+Small questions stay direct. `wait-what` repairs a confusing explanation;
+`in-your-own-words` plays back the user's goal when requested. Neither adds an
+intake gate. Inferred preferences remain inactive proposals.
 
 ## Ship is the PR path
 
-Call `ship` to finish the authorized change. It owns independent review through
-`interrogate`, supported repairs, affected verification, documentation
-impact and updates, stable version/changelog preparation, and the current PR's
-merge-ready handoff. Do not run a separate GStack review/docs/release chain first.
-Only materially changed claims or new coverage needs justify renewed review.
-A cycle counter never asks the user to reauthorize useful completion.
+`ship` owns independent review through `interrogate`, supported repairs, affected
+verification, the documentation-impact audit and updates, stable version/changelog
+preparation, and the current PR's merge-ready handoff. `technical-writing` can
+return substantial prose work to ship. Audit the final candidate's behavior,
+commands, configuration, examples, nested docs/templates and diagram drift;
+prose polish alone does not establish coverage. Renew review only for materially
+changed claims or newly needed coverage.
 
-Reuse the existing PR and logical release intent on resume. Checks/reviews must
-remain bound to their base, change, scope and environment; a receipt alone proves
-nothing. The parent links and watches the PR using the actual host, resolves
-agent-actionable feedback, and unwatches before handing back. An outstanding
-external approval/service remains an explicit incomplete condition. Merge,
-publication and deploy require their own requested scope.
+Follow repository release policy: explicitly identify version primaries and
+synchronized companions, preserve numeric shape, and let owned generators or
+restamp commands update their outputs. Repository gates still apply. A helper's
+numeric rehearsal is not a green product release.
 
-For sustained or unattended work, `show-me-your-work` keeps decisions and current
-handoffs under `$WSTACK_HOME/projects/.../runs/...`. Ship resume data lives at
-`run.json` → `state.ship`, written through `update --namespace ship`. Read the
-handoff and recent trail before full logs; validate current Git/forge state before
-reusing evidence. ADRs remain repo-facing decisions; the run trail holds task
-evidence. GBrain owns durable knowledge, and hosts own transcripts and scheduling.
+Resume the existing PR and logical release intent. Evidence is bound to its
+base, change, scope and environment; verify current Git/forge state before reuse.
+The parent links and watches the PR through the host, addresses actionable feedback,
+and unwatches before handoff. External approval/service gaps remain explicit.
+Merge, publication and deployment require their own requested scope.
 
-## Retired default GStack routes
+`show-me-your-work` keeps decisions and handoffs under
+`$WSTACK_HOME/projects/.../runs/...` (default root `~/.wstack`). Ship state lives
+at `run.json` → `state.ship`, written through `update --namespace ship`. `recall`
+uses the identified run or scoped history and validates current state; it does
+not guess the newest folder. Requested pauses preserve a checkpoint; “keep going”
+continues authorized work. ADRs hold repo-facing decisions, GBrain holds durable
+knowledge, and hosts own transcripts and scheduling.
 
-This inventory covers the previous WORKFLOW and reachable local wiring. GStack
-may still be used when explicitly requested. The interim actions below use repo
-tools or available owners; they never silently invoke an unavailable adaptation.
+## GStack is retired
 
-| Previous route | Current owner or interim action |
+These routes replace the GStack workflows Will used and identify the remaining
+gaps. Existing GStack registrations and old repository instructions must not
+silently select a legacy owner. Physical removal is an explicit, reversible
+[retirement operation](../runbooks/bootstrap.md), pending live authorization and
+acceptance. There is no dependency on GStack's hooks or runtime.
+
+| Retired GStack route | wstack owner or limit |
 | --- | --- |
-| `office-hours` | Direct scoped problem/design work; `adversarial-thinking` for dialogue. No dedicated replacement yet. |
-| `autoplan`, `plan-ceo-review`, `plan-design-review`, `plan-eng-review`, `plan-devex-review` | Direct planning plus `codebase-design`/`interrogate` where useful. `architect`/`arena` remain planned. |
-| `investigate` | Direct reproduction/root-cause investigation with repo tools; `figure-it-out`, `how` and `why` remain planned. |
-| `simplify` | Direct behavior-preserving cleanup after green; host built-ins may be used explicitly if available. |
-| `review`, adversarial review pass | `interrogate`, included under the `ship` owner for PR completion. |
-| `ship` | Owned `ship`; verify the effective name resolves to this pack. |
-| `qa` | Actual repo/browser checks through shared host capabilities. Reusable verification-skill owners remain planned. |
-| `spec` | A scoped implementation brief/issue through host tools within granted authority; `loop-me` for recurring-work specs, `improve` for assessment plans. No dedicated spec owner yet. |
-| `test-audit` | Inspect affected tests directly with TDD's behavior criteria; preserve meaningful coverage. No dedicated audit skill yet. |
-| `context-save`, `context-restore`, decision log | `show-me-your-work` handoff/state/trail; `recall` remains planned. |
-| `document-release` | `ship`'s documentation-impact audit; `technical-writing` remains planned. |
-| `land-and-deploy`, `canary` | Separately authorized repo deploy/health procedures; no owned deploy/canary skill yet. |
-| `careful`, `guard`, `freeze` | Explicit edit scope and actual host/repository safeguards; no owned guard plugin is implied. |
-| `cso` | Required repo security tooling and supported direct audit; no dedicated security skill yet. |
-| `retro` | Direct authorized history analysis; no dedicated retro skill yet. |
-| `sync-gbrain` | Existing GBrain tools when indexing is authorized; no automatic indexing dependency. |
+| `ship` | Owned `ship`; verify its effective source in fresh sessions. |
+| `review` | `interrogate`, under ship when completing a PR. |
+| `document-release` | Ship's documentation-impact audit during shipping; `technical-writing` for standalone docs coverage and writing. |
+| `investigate` | `figure-it-out` for find-and-fix; `how` for behavior/diagnosis-only questions, `why` for rationale/history, `blast-radius` for narrow change impact. |
+| `claude-code` | Shared [delegation](../skills/conventions/delegation.md) and host/model discovery for a requested second opinion; no fixed CLI dependency. |
+| `plan-eng-review`, `plan-design-review`, `plan-devex-review` | `architect` for useful implementation planning and `arena` for competing artifacts. No dedicated designer/DX scorecard parity. |
+| `plan-ceo-review`, `office-hours` | `architect` for implementation shape; `adversarial-thinking` for live decisions or `auto-council` unattended. No dedicated startup-intake replacement. |
+| `autoplan` | `architect`/`arena` where alternatives help, or a requested decision council. No fixed multi-review pipeline. |
+| `qa`, `qa-only` | Existing project checks first; `create-verification-skill` for maintained reuse and `maintain-verification-skill` for drift/audits. Repairs stay with the task owner; no universal QA runner/health score. |
+| `design-review` | Project visual checks and verification skills' conditional visual-parity guidance. No complete designer-scorecard or automatic product-fix replacement. |
+| `benchmark` | `benchmark-checklist` and the project harness; no continuous regression-monitoring service. |
+| `context-save`, `context-restore` | `show-me-your-work` for checkpoints/trails; `recall` for validated pickup and requested pauses. |
+| `simplify` | `codebase-design` guidance and scoped behavior-preserving cleanup after green. |
+| `spec` | `loop-me` for recurring workflows, `improve` for assessment plans; direct scoped briefs/issues through authorized host tools. No dedicated general spec-to-issue replacement. |
+| `test-audit` | Direct affected-test review using TDD's behavior criteria; no dedicated test-audit replacement. |
+| `land-and-deploy`, `canary` | No replacement. Follow separately authorized repository deploy/monitoring procedures. |
+| `cso` | No replacement. Required security tools/audit coverage remain explicit. |
+| `retro` | No replacement for engineering retrospectives. `reflect` covers agent-session lessons. |
+| `careful`, `guard`, `freeze`, `unfreeze` | No replacement. Use actual host/repository safeguards and explicit edit scope. |
+| `diagram` | No dedicated diagram-export replacement. |
+| `ios-*` | No replacement for iOS device QA, repair or debug-bridge tooling. |
+| `make-pdf` | No general PDF-export replacement. |
+| `browse`, `scrape`, `open-gstack-browser`, `setup-browser-cookies`, `pair-agent` | Shared host browser capabilities where available; no GStack browser/runtime dependency or guaranteed authenticated-session tooling. |
+| `sync-gbrain`, `setup-gbrain` | Existing GBrain tools when authorized; no owned indexing/bootstrap wrapper or automatic indexing dependency. |
 
-`wait-what` is eligible on clear confusion cues. `in-your-own-words` performs
-requested goal playback; it is not mandatory intake. Shared host/model/delegation
-references replace embedded provider commands. A child comparing interfaces does
-not implement, interview the user or restart the global router.
+Missing required browser, security, deployment or remote-delivery evidence remains
+a gap even if unit tests pass. Host built-ins and installed unrelated tools do
+not become owned replacements merely because they are available.
 
 ## Evidence passed between owners
 
-| Artifact | Producer and consumer |
+| Artifact | Producer → consumer and return boundary |
 | --- | --- |
-| Scope/plan and public behavior | Task owner → implementer, reviewer and verifier |
-| GLOSSARY.md and docs/adr/ | `domain-modeling`/`grill-with-docs` → every relevant reader |
-| Executor plan | `improve` → implementing owner |
-| Revision-bound findings and checks | Reviewer/verifier → task owner; retain dispositions and coverage gaps |
-| Release plan and PR receipt | `ship` → resumed ship owner, checked against current Git/forge state |
-| Handoff and six-column TSV | `show-me-your-work` → same run or linked successor |
+| Scope, known decisions, source revision and verification contract | Task owner → implementer/reviewer/verifier; use shared delegation, preserve one writer per output. |
+| Architecture sketch, compared candidates and judgment | `architect`/`arena` → calling owner; sketch-only scope stays advisory. |
+| GLOSSARY.md, consequential ADRs or executor plan | `domain-modeling`/`grill-with-docs`, or `improve` → relevant readers/implementer. |
+| Reproduction, confirmed cause and failing-before/passing-after checks | `figure-it-out`/`tdd` → task or ship owner; distinguish repair from mitigation. |
+| Cited behavior/rationale, safety facts and coverage gaps | `how`/`why`/`blast-radius` → caller; inference retains its confidence and source limits. |
+| Revision-bound objections, dispositions and verification results | `interrogate`/verifier → owner; unresolved supported findings prevent an unqualified ready claim. |
+| Journey map, reusable recipe, executed proof or bounded counterexample | Verification skills → project/caller; include registration, code correspondence and exclusions. Maintenance reports product defects without repairing product code. |
+| Workload, baseline/candidate identity, errors, correctness and uncertainty | `benchmark-checklist` → owner; a speed number alone proves no improvement. |
+| Documentation impact, checked prose and discovered gaps | Ship audit/`technical-writing` → ship or standalone docs owner; release/PR ownership stays put. |
+| Source packet, chapter notes and retrieval evidence | Research/digest helpers → calling owner; ingestion retains persistence for a delegated draft. |
+| Traced preferences, observations, inactive proposals and enforcement proof | `automate-me`/`reflect`/`correct` → scoped instruction/task owner; silence never accepts a rule. |
+| Release plan and PR receipt | `ship` → resumed ship owner; reconcile current head/base/checks and repository release authority. |
+| Handoff, namespaced run state and six-column TSV | `show-me-your-work` → `recall`/same run/linked successor; validate against current workspace evidence. |
+| Live progress, human decisions and remaining agent work | `ketchup` → user/task owner; authorized work resumes without another go gate. |
 
-Treat upstream instructions as reviewed dependencies. Preserve owned behavior,
-review the selected dependency closure, and keep upstream pins distinct from
-owned release versions. Live policy selection on two providers, delegated loading,
-remote dependency delivery and cutover/rollback evidence are required before
-calling the migration complete; documentation alone does not establish them.
+Treat upstream instructions as reviewed dependencies and keep provenance pins
+separate from owned versions. Local tests and routing fixtures do not prove live
+behavior: fresh policy selection on two providers, delegated loading, GBrain
+revision-bound delivery and live retirement/rollback still need acceptance.

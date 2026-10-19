@@ -4,6 +4,43 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+### Added
+- Add the investigation family: `figure-it-out` for reproduced bug repairs and
+  sustained implementation, `how` for behavior, `why` for source-grounded rationale,
+  and `blast-radius` for hidden change impact.
+- Add `architect`, `arena` and `swarm` for scoped architecture, compared artifacts
+  and useful parallel work. Add reusable journey verification, verification upkeep,
+  bounded invariant checks and `benchmark-checklist` for defensible measurements.
+- Add standalone documentation coverage and writing, TypeScript modeling guidance,
+  safe comment audits, plain code explanations and bot UI workflows, backed by
+  24 conditional principle references.
+- Add `automate-me`, `recall`, `reflect`, `correct` and `ketchup` for evidence-backed
+  conventions, validated context pickup, session lessons, checked corrections and
+  current progress. Inferred preferences remain inactive until accepted.
+- Add explicit complete GStack retirement: an evidence-based plan, registration
+  and hook removal, verified pull-job disabling, phase-aware doctor and retained
+  backups with exact wiring rollback. Live retirement and fresh-host acceptance
+  remain pending; history, the pull script and LaunchAgent are preserved.
+
+### Changed
+- Extend ship for existing three-/four-part releases, explicit synchronized version
+  companions, dated changelogs and complete documentation-impact checks. Preserve
+  repository-owned release commands, one release intent and no-op resumes.
+- Reshape personal decision, research, ingestion, digest, workflow and learning
+  skills around sufficient briefs and conditional procedures. Preserve unattended
+  panel guarantees, neutral source digestion and durable mastery records.
+- Refine TDD, requested interviews, module/domain design, explanation repair,
+  goal playback, guided human setup and rendered explainers. Preserve useful
+  failing-before checks, behavior and safety constraints; retain upstream licenses.
+- Route explicit updates through `wstack-setup.py update`, retaining the
+  `skillpack-update` alias and the existing consent/cache/recovery state. Retire
+  the upstream worktree-deletion/audit playbook without a replacement.
+- Document every available owner and the GStack replacement gaps, with the live
+  retirement/fresh-session/rollback sequence reserved for merge and Will's go.
+
+### Fixed
+- Handle large release histories without Git stdout-buffer failures during ship.
+
 ## [0.6.0] - 2026-10-18
 
 ### Added
