@@ -23,7 +23,7 @@ export function resolveNarrationProvider(env = process.env) {
       quality: 'high',
       local: false,
       voice_id: String(env.ELEVENLABS_VOICE_ID || DEFAULT_ELEVENLABS_VOICE).trim(),
-      note: 'Uses ElevenLabs credits. Never print or commit the key. Prefer manim-voiceover or the curl helper in SKILL.md.',
+      note: 'Uses ElevenLabs credits. Never print or commit the key. Use available narration tooling; see references/production.md.',
     };
   }
   if (env.EXPLAINER_TTS === 'say' || env.SAY_FORCE === '1') {

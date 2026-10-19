@@ -1,64 +1,78 @@
 ---
 name: tdd
-version: 1.0.1
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+version: 1.1.0
+description: "Implement a feature or fix through a failing behavior test followed by the smallest passing change. Use for test-first work or a valuable regression test; focus on public behavior and independent expected results."
 triggers:
   - "test-first"
   - "red-green-refactor"
   - "write the failing test first"
   - "TDD this"
-  - "build this test-driven"
+  - "test-driven"
+  - "regression test before fixing"
 mutating: true
 writes_pages: false
 license: MIT
 metadata:
-  author: mattpocock
+  author: "Will Traweek; adapted from Matt Pocock and Lauren Tan"
   version: "1.0.0"
-  upstream: https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd
-  notes: "Matt's code-review skill is not vendored; local wiring uses direct cleanup and owned interrogate/ship. Uses codebase-design for seam vocabulary."
+  upstream: "https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/tdd"
+  notes: "Owned TDD adaptation; Matt Pocock source stays independently pinned in skills/_vendored.json. Adds failing-before evidence without redundant seam approval or mandatory test harness work."
 ---
 
 # Test-Driven Development
 
-> Upstream skill content from `mattpocock/skills`, licensed MIT.
+Adapted from Matt Pocock's TDD guidance and Lauren Tan's PStack regression workflow.
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+Resolve this file through symlinks to the skillpack root before opening siblings.
+Load `skills/conventions/policy.md` and relevant host guidance once; remote
+consumers use the supplied revision-bound conventions capsule.
 
-When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+Reuse the accepted task, interfaces, reproduction, existing tests and relevant
+ADRs. Read the applicable glossary for domain names. State the behavior under
+test and begin; ask only about a material contract choice the evidence cannot
+resolve. This skill returns implementation and evidence to its caller. General
+find-and-fix work stays with `figure-it-out`; interface uncertainty may need
+`codebase-design`, without restarting intake.
 
-## What a good test is
+## Red, green, then cleanup
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
+1. Choose one valuable observable behavior and the closest practical test surface.
+   A caller-visible result, error, persisted state or external effect is a contract.
+   Public here means the interface its actual caller uses, including an internal
+   module interface; it does not mean exporting private helpers for tests.
+2. Write the smallest test that distinguishes the intended behavior from the bug
+   or missing feature. Derive its expected result independently from a requirement,
+   worked example or known fixture, never by repeating the implementation.
+3. **Run it before changing production code.** Confirm it fails because the target
+   behavior is missing or wrong. An import error, broken fixture or already-green
+   assertion is not failing-before evidence; repair the test or reproduction first.
+4. Make the smallest passing change, preserving nearby contracts. Run the focused
+   test, then appropriate affected checks. Keep one behavior slice per cycle;
+   learn from it before writing the next test.
+5. After green, simplify the touched code while keeping coverage green. Refactoring
+   belongs in this workflow when useful; load
+   `skills/codebase-design/references/refactoring.md` for structural changes.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+Prefer no new test to a hollow one. If a test would need costly unrelated harness
+work, timing guesses or mocks that supply the answer, use the closest useful
+executable reproduction or verification instead. Report the limitation, especially
+when the user requested test-first work; do not label it TDD without a red run.
+An existing failing test can supply red evidence after you reproduce its intended
+failure. Reuse evidence that still matches the code, contract and environment.
 
-## Seams: where tests go
+## What to keep
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+A valuable test catches a wrong result, omitted effect or duplicate effect and
+survives an internal rearrangement that preserves behavior. External calls can
+be behavior: an empty cart must never charge, and a positive case proves the test
+can observe a charge. Internal helper call order usually is not a contract.
+Do not weaken assertions to fit wrong code or replace unique coverage with a
+broad smoke test. See [tests.md](tests.md) for examples and
+[mocking.md](mocking.md) when choosing doubles.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+For config/filesystem tests, pass isolated roots explicitly and propagate the
+child environment; do not rely on mutating HOME in-process to redirect every API.
 
-Ask: "What's the public interface, and which seams should we test?"
-
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
-
-## Anti-patterns
-
-- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
-- **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
-- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
-
-## Rules of the loop
-
-- **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
-- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
-
-<!-- gbrain conventions (local addition; upstream content ends above) -->
-
-## Local wiring
-
-- **Agreed boundaries.** Reuse the task's accepted plan, spec and known public behavior as the pre-agreed seams. State the relevant slices and begin without reconfirming settled decisions. A GStack Test Plan file is not required. If a supplied plan has Critical Paths or Value cards, use the relevant behavior contracts after checking they match this branch; do not execute a legacy router to find one. Ask only when an unresolved interface choice materially changes the work.
-- **Refactor stage.** Upstream's `code-review` skill is not installed. After green, clean up directly and run affected checks; use owned `interrogate` for independent findings when useful. Owned `ship` handles review and PR completion. Do not route to similarly named GStack skills.
-- **Pruning tests.** Inspect affected tests for duplicate or implementation-coupled assertions using the criteria above. Preserve meaningful behavior coverage when applying codebase-design's "replace, don't layer" step.
-- **Real-home safety.** Filesystem and `HOME` are system boundaries: inject the root path rather than reading `os.homedir()` / `process.env.HOME` inside the module, so tests can never touch live config (Bun ignores `HOME` mutation for env-less child processes).
+Return the failing-before command and relevant failure, passing-after command,
+affected checks, and any missing evidence. The caller retains review, release
+and PR ownership.

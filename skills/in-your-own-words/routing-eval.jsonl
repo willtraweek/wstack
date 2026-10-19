@@ -8,3 +8,6 @@
 {"intent": "The explanation is clear; continue implementing the agreed change.", "expected_skill": null}
 {"intent": "Apply the documented naming decision to this local variable.", "expected_skill": null}
 {"intent": "Return the final artifact using the already supplied requirements.", "expected_skill": null}
+{"intent": "Play back my goal using the constraints I already supplied.", "expected_skill": "in-your-own-words"}
+{"intent": "Make your previous answer easier to understand.", "expected_skill": null}
+{"intent": "Explain the changes in this diff.", "expected_skill": null}

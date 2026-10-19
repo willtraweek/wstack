@@ -25,14 +25,14 @@ procedures; check the machine map before loading one.
 | Research and file supplied links | `ingestion-thread`; provenance and retrieval verification matter. |
 | Chaptered nonfiction digest | `longform-digest`; source-faithful neutral synthesis first, application separately. Ordinary filing is not a deep digest. |
 | Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger. |
-| Test-first implementation/regression | `tdd`; reuse known contracts. Useful upstream tdd behavior belongs here, with no second public tdd. |
+| Test-first implementation/regression | `tdd`; reuse known contracts and show the intended failure before the passing change. No second public tdd. |
 | Requested interview | `grilling`; research observable facts independently. Critique alone does not imply an interview. |
 | Interview plus durable design decisions | `grill-with-docs`; composes grilling and domain-modeling only on that combined cue. |
-| Simpler module/interface design | `codebase-design`; a callable vocabulary reference, not a forced architecture campaign. |
+| Simpler module/interface design | `codebase-design`; scoped interface judgment and conditional behavior-preserving refactoring. Broader exploration stays with architect. |
 | Changed domain concepts or consequential tradeoffs | `domain-modeling`; glossary/ADRs when warranted, not an interview over every term. |
 | Recurring-work spec | `loop-me`; use known context. A conventions refresh belongs to planned automate-me, not this workflow. |
 | Goal playback requested | `in-your-own-words`; no unsolicited alignment ceremony. |
-| Confusion about the last explanation | `wait-what`; upstream bro's useful repair technique merges here later, with one owner. |
+| Confusion about the last explanation | `wait-what`; includes upstream bro's concise plain-language repair, with one owner. |
 | Codebase assessment and executor plans | `improve`; separately owned Git submodule, in the host manifest but intentionally absent from skillpack.json. No silent implementation. |
 | Rendered narrated animation | `explainer-video`; verify the delivered audio and visuals. |
 | Guided human-only setup/cutover steps | `wizard`; prepare what the agent can before involving the user. |
@@ -40,8 +40,11 @@ procedures; check the machine map before loading one.
 
 Host-selection case: “Grill me and record the big design decisions” belongs to
 `grill-with-docs` because it requests both an interview and durable decisions.
-GBrain's substring phrase matcher also matches `grilling` on “grill me”; structural
-routing eval cannot settle this overlap. Verify the owner in a fresh host session.
+Grilling's phrase triggers exclude the bare “grill me” catchall to keep these
+fixtures distinct; semantic selection still uses the requested result. A critique
+alone can be direct or use adversarial-thinking. Confusion about the last answer
+belongs to wait-what, requested goal playback to in-your-own-words, and a code/change
+explanation to explain-work when available.
 
 ## First-slice and later capabilities
 
@@ -102,7 +105,7 @@ ownership; it does not claim every planned specialist reference is implemented.
 | principle-foundational-thinking | codebase-design; model needed state without speculative infrastructure. |
 | principle-guard-the-context-window | shared delegation; delegate when useful, keep small direct reads. |
 | principle-laziness-protocol | codebase-design; simplify while retaining useful compute and verification. |
-| principle-make-operations-idempotent | ship/setup/state owners; implement and check retry behavior. |
+| principle-make-operations-idempotent | codebase-design for retry interfaces; ship/setup/state owners implement and check their recovery behavior. |
 | principle-migrate-callers-then-delete-legacy-apis | codebase-design; coordinate internal migration, preserve public contracts. |
 | principle-minimize-reader-load | codebase-design; useful abstractions survive wrapper-count heuristics. |
 | principle-model-the-domain | domain-modeling; model real concepts without forcing an abstraction. |
@@ -139,7 +142,7 @@ disposition registry; no additional slash commands or copied runtime are implied
 | pause-safely | recall/show-me-your-work; requested pause only. |
 | perf-issue | benchmark-checklist plus diagnosis; actual baseline and verified metric. |
 | prototype | architect/arena; distinguish disposable evidence from production code. |
-| refactoring | codebase-design and relevant tdd/verification; preserve behavior/contracts. |
+| refactoring | codebase-design `references/refactoring.md` and relevant tdd/verification; preserve public compatibility and unique behavior coverage. |
 | runtime-forensics | how/why; authorized runtime evidence, diagnosis scope. |
 | session-pickup | recall; validate current state and reuse eligible receipt evidence. |
 | shipping | ship readiness; upstream automatic landing is outside its default scope. |

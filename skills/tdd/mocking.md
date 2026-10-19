@@ -1,17 +1,15 @@
 # When to Mock
 
-Mock at **system boundaries** only:
+Prefer doubles at **system boundaries**:
 
 - External APIs (payment, email, etc.)
 - Databases (sometimes - prefer test DB)
 - Time/randomness
 - File system (sometimes)
 
-Don't mock:
-
-- Your own classes/modules
-- Internal collaborators
-- Anything you control
+Avoid mocking internal collaborators merely to reproduce their call graph. An owned
+remote service or a clock can still need substitution. Choose a real test dependency
+when practical, and verify integration separately when a double cannot prove it.
 
 ## Designing for Mockability
 

@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-version: 1.0.1
+version: 1.1.0
 description: "Interview the user about a design and capture settled concepts in GLOSSARY.md and consequential decisions in ADRs. Use when they want both grilling and documentation."
 triggers:
   - "grill with docs"
@@ -21,6 +21,14 @@ metadata:
 
 # Grill With Docs
 
-> Upstream skill content from `mattpocock/skills`, licensed MIT.
+Adapted from Matt Pocock's composition.
 
-Call the Skill tool twice, for "grilling" and "domain-modeling".
+Resolve this file through symlinks to the skillpack root before opening siblings.
+Load `skills/conventions/policy.md` and relevant host guidance once; remote
+consumers use the supplied revision-bound conventions capsule.
+
+Use `grilling` for the requested interview and `domain-modeling` to capture settled
+concepts and warranted ADRs as answers arrive. Reuse known answers; recommendations
+accompany questions. Do not record open guesses as accepted decisions or create an
+ADR for each answer. Return the resulting paths, settled decisions and remaining
+questions to the caller. Documentation alone does not request an interview.

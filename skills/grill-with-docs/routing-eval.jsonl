@@ -9,3 +9,5 @@
 {"intent": "Apply the documented naming decision to this local variable.", "expected_skill": null}
 {"intent": "Return the final artifact using the already supplied requirements.", "expected_skill": null}
 {"intent": "Implement the agreed schema and record ADRs for the accepted decisions.", "expected_skill": null}
+{"intent": "Grill me and record the big design decisions as they settle.", "expected_skill": "grill-with-docs"}
+{"intent": "Review the architecture against the supplied requirements.", "expected_skill": null}
