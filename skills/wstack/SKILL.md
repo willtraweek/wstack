@@ -1,13 +1,13 @@
 ---
 name: wstack
-version: 0.1.0
+version: 0.1.1
 description: Apply shared working conventions and route a task to its owning capability. Use for wstack, workflow selection, or help finding the right skill.
 triggers:
   - "use wstack"
   - "/wstack"
   - "wstack help"
   - "which wstack skill"
-mutating: false
+mutating: true
 writes_pages: false
 license: MIT
 metadata:

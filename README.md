@@ -77,7 +77,7 @@ only after these changes reach `master` and Will authorizes the live operation.
 | Skill | Result |
 | --- | --- |
 | [`wstack`](skills/wstack/SKILL.md) | Apply shared working conventions and route a task to its owning capability. |
-| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep a reviewable decision trail and a useful handoff for substantial work. |
+| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep the agent’s own decision trail and handoff for substantial implementation or investigation. |
 | [`recall`](skills/recall/SKILL.md) | Recover the relevant decisions and resume point from scoped history, GBrain, and current workspace or PR evidence. |
 | [`automate-me`](skills/automate-me/SKILL.md) | Update the instructions agents follow from your actual words and working preferences. |
 | [`reflect`](skills/reflect/SKILL.md) | Extract useful lessons from a conversation and separate observed failures, proposed changes, and accepted changes. |
@@ -156,6 +156,9 @@ reports known GStack collisions as information; afterward, returning registratio
 hooks or an enabled pull job fail doctor. Fresh Claude Code, Codex and Antigravity
 sessions must verify the effective `ship` source. The [runbook](runbooks/bootstrap.md)
 has the exact sequence and expected output.
+Ambiguous hooks/settings, unverified pull-job guards and external-source ownership
+errors fail doctor even before retirement; only evidenced legacy shadowing is
+informational.
 
 Keep the printed `BACKUP` path/ID under `$WSTACK_HOME/backups/cutovers/`:
 

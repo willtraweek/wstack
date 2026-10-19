@@ -29,6 +29,7 @@ setup/update and its `skillpack-update` alias share saved consent and recovery.
 | Useful independent work slices | `swarm` plus the host's native tasks/worktrees; one parent integrates. |
 | Hard decision, interview or unattended panel | `adversarial-thinking` for dialogue, `grilling` for a requested interview, `auto-council` for an unattended panel. `grill-with-docs` adds settled decision capture to an interview. |
 | Research, saved links or nonfiction digest | `brain-deep-research`, `ingestion-thread` or `longform-digest`; keep neutral source notes separate from application. |
+| Save an ordinary transcript or media item with highlights | GBrain's external `ingest`/`media-ingest` or `conversation-archive`; the agent trail and deep digest own different results. These filing owners are not bundled here. |
 | Learning, film or bot controls | `teach`, `explainer-video` or `make-bot-ui`, respectively. |
 | Recurring workflow or working-convention changes | `loop-me` specifies recurring work; `automate-me` updates scoped instructions from human evidence. |
 | Missing context, lessons or progress | `recall` validates pickup; `reflect` separates lessons from proposals; `correct` enforces supported corrections; `ketchup` reports current status. |
@@ -129,5 +130,7 @@ not become owned replacements merely because they are available.
 
 Treat upstream instructions as reviewed dependencies and keep provenance pins
 separate from owned versions. Local tests and routing fixtures do not prove live
-behavior: fresh policy selection on two providers, delegated loading, GBrain
-revision-bound delivery and live retirement/rollback still need acceptance.
+behavior. Isolated two-provider policy loading, targeted selection/behavior and
+delegated loading have acceptance evidence, with the podcast-saving router choice
+still recorded as a strict-owner mismatch. Live post-retirement host precedence,
+GBrain revision-bound delivery and live retirement/rollback still need acceptance.

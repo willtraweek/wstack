@@ -48,6 +48,9 @@ the designated source. Before retirement, doctor may show `INFO GSTACK_PRESENT`
 and `INFO GSTACK_COLLISION`, then `DOCTOR_OK: <N> skills, <T> targets, 0 failures`.
 That proves a healthy scaffold, not which duplicate `ship` a host will choose.
 Other missing links, unrelated collisions and invalid state still fail.
+Ambiguous hooks, malformed settings, unverified pull-job guards and GStack in a
+configured Hermes external source also fail doctor before retirement; informational
+legacy shadowing does not waive those ownership and recovery checks.
 
 The retirement plan is JSON with `apply: false`, `registrations`, `install_roots`,
 `hooks`, `job`, `ambiguous` and `errors`. Inspect the exact paths and evidence.
@@ -89,7 +92,11 @@ already running. Backups are not garbage-collected. A repeated healthy apply
 reports `GSTACK_ALREADY_RETIRED: doctor is healthy; no changes`.
 
 If retirement is interrupted, preserve the printed `RETIREMENT_INCOMPLETE`
-backup handle and roll back before attempting another apply.
+backup handle and roll back before attempting another apply. The receipt records
+mutation intent before each move/write; rollback restores touched entries and
+preserves outside edits to entries the transaction never touched. A
+`RETIREMENT_ABORTED` diagnostic means no target mutation began: the backup is
+retained, and a fresh apply is allowed after outside writers are quiet.
 
 ## Verify fresh host loading
 
@@ -108,6 +115,9 @@ python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py retire-gstack
 The plan must contain no GStack registrations/hooks, and doctor must report no
 failures. Post-retirement diagnostics `GSTACK_REGISTRATION_REMAINING`,
 `GSTACK_HOOK_REMAINING` or `GSTACK_PULL_JOB_ENABLED` mean something returned.
+Stop the writer and preserve the returned paths/settings before recovery. A new
+`--apply` does not repair returning wiring. Compare it with the retained receipt;
+reconcile later edits deliberately before rollback, which otherwise refuses them.
 Repeat the fresh metadata/source checks in **Codex** and **Antigravity** when
 installed. Existing sessions retain old catalogs and do not prove fresh discovery.
 
@@ -133,7 +143,11 @@ alias, sharing the designated clone's `.git/skillpack-update/` state.
 
 ## Complete acceptance separately
 
-Use disposable projects and isolated state for representative behavioral probes
+Existing isolated acceptance covers two-provider policy loading, targeted skill
+selection, safe behavior, delegated loading and relocated-copy retirement/rollback.
+The targeted final selection set retains one podcast-saving router mismatch.
+Reuse that recorded evidence within its scope. After live retirement, use disposable
+projects and isolated state for remaining representative behavioral probes
 on two providers: named/implicit ship and standalone docs; reproduced bug repair;
 small how/why answers; interview versus playback; context recovery; and sufficient
 research/workflow briefs without another intake. Replay the memory fixtures,

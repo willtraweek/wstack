@@ -88,8 +88,10 @@ supply browser operations. No owned deploy/canary, security-audit, engineering-r
 guard, iOS, diagram-export or general PDF workflow is claimed. See the
 [retired-route mapping](../../../docs/WORKFLOW.md#gstack-is-retired) for details.
 Historical instructions do not override current ownership. Live retirement,
-fresh-host selection and GBrain publication/delivery remain acceptance work;
-implemented skills and fixture tests do not establish those outcomes.
+post-retirement fresh-host selection and GBrain publication/delivery remain
+acceptance work. Isolated provider and delegated-loading probes passed their
+reported scopes; one podcast-saving variant still chooses the wstack wrapper.
+Implemented skills and fixture tests do not establish the remaining live outcomes.
 
 ## Principles are owned references
 

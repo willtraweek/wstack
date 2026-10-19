@@ -754,6 +754,8 @@ def checkpoint(changes, source, move_paths=(), operation="cutover"):
             saved.symlink_to(before["target"])
         moved = str(directory / f"{index}.original") if path in move_paths or (before["kind"] in ("directory", "file") and desired["kind"] in ("absent", "symlink")) else None
         records.append({"path": str(path), "parent": str(path.parent.resolve()), "backup": str(saved), "moved": moved, "before": before, "after": descriptor_fingerprint(desired)})
+        if operation == "retire-gstack":
+            records[-1]["mutation"] = "pending"
     previous = load_install()
     receipt = {"schema_version": 1, "at": now(), "status": "prepared", "operation": operation, "source": source,
                "previous_install": previous, "dependency_pins": git(ROOT, "submodule", "status", "--recursive", optional=True),
@@ -776,7 +778,7 @@ def rollback(directory):
         return 0
     # Preflight changed entries before restoring anything, preserving later edits.
     for item in receipt["entries"]:
-        if item["before"] == item["after"]:
+        if item["before"] == item["after"] or item.get("mutation") == "pending":
             continue  # This transaction never changed the entry; preserve later work.
         path, saved = Path(item["path"]), Path(item["backup"])
         if str(path.parent.resolve()) != item["parent"]:
@@ -789,7 +791,7 @@ def rollback(directory):
         if item["before"]["kind"] != "absent" and fingerprint(saved) != item["before"]:
             raise InstallError(f"Rollback backup is damaged: {saved}")
     for item in reversed(receipt["entries"]):
-        if item["before"] == item["after"]:
+        if item["before"] == item["after"] or item.get("mutation") == "pending":
             continue
         path, before, saved = Path(item["path"]), item["before"], Path(item["backup"])
         if fingerprint(path) == before:
@@ -815,7 +817,7 @@ def unfinished_retirement():
     if backups.is_dir():
         for path in sorted(backups.glob("*/rollback.json")):
             saved = json.loads(path.read_text())
-            if saved.get("operation") == "retire-gstack" and saved["status"] not in ("applied", "rolled_back"):
+            if saved.get("operation") == "retire-gstack" and saved["status"] not in ("applied", "rolled_back", "aborted"):
                 raise InstallError(f"RETIREMENT_INCOMPLETE: rollback {path.parent} before retrying")
 
 
@@ -855,26 +857,46 @@ def retire_gstack(source, entries):
     directory, receipt = checkpoint(changes, source, selected, "retire-gstack")
     receipt["status"] = "applying"
     save(directory / "rollback.json", receipt)
+    records = {Path(item["path"]): item for item in receipt["entries"]}
+
+    def mutate(path, action):
+        # Persist intent before the operation: a process death after a rename or
+        # write must still make rollback preflight that entry. Pending entries
+        # were never touched and may contain outside edits we must preserve.
+        item = records[path]
+        item["mutation"] = "applying"
+        save(directory / "rollback.json", receipt)
+        action()
+        item["mutation"] = "applied"
+        save(directory / "rollback.json", receipt)
+
     try:
         for item in receipt["entries"]:
             path = Path(item["path"])
             if fingerprint(path) != item["before"]:
                 raise InstallError(f"Retirement target changed after backup: {path}")
         for item in receipt["entries"]:
-            if Path(item["path"]) in selected:
-                os.rename(item["path"], item["moved"])
+            path = Path(item["path"])
+            if path in selected:
+                if fingerprint(path) != item["before"]:
+                    raise InstallError(f"Retirement target changed before move: {path}")
+                mutate(path, lambda: os.rename(item["path"], item["moved"]))
         for path, desired in edits.items():
             if fingerprint(path) != next(item["before"] for item in receipt["entries"] if item["path"] == str(path)):
                 raise InstallError(f"Retirement target changed before write: {path}")
-            apply(path, desired)
+            mutate(path, lambda: apply(path, desired))
         # Use the same link entrypoint as updates and the shell alias. Its state
         # refresh is disabled because install.json is part of this transaction.
         planned, collisions = wiring(entries)
         if collisions or any(path not in changes or desired != changes[path] for path, desired in planned.items()):
             raise InstallError("Registration roots changed during retirement; rollback before retrying")
-        if link(argparse.Namespace(install_hook=False, unlink=False, dry_run=False, refresh_allowed=False)):
+        def relink(path, desired):
+            mutate(path, lambda: apply(path, desired))
+
+        if link(argparse.Namespace(install_hook=False, unlink=False, dry_run=False, refresh_allowed=False), apply_change=relink):
             raise InstallError("Normal relink did not complete")
-        apply(state_root() / "install.json", changes[state_root() / "install.json"])
+        path = state_root() / "install.json"
+        mutate(path, lambda: apply(path, changes[path]))
         if doctor(source, entries):
             raise InstallError("Post-retirement doctor failed")
         receipt["status"] = "applied"
@@ -883,8 +905,11 @@ def retire_gstack(source, entries):
         print(f"GSTACK_RETIRED: {len(selected)} registrations, {len(inventory['hooks'])} hooks; rollback {directory.name}")
         return 0
     except (InstallError, OSError, ValueError, RuntimeError) as error:
-        receipt["status"] = "incomplete"
+        touched = any(item["mutation"] != "pending" for item in receipt["entries"])
+        receipt["status"] = "incomplete" if touched else "aborted"
         save(directory / "rollback.json", receipt)
+        if not touched:
+            raise InstallError(f"RETIREMENT_ABORTED: {error}; nothing was changed; quiet outside writers before retrying. Backup retained: {directory}") from error
         raise InstallError(f"RETIREMENT_INCOMPLETE: {error}; rollback {directory}") from error
 
 
@@ -906,7 +931,7 @@ def install_hook():
     print(f"hook {hook}")
 
 
-def link(args):
+def link(args, apply_change=None):
     install_source()
     may_refresh = not os.environ.get("SKILLPACK_TARGETS") or os.environ.get("WSTACK_HOME")
     if may_refresh and not args.unlink:
@@ -924,7 +949,7 @@ def link(args):
         if args.dry_run:
             print(f"would {'link' if desired['kind'] == 'symlink' else 'remove'} {path}" + (f" -> {desired['target']}" if desired['kind'] == 'symlink' else ""))
         else:
-            apply(path, desired)
+            (apply_change or apply)(path, desired)
             print(f"{'linked' if desired['kind'] == 'symlink' else 'removed'} {path}")
     print(f"{'COLLISIONS' if collisions else 'LINKED'}: {len(changes)} changes, {len(collisions)} collisions; names={','.join(sorted({c['name'] for c in collisions}))}")
     # The updater and post-merge hook already call this entrypoint. Refresh only

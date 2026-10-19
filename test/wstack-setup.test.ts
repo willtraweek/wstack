@@ -234,13 +234,13 @@ describe('complete GStack retirement (isolated real-layout fixtures)', () => {
     });
   }
 
-  for (const stage of ['move', 'settings']) it(`rolls back an interruption during ${stage} without losing original metadata`, () => {
+  for (const stage of ['move', 'settings', 'relink']) it(`rolls back an interruption during ${stage} without losing original metadata`, () => {
     const f = retirementFixture();
     expect(f.command(['setup']).status).toBe(0);
     const before = f.providerState();
     const injection = stage === 'move'
       ? "original=m.os.rename\ncount=0\ndef fail(*args):\n global count\n count+=1\n if count==3: raise OSError('injected move interruption')\n return original(*args)\nm.os.rename=fail\n"
-      : "original=m.apply\ndef fail(path,desired):\n original(path,desired)\n if path.name=='settings.json': raise OSError('injected settings interruption')\nm.apply=fail\n";
+      : `original=m.apply\ndef fail(path,desired):\n original(path,desired)\n if path.name=='${stage === 'settings' ? 'settings.json' : 'ship'}': raise OSError('injected ${stage} interruption')\nm.apply=fail\n`;
     const code = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n" + injection + "sys.argv=[sys.argv[1],'retire-gstack','--apply']\nm.main()\n";
     const p = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py')], { env: f.env, encoding: 'utf8' });
     expect(p.status).toBe(1);
@@ -250,6 +250,66 @@ describe('complete GStack retirement (isolated real-layout fixtures)', () => {
     expect(f.command(['rollback', backup]).status).toBe(0);
     expect(f.providerState()).toEqual(before);
     expect(existsSync(f.disable)).toBe(false);
+  });
+
+  it('recovers a process death after a write whose completion was not checkpointed', () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const before = f.providerState();
+    const code = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\noriginal=m.apply\ndef die(path,desired):\n original(path,desired)\n if path.name=='settings.json': m.os._exit(23)\nm.apply=die\nsys.argv=[sys.argv[1],'retire-gstack','--apply']\nm.main()\n";
+    const p = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py')], { env: f.env, encoding: 'utf8' });
+    expect(p.status).toBe(23);
+    const backup = f.backup(p.stdout);
+    const receipt = f.json(join(backup, 'rollback.json'));
+    expect(receipt.status).toBe('applying');
+    expect(receipt.entries.find((entry: any) => entry.path === f.settings).mutation).toBe('applying');
+    expect(f.command(['rollback', backup]).status).toBe(0);
+    expect(f.providerState()).toEqual(before);
+    expect(f.command(['retire-gstack', '--apply']).status).toBe(0);
+  });
+
+  it('aborts a pre-mutation outside edit without blocking a fresh retirement', () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const before = f.providerState();
+    const code = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\noriginal=m.checkpoint\ndef changed(*args,**kwargs):\n result=original(*args,**kwargs)\n path=m.Path(result[1]['entries'][0]['path'])/'SKILL.md'\n path.write_bytes(path.read_bytes()+b'\\nexternal edit\\n')\n return result\nm.checkpoint=changed\nsys.argv=[sys.argv[1],'retire-gstack','--apply']\nm.main()\n";
+    const p = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py')], { env: f.env, encoding: 'utf8' });
+    expect(p.status).toBe(1);
+    expect(p.stderr).toContain('RETIREMENT_ABORTED');
+    const backup = f.backup(p.stdout);
+    const receipt = f.json(join(backup, 'rollback.json'));
+    expect(receipt.status).toBe('aborted');
+    expect(receipt.entries.every((entry: any) => entry.mutation === 'pending')).toBe(true);
+    expect(f.providerState()[1]).toEqual(before[1]);
+    const edited = readFileSync(join(receipt.entries[0].path, 'SKILL.md'));
+    // No rollback or receipt hand edit is needed before a fresh attempt.
+    const retry = f.command(['retire-gstack', '--apply']);
+    expect(retry.status).toBe(0);
+    expect(f.command(['rollback', f.backup(retry.stdout)]).status).toBe(0);
+    expect(readFileSync(join(receipt.entries[0].path, 'SKILL.md'))).toEqual(edited);
+    expect(f.command(['rollback', backup]).status).toBe(0);
+    expect(readFileSync(join(receipt.entries[0].path, 'SKILL.md'))).toEqual(edited);
+  });
+
+  it('rolls back moved registrations while preserving an unapplied outside settings edit', () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const before = f.providerState();
+    const installBytes = readFileSync(join(f.state, 'install.json'));
+    const settingsBytes = Buffer.concat([readFileSync(f.settings), Buffer.from(' ')]);
+    const code = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\noriginal=m.os.rename\nchanged=False\ndef rename(*args):\n global changed\n original(*args)\n if not changed:\n  changed=True\n  path=m.Path(sys.argv[2])\n  path.write_bytes(path.read_bytes()+b' ')\nm.os.rename=rename\nm.retire_gstack(m.install_source(),m.catalog())\n";
+    const p = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py'), f.settings], { env: f.env, encoding: 'utf8' });
+    expect(p.status).toBe(1);
+    const backup = f.backup(p.stdout);
+    expect(f.json(join(backup, 'rollback.json')).status).toBe('incomplete');
+    expect(readFileSync(f.settings)).toEqual(settingsBytes);
+    expect(f.command(['rollback', backup]).status).toBe(0);
+    const restored = f.providerState();
+    expect(restored[0]).toEqual(before[0]);
+    expect(restored[2]).toEqual(before[2]);
+    expect(readFileSync(f.settings)).toEqual(settingsBytes);
+    expect(readFileSync(join(f.state, 'install.json'))).toEqual(installBytes);
+    expect(f.command(['retire-gstack', '--apply']).status).toBe(0);
   });
 
   it('refuses rollback after later settings edits before restoring any registrations', () => {
