@@ -62,8 +62,12 @@ def state_root():
     return absolute(os.environ.get("WSTACK_HOME", str(home() / ".wstack")))
 
 
+def isolated_home():
+    return home().resolve() != Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+
+
 def isolated():
-    return bool(os.environ.get("SKILLPACK_TARGETS")) or home().resolve() != Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    return bool(os.environ.get("SKILLPACK_TARGETS")) or isolated_home()
 
 
 def targets():
@@ -182,7 +186,7 @@ def install_source():
     default = git(ROOT, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", optional=True).removeprefix("origin/")
     if not isolated():
         if not (ROOT / ".git").is_dir():
-            raise InstallError("Global registration requires a designated regular install clone; linked worktrees and copied checkouts are refused. Use isolated HOME/SKILLPACK_TARGETS for tests.")
+            raise InstallError("Global registration requires a designated regular install clone; linked worktrees and copied checkouts are refused. Isolate HOME for tests, or use custom SKILLPACK_TARGETS with an explicit WSTACK_HOME for state-writing commands.")
         scratch_roots = {Path(p).resolve() for p in (tempfile.gettempdir(), "/tmp", "/var/tmp")}
         if any(ROOT == p or p in ROOT.parents for p in scratch_roots) or any(p in ROOT.parts for p in ("worktrees", ".tmp")):
             raise InstallError("Global registration from a temporary checkout is refused; use a durable install clone.")
@@ -203,8 +207,8 @@ def effective_name(path):
     if not match:
         return path.parent.name
     name = match[1].split(" #", 1)[0].strip().strip("\"'")
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _-]*", name):
-        raise InstallError(f"Cannot determine effective skill name: {path}")
+    # Catalog names are validated separately. A foreign name outside that
+    # syntax cannot shadow a catalog name and must not block all registration.
     return re.sub(r"[ _]+", "-", name).lower()
 
 
@@ -352,7 +356,7 @@ def target_locks():
         # Shared across install clones and WSTACK_HOME values, including aliases
         # of one provider directory. Keep lock files outside provider skill roots
         # and avoid creating ~/.wstack merely for an ordinary relink.
-        directory = Path(tempfile.gettempdir()) / f"wstack-link-locks-{os.getuid()}"
+        directory = Path("/tmp") / f"wstack-link-locks-{os.getuid()}"
         for target in roots:
             stack.enter_context(lock(directory / (digest(os.fsencode(target)) + ".lock")))
         yield
@@ -455,11 +459,14 @@ def gbrain_integration():
 
 def metadata(source, entries, previous=None, providers=None):
     providers = instruction_providers(previous) if providers is None else providers
-    return {**(previous or {}), "schema_version": 1, "source": source,
+    result = {**(previous or {}), "schema_version": 1, "source": source,
             "catalog": {"path": str(ROOT / "skills/manifest.json"), "sha256": digest((ROOT / "skills/manifest.json").read_bytes()), "skills": list(entries)},
             "host_bindings": bindings(providers), "targets": [str(p) for p in targets()], "instruction_providers": providers,
             "unsupported_instruction_bindings": ["muse: no verified global instruction surface", "gemini/antigravity: only directory-scoped rules verified"],
             "gbrain": gbrain_integration(), "updater_state_dir": str(ROOT / ".git/skillpack-update"), "updated_at": now()}
+    if previous and {k: v for k, v in result.items() if k != "updated_at"} == {k: v for k, v in previous.items() if k != "updated_at"}:
+        result["updated_at"] = previous.get("updated_at", result["updated_at"])
+    return result
 
 
 def initialize():
@@ -713,6 +720,9 @@ def main():
     modes.add_argument("--unlink", action="store_true")
     modes.add_argument("--install-hook", action="store_true")
     args = parser.parse_args()
+    if (args.command not in ("link", "doctor") and os.environ.get("SKILLPACK_TARGETS")
+            and not os.environ.get("WSTACK_HOME") and not isolated_home()):
+        raise InstallError("SKILLPACK_TARGETS changes registration targets only; set WSTACK_HOME or isolate HOME before state-writing commands.")
     # Recovery must work even when the current catalog, dependencies or branch
     # are broken. The receipt contains the exact objects and paths to restore.
     if args.command == "rollback":

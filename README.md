@@ -93,6 +93,8 @@ Muse and Antigravity global instruction bindings are unsupported. Follow the
 For isolated/custom targets, use shell-quoted paths in the whitespace-separated `SKILLPACK_TARGETS` value,
 for example `SKILLPACK_TARGETS="'/tmp/test skills'" scripts/link-skills.sh --dry-run`.
 A skipped foreign collision is not a complete installation; resolve it explicitly.
+Custom targets isolate ordinary links only. For setup, cutover or instruction
+experiments, also set `WSTACK_HOME` or use a temporary `HOME` so state stays isolated.
 
 ## Explicit cutover and rollback
 
@@ -117,6 +119,8 @@ The receipt retains prior registration/instruction/install bytes, modes, symlink
 text, expected installed fingerprints, revision and dependency pins. Rollback
 preflights all entries and refuses later edits; backups remain. Moving real
 registrations requires the backup and provider root on the same filesystem.
+No-op relinks and setup reruns retain rollback eligibility. Later source updates
+can change managed references and metadata; rollback refuses those changes too.
 Wiring rollback preserves Git work. For source/pin recovery, read the receipt's
 `restore_source.path`, `restore_source.revision`, `restore_source.dependency_pins`
 and `dependency_pins`, preserve local work, then run:

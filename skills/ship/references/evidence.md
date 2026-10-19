@@ -1,5 +1,12 @@
 # Resume and evidence
 
+Resolve the intended PR target from the task or existing PR; otherwise use the
+forge's default branch. For a remote target, compare its head through Git/forge
+with the chosen remote-tracking ref before reviewing or planning a release.
+Bind both to that verified SHA, not an unverified local main/master. If remote
+freshness cannot be checked, record that coverage gap. An explicitly requested
+stack may instead name a local parent commit; retain that supplied identity.
+
 Recover the task's existing PR by repository, head branch and conversation, not
 merely its title. Lookup failure or ambiguous matches is an unresolved lookup,
 not permission to create a duplicate. Read its receipt and current base/head,

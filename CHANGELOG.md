@@ -52,11 +52,17 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 - `tdd` 1.0.1 reuses accepted plans/public contracts without requiring a GStack Test
   Plan or invoking GStack helpers. Supplied Critical Paths remain useful behavior
   contracts. Cleanup and test pruning are direct; review/PR work uses owned
-  `interrogate`/`ship`. `codebase-design` checks new seams in any accepted task plan.
+  `interrogate`/`ship`. `codebase-design` 1.0.1 checks new seams in any accepted task plan.
 - Communication helpers `wait-what`, `in-your-own-words` and `grill-with-docs` 1.0.1
   permit their natural-language cues without unsolicited playback or interviews.
 - Move installer startup checks from leaf skills to wstack's shared bootstrap,
   retaining explicit `skillpack-update` and existing consent/recovery protections.
+
+### Fixed
+- Preserve unrelated foreign skill names during setup, require isolated state for
+  custom-target setup, share registration locks across temporary roots, and keep
+  no-op relinks/setup from invalidating cutover rollback. Ship verifies remote base
+  freshness and reports unavailable independent review before a merge-ready handoff.
 
 ## [0.5.0] - 2026-10-06
 

@@ -38,8 +38,8 @@ deployment coverage must be reported, not inferred from a successful unit suite.
 
 ## Ship is the PR path
 
-Call `ship` to finish the authorized change. It owns independent review (using
-`interrogate` where useful), supported repairs, affected verification, documentation
+Call `ship` to finish the authorized change. It owns independent review through
+`interrogate`, supported repairs, affected verification, documentation
 impact and updates, stable version/changelog preparation, and the current PR's
 merge-ready handoff. Do not run a separate GStack review/docs/release chain first.
 Only materially changed claims or new coverage needs justify renewed review.

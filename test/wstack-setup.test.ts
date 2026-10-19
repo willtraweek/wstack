@@ -107,6 +107,37 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(['grok', 'hermes'].map(provider => contents(join(f.home, `.${provider}`)))).toEqual(before);
   });
 
+  it('preserves foreign names outside the catalog syntax while linking and checking owned skills', () => {
+    const f = fixture();
+    const foreign = f.occupied('_gstack-command', join(f.home, '.claude/skills'), '_gstack-command');
+    const before = contents(foreign);
+    expect(f.link().status).toBe(0);
+    expect(f.command(['setup']).status).toBe(0);
+    expect(f.command(['doctor']).status).toBe(0);
+    expect(contents(foreign)).toEqual(before);
+    expect(readlinkSync(join(f.home, '.claude/skills/ship'))).toBe(join(f.repo, 'skills/ship'));
+  });
+
+  it('refuses target-only isolation before state-writing commands can touch the real home', () => {
+    const f = fixture();
+    const env: Record<string, string | undefined> = { ...f.env, SKILLPACK_TARGETS: JSON.stringify(join(f.dir, 'custom targets')) };
+    delete env.WSTACK_HOME;
+    // Stand in for the account home without allowing any test write to the real account.
+    const code = "import importlib.util,sys,os,types\n" +
+      "s=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n" +
+      "m.pwd.getpwuid=lambda uid:types.SimpleNamespace(pw_dir=os.environ['HOME'])\n" +
+      "sys.argv=sys.argv[1:]\n" +
+      "try: sys.exit(m.main())\nexcept m.InstallError as error: print(str(error),file=sys.stderr);sys.exit(1)\n";
+    for (const args of [['setup'], ['cutover'], ['instructions', 'write'], ['instructions', 'remove'], ['rollback', join(f.dir, 'missing-backup')]]) {
+      const result = spawnSync('python3', ['-c', code, join(f.repo, 'scripts/wstack-setup.py'), ...args], { cwd: f.dir, env, encoding: 'utf8' });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('SKILLPACK_TARGETS changes registration targets only');
+      expect(existsSync(f.state)).toBe(false);
+      expect(existsSync(join(f.dir, 'custom targets'))).toBe(false);
+      expect(existsSync(join(f.home, '.claude'))).toBe(false);
+    }
+  });
+
   for (const provider of ['grok', 'hermes', 'agents']) it(`still detects foreign effective names in the inspection-only ${provider} root`, () => {
     const f = fixture();
     const registration = f.occupied('foreign-alias', join(f.home, `.${provider}/skills`));
@@ -144,7 +175,7 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(readdirSync(target)).toEqual(['user-file']);
   });
 
-  it('serializes different clones and state homes on the same resolved target lock', async () => {
+  it('serializes different clones, state homes and temp roots on the same resolved target lock', async () => {
     const f = fixture();
     const second = join(f.dir, 'another-clone');
     f.git(f.dir, 'clone', f.repo, second);
@@ -153,6 +184,8 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     symlinkSync(target, alias);
     const machineTemp = join(f.dir, 'machine-temp');
     mkdirSync(machineTemp);
+    const sandboxTemp = join(f.dir, 'sandbox-temp');
+    mkdirSync(sandboxTemp);
     const load = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n";
     const holder = spawn('python3', ['-u', '-c', load + "with m.target_locks():\n print('locked',flush=True)\n sys.stdin.read()\n", join(f.repo, 'scripts/wstack-setup.py')],
       { env: { ...f.env, TMPDIR: machineTemp, SKILLPACK_TARGETS: JSON.stringify(target) } });
@@ -164,7 +197,7 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
         holder.once('exit', code => { clearTimeout(timer); fail(new Error(`Writer exited early: ${code}`)); });
       });
       const probe = spawnSync('python3', ['-c', load + "flock=m.fcntl.flock\nm.fcntl.flock=lambda stream,mode:flock(stream,mode|m.fcntl.LOCK_NB)\ntry:\n with m.target_locks(): print('unserialized')\nexcept BlockingIOError: print('blocked')\n", join(second, 'scripts/wstack-setup.py')],
-        { env: { ...f.env, TMPDIR: machineTemp, WSTACK_HOME: join(f.dir, 'different-state'), SKILLPACK_TARGETS: JSON.stringify(alias) }, encoding: 'utf8' });
+        { env: { ...f.env, TMPDIR: sandboxTemp, WSTACK_HOME: join(f.dir, 'different-state'), SKILLPACK_TARGETS: JSON.stringify(alias) }, encoding: 'utf8' });
       expect(probe.stderr).toBe('');
       expect(probe.status).toBe(0);
       expect(probe.stdout.trim()).toBe('blocked');
@@ -345,6 +378,36 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(existsSync(join(f.home, '.claude/CLAUDE.md'))).toBe(false);
     expect(existsSync(join(f.home, '.claude/skills/tdd'))).toBe(false);
     expect(existsSync(join(f.state, 'backups/instructions'))).toBe(false);
+  });
+
+  it('keeps a cutover rollback usable after a no-op relink and setup rerun', async () => {
+    const f = fixture();
+    const occupied = f.occupied();
+    const before = contents(occupied);
+    const result = f.command(['cutover', '--replace', occupied]);
+    expect(result.status).toBe(0);
+    const installed = readFileSync(join(f.state, 'install.json'), 'utf8');
+    await Bun.sleep(1100); // Cross the setup log's one-second timestamp resolution.
+    expect(f.link(['--install-hook']).status).toBe(0);
+    expect(f.command(['setup']).status).toBe(0);
+    expect(readFileSync(join(f.state, 'install.json'), 'utf8')).toBe(installed);
+    expect(f.command(['rollback', f.backup(result.stdout)]).status).toBe(0);
+    expect(contents(occupied)).toEqual(before);
+  });
+
+  it('preserves a later source update when an older cutover rollback is requested', () => {
+    const f = fixture();
+    const occupied = f.occupied();
+    const result = f.command(['cutover', '--replace', occupied]);
+    expect(result.status).toBe(0);
+    writeFileSync(join(f.repo, 'new-source.txt'), 'later authorized source update');
+    const updated = f.commit();
+    expect(f.link().status).toBe(0);
+    const rollback = f.command(['rollback', f.backup(result.stdout)]);
+    expect(rollback.status).toBe(1);
+    expect(rollback.stderr).toContain('Rollback refuses changed registration/instructions');
+    expect(readlinkSync(occupied)).toBe(join(f.repo, 'skills/ship'));
+    expect(f.json(join(f.state, 'install.json')).source.revision).toBe(updated);
   });
 
   it('rollback remains usable when the current checkout has missing catalog dependencies', () => {

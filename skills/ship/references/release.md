@@ -28,7 +28,7 @@ and unsupported policies need explicit repository-specific handling by the owner
 ```json
 {
   "repo": "/absolute/target/repo",
-  "base": "main",
+  "base": "origin/main",
   "intent": {
     "id": "task-8-wstack",
     "date": "2026-10-18",
@@ -38,6 +38,10 @@ and unsupported policies need explicit repository-specific handling by the owner
   }
 }
 ```
+
+Use the candidate's verified target ref and SHA. The helper is offline: ancestry
+and unchanged-ref checks cannot establish that a local or remote-tracking ref is
+current with the forge.
 
 Without `changelog.target`, the identified entry stays under Unreleased; with it,
 use the chosen target's dated release section. The helper inserts an Added entry;
@@ -60,6 +64,9 @@ entries; replan adjusts this release against that base. Apply and persist the
 replacement plan. A second unchanged resume is a no-op. A target/level change
 needs an explicit logical-intent revision, not a silent increment. The helper
 refuses unrelated version edits and a base that moved since planning.
+For a deliberate target-list revision, retain the old plan and reason, plan the
+amended intent without `previous`, and confirm existing targets keep their valid
+numbers before saving and applying the replacement. This is not interruption recovery.
 
 The changelog marker `<!-- wstack-release:task-8-wstack -->` identifies only this
 task's bullet. Moving it to a new release number removes that bullet from the old

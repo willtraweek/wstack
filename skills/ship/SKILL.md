@@ -26,14 +26,18 @@ conventions capsule. Missing delivery is a reported limitation, never a reason
 to guess an installed path. This skill also works on repositories other than skillpack.
 
 1. **Establish the candidate.** Resolve the task's scope, worktree, base branch,
-   existing PR and release policy from the conversation, Git and forge. Reuse an
-   adequate plan. Preserve unrelated files and commits. On resume, read the PR's
+   existing PR and release policy from the conversation, Git and forge. Verify
+   a remote PR target's base ref against its current remote head; a local default
+   branch may be stale. Record the verified ref and SHA. Reuse an adequate plan.
+   Preserve unrelated files and commits. On resume, read the PR's
    `wstack-ship` receipt alongside current Git/forge state; follow
    [resume and evidence](references/evidence.md).
 2. **Review independently.** Use `interrogate` against the actual diff and relevant
    callers/invariants, with reviewer models from `skills/conventions/models.md`.
    Extra seats need a distinct purpose. Validate objections; fix supported defects,
    dismiss unsupported claims with evidence, and retain unresolved findings.
+   Unavailable required independent review stays unresolved: prepare what is
+   useful, but give an incomplete handoff unless a scoped user waiver applies.
    Reviewer agreement is not proof. Read [finding triage](references/finding-triage.md)
    when handling findings or forge feedback.
 3. **Verify affected behavior.** Run appropriate repository checks and meaningful
@@ -77,4 +81,7 @@ Use `show-me-your-work` for meaningful checkpoints and the shared state helper
 for atomic resume updates under `run.json` → `state.ship` via `update --namespace ship`. Keep the task identity,
 PR, release intent/plan, evidence index and next action there; do not create a
 second state store. The PR receipt supports cold recovery without that folder.
+Before handoff, self-audit the final trail against its evidence and receipt.
+Reuse independent review only for claims it actually covered; further independent
+trail review needs material uncovered claims, not merely later checkpoint rows.
 For an explicitly requested stack, read [stacks](references/stacks.md).

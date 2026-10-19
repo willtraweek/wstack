@@ -24,6 +24,7 @@ worktree. Setup requires Python 3.9+ and Git; helpers use Node or Bun.
    adding native Grok/Hermes links or locks in provider roots. For custom targets,
    use a whitespace-separated `SKILLPACK_TARGETS` value with shell-quoted paths
    (for example `SKILLPACK_TARGETS="'/tmp/test skills'"`).
+   For setup/cutover experiments, also isolate `WSTACK_HOME` or `HOME`.
 5. Managed policy pointers default to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
    Grok/Hermes instruction surfaces are opt-in through setup/instructions
    (see their `--help`); Muse/Antigravity global bindings are unsupported.
