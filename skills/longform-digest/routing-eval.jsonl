@@ -1,9 +1,14 @@
 {"intent":"Please do a long form digest of this three hour podcast","expected_skill":"longform-digest"}
 {"intent":"Deep digest this podcast section by section before applying it to me","expected_skill":"longform-digest"}
-{"intent":"Read this business book well and summarize it chapter by chapter without personalizing it","expected_skill":"longform-digest","ambiguous_with":["idea-ingest"]}
+{"intent":"Read this business book well and summarize it chapter by chapter without personalizing it","expected_skill":"longform-digest"}
 {"intent":"Break this long YouTube interview down into timestamped segments and synthesize the whole thing","expected_skill":"longform-digest"}
 {"intent":"Chapter this podcast first, strip ads, then digest it","expected_skill":"longform-digest"}
 {"intent":"Digest this four hour CEO interview into chronology, stories, claims, and business lessons","expected_skill":"longform-digest"}
 {"intent":"For this Joe Rogan episode, remove sponsor reads and make semantic topic chapters before summarizing","expected_skill":"longform-digest"}
-{"intent":"Just save this podcast transcript and give me highlights","expected_skill":"media-ingest","ambiguous_with":["longform-digest","idea-ingest"]}
-{"intent":"Make a personalized version of this book for my life","expected_skill":"book-mirror","ambiguous_with":["longform-digest"]}
+{"intent":"Just save this podcast transcript and give me highlights","expected_skill":null}
+{"intent":"Make a personalized version of this book for my life","expected_skill":null}
+{"intent":"Deep digest this three hour podcast section by section","expected_skill":"longform-digest"}
+{"intent":"Longform digest this interview with neutral-only notes, no personal lenses.","expected_skill":"longform-digest"}
+{"intent":"Could you summarize the short paragraph above?","expected_skill":null}
+{"intent":"Ingest this link to a CEO interview; just file the highlights and source.","expected_skill":"ingestion-thread"}
+{"intent":"Briefly explain the context of this business interview; no chapter notes or saving.","expected_skill":null}

@@ -5,3 +5,7 @@
 {"intent":"Cast a few perspectives on this, run them without me, and come back with the questions only I can answer","expected_skill":"auto-council"}
 {"intent":"Poke holes in my reasoning about this deal, I'm here and want to go tier by tier","expected_skill":"adversarial-thinking"}
 {"intent":"Convene a socratic council on this hard decision","expected_skill":"adversarial-thinking"}
+{"intent":"Run an auto-council from this complete brief; use the cast defaults and no intake.","expected_skill":"auto-council"}
+{"intent":"Grill me on the deployment plan one question at a time.","expected_skill":"grilling"}
+{"intent":"Help me think through a hard problem live; I want to reason with you.","expected_skill":"adversarial-thinking"}
+{"intent":"How many city council members were at the meeting?","expected_skill":null}

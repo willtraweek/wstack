@@ -3,3 +3,7 @@
 {"intent":"Build me a research dossier on this company with citations","expected_skill":"brain-deep-research"}
 {"intent":"Write a research brief on this question and render it nicely","expected_skill":"brain-deep-research"}
 {"intent":"I want brain-backed research on this subject, ask me clarifying questions first","expected_skill":"brain-deep-research"}
+{"intent":"Do deep research from the supplied brief and proceed; save nothing to GBrain.","expected_skill":"brain-deep-research"}
+{"intent":"Ingest this link into GBrain with its source and retrieval checks.","expected_skill":"ingestion-thread"}
+{"intent":"Why did this module choose an append-only log?","expected_skill":null}
+{"intent":"Tell me the local function signature in cache.ts.","expected_skill":null}

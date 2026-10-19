@@ -3,7 +3,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildResearchPlan } from '../skills/brain-deep-research/scripts/brain-deep-research.mjs';
 
-const skillText = readFileSync(join(import.meta.dir, '../skills/brain-deep-research/SKILL.md'), 'utf8');
+// Entrypoint plus conditional references form the research contract. These are
+// static contract checks, not a claim of model execution or live source coverage.
+const readSkill = (path: string) => readFileSync(join(import.meta.dir, '../skills/brain-deep-research', path), 'utf8');
+const skillText = readSkill('SKILL.md');
+const researchText = readSkill('references/research.md');
+const persistenceText = readSkill('references/persistence.md');
+const presentationText = readSkill('references/presentation.md');
 
 const evalCases = [
   {
@@ -27,7 +33,7 @@ const evalCases = [
   },
 ];
 
-describe('brain-deep-research LLM-quality eval rubric', () => {
+describe('brain-deep-research planning and documented contract', () => {
   for (const c of evalCases) {
     it(c.name, () => {
       const plan = buildResearchPlan(c.topic);
@@ -47,39 +53,35 @@ describe('brain-deep-research LLM-quality eval rubric', () => {
   });
 
   it('skill text encodes the safety/citation standards for high-stakes research', () => {
-    expect(skillText).toContain('For medical, legal, or financial topics');
+    expect(researchText).toContain('For medical, legal, or financial topics');
     expect(skillText).toContain('Every durable factual claim needs inline provenance');
   });
 
-  it('skill text requires recommendations/defaults with Sir\'s risk posture defaults', () => {
+  it('preserves scoped risk and privacy standards in the research reference', () => {
     expect(skillText).toContain('For each clarifying question, provide a recommendation or default');
-    expect(skillText).toContain('assume the relevant expertise and professional oversight are present');
-    expect(skillText).toContain('Do not add boilerplate');
-    expect(skillText).toContain('Include relevant private brain context');
-    expect(skillText).toContain('informed speculation is welcome');
+    expect(researchText).toContain('professional oversight are present');
+    expect(researchText).toContain('Do not add boilerplate');
+    expect(researchText).toContain('relevant private brain context');
+    expect(researchText).toContain('informed speculation is welcome');
   });
 
-  it('skill text requires non-blocking Gemma4 minion handoff with browser-use after clarification', () => {
-    expect(skillText).toContain('Phase 3: Research plan and minion handoff');
-    expect(skillText).toContain('dispatch the deep research + Markdown brain-page write + HTML render outside the brain repo');
-    expect(skillText).toContain('skills/minion-orchestrator/SKILL.md');
-    expect(skillText).toContain('Gemma4 subagent minion');
-    expect(skillText).toContain('gemma4:26b-mlx-bf16');
-    expect(skillText).toContain('browser-use/browser-harness');
+  it('uses shared research roles and existing authority instead of a fixed minion recipe', () => {
+    expect(skillText).toContain('models.md');
+    expect(skillText).toContain('researcher');
+    expect(skillText).toContain('selected host guidance');
+    expect(skillText).not.toMatch(/gemma4:|hermes chat|browser-use\/browser-harness/);
+    expect(skillText).toContain('save to GBrain when requested or already authorized');
   });
 
-  it('skill text requires a Willipedia/Wikiwand-style HTML rendering as the primary reading copy', () => {
-    expect(skillText).toContain('Phase 8: Render a beautiful HTML reading copy');
-    expect(skillText).toContain('Willipedia/Wikiwand-style reading-room aesthetic');
-    expect(skillText).toContain('HTML is the primary polished reading copy');
-    expect(skillText).toContain('Brain repo invariant');
-    expect(skillText).toContain('Do not leave `.html`, `.pdf`, scripts, screenshots, or generated render artifacts inside `~/brain`');
-    expect(skillText).toContain('force a backlink/link pass');
-    expect(skillText).toContain('gbrain check-backlinks fix --dir <brain-repo> --dry-run');
-    expect(skillText).toContain('Source Serif 4');
-    expect(skillText).toContain('Berkeley Mono');
-    expect(skillText).toContain('0.55–0.70in margins');
-    expect(skillText).toContain('Never render long raw URLs in every paragraph');
-    expect(skillText).toContain('deliver the Markdown + HTML');
+  it('keeps presentation and filing requirements available without forcing them on every answer', () => {
+    expect(presentationText).toContain('Willipedia/Wikiwand-style reading-room aesthetic');
+    expect(presentationText).toContain('Source Serif 4');
+    expect(presentationText).toContain('Berkeley Mono');
+    expect(presentationText).toContain('0.55–0.70in margins');
+    expect(presentationText).toContain('Never render long raw URLs in every paragraph');
+    expect(persistenceText).toContain('Brain repo invariant');
+    expect(persistenceText).toContain('backlink/link pass');
+    expect(persistenceText).toContain('gbrain check-backlinks fix --dir <brain-repo> --dry-run');
+    expect(persistenceText).toContain('Retrieve the exact saved slug');
   });
 });

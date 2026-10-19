@@ -20,11 +20,11 @@ procedures; check the machine map before loading one.
 | --- | --- |
 | Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
 | Live reasoning about a difficult decision | `adversarial-thinking`; preserve requested Socratic dialogue. |
-| Unattended decision panel | `auto-council`; reuse a sufficient brief and return dissent/assumptions. Method reuse from adversarial-thinking does not start its live-dialogue workflow. |
+| Unattended decision panel | `auto-council`; reuse a sufficient brief and return dissent/assumptions. Load adversarial-thinking/references/method.md for method reuse, without starting its live-dialogue workflow. |
 | Deep cited research | `brain-deep-research`; preserve requested depth; save only within the task's authority. |
 | Research and file supplied links | `ingestion-thread`; provenance and retrieval verification matter. |
-| Chaptered nonfiction digest | `longform-digest`; source-faithful neutral synthesis first, application separately. Ordinary filing is not a deep digest. |
-| Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger. |
+| Chaptered nonfiction digest | `longform-digest`; source-faithful neutral synthesis first, application separately. Ingestion may request a read-only draft bundle and retain persistence. Ordinary filing is not a deep digest. |
+| Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger; reuse the selected root and keep reviews pull-based. |
 | Bounded code or change walkthrough | `explain-work`; use how/why only for useful missing evidence; no mastery workspace or quiz. Repair of the last confusing answer remains wait-what. |
 | Standalone documentation or technical prose | `technical-writing`; check documentation impact for change-driven work, then write and verify. Inside ship, return scoped docs work to its owner. |
 | TypeScript model or validation guarantees | `typescript-best-practices`; distinguish transport from domain and validate runtime invariants. |
@@ -35,7 +35,7 @@ procedures; check the machine map before loading one.
 | Interview plus durable design decisions | `grill-with-docs`; composes grilling and domain-modeling only on that combined cue. |
 | Simpler module/interface design | `codebase-design`; scoped interface judgment and conditional behavior-preserving refactoring. Broader exploration stays with architect. |
 | Changed domain concepts or consequential tradeoffs | `domain-modeling`; glossary/ADRs when warranted, not an interview over every term. |
-| Recurring-work spec | `loop-me`; use known context. A conventions refresh belongs to automate-me, not this workflow. |
+| Recurring-work spec | `loop-me`; use known context without a compulsory interview. Owned authoring/planning references produce a spec without silently starting implementation. A conventions refresh belongs to automate-me, not this workflow. |
 | Update the instructions agents follow | `automate-me`; trace human evidence, preserve unaffected conventions, keep inferences inactive. No routine questionnaire. |
 | Recover prior working context | `recall`; scoped history/GBrain plus current Git/PR evidence. Reuse an adequate pickup; requested pauses use its checkpoint reference. |
 | Lessons from a session | `reflect`; separate observations, proposed rules and evidenced accepted changes. No automatic external backlog filing. |
