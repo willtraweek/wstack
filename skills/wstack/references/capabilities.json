@@ -219,6 +219,20 @@
           "input": "Domain concepts and boundary decision.",
           "output": "Scoped design advice.",
           "return_to_parent": "Return to domain-modeling; no rerouting, competing PR/release or new interview."
+        },
+        {
+          "caller": "tdd",
+          "when": "An unresolved interface choice materially changes the behavior test.",
+          "input": "Known public behavior, actual callers and the unresolved seam choice.",
+          "output": "Scoped interface recommendation and test surface.",
+          "return_to_parent": "Return to tdd without reopening settled intake or starting an architecture campaign."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A scoped restructuring needs interface judgment or the conditional refactoring playbook.",
+          "input": "Affected callers, preserved contracts and current behavior evidence.",
+          "output": "Target shape, compatibility/coverage constraints and refactoring verification.",
+          "return_to_parent": "Return to figure-it-out; it retains implementation and final handoff ownership."
         }
       ]
     },
@@ -351,7 +365,7 @@
       "name": "explainer-video",
       "status": "available",
       "owner": "skills/explainer-video/SKILL.md",
-      "purpose": "Create a narrated animation explaining an idea through visual reasoning.",
+      "purpose": "Create a rendered narrated animation with checked audio and visuals.",
       "invocation": {
         "mode": "implicit"
       },
@@ -360,7 +374,7 @@
           "caller": "wstack",
           "when": "A rendered explainer video is requested.",
           "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Create a narrated animation explaining an idea through visual reasoning.",
+          "output": "Real MP4, editable sources, runtime/narrator and actual audio/visual checks or exact missing coverage.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         }
       ]
@@ -435,7 +449,7 @@
         },
         {
           "caller": "loop-me",
-          "when": "An interview is requested or a material decision is genuinely unavailable.",
+          "when": "The caller needs a focused user interview about a material unresolved workflow decision.",
           "input": "Existing brief and only unanswered decisions.",
           "output": "Answers to the caller without restarted intake.",
           "return_to_parent": "Return to loop-me; no rerouting, competing PR/release or new interview."
@@ -814,6 +828,13 @@
           "input": "Known public contract and reproduction.",
           "output": "Failing-before/passing-after repair evidence.",
           "return_to_parent": "Return to ship; no rerouting, competing PR/release or new interview."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A diagnosed defect has a valuable practical regression check, or test-first implementation is requested.",
+          "input": "Known contract, reproduction and relevant existing tests.",
+          "output": "Focused failing-before/passing-after evidence and repair, or an explicit practical-test limitation.",
+          "return_to_parent": "Return to figure-it-out without repeating diagnosis or taking PR ownership."
         }
       ]
     },
@@ -941,8 +962,8 @@
         {
           "caller": "wstack",
           "when": "Human-only steps remain after the agent has done its part.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Generate a guided script for setup or cutover steps requiring human access or judgment.",
+          "input": "Prepared agent-executable work, remaining human-only steps and actual config/CI destinations.",
+          "output": "Validated guided script, run command, intended writes and unverified manual steps.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         }
       ]

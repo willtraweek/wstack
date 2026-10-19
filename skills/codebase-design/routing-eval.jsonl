@@ -2,5 +2,8 @@
 {"intent": "is this module too shallow? it's mostly pass-through wrappers", "expected_skill": "codebase-design"}
 {"intent": "where should the seam go between the sync job and the storage engine", "expected_skill": "codebase-design"}
 {"intent": "design this interface for the new embedding provider layer", "expected_skill": "codebase-design"}
-{"intent": "design it twice: give me three radically different interfaces for the job queue", "expected_skill": "codebase-design"}
-{"intent": "make this more testable without mocking our own code", "expected_skill": "codebase-design"}
+{"intent": "design it twice: compare different interfaces for this job queue", "expected_skill": "codebase-design"}
+{"intent": "make this more testable while preserving the caller contract", "expected_skill": "codebase-design"}
+{"intent": "Give me a deep module that hides the repeated ownership rules.", "expected_skill": "codebase-design"}
+{"intent": "Explore several architectures for the entire product and compare the tradeoffs.", "expected_skill": null}
+{"intent": "Fix the incorrect total in the existing implementation.", "expected_skill": null}

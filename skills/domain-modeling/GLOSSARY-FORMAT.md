@@ -57,4 +57,5 @@ The skill infers which structure applies:
 - If only a root `GLOSSARY.md` exists, single context
 - If neither exists, create a root `GLOSSARY.md` lazily when the first term is resolved
 
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+When multiple contexts exist, infer the relevant one from the task and code. Ask only
+if unresolved ownership changes the meaning; routine wording does not need an interview.

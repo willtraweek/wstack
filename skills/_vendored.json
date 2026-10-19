@@ -61,7 +61,9 @@
       "local_only": [
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked"
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "domain-modeling",
@@ -74,12 +76,15 @@
         "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": "GLOSSARY-FORMAT.md",
         "skills/engineering/domain-modeling/SKILL.md": "SKILL.md",
         "skills/engineering/domain-modeling/agents/openai.yaml": "agents/openai.yaml",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked"
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "grill-with-docs",
@@ -95,8 +100,9 @@
       "local_only": [
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked",
-      "notes": "Invocation-policy/frontmatter edits and local-only files are local adaptations; tracked 3-way merges preserve them."
+      "treatment": "owned-rewrite",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings.",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
     },
     {
       "name": "wizard",
@@ -113,7 +119,9 @@
       "local_only": [
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked"
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "wait-what",
@@ -124,13 +132,15 @@
       "files": {
         "skills/productivity/wait-what/SKILL.md": "SKILL.md",
         "skills/productivity/wait-what/agents/openai.yaml": "agents/openai.yaml",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked",
-      "notes": "Invocation-policy/frontmatter edits and local-only files are local adaptations; tracked 3-way merges preserve them."
+      "treatment": "owned-rewrite",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings.",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
     },
     {
       "name": "tdd",
@@ -143,12 +153,15 @@
         "skills/engineering/tdd/agents/openai.yaml": "agents/openai.yaml",
         "skills/engineering/tdd/mocking.md": "mocking.md",
         "skills/engineering/tdd/tests.md": "tests.md",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked"
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "codebase-design",
@@ -161,12 +174,16 @@
         "skills/engineering/codebase-design/DESIGN-IT-TWICE.md": "DESIGN-IT-TWICE.md",
         "skills/engineering/codebase-design/SKILL.md": "SKILL.md",
         "skills/engineering/codebase-design/agents/openai.yaml": "agents/openai.yaml",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
+        "references/",
         "routing-eval.jsonl"
       ],
-      "treatment": "tracked"
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "in-your-own-words",
@@ -416,12 +433,15 @@
           "id": "bro",
           "path": "pstack/skills/bro/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/wait-what"
           ],
-          "reason": "Merge: Merge useful explanation-repair behavior into wait-what; keep one capability owner.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Merge: concise plain-language repair and missing context live in wait-what; no second public explanation-repair skill.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/bro/SKILL.md": "skills/wait-what/SKILL.md"
+          }
         },
         {
           "id": "correct",
@@ -835,13 +855,16 @@
           "id": "playbook-refactoring",
           "path": "pstack/skills/poteto-mode/playbooks/refactoring.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/codebase-design",
             "skills/tdd"
           ],
-          "reason": "`codebase-design` and relevant `tdd`/verification; preserve behavior and public contracts.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Owned conditional refactoring reference preserves behavior, public compatibility and unique coverage; tdd supplies valuable missing regression checks.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/refactoring.md": "skills/codebase-design/references/refactoring.md"
+          }
         },
         {
           "id": "playbook-runtime-forensics",
@@ -1431,12 +1454,15 @@
           "id": "tdd",
           "path": "pstack/skills/tdd/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/tdd"
           ],
-          "reason": "Merge: Merge useful failing-before regression behavior into current tdd; reuse known interfaces and evidence without redundant intake.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "reason": "Merge: failing-before/passing-after behavior evidence and practical regression checks live in owned tdd; known contracts are reused without seam approval.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/tdd/SKILL.md": "skills/tdd/SKILL.md"
+          }
         },
         {
           "id": "teach",

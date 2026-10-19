@@ -4,3 +4,5 @@
 {"intent": "write a wizard for the cloudflare R2 cutover steps I have to click through", "expected_skill": "wizard"}
 {"intent": "script the manual steps for rotating the discord bot token", "expected_skill": "wizard"}
 {"intent": "guide me through the dashboard setup for the new oauth app", "expected_skill": "wizard"}
+{"intent": "Generate the example config from the repository schema.", "expected_skill": null}
+{"intent": "Run the already authorized local setup command.", "expected_skill": null}

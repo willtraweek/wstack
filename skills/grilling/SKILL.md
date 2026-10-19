@@ -1,14 +1,15 @@
 ---
 name: grilling
-version: 1.0.0
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+version: 1.1.0
+description: "Interview the user to clarify a plan or decision, asking focused questions with recommended answers. Use when they ask to be grilled or interviewed; research facts independently."
 triggers:
-  - "grill me"
-  - "grill me on this"
+  - "/grilling"
+  - "grill me on"
+  - "grill me through"
   - "stress-test my plan"
   - "interview me about this design"
-  - "sharpen this plan"
-  - "reach a shared understanding on"
+  - "ask me hard questions"
+  - "interview me before"
 mutating: false
 writes_pages: false
 license: MIT
@@ -16,33 +17,37 @@ metadata:
   author: mattpocock
   version: "1.0.0"
   upstream: https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling
-  notes: "Hard dependency of grill-me-style commands, grill-with-docs and loop-me. Dispatches subagents for facts; asks the user only for decisions."
+  notes: "Owned interview refinement; facts researched independently, recommendations with questions, settled answers reused. Critique alone does not trigger an interview."
 ---
 
 # Grilling
 
-> Upstream skill content from `mattpocock/skills`, licensed MIT.
+Adapted from Matt Pocock's interview guidance.
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Resolve this file through symlinks to the skillpack root before opening siblings.
+Load `skills/conventions/policy.md` and relevant host guidance once; remote
+consumers use the supplied revision-bound conventions capsule.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Use this for a requested interview. A critique or request to sharpen a plan alone
+can be answered directly; `adversarial-thinking` owns live pressure-testing of a
+hard decision. When both interviewing and glossary/ADR capture are requested,
+`grill-with-docs` owns the composition.
 
-Format a round like so:
+Read the conversation, plan and repository before asking anything. Reuse settled
+answers. Find environmental facts yourself through repository inspection or
+current sources; delegate a bounded fact lookup only when useful, following
+`skills/conventions/delegation.md` and `models.md`. A fact lookup is not an excuse
+to interview the user about something you can check.
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+Track the decisions that matter to the requested outcome and their dependencies.
+Ask the next useful questions whose prerequisites are settled, in manageable
+rounds. Each question gets a recommended answer and the tradeoff behind it;
+batch independent questions only. Wait for answers before deciding the dependent
+work, and use those answers to choose the next round. Continue independent fact
+finding while an answer is pending.
 
-➡️ <your recommended answer>
-
----
-
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
-```
-
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
-
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
-
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Stop when the requested plan or decision is clear enough to use, or at the user's
+chosen limit. Return settled decisions, material assumptions and remaining
+questions to the caller. Do not expand into every imaginable branch or require a
+generic final confirmation. Existing execution authorization remains with the
+task owner; an interview alone does not authorize implementing the plan.

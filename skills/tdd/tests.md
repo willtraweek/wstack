@@ -20,11 +20,13 @@ Characteristics:
 - Uses public API only
 - Survives internal refactors
 - Describes WHAT, not HOW
-- One logical assertion per test
+- One behavior per test; assert all results necessary to establish that behavior
 
 ## Bad Tests
 
-**Implementation-detail tests**: Coupled to internal structure.
+**Implementation-detail tests**: Coupled to internal structure. External requests,
+messages or stored records can be the actual behavior; judge against the contract.
+A test for a lower-level persistence adapter may legitimately inspect stored data.
 
 ```typescript
 // BAD: Tests implementation details
@@ -39,10 +41,10 @@ Red flags:
 
 - Mocking internal collaborators
 - Testing private methods
-- Asserting on call counts/order
+- Asserting on internal call counts/order without an observable contract
 - Test breaks when refactoring without behavior change
 - Test name describes HOW not WHAT
-- Verifying through external means instead of interface
+- Bypassing the caller contract without a reason
 
 ```typescript
 // BAD: Bypasses interface to verify

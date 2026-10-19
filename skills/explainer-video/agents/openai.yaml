@@ -1,0 +1,5 @@
+interface:
+  display_name: "Explainer Video"
+  short_description: "Render a narrated visual explanation"
+policy:
+  allow_implicit_invocation: true

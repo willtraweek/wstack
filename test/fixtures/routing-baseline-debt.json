@@ -31,26 +31,6 @@
       "matchedSkills": []
     },
     {
-      "source": "skills/grill-with-docs/routing-eval.jsonl",
-      "intent": "grill me and write the glossary as we go",
-      "expected_skill": "grill-with-docs",
-      "outcome": "ambiguous",
-      "matchedSkills": [
-        "grill-with-docs",
-        "grilling"
-      ]
-    },
-    {
-      "source": "skills/grill-with-docs/routing-eval.jsonl",
-      "intent": "grill me about this architecture and record ADRs for the big calls",
-      "expected_skill": "grill-with-docs",
-      "outcome": "ambiguous",
-      "matchedSkills": [
-        "grill-with-docs",
-        "grilling"
-      ]
-    },
-    {
       "source": "skills/longform-digest/routing-eval.jsonl",
       "intent": "Just save this podcast transcript and give me highlights",
       "expected_skill": "media-ingest",
@@ -61,13 +41,6 @@
       "source": "skills/longform-digest/routing-eval.jsonl",
       "intent": "Make a personalized version of this book for my life",
       "expected_skill": "book-mirror",
-      "outcome": "missed",
-      "matchedSkills": []
-    },
-    {
-      "source": "skills/tdd/routing-eval.jsonl",
-      "intent": "build the new sync command test-driven, one slice at a time",
-      "expected_skill": "tdd",
       "outcome": "missed",
       "matchedSkills": []
     }

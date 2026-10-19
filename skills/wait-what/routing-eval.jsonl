@@ -8,3 +8,7 @@
 {"intent": "The explanation is clear; continue implementing the agreed change.", "expected_skill": null}
 {"intent": "Apply the documented naming decision to this local variable.", "expected_skill": null}
 {"intent": "Return the final artifact using the already supplied requirements.", "expected_skill": null}
+{"intent": "Say that without jargon; I missed why this matters.", "expected_skill": "wait-what"}
+{"intent": "Restate your last message more simply, with an example.", "expected_skill": "wait-what"}
+{"intent": "Summarize the changes in these source files.", "expected_skill": null}
+{"intent": "Repeat the goal I gave you before planning.", "expected_skill": null}
