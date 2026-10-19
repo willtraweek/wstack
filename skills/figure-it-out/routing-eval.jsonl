@@ -1,0 +1,17 @@
+{"intent": "investigate this bug, sync drops the last record", "expected_skill": "figure-it-out"}
+{"intent": "debug why auth fails after a restart", "expected_skill": "figure-it-out"}
+{"intent": "root-cause this and fix it, the worker keeps stalling", "expected_skill": "figure-it-out"}
+{"intent": "this test is flaky, figure it out", "expected_skill": "figure-it-out"}
+{"intent": "can you debug this 500 on checkout", "expected_skill": "figure-it-out"}
+{"intent": "why is this broken since yesterday", "expected_skill": "figure-it-out"}
+{"intent": "investigate this error and fix the regression", "expected_skill": "figure-it-out"}
+{"intent": "finish the parser migration while im away, figure it out", "expected_skill": "figure-it-out"}
+{"intent": "Run a root cause analysis on the duplicate writes", "expected_skill": "figure-it-out"}
+{"intent": "Fix this bug in the cache invalidation path", "expected_skill": "figure-it-out"}
+{"intent": "ship this change to the existing PR", "expected_skill": "ship"}
+{"intent": "Run an adversarial code review on this diff", "expected_skill": "interrogate"}
+{"intent": "Use red-green-refactor for the sync command", "expected_skill": "tdd"}
+{"intent": "Deep research this topic", "expected_skill": "brain-deep-research"}
+{"intent": "why did we choose this retry budget", "expected_skill": "why"}
+{"intent": "how does the sync pipeline work", "expected_skill": "how"}
+{"intent": "What should I cook tonight?", "expected_skill": null}

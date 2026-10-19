@@ -1,0 +1,14 @@
+{"intent": "how does auth work in this repo", "expected_skill": "how"}
+{"intent": "how does the sync command move data through the packages", "expected_skill": "how"}
+{"intent": "where is the retry handled", "expected_skill": "how"}
+{"intent": "where are the request limits enforced", "expected_skill": "how"}
+{"intent": "which package owns the event buffer", "expected_skill": "how"}
+{"intent": "walk me through the runtime path for checkout", "expected_skill": "how"}
+{"intent": "debug why the sync pipeline loses data", "expected_skill": "figure-it-out"}
+{"intent": "why does this code clamp the batch size", "expected_skill": "why"}
+{"intent": "what could this break beyond the diff", "expected_skill": "blast-radius"}
+{"intent": "prepare a PR from this branch", "expected_skill": "ship"}
+{"intent": "Use multi-model review on this design", "expected_skill": "interrogate"}
+{"intent": "Use red-green-refactor for this handler", "expected_skill": "tdd"}
+{"intent": "Deep research this topic", "expected_skill": "brain-deep-research"}
+{"intent": "Write a birthday card", "expected_skill": null}

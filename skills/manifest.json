@@ -13,6 +13,10 @@
       "path": "automate-me/SKILL.md"
     },
     {
+      "name": "blast-radius",
+      "path": "blast-radius/SKILL.md"
+    },
+    {
       "name": "brain-deep-research",
       "path": "brain-deep-research/SKILL.md"
     },
@@ -33,6 +37,10 @@
       "path": "explainer-video/SKILL.md"
     },
     {
+      "name": "figure-it-out",
+      "path": "figure-it-out/SKILL.md"
+    },
+    {
       "name": "grill-with-docs",
       "path": "grill-with-docs/SKILL.md"
     },
@@ -41,12 +49,16 @@
       "path": "grilling/SKILL.md"
     },
     {
-      "name": "in-your-own-words",
-      "path": "in-your-own-words/SKILL.md"
+      "name": "how",
+      "path": "how/SKILL.md"
     },
     {
       "name": "improve",
       "path": "improve/skills/improve/SKILL.md"
+    },
+    {
+      "name": "in-your-own-words",
+      "path": "in-your-own-words/SKILL.md"
     },
     {
       "name": "ingestion-thread",
@@ -99,6 +111,10 @@
     {
       "name": "wait-what",
       "path": "wait-what/SKILL.md"
+    },
+    {
+      "name": "why",
+      "path": "why/SKILL.md"
     },
     {
       "name": "wizard",

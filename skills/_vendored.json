@@ -390,12 +390,15 @@
           "id": "blast-radius",
           "path": "pstack/skills/blast-radius/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/blast-radius"
           ],
           "reason": "Adapt: Keep its narrow why code/history anchor distinct from a full why investigation; reserve arena for real alternatives.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/blast-radius/SKILL.md": "skills/blast-radius/SKILL.md"
+          }
         },
         {
           "id": "bro",
@@ -448,23 +451,31 @@
           "id": "figure-it-out",
           "path": "pstack/skills/figure-it-out/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/figure-it-out"
           ],
           "reason": "Adapt: Own one run; do not recursively start the global router. A checkpoint is informational unless a real decision needs the user.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/figure-it-out/SKILL.md": "skills/figure-it-out/SKILL.md"
+          }
         },
         {
           "id": "how",
           "path": "pstack/skills/how/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/how"
           ],
           "reason": "Adapt: Preserve explorer/explainer split for substantial scope; a small answer need not start a fresh fan-out.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/how/SKILL.md": "skills/how/SKILL.md",
+            "pstack/skills/how/references/explainer-prompt.md": "skills/how/references/explainer-prompt.md",
+            "pstack/skills/how/references/explorer-prompt.md": "skills/how/references/explorer-prompt.md"
+          }
         },
         {
           "id": "in-your-own-words",
@@ -585,24 +596,29 @@
           "id": "playbook-autonomous-run",
           "path": "pstack/skills/poteto-mode/playbooks/autonomous-run.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/figure-it-out"
           ],
           "reason": "`figure-it-out`: clear outcomes, checkpoints and useful-progress rule; use native events rather than Cursor loops.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/autonomous-run.md": "skills/figure-it-out/references/autonomous-run.md"
+          }
         },
         {
           "id": "playbook-autopilot-full",
           "path": "pstack/skills/poteto-mode/playbooks/autopilot-full.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/figure-it-out",
-            "skills/swarm"
+            "skills/figure-it-out"
           ],
           "reason": "Optional coordinated-work reference for `figure-it-out`/`swarm`; one owner per output. Automatic landing is excluded from ship and requires its own requested scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/autopilot-full.md": "skills/figure-it-out/references/autopilot-full.md"
+          }
         },
         {
           "id": "playbook-autopilot-stack",
@@ -636,12 +652,15 @@
           "id": "playbook-bug-fix",
           "path": "pstack/skills/poteto-mode/playbooks/bug-fix.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/figure-it-out"
           ],
           "reason": "`figure-it-out` debugging reference: reproduce, diagnose, repair and verify; delegation only when useful.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/bug-fix.md": "skills/figure-it-out/references/bug-fix.md"
+          }
         },
         {
           "id": "playbook-eval",
@@ -658,13 +677,15 @@
           "id": "playbook-feature",
           "path": "pstack/skills/poteto-mode/playbooks/feature.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/figure-it-out",
-            "skills/architect"
+            "skills/figure-it-out"
           ],
           "reason": "`figure-it-out`, with `architect` when a real design choice needs it; no mandatory fan-out.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/feature.md": "skills/figure-it-out/references/feature.md"
+          }
         },
         {
           "id": "playbook-hillclimb",
@@ -681,14 +702,15 @@
           "id": "playbook-investigation",
           "path": "pstack/skills/poteto-mode/playbooks/investigation.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/why",
-            "skills/how",
-            "skills/brain-deep-research"
+            "skills/how"
           ],
           "reason": "`why`/`how` for code questions, `brain-deep-research` for broader research; route by requested answer and return scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/investigation.md": "skills/how/references/investigation.md"
+          }
         },
         {
           "id": "playbook-multi-phase-plan",
@@ -720,12 +742,15 @@
           "id": "playbook-orchestrate",
           "path": "pstack/skills/poteto-mode/playbooks/orchestrate.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/figure-it-out"
           ],
           "reason": "`figure-it-out` plus native delegated tasks; retire the separate queue/runtime framework.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/orchestrate.md": "skills/figure-it-out/references/orchestrate.md"
+          }
         },
         {
           "id": "playbook-pause-safely",
@@ -781,13 +806,15 @@
           "id": "playbook-runtime-forensics",
           "path": "pstack/skills/poteto-mode/playbooks/runtime-forensics.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/how",
-            "skills/why"
+            "skills/how"
           ],
           "reason": "Diagnostic reference for `how`/`why`; inspect runtime evidence within authorized access, with fixes kept within scope.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/runtime-forensics.md": "skills/how/references/runtime-forensics.md"
+          }
         },
         {
           "id": "playbook-session-pickup",
@@ -821,13 +848,15 @@
           "id": "playbook-trace-forensics",
           "path": "pstack/skills/poteto-mode/playbooks/trace-forensics.md",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
-            "skills/how",
-            "skills/why"
+            "skills/how"
           ],
           "reason": "`how`/`why` artifact diagnosis; preserve raw captures and distinguish hypothesis from confirmed cause.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/trace-forensics.md": "skills/how/references/trace-forensics.md"
+          }
         },
         {
           "id": "playbook-visual-parity",
@@ -937,12 +966,15 @@
           "id": "principle-attack-the-premise",
           "path": "pstack/skills/principle-attack-the-premise/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/figure-it-out"
           ],
           "reason": "Keep: Track premise and failed gate, not a universal retry-count stop.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-attack-the-premise/SKILL.md": "skills/figure-it-out/references/bug-fix.md"
+          }
         },
         {
           "id": "principle-boundary-discipline",
@@ -1017,12 +1049,15 @@
           "id": "principle-fix-root-causes",
           "path": "pstack/skills/principle-fix-root-causes/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/figure-it-out"
           ],
           "reason": "Keep: Retries and guards are valid when the underlying state is legitimate.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-fix-root-causes/SKILL.md": "skills/figure-it-out/references/bug-fix.md"
+          }
         },
         {
           "id": "principle-foundational-thinking",
@@ -1116,12 +1151,15 @@
           "id": "principle-outcome-oriented-execution",
           "path": "pstack/skills/principle-outcome-oriented-execution/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/figure-it-out"
           ],
           "reason": "Keep: Define permitted intermediate states and verify boundary invariants; final completion still needs real checks.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-outcome-oriented-execution/SKILL.md": "skills/figure-it-out/references/feature.md"
+          }
         },
         {
           "id": "principle-prove-it-works",
@@ -1342,12 +1380,27 @@
           "id": "why",
           "path": "pstack/skills/why/",
           "treatment": "owned-rewrite",
-          "state": "planned",
+          "state": "active",
           "owners": [
             "skills/why"
           ],
           "reason": "Adapt: Add GBrain as a source. Search relevant available categories; preserve explicit coverage gaps and workspace privacy.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/why/SKILL.md": "skills/why/SKILL.md",
+            "pstack/skills/why/references/epistemics.md": "skills/why/references/epistemics.md",
+            "pstack/skills/why/references/investigator-prompt.md": "skills/why/references/investigator-prompt.md",
+            "pstack/skills/why/references/source-playbook.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/code-archaeology.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/databricks.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/datadog.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/incident-postmortem.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/linear.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/notion.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/sentry.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/slack.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/synthesizer-prompt.md": "skills/why/references/synthesizer-prompt.md"
+          }
         }
       ]
     }

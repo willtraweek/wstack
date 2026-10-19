@@ -114,7 +114,7 @@
     },
     {
       "name": "blast-radius",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/blast-radius/SKILL.md",
       "purpose": "Check breakage outside a diff and establish the narrow code/history safety anchor.",
       "invocation": {
@@ -123,10 +123,24 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A change needs a focused impact check beyond edited lines.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Check breakage outside a diff and establish the narrow code/history safety anchor.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A change needs a focused impact assessment beyond edited lines.",
+          "input": "Actual diff, code identity and suspected safety constraints.",
+          "output": "Hidden-contract risks and checked or explicitly unproven safety facts.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A scoped repair or migration has a material hidden-consumer or boundary risk.",
+          "input": "Candidate change, code identity and specific safety assumption.",
+          "output": "Focused risks and executable/static safety evidence returned to the execution owner.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "interrogate",
+          "when": "A supported review question needs a focused hidden-contract check.",
+          "input": "Review identity, relevant diff and testable safety claim.",
+          "output": "Evidence for the review claim, without applying repairs.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
         }
       ]
     },
@@ -297,19 +311,26 @@
     },
     {
       "name": "figure-it-out",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/figure-it-out/SKILL.md",
-      "purpose": "Own one substantial run with useful checkpoints and a concrete completion test.",
+      "purpose": "Diagnose and repair bugs with reproduced causes and regression evidence, or finish one substantial run.",
       "invocation": {
         "mode": "implicit"
       },
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "Substantial work needs a tailored execution plan.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Own one substantial run with useful checkpoints and a concrete completion test.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A bug/error needs investigation and repair, or substantial authorized work needs a tailored execution plan.",
+          "input": "Requested outcome, scope, known decisions, code identity and observed failure.",
+          "output": "Scoped implementation or confirmed repair with actual verification and explicit gaps.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "ship",
+          "when": "A supported defect needs root-cause investigation beyond a straightforward repair.",
+          "input": "Finding, public contract, actual diff, reproduction and repair authority.",
+          "output": "Confirmed cause, scoped repair and failing-before/passing-after evidence; unresolved causes remain explicit.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
         }
       ]
     },
@@ -367,7 +388,7 @@
     },
     {
       "name": "how",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/how/SKILL.md",
       "purpose": "Explain how code works through scoped exploration and evidence.",
       "invocation": {
@@ -376,10 +397,17 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A substantial code-behavior question needs exploration; small answers can be direct.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Explain how code works through scoped exploration and evidence.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A code behavior, runtime flow, ownership or placement question needs tracing.",
+          "input": "Question, target code identity and requested answer scope.",
+          "output": "Cited explanation of behavior, boundaries and coverage gaps.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A complex affected subsystem needs tracing to test a repair hypothesis or implement the accepted contract.",
+          "input": "Target revision/working changes, question and bounded exploration angle.",
+          "output": "Observed/static flow and evidence returned to the execution owner.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
         }
       ]
     },
@@ -794,7 +822,7 @@
     },
     {
       "name": "why",
-      "status": "planned",
+      "status": "available",
       "owner": "skills/why/SKILL.md",
       "purpose": "Investigate reasons across code/history/GBrain with explicit coverage gaps.",
       "invocation": {
@@ -803,10 +831,24 @@
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A rationale question needs evidence beyond a narrow safety anchor.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Investigate reasons across code/history/GBrain with explicit coverage gaps.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+          "when": "A code/design rationale question needs evidence beyond a narrow safety anchor.",
+          "input": "Question, target code identity and authorized source/workspace scope.",
+          "output": "Cited rationale, inference, competing explanations and explicit source coverage.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "An unresolved consequential historical constraint bears on the repair or implementation.",
+          "input": "Code anchor, precise rationale question and known hypothesis.",
+          "output": "Source-grounded constraints and gaps returned to the execution owner.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "blast-radius",
+          "when": "A consequential safety assumption cannot be settled by its narrow code/history anchor.",
+          "input": "Change identity, unresolved assumption and bounded rationale question.",
+          "output": "Historical constraint and supporting or missing evidence for the safety assessment.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
         }
       ]
     },
