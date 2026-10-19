@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skillpack Update"
+  short_description: "Update the installed pack or its saved preference"
+policy:
+  allow_implicit_invocation: true

@@ -46,7 +46,7 @@ procedures; check the machine map before loading one.
 | Codebase assessment and executor plans | `improve`; separately owned Git submodule, in the host manifest but intentionally absent from skillpack.json. No silent implementation. |
 | Rendered narrated animation | `explainer-video`; verify the delivered audio and visuals. |
 | Guided human-only setup/cutover steps | `wizard`; prepare what the agent can before involving the user. |
-| Installer update/preference | `skillpack-update`; retained public alias. Shared bootstrap uses its existing consent/cache/recovery owner. |
+| Installer update/preference | Setup/update owns this path; `skillpack-update` remains the public alias. Both use the existing consent/cache/recovery owner and continue ordinary work while an optional update decision is pending. |
 | Find and fix a bug/error, or finish one substantial run | `figure-it-out`; reproduce, test hypotheses, repair within scope and verify. Checkpoints inform; no recursive global routing. |
 | Code behavior, runtime flow or ownership | `how`; direct answers for small questions, exploration then synthesis for substantial scope. Owns shared investigation/runtime/trace references. |
 | Code or design rationale | `why`; relevant available history/GBrain/workspace evidence, calibrated confidence and explicit coverage/privacy gaps. |

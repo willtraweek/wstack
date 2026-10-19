@@ -939,12 +939,10 @@
         {
           "id": "playbook-worktree-cleanup",
           "path": "pstack/skills/poteto-mode/playbooks/worktree-cleanup.md",
-          "treatment": "owned-rewrite",
-          "state": "planned",
-          "owners": [
-            "skills/wstack"
-          ],
-          "reason": "Optional setup/maintenance reference; audit actual host ownership and preserve in-use/uncommitted work. Retire blanket force-removal and simulator cleanup from routine workflows.",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Retired: setup/retirement has no worktree-deletion consumer. Native Git and host task inventories already expose checkout ownership; a transcript-derived safe-to-delete classification cannot establish live ownership. Do not copy deletion authority, transcript scanning, simulator cleanup or a redundant audit helper.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
         },
         {
@@ -1020,12 +1018,10 @@
         {
           "id": "worktree-audit",
           "path": "pstack/skills/poteto-mode/scripts/worktree-audit.sh",
-          "treatment": "owned-rewrite",
-          "state": "planned",
-          "owners": [
-            "skills/wstack"
-          ],
-          "reason": "Adapt useful read-only inventory to actual ownership; no transcript scanning or deletion authority.",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Retired: setup/retirement has no worktree-deletion consumer. Native Git and host task inventories already expose checkout ownership; a transcript-derived safe-to-delete classification cannot establish live ownership. Do not copy deletion authority, transcript scanning, simulator cleanup or a redundant audit helper.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
         },
         {
