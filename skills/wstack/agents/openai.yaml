@@ -1,0 +1,5 @@
+interface:
+  display_name: "wstack"
+  short_description: "Apply shared policy and find the task's owning skill"
+policy:
+  allow_implicit_invocation: true

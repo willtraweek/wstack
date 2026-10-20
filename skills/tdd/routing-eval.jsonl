@@ -4,3 +4,7 @@
 {"intent": "TDD this bug fix: write the failing test first", "expected_skill": "tdd"}
 {"intent": "build the new sync command test-driven, one slice at a time", "expected_skill": "tdd"}
 {"intent": "fix this regression test-first so it can't come back", "expected_skill": "tdd"}
+{"intent": "Add a regression test before fixing this duplicate charge; use the existing interface.", "expected_skill": "tdd"}
+{"intent": "Diagnose the sync failure and repair the cause.", "expected_skill": null}
+{"intent": "Correct this typo in the help text.", "expected_skill": null}
+{"intent": "Where should the seam go for the storage adapter?", "expected_skill": "codebase-design"}

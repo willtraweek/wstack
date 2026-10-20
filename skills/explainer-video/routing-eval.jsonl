@@ -1,7 +1,9 @@
-{"intent":"Create a 3b1b style video explainer on backpropagation","expected_skill":"explainer-video"}
-{"intent":"Make a Grant Sanderson style narrated video about SVD","expected_skill":"explainer-video"}
-{"intent":"I want a short 3Blue1Brown explainer film on attention","expected_skill":"explainer-video"}
-{"intent":"Create a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration","expected_skill":"explainer-video"}
-{"intent":"Record a bespoke explainer video that animates the idea instead of writing it","expected_skill":"explainer-video"}
-{"intent":"Teach me linear algebra with a topic graph and an assessment ledger","expected_skill":"teach","ambiguous_with":["explainer-video"]}
-{"intent":"Deep digest this three hour podcast section by section","expected_skill":"longform-digest","ambiguous_with":["explainer-video"]}
+// Routing eval fixtures for skills/explainer-video.
+{"intent": "Create a 3b1b style video explainer on backpropagation", "expected_skill": "explainer-video"}
+{"intent": "Make a Grant Sanderson style narrated video about SVD", "expected_skill": "explainer-video"}
+{"intent": "I want a short 3Blue1Brown explainer film on attention", "expected_skill": "explainer-video"}
+{"intent": "Create a 3b1b style video explainer on X. Use my configured narrator.", "expected_skill": "explainer-video"}
+{"intent": "Record a bespoke explainer video that animates the idea", "expected_skill": "explainer-video"}
+{"intent": "Teach me linear algebra with a topic graph and an assessment ledger", "expected_skill": "teach"}
+{"intent": "Deep digest this three hour podcast section by section", "expected_skill": "longform-digest"}
+{"intent": "Draw a static sketch of this multiplication.", "expected_skill": null}

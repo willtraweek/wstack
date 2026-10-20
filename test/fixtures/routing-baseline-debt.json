@@ -1,0 +1,6 @@
+{
+  "baseline_revision": "319428ae02f472b43e78a3063b77a239cd306696",
+  "provenance": "Lane H r2-check5-baseline-comparison.json: pre-existing debt at 319428a; current outcomes retained, improvements allowed. No new exceptions without evidence.",
+  "nonpassing": [],
+  "lint": []
+}

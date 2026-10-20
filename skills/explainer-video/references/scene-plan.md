@@ -3,7 +3,7 @@
 Save as `plan.json` next to `plan.md`. Validate with:
 
 ```bash
-bun skills/explainer-video/scripts/explainer-video.mjs validate plan.json
+bun <resolved-skill-dir>/scripts/explainer-video.mjs validate plan.json
 ```
 
 ## Shape

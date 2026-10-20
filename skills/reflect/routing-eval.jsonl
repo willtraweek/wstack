@@ -1,0 +1,10 @@
+{"intent": "Reflect on this session and the work we just did", "expected_skill": "reflect"}
+{"intent": "Reflect on this session and separate observations from accepted changes", "expected_skill": "reflect"}
+{"intent": "What should we learn from this conversation before changing any rules?", "expected_skill": "reflect"}
+{"intent": "Review the lessons from this session before proposing any standing rules", "expected_skill": "reflect"}
+{"intent": "Extract lessons for our agent guidance; keep unaccepted ideas as proposals", "expected_skill": "reflect"}
+{"intent": "Enforce this correction with a regression check", "expected_skill": "correct"}
+{"intent": "Refresh my working conventions from my actual instructions", "expected_skill": "automate-me"}
+{"intent": "Keep a decision trail for this repair", "expected_skill": "show-me-your-work"}
+{"intent": "Fix this label typo", "expected_skill": null}
+{"intent": "this reflects badly on the team", "expected_skill": null}

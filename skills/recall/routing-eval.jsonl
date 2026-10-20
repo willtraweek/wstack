@@ -1,0 +1,9 @@
+{"intent": "Recover the context for the relevant importer decisions", "expected_skill": "recall"}
+{"intent": "Where did we leave off on the importer?", "expected_skill": "recall"}
+{"intent": "Recover the context for the release work from the PR and history", "expected_skill": "recall"}
+{"intent": "Pick up the prior session on the API work; I am on another machine", "expected_skill": "recall"}
+{"intent": "Recall my work on the retry bug and what we already ruled out", "expected_skill": "recall"}
+{"intent": "Keep a decision trail while you work", "expected_skill": "show-me-your-work"}
+{"intent": "Catch me up on this chat and check what actually finished", "expected_skill": "ketchup"}
+{"intent": "Keep going; I am going to bed", "expected_skill": null}
+{"intent": "I recall we talked about lunch", "expected_skill": null}

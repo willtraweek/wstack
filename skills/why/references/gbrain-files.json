@@ -1,0 +1,168 @@
+{
+  "name": "why",
+  "files": [
+    {
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/hosts.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/policy.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/t3-code.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/why/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/why/SKILL.md",
+      "file_class": "prose",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [
+        "skills/conventions/delegation.md",
+        "skills/conventions/delivery.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/models.md",
+        "skills/conventions/policy.md",
+        "skills/conventions/t3-code.md",
+        "skills/why/LICENSE.md",
+        "skills/why/agents/openai.yaml",
+        "skills/why/references/epistemics.md",
+        "skills/why/references/investigator-prompt.md",
+        "skills/why/references/shared/how/references/investigation.md",
+        "skills/why/references/shared/how/references/runtime-forensics.md",
+        "skills/why/references/shared/how/references/trace-forensics.md",
+        "skills/why/references/source-playbook.md",
+        "skills/why/references/synthesizer-prompt.md"
+      ]
+    },
+    {
+      "path": "skills/why/agents/openai.yaml",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/why/references/epistemics.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/why/references/investigator-prompt.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/why/references/shared/how/references/investigation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [],
+      "source_path": "skills/how/references/investigation.md"
+    },
+    {
+      "path": "skills/why/references/shared/how/references/runtime-forensics.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [],
+      "source_path": "skills/how/references/runtime-forensics.md"
+    },
+    {
+      "path": "skills/why/references/shared/how/references/trace-forensics.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [],
+      "source_path": "skills/how/references/trace-forensics.md"
+    },
+    {
+      "path": "skills/why/references/source-playbook.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/why/references/synthesizer-prompt.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    }
+  ]
+}

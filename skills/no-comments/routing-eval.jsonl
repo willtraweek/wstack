@@ -1,0 +1,11 @@
+{"intent": "Audit these comments against what the code actually does.", "expected_skill": "no-comments"}
+{"intent": "Clean up redundant comments in this diff, but keep the safety warnings.", "expected_skill": "no-comments"}
+{"intent": "Review comment suppressions before we remove them.", "expected_skill": "no-comments"}
+{"intent": "Replace comment-only invariants with checked types where that works.", "expected_skill": "no-comments"}
+{"intent": "Check these stale comments and tell me which claims are still true.", "expected_skill": "no-comments"}
+{"intent": "Run an adversarial code review on the whole diff.", "expected_skill": "interrogate"}
+{"intent": "Find blind spots in this implementation before merge.", "expected_skill": "interrogate"}
+{"intent": "Fix the empty-input behavior in this function.", "expected_skill": null}
+{"intent": "Tell me what changed in the cache module.", "expected_skill": null}
+{"intent": "Return only the SQL query, no comments or explanation.", "expected_skill": null}
+{"intent": "Write the parser with no comments in the code.", "expected_skill": null}

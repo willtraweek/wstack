@@ -4,3 +4,5 @@
 {"intent": "what should we call this thing, account or user?", "expected_skill": "domain-modeling"}
 {"intent": "record this decision as an ADR, it's hard to reverse", "expected_skill": "domain-modeling"}
 {"intent": "sharpen our domain language around pages, chunks and sources", "expected_skill": "domain-modeling"}
+{"intent": "Read the existing definitions and implement the settled behavior.", "expected_skill": null}
+{"intent": "Rename this local variable from x to row.", "expected_skill": null}

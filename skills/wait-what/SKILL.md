@@ -1,27 +1,41 @@
 ---
 name: wait-what
-version: 1.0.0
-description: "Stop. That last message did not land: re-pitch it."
-disable-model-invocation: true
+version: 1.1.0
+description: "Re-explain the previous answer in plain language with the missing context. Use when the user says they are confused, lost the thread, or wants the explanation pitched again."
 triggers:
   - "wait what"
   - "I don't follow"
   - "re-pitch that"
   - "explain that again simply"
+  - "I lost you"
+  - "I'm confused"
+  - "lost the thread"
+  - "say that without jargon"
+  - "restate your last message"
 mutating: false
 writes_pages: false
 license: MIT
 metadata:
-  author: mattpocock
+  author: "Will Traweek; adapted from Matt Pocock and Lauren Tan"
   version: "1.0.0"
-  upstream: https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what
-  notes: "Reads GLOSSARY.md (or GLOSSARY-MAP.md) for vocabulary when present."
+  upstream: "https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/bro"
+  notes: "Owned explanation repair merging PStack bro into the single wait-what capability. Matt Pocock source stays independently pinned in skills/_vendored.json."
 ---
-
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
 
 # Wait What
 
-> Upstream skill content from `mattpocock/skills`, licensed MIT.
+Adapted from Matt Pocock's wait-what and Lauren Tan's PStack bro.
 
-Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `GLOSSARY.md` (follow `GLOSSARY-MAP.md` to the right one if the repo has more than one).
+Resolve this file through symlinks to the skillpack root before opening siblings.
+Load `skills/conventions/policy.md` and relevant host guidance once; remote
+consumers use the supplied revision-bound conventions capsule.
+
+Repair your previous explanation. Lead with the point, add the missing context,
+and replace jargon with familiar words. Use one concrete example if it helps;
+do not repeat the same dense answer with synonyms. Define a necessary domain term
+using the relevant `GLOSSARY.md` when available.
+
+Correct a wrong claim openly instead of simplifying it into another wrong claim.
+Answer here and return to the existing task. `in-your-own-words` plays back the
+user's goal; `explain-work` explains code or changes. This helper owns confusion
+about the last answer and does not start a course, interview or approval round.

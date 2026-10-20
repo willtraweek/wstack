@@ -1,7 +1,7 @@
 ---
 name: domain-modeling
-version: 1.0.0
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+version: 1.1.1
+description: "Clarify domain concepts and relationships, maintain GLOSSARY.md, and record consequential tradeoffs in ADRs. Use when changing the domain model or documenting an architectural decision."
 triggers:
   - "update the glossary"
   - "add this to GLOSSARY.md"
@@ -13,82 +13,47 @@ mutating: true
 writes_pages: false
 license: MIT
 metadata:
-  author: mattpocock
+  author: "Will Traweek; adapted from Matt Pocock and Lauren Tan"
   version: "1.0.0"
-  upstream: https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling
-  notes: "Writes GLOSSARY.md and docs/adr/ in the target repo; gstack /sync-gbrain indexes them. gstack's decision log stays the cross-session store, ADRs are the repo-facing record."
+  upstream: "https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/principle-model-the-domain"
+  notes: "Owned domain-model refinement; Matt Pocock provenance stays independently pinned in skills/_vendored.json. Record settled concepts and consequential tradeoffs without automatic terminology interviews."
 ---
-
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
 
 # Domain Modeling
 
-> Upstream skill content from `mattpocock/skills`, licensed MIT.
+Adapted from Matt Pocock's domain-modeling guidance and Lauren Tan's PStack
+model-the-domain principle.
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Resolve this file through symlinks to the skillpack root before opening siblings.
+Load `skills/conventions/policy.md` and relevant host guidance once; remote
+consumers use the supplied revision-bound conventions capsule.
 
-## File structure
+Capture meaningful changes to the project's concepts, relationships and invariants.
+Merely reading a glossary does not start this workflow. Use existing decisions,
+code and concrete examples to resolve language; an incidental term does not need
+an interview. Ask only when a remaining ambiguity changes the actual model.
 
-Most repos have a single context:
+1. Read `GLOSSARY-MAP.md` if present to locate the relevant context; otherwise use
+   the existing root glossary. Follow the repository's ADR location and format.
+   Create files only when there is something settled to record.
+2. Compare the intended concept with code and existing definitions. Check concrete
+   cases: who owns it, which states are valid, how relationships change. When code
+   and intent disagree, distinguish observed behavior from the intended change;
+   code alone cannot decide a business rule. Recommend a resolution with evidence.
+3. Update resolved domain terms using [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md).
+   Keep definitions short and focused on domain meaning and relationships.
+   Implementation recipes and task scratch notes belong elsewhere. Preserve
+   established aliases when callers or users still depend on them.
+4. Record an authorized consequential decision using [ADR-FORMAT.md](ADR-FORMAT.md)
+   when it involves real alternatives, is costly to reverse and needs context a
+   future reader would otherwise miss. An unsettled proposal stays proposed;
+   do not label an agent inference as an accepted human decision. Routine naming
+   choices do not need an ADR or another permission round.
 
-```
-/
-├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
+When changing code, load [model the domain](../conventions/principles/model-the-domain.md)
+for choosing a structure that expresses the resolved concepts. Consult
+`codebase-design` only for a material interface question; verify changed behavior
+through the caller's relevant checks.
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
-
-```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
-```
-
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
-
-## During the session
-
-### Challenge against the glossary
-
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
-
-### Sharpen fuzzy language
-
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
-
-### Update GLOSSARY.md inline
-
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
-
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+Return the concepts/relationships changed, the glossary or ADR paths, and any
+unresolved model contradiction. The caller keeps implementation and task ownership.

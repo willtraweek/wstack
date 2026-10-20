@@ -1,0 +1,15 @@
+{"intent": "Explain this subsystem so I can review the change.", "expected_skill": "explain-work"}
+{"intent": "Walk me through this code, starting from the request handler.", "expected_skill": "explain-work"}
+{"intent": "Explain the work you did in plain language; I need to know what changed.", "expected_skill": "explain-work"}
+{"intent": "Explain this implementation and the tradeoffs behind it.", "expected_skill": "explain-work"}
+{"intent": "Walk me through this diff before I start editing it.", "expected_skill": "explain-work"}
+{"intent": "Continue my learning workspace and show the due reviews.", "expected_skill": "teach"}
+{"intent": "Wait what, I lost you there.", "expected_skill": "wait-what"}
+{"intent": "Re-pitch that last message in plain language.", "expected_skill": "wait-what"}
+{"intent": "Rename this local variable to match the module.", "expected_skill": null}
+{"intent": "The explanation is clear; continue implementing the agreed change.", "expected_skill": null}
+{"intent": "Can you explain workflows in GitHub Actions?", "expected_skill": null}
+{"intent": "Explain worker threads in Node.", "expected_skill": null}
+{"intent": "Explain working memory to me.", "expected_skill": null}
+{"intent": "Explain the workflow file for CI.", "expected_skill": null}
+{"intent": "Explain the worker pool sizing.", "expected_skill": null}

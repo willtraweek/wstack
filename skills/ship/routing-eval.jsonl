@@ -1,0 +1,7 @@
+{"intent": "Ship this change and hand me the merge-ready PR", "expected_skill": "ship"}
+{"intent": "Please prepare a PR for the current branch", "expected_skill": "ship"}
+{"intent": "Finish a change for merge, including docs and release metadata", "expected_skill": "ship"}
+{"intent": "Please ship this change for the approved feature", "expected_skill": "ship"}
+{"intent": "Ship this change; reuse the PR after the CI repair", "expected_skill": "ship"}
+{"intent": "Explain this change plainly", "expected_skill": null}
+{"intent": "Fix this label typo", "expected_skill": null}

@@ -1,0 +1,10 @@
+{"intent": "Make this rule enforceable so agents stop repeating this failure in the repo", "expected_skill": "correct"}
+{"intent": "Enforce this correction where agents keep making the same mistake", "expected_skill": "correct"}
+{"intent": "Stop agents repeating this mistake; add a real check", "expected_skill": "correct"}
+{"intent": "Make this rule enforceable, scoped to this repository", "expected_skill": "correct"}
+{"intent": "Prove the check catches the old failure and allows the supported case", "expected_skill": "correct"}
+{"intent": "Reflect on this session; I want observations before deciding what to enforce", "expected_skill": "reflect"}
+{"intent": "Is this a pattern or just a one-off?", "expected_skill": null}
+{"intent": "Explain the repository lint configuration", "expected_skill": null}
+{"intent": "is this correct?", "expected_skill": null}
+{"intent": "this answer is incorrect", "expected_skill": null}

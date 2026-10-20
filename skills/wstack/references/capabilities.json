@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "catalog_policy": "Expose exactly available entries in skills/manifest.json; skillpack.json omits only improve. Planned entries never auto-load.",
+  "upstream_registry": "skills/_vendored.json; refer to audited upstream entries by name rather than duplicating paths/pins.",
+  "capabilities": [
+    {
+      "name": "adversarial-thinking",
+      "status": "available",
+      "owner": "skills/adversarial-thinking/SKILL.md",
+      "purpose": "Pressure-test a difficult decision through live Socratic dialogue.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Live reasoning together is requested.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Pressure-test a difficult decision through live Socratic dialogue.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "architect",
+      "status": "available",
+      "owner": "skills/architect/SKILL.md",
+      "purpose": "Explore materially different designs when useful; respect sketch-only callers.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A material design choice remains unsettled.",
+          "input": "Task, adequate existing plan, callers, invariants and exact source state.",
+          "output": "Scoped architecture sketch and supported alternatives.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Implementation needs a real unresolved interface or ownership decision.",
+          "input": "Known requirements, implementation scope and relevant source evidence.",
+          "output": "Chosen shape or sketch-only design, preserving caller authority.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "no-comments",
+          "when": "A supported structural repair needs a sketch-only design.",
+          "input": "Concrete structural finding, code and sketch-only boundary.",
+          "output": "Scoped sketch; no automatic implementation.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        }
+      ]
+    },
+    {
+      "name": "arena",
+      "status": "available",
+      "owner": "skills/arena/SKILL.md",
+      "purpose": "Compare isolated alternatives against the same brief and revision.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Producing materially different artifacts can resolve a consequential choice.",
+          "input": "Frozen brief, source state, acceptance constraints and permitted resources.",
+          "output": "Verified coherent synthesis with independent judgment and explicit gaps.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "architect",
+          "when": "Isolated candidate designs add evidence beyond the existing sketch.",
+          "input": "Common design brief, grounding, source revision and candidate constraints.",
+          "output": "Compared candidates and synthesis rationale; no second architecture owner.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        }
+      ]
+    },
+    {
+      "name": "auto-council",
+      "status": "available",
+      "owner": "skills/auto-council/SKILL.md",
+      "purpose": "Run an unattended decision panel with evidence, dissent and assumptions.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An unattended council is requested; reuse a sufficient brief.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Run an unattended decision panel with evidence, dissent and assumptions.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ],
+      "method_reference": "skills/adversarial-thinking/references/method.md; method reuse only, no automatic live-dialogue invocation"
+    },
+    {
+      "name": "automate-me",
+      "status": "available",
+      "owner": "skills/automate-me/SKILL.md",
+      "purpose": "Refresh scoped working conventions from traced human evidence.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A working-conventions refresh is requested; never routine task intake.",
+          "input": "Current instructions, existing policy/overrides, scoped human evidence and conflicting claims.",
+          "output": "Scoped policy delta, source/scope/date, rejected claims and inactive proposals.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
+        }
+      ]
+    },
+    {
+      "name": "benchmark-checklist",
+      "status": "available",
+      "owner": "skills/benchmark-checklist/SKILL.md",
+      "purpose": "Design fair measurements with existing harnesses and meaningful outcome checks.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An experimental or performance claim needs defensible measurement.",
+          "input": "Claim, workload, existing harness, exact revisions and resource limits.",
+          "output": "Fair measurement with work/error/correctness checks and uncertainty.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A performance diagnosis or authorized optimization needs measured evidence.",
+          "input": "Actual symptom, baseline/candidate state, workload and available harness.",
+          "output": "Reproducible measurement and supported effect or inconclusive verdict.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "ship",
+          "when": "A PR makes a performance or experimental claim requiring evidence.",
+          "input": "Claim, measured revisions, workload, raw results and harness.",
+          "output": "Vetted numbers, completed work/errors and practical limits.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        }
+      ]
+    },
+    {
+      "name": "blast-radius",
+      "status": "available",
+      "owner": "skills/blast-radius/SKILL.md",
+      "purpose": "Check breakage outside a diff and establish the narrow code/history safety anchor.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A change needs a focused impact assessment beyond edited lines.",
+          "input": "Actual diff, code identity and suspected safety constraints.",
+          "output": "Hidden-contract risks and checked or explicitly unproven safety facts.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A scoped repair or migration has a material hidden-consumer or boundary risk.",
+          "input": "Candidate change, code identity and specific safety assumption.",
+          "output": "Focused risks and executable/static safety evidence returned to the execution owner.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "interrogate",
+          "when": "A supported review question needs a focused hidden-contract check.",
+          "input": "Review identity, relevant diff and testable safety claim.",
+          "output": "Evidence for the review claim, without applying repairs.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        }
+      ]
+    },
+    {
+      "name": "brain-deep-research",
+      "status": "available",
+      "owner": "skills/brain-deep-research/SKILL.md",
+      "purpose": "Research a question with GBrain context and current sources; return a cited brief.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Deep research or an evidence-backed comparison is needed.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Research a question with GBrain context and current sources; return a cited brief.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "status": "available",
+      "owner": "skills/codebase-design/SKILL.md",
+      "purpose": "Design simpler module interfaces and choose where behavior belongs.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An interface or module-structure decision needs shared vocabulary.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Design simpler module interfaces and choose where behavior belongs.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "domain-modeling",
+          "when": "A domain change needs interface/seam vocabulary.",
+          "input": "Domain concepts and boundary decision.",
+          "output": "Scoped design advice.",
+          "return_to_parent": "Return to domain-modeling; no rerouting, competing PR/release or new interview."
+        },
+        {
+          "caller": "tdd",
+          "when": "An unresolved interface choice materially changes the behavior test.",
+          "input": "Known public behavior, actual callers and the unresolved seam choice.",
+          "output": "Scoped interface recommendation and test surface.",
+          "return_to_parent": "Return to tdd without reopening settled intake or starting an architecture campaign."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A scoped restructuring needs interface judgment or the conditional refactoring playbook.",
+          "input": "Affected callers, preserved contracts and current behavior evidence.",
+          "output": "Target shape, compatibility/coverage constraints and refactoring verification.",
+          "return_to_parent": "Return to figure-it-out; it retains implementation and final handoff ownership."
+        }
+      ]
+    },
+    {
+      "name": "correct",
+      "status": "available",
+      "owner": "skills/correct/SKILL.md",
+      "purpose": "Turn a supported lesson into scoped enforcement that catches the old failure.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An authorized correction has a supported enforceable invariant.",
+          "input": "Failure evidence, accepted rule, allowed counterexamples and repository scope.",
+          "output": "Scoped enforcement with old-failure rejection and allowed-behavior proof.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
+        }
+      ]
+    },
+    {
+      "name": "create-formal-verification-skill",
+      "status": "available",
+      "owner": "skills/create-formal-verification-skill/SKILL.md",
+      "purpose": "Bound a consequential property with reproducible checks and deliberate failing variants.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A consequential invariant has weak tests and a feasible proportionate bounded check.",
+          "input": "Property, relevant change, existing checks, code mapping and bounds.",
+          "output": "Reused check or justified generated skill, sensitivity evidence and limits.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "ship",
+          "when": "A consequential weakly tested property permits a proportionate bounded check.",
+          "input": "Invariant, implementation correspondence, existing checks and bounds.",
+          "output": "Revision-bound check or explicit limits; not whole-system correctness.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A consequential race/retry property tests cover poorly has a tractable bounded check.",
+          "input": "Concrete property, changed implementation, existing checks and allowed scope.",
+          "output": "Check/counterexample and limits; no automatic tooling project.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        }
+      ]
+    },
+    {
+      "name": "create-verification-skill",
+      "status": "available",
+      "owner": "skills/create-verification-skill/SKILL.md",
+      "purpose": "Discover tools and create a reusable verification skill proven by running it.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Repeated meaningful user-path checks warrant a maintained skill and none is adequate.",
+          "input": "Target project, existing harness discovery, needed journeys and generation scope.",
+          "output": "Executed project skill, effective registration and explicit coverage.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "ship",
+          "when": "The authorized change needs missing reusable verification and generation is proportionate.",
+          "input": "Relevant behavior, existing checks, target environment and allowed scope.",
+          "output": "Checked project skill or draft with exact missing capability.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Needed repeated verification lacks an adequate project skill.",
+          "input": "Affected journey, discovered tools and authorized generation scope.",
+          "output": "Executed reusable check and project registration, or a named gap.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        }
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "status": "available",
+      "owner": "skills/domain-modeling/SKILL.md",
+      "purpose": "Clarify domain concepts, maintain GLOSSARY.md and record consequential tradeoffs in ADRs.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Concepts or consequential architectural decisions change.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Clarify domain concepts, maintain GLOSSARY.md and record consequential tradeoffs in ADRs.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "grill-with-docs",
+          "when": "The interview settles concepts or consequential choices.",
+          "input": "Settled answers with scope and evidence.",
+          "output": "Updated glossary and warranted ADRs.",
+          "return_to_parent": "Return to grill-with-docs; no rerouting, competing PR/release or new interview."
+        }
+      ]
+    },
+    {
+      "name": "explain-work",
+      "status": "available",
+      "owner": "skills/explain-work/SKILL.md",
+      "purpose": "Explain code or a change plainly without creating a learning workspace.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A bounded code explanation is requested.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Explain code or a change plainly without creating a learning workspace.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "explainer-video",
+      "status": "available",
+      "owner": "skills/explainer-video/SKILL.md",
+      "purpose": "Create a rendered narrated animation with checked audio and visuals.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A rendered explainer video is requested.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Real MP4, editable sources, runtime/narrator and actual audio/visual checks or exact missing coverage.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "figure-it-out",
+      "status": "available",
+      "owner": "skills/figure-it-out/SKILL.md",
+      "purpose": "Diagnose and repair bugs with reproduced causes and regression evidence, or finish one substantial run.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A bug/error needs investigation and repair, or substantial authorized work needs a tailored execution plan.",
+          "input": "Requested outcome, scope, known decisions, code identity and observed failure.",
+          "output": "Scoped implementation or confirmed repair with actual verification and explicit gaps.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "ship",
+          "when": "A supported defect needs root-cause investigation beyond a straightforward repair.",
+          "input": "Finding, public contract, actual diff, reproduction and repair authority.",
+          "output": "Confirmed cause, scoped repair and failing-before/passing-after evidence; unresolved causes remain explicit.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        }
+      ]
+    },
+    {
+      "name": "grill-with-docs",
+      "status": "available",
+      "owner": "skills/grill-with-docs/SKILL.md",
+      "purpose": "Interview the user and capture settled concepts and consequential decisions.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "The user requests both an interview and glossary/ADR capture."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "The user requests both an interview and glossary/ADR capture.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Interview the user and capture settled concepts and consequential decisions.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "grilling",
+      "status": "available",
+      "owner": "skills/grilling/SKILL.md",
+      "purpose": "Interview the user to clarify a plan or decision with focused recommended answers.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "Grilling or an interview is requested; critique alone does not imply it."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Grilling or an interview is requested; critique alone does not imply it.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Interview the user to clarify a plan or decision with focused recommended answers.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "grill-with-docs",
+          "when": "Interview plus decision capture requested.",
+          "input": "Known design context and unanswered user decisions.",
+          "output": "Settled answers and remaining questions.",
+          "return_to_parent": "Return to grill-with-docs; no rerouting, competing PR/release or new interview."
+        },
+        {
+          "caller": "loop-me",
+          "when": "The caller needs a focused user interview about a material unresolved workflow decision.",
+          "input": "Existing brief and only unanswered decisions.",
+          "output": "Answers to the caller without restarted intake.",
+          "return_to_parent": "Return to loop-me; no rerouting, competing PR/release or new interview."
+        }
+      ]
+    },
+    {
+      "name": "how",
+      "status": "available",
+      "owner": "skills/how/SKILL.md",
+      "purpose": "Explain how code works through scoped exploration and evidence.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A code behavior, runtime flow, ownership or placement question needs tracing.",
+          "input": "Question, target code identity and requested answer scope.",
+          "output": "Cited explanation of behavior, boundaries and coverage gaps.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A complex affected subsystem needs tracing to test a repair hypothesis or implement the accepted contract.",
+          "input": "Target revision/working changes, question and bounded exploration angle.",
+          "output": "Observed/static flow and evidence returned to the execution owner.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        }
+      ]
+    },
+    {
+      "name": "improve",
+      "status": "available",
+      "owner": "skills/improve/skills/improve/SKILL.md",
+      "purpose": "Audit a codebase and write self-contained implementation plans.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An assessment or execution handoff is requested, without implementing it.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Audit a codebase and write self-contained implementation plans.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ],
+      "ownership": "separate-git-submodule; deliberately absent from skillpack.json"
+    },
+    {
+      "name": "in-your-own-words",
+      "status": "available",
+      "owner": "skills/in-your-own-words/SKILL.md",
+      "purpose": "Play back the user's goal and the problem they are trying to solve.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "The user requests playback of the goal before continuing."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "The user requests playback of the goal before continuing.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Play back the user's goal and the problem they are trying to solve.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "ingestion-thread",
+      "status": "available",
+      "owner": "skills/ingestion-thread/SKILL.md",
+      "purpose": "Research supplied links and save useful cited knowledge to GBrain with provenance and retrieval checks.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "The user requests ingesting or filing supplied links.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Research supplied links and save useful cited knowledge to GBrain with provenance and retrieval checks.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "interrogate",
+      "status": "available",
+      "owner": "skills/interrogate/SKILL.md",
+      "purpose": "Independently review code or design with supported findings tied to the reviewed state.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A code/design review or ship review is needed.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Independently review code or design with supported findings tied to the reviewed state.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ship",
+          "when": "Independent review of the actual change.",
+          "input": "Diff identity, callers, invariants and prior dispositions.",
+          "output": "Supported findings, missing coverage and revision-bound evidence.",
+          "return_to_parent": "Return to ship; no rerouting, competing PR/release or new interview."
+        }
+      ]
+    },
+    {
+      "name": "ketchup",
+      "status": "available",
+      "owner": "skills/ketchup/SKILL.md",
+      "purpose": "Summarize progress and available PR/agent state with real user action items.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "The user asks for current-chat progress or decisions waiting on them.",
+          "input": "Current chat, identified PR/checks, task IDs and pending user decisions.",
+          "output": "Verified progress, exact unknowns, human-only decisions and agent-owned next work.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
+        }
+      ]
+    },
+    {
+      "name": "longform-digest",
+      "status": "available",
+      "owner": "skills/longform-digest/SKILL.md",
+      "purpose": "Create source-faithful chapter notes and whole-work synthesis from long-form nonfiction.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A substantial chaptered digest is requested; ordinary filing stays ordinary.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Create source-faithful chapter notes and whole-work synthesis from long-form nonfiction.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ingestion-thread",
+          "when": "An ingested nonfiction source needs substantive chapter notes and whole-work synthesis.",
+          "input": "Canonical source, user scope, read-only source access and draft return contract.",
+          "output": "Validated neutral chapter drafts, synthesis, provenance and QA artifacts; separate requested lenses.",
+          "return_to_parent": "Return the draft bundle without GBrain writes; ingestion-thread retains persistence and final reporting."
+        }
+      ]
+    },
+    {
+      "name": "loop-me",
+      "status": "available",
+      "owner": "skills/loop-me/SKILL.md",
+      "purpose": "Turn recurring work into an executable workflow spec using known inputs, outputs and exceptions.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "The task is workflow authoring, not personal-conventions refresh.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Turn recurring work into an executable workflow spec using known inputs, outputs and exceptions.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "maintain-verification-skill",
+      "status": "available",
+      "owner": "skills/maintain-verification-skill/SKILL.md",
+      "purpose": "Maintain affected verification journeys or perform a requested full audit.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An existing verification skill needs affected-journey upkeep or a full audit.",
+          "input": "Target skill, change evidence, intended behavior and audit mode.",
+          "output": "Verification-only corrections, live evidence and product findings.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "ship",
+          "when": "The change invalidates existing project verification instructions.",
+          "input": "Target project skill, affected behavior and current revision/working state.",
+          "output": "Updated and re-driven affected journeys; no product edits.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Relevant behavior changes expose stale project verification journeys.",
+          "input": "Target skill and affected paths, intended behavior and source evidence.",
+          "output": "Checked maintenance corrections with explicit unverified paths.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        }
+      ]
+    },
+    {
+      "name": "make-bot-ui",
+      "status": "available",
+      "owner": "skills/make-bot-ui/SKILL.md",
+      "purpose": "Build a UI backed by authorized host automation and credential handling.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A custom UI for bot webhook actions is requested.",
+          "input": "Requested actions, receiver contract, workspace and existing network/credential authority.",
+          "output": "Local UI/server and verification, plus live setup or authority gaps.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "no-comments",
+      "status": "available",
+      "owner": "skills/no-comments/SKILL.md",
+      "purpose": "Review structural alternatives while preserving unresolved safety intent.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A comment reveals a structural issue; never blanket-delete comments.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Review structural alternatives while preserving unresolved safety intent.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "recall",
+      "status": "available",
+      "owner": "skills/recall/SKILL.md",
+      "purpose": "Recover task context and validate it against current workspace and PR evidence.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A pickup lacks relevant working context; reuse an adequate handoff.",
+          "input": "Verified task/workspace identity, scoped history, GBrain leads and PR/run receipt.",
+          "output": "Recovered decisions, current evidence, inherited/refreshed claims and next action.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
+        }
+      ]
+    },
+    {
+      "name": "reflect",
+      "status": "available",
+      "owner": "skills/reflect/SKILL.md",
+      "purpose": "Separate observations, proposed scoped rules and accepted changes.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A session retrospective or lessons for agent guidance are requested.",
+          "input": "Identified conversation, artifacts, source corrections and current guidance/checks.",
+          "output": "Observations, inactive proposals, evidenced accepted changes and dropped claims.",
+          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
+        }
+      ]
+    },
+    {
+      "name": "ship",
+      "status": "available",
+      "owner": "skills/ship/SKILL.md",
+      "purpose": "Finish review, verification, affected docs and release metadata, then hand off a merge-ready PR.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Shipping or preparing/updating a PR for merge is requested.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Finish review, verification, affected docs and release metadata, then hand off a merge-ready PR.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "show-me-your-work",
+      "status": "available",
+      "owner": "skills/show-me-your-work/SKILL.md",
+      "purpose": "Keep the agent’s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Long or unattended work needs recoverable evidence.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Keep the agent’s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ship",
+          "when": "Useful sustained-work checkpoints or resumption.",
+          "input": "Task identity, decisions and evidence pointers.",
+          "output": "Recoverable snapshot and append-only trail.",
+          "return_to_parent": "Return to ship; no rerouting, competing PR/release or new interview."
+        }
+      ]
+    },
+    {
+      "name": "skillpack-update",
+      "status": "available",
+      "owner": "skills/skillpack-update/SKILL.md",
+      "purpose": "Update the installed skillpack or manage its saved update preference through setup/update; retain the public alias.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An update/preference change is requested; bootstrap uses setup/update with the existing consent/cache/recovery owner and continues ordinary work while an optional decision is pending.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Update the installed skillpack or manage its saved update preference.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "swarm",
+      "status": "available",
+      "owner": "skills/swarm/SKILL.md",
+      "purpose": "Partition useful delegated work with explicit ownership and revision-bound evidence.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Distinct work slices or a justified race benefit from parallel workers.",
+          "input": "Done predicate, exact revisions, owned outputs and race rule if relevant.",
+          "output": "Consolidated revision-bound coverage, issues and missing slices.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "Authorized work has independently useful slices with separable outputs.",
+          "input": "Scoped worker briefs, exact revisions, dependency order and checks.",
+          "output": "Bounded artifacts and combined verification gaps for the parent.",
+          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        }
+      ]
+    },
+    {
+      "name": "tdd",
+      "status": "available",
+      "owner": "skills/tdd/SKILL.md",
+      "purpose": "Implement through a failing behavior test and the smallest passing change.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Test-first work or a valuable regression test is appropriate; reuse the contract.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Implement through a failing behavior test and the smallest passing change.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ship",
+          "when": "A supported defect needs a valuable regression test.",
+          "input": "Known public contract and reproduction.",
+          "output": "Failing-before/passing-after repair evidence.",
+          "return_to_parent": "Return to ship; no rerouting, competing PR/release or new interview."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "A diagnosed defect has a valuable practical regression check, or test-first implementation is requested.",
+          "input": "Known contract, reproduction and relevant existing tests.",
+          "output": "Focused failing-before/passing-after evidence and repair, or an explicit practical-test limitation.",
+          "return_to_parent": "Return to figure-it-out without repeating diagnosis or taking PR ownership."
+        }
+      ]
+    },
+    {
+      "name": "teach",
+      "status": "available",
+      "owner": "skills/teach/SKILL.md",
+      "purpose": "Build and continue a learning program with practice, spaced review and evidence of mastery.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Ongoing study or learning-workspace progress is requested.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Build and continue a learning program with practice, spaced review and evidence of mastery.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "technical-writing",
+      "status": "available",
+      "owner": "skills/technical-writing/SKILL.md",
+      "purpose": "Write or update technical docs, checking coverage against actual behavior.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Standalone documentation updates or substantial technical writing are requested.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Write or update technical docs, checking coverage against actual behavior.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ship",
+          "when": "The impact audit finds affected prose.",
+          "input": "Exact candidate, existing impact audit, affected docs and scoped writing task.",
+          "output": "Checked docs, newly discovered coverage gaps and verification limits; ship retains the impact audit.",
+          "return_to_parent": "Return to ship; no rerouting, competing PR/release or new interview."
+        }
+      ]
+    },
+    {
+      "name": "typescript-best-practices",
+      "status": "available",
+      "owner": "skills/typescript-best-practices/SKILL.md",
+      "purpose": "Model transport and domain types with correct runtime guarantees.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A TypeScript type/interface decision needs this reference.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Model transport and domain types with correct runtime guarantees.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "wait-what",
+      "status": "available",
+      "owner": "skills/wait-what/SKILL.md",
+      "purpose": "Re-explain the previous answer in plain language with missing context.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "Clear confusion or a request to pitch the last explanation again."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Clear confusion or a request to pitch the last explanation again.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Re-explain the previous answer in plain language with missing context.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "why",
+      "status": "available",
+      "owner": "skills/why/SKILL.md",
+      "purpose": "Investigate reasons across code/history/GBrain with explicit coverage gaps.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A code/design rationale question needs evidence beyond a narrow safety anchor.",
+          "input": "Question, target code identity and authorized source/workspace scope.",
+          "output": "Cited rationale, inference, competing explanations and explicit source coverage.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "figure-it-out",
+          "when": "An unresolved consequential historical constraint bears on the repair or implementation.",
+          "input": "Code anchor, precise rationale question and known hypothesis.",
+          "output": "Source-grounded constraints and gaps returned to the execution owner.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        },
+        {
+          "caller": "blast-radius",
+          "when": "A consequential safety assumption cannot be settled by its narrow code/history anchor.",
+          "input": "Change identity, unresolved assumption and bounded rationale question.",
+          "output": "Historical constraint and supporting or missing evidence for the safety assessment.",
+          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
+        }
+      ]
+    },
+    {
+      "name": "wizard",
+      "status": "available",
+      "owner": "skills/wizard/SKILL.md",
+      "purpose": "Generate a guided script for setup or cutover steps requiring human access or judgment.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Human-only steps remain after the agent has done its part.",
+          "input": "Prepared agent-executable work, remaining human-only steps and actual config/CI destinations.",
+          "output": "Validated guided script, run command, intended writes and unverified manual steps.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "wstack",
+      "status": "available",
+      "owner": "skills/wstack/SKILL.md",
+      "purpose": "Load shared conventions and find the task's owning capability.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "host",
+          "when": "The host loads the managed reference or workflow selection/help is requested.",
+          "input": "Task scope, known decisions and relevant evidence.",
+          "output": "Load shared conventions and find the task's owning capability.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    }
+  ]
+}

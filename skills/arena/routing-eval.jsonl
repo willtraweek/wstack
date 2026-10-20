@@ -1,0 +1,10 @@
+{"intent": "Arena this storage design; produce alternatives against the same inputs.", "expected_skill": "arena"}
+{"intent": "Compare isolated alternatives for the import pipeline.", "expected_skill": "arena"}
+{"intent": "Run competing implementations of the parser and judge the outputs.", "expected_skill": "arena"}
+{"intent": "Produce competing design candidates before we choose a shape.", "expected_skill": "arena"}
+{"intent": "Arena this draft with independent judgment and one coherent result.", "expected_skill": "arena"}
+{"intent": "Discuss the stakes of this decision while I am away.", "expected_skill": null}
+{"intent": "Sketch a single viable interface without producing multiple artifacts.", "expected_skill": null}
+{"intent": "Explain what an arena means in Roman history.", "expected_skill": null}
+{"intent": "Review the architecture plan and return only a sketch.", "expected_skill": "architect"}
+{"intent": "Run the council unattended on this personal decision.", "expected_skill": "auto-council"}

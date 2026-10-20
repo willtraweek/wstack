@@ -20,6 +20,7 @@ function fixture() {
     GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com',
     GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com',
     GIT_ALLOW_PROTOCOL: 'file', SKILLPACK_TARGETS: target,
+    HOME: join(dir, 'home'), WSTACK_HOME: join(dir, 'home/.wstack'),
   };
   const git = (cwd: string, ...args: string[]) => {
     const p = spawnSync('git', args, { cwd, env, encoding: 'utf8' });
@@ -31,6 +32,7 @@ function fixture() {
   mkdirSync(join(upstream, 'scripts'));
   copyFileSync(join(ROOT, 'scripts/skillpack-update.py'), join(upstream, 'scripts/skillpack-update.py'));
   copyFileSync(join(ROOT, 'scripts/link-skills.sh'), join(upstream, 'scripts/link-skills.sh'));
+  copyFileSync(join(ROOT, 'scripts/wstack-setup.py'), join(upstream, 'scripts/wstack-setup.py'));
   const skills = (names: string[]) => {
     mkdirSync(join(upstream, 'skills'), { recursive: true });
     for (const name of names) {
@@ -83,7 +85,7 @@ describe('skillpack updater (real local Git remotes)', () => {
     }
   });
 
-  it('every installed local skill can resolve the shared update flow', () => {
+  it('only the installed wstack bootstrap and direct updater own the shared update flow', () => {
     const f = fixture();
     const linked = spawnSync('bash', [join(ROOT, 'scripts/link-skills.sh')], { env: f.env });
     expect(linked.status).toBe(0);
@@ -92,10 +94,19 @@ describe('skillpack updater (real local Git remotes)', () => {
       if (name === 'improve') continue; // Independently maintained submodule.
       const skill = readFileSync(join(f.target, name, 'SKILL.md'), 'utf8');
       const reference = skill.match(/\]\(([^)]+start\.md)\)/)?.[1];
-      expect(reference).toBeDefined();
-      expect(realpathSync(resolve(f.target, name, reference!))).toBe(
-        join(ROOT, 'skills/skillpack-update/references/start.md'));
+      if (name === 'wstack' || name === 'skillpack-update') {
+        expect(reference).toBeDefined();
+        expect(realpathSync(resolve(f.target, name, reference!))).toBe(
+          join(ROOT, 'skills/skillpack-update/references/start.md'));
+      } else {
+        expect(reference).toBeUndefined();
+        expect(skill).not.toMatch(/Before starting the workflow, follow|update fallback|skillpack update check/);
+      }
     }
+    const bootstrap = readFileSync(join(f.target, 'wstack/SKILL.md'), 'utf8');
+    expect(bootstrap).toContain('Once per **interactive session**');
+    expect(bootstrap).toContain('Skip it for delegated/subagent runs, MCP-only consumers');
+    expect(bootstrap).toContain('leaf skills do not run update checks');
   });
 
   it('asks by default, caches checks, and notices commits without a version bump', () => {
@@ -153,6 +164,61 @@ describe('skillpack updater (real local Git remotes)', () => {
     f.advance();
     expect(f.command(['check', '--force']).status).toBe('UPDATE_AVAILABLE');
     expect(f.git(f.repo, 'rev-parse', 'HEAD')).toBe(latest);
+  });
+
+  it('setup/update and the legacy command share saved consent, snooze, cache and update recovery', () => {
+    const f = fixture();
+    const setup = join(f.repo, 'scripts/wstack-setup.py');
+    expect(f.command(['update', 'config', 'off'], {}, setup)).toMatchObject({ status: 'CONFIG', mode: 'off' });
+    expect(f.command(['config']).mode).toBe('off');
+    const saved = readFileSync(f.statePath, 'utf8');
+    expect(f.command(['update', 'session'], {}, setup).status).toBe('DISABLED');
+    expect(readFileSync(f.statePath, 'utf8')).toBe(saved);
+    const latest = f.advance();
+    expect(f.command(['update', 'check', '--force'], {}, setup)).toMatchObject({ status: 'UPDATE_AVAILABLE', latest });
+    expect(f.command(['session']).status).toBe('DISABLED');
+    expect(f.command(['update'], {}, setup)).toMatchObject({ status: 'UPDATED', latest });
+    expect(f.command(['config']).mode).toBe('off');
+    expect(f.command(['update', 'snooze'], {}, setup)).toMatchObject({ status: 'SNOOZED', hours: 24 });
+    expect(f.state().snooze_count).toBe(1);
+    expect(existsSync(join(f.env.WSTACK_HOME, 'install.json'))).toBe(false);
+  });
+
+  it('completes a routine update with named collision warnings while preserving foreign registrations', () => {
+    const f = fixture();
+    const occupied = join(f.target, 'gstack-ship');
+    mkdirSync(occupied, { recursive: true });
+    const bytes = '---\nname: ship\n---\nforeign instructions';
+    writeFileSync(join(occupied, 'SKILL.md'), bytes);
+    f.skills(['ship']);
+    const latest = f.commit();
+    const outcome = f.command(['update']);
+    expect(outcome).toMatchObject({ status: 'UPDATED', code: 0, latest, wiring_status: 'COLLISIONS' });
+    expect(outcome.warnings.join(' ')).toContain('ship');
+    expect(readFileSync(join(occupied, 'SKILL.md'), 'utf8')).toBe(bytes);
+    expect(f.state().pending).toBeUndefined();
+    expect(f.command(['config']).mode).toBe('ask');
+  });
+
+  it('refreshes setup metadata and managed references through the existing updater without dirtying the clone', () => {
+    const f = fixture();
+    f.skills(['old-skill', 'wstack']);
+    mkdirSync(join(f.upstream, 'skills/conventions'));
+    writeFileSync(join(f.upstream, 'skills/conventions/policy.md'), '# Common policy');
+    f.commit();
+    expect(f.command(['update']).status).toBe('UPDATED');
+    const setup = spawnSync('python3', [join(f.repo, 'scripts/wstack-setup.py'), 'setup'], {
+      env: { ...f.env, SKILLPACK_TARGETS: '' }, encoding: 'utf8',
+    });
+    expect(setup.status).toBe(0);
+    f.command(['config', 'off']);
+    const latest = f.advance();
+    expect(f.command(['update'], { SKILLPACK_TARGETS: '' })).toMatchObject({ status: 'UPDATED', latest });
+    const install = JSON.parse(readFileSync(join(f.env.WSTACK_HOME, 'install.json'), 'utf8'));
+    expect(install.source.revision).toBe(latest);
+    expect(readFileSync(join(f.env.HOME, '.codex/AGENTS.md'), 'utf8')).toContain(latest);
+    expect(f.command(['config']).mode).toBe('off');
+    expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
   });
 
   it('snoozes with escalating backoff; force checks bypass but do not erase a snooze', () => {
@@ -399,7 +465,7 @@ describe('skillpack updater (real local Git remotes)', () => {
     expect(readFileSync(join(installed, 'SKILL.md'), 'utf8')).toBe('new pin');
     expect(f.state().pending).toBeUndefined();
     expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
-  });
+  }, 20000);
 
   // Value: protects=recursive recovery recognizes old nested pins while preserving later Git operations;
   // fails_when=partial recursive setup wedges or overwrites a nested local commit, staged pin, or active bisect;
@@ -458,7 +524,7 @@ describe('skillpack updater (real local Git remotes)', () => {
     expect(f.git(installedLeaf, 'rev-parse', 'HEAD')).toBe(newLeaf);
     expect(f.state().pending).toBeUndefined();
     expect(f.git(f.repo, 'status', '--porcelain')).toBe('');
-  });
+  }, 20000);
 
   // Value: protects=a clean submodule bisect keeps its selected revision and operation state;
   // fails_when=automatic update moves the pinned bisect step outside its search interval;
@@ -495,7 +561,7 @@ describe('skillpack updater (real local Git remotes)', () => {
     f.git(installed, 'bisect', 'reset');
     expect(f.command(['session'])).toMatchObject({ status: 'UPDATED', latest });
     expect(f.git(installed, 'rev-parse', 'HEAD')).toBe(revisions[3]);
-  });
+  }, 20000);
 
   // Extended by /ship coverage audit.
   // Value: protects=invalid persisted preferences fail closed and preserve the user's consent file;

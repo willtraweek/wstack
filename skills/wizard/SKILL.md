@@ -1,7 +1,7 @@
 ---
 name: wizard
-version: 1.0.0
-description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
+version: 1.1.0
+description: "Generate a guided script for setup or cutover steps that require human access or judgment. Use for manual dashboard, credential, or provisioning steps after the agent has completed what it can."
 triggers:
   - "make me a setup wizard"
   - "walk me through setting up"
@@ -18,46 +18,45 @@ metadata:
   notes: "Copies template.sh; never hand-edit the library above the STAGES marker."
 ---
 
-Before starting the workflow, follow the [skillpack update check](../skillpack-update/references/start.md) once per session when running from a local checkout.
-
 # Wizard
 
-> Upstream skill content from `mattpocock/skills`, licensed MIT.
+Adapted from Matt Pocock's interactive setup template.
 
-A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another.
+Resolve this file through symlinks to the skillpack root before opening siblings.
+Load `skills/conventions/policy.md` and relevant host guidance once; remote
+consumers use the supplied revision-bound conventions capsule.
 
-The delightful UX is already solved by [template.sh](template.sh): stage-by-stage progress, confirmation gates, cross-platform URL opening (including WSL), hidden secret entry, idempotent `.env` upserts, `gh secret`/`gh variable` writes, and a closing summary. **Your job is only to scope the procedure and author its stages.** The library above the `STAGES` marker is identical in every wizard; that consistency is the point: never hand-edit it.
+Prepare a runnable guided script for the steps that actually require the human's
+account access or judgment. Complete the authorized agent-executable work first:
+inspect existing config and CI references, resolve commands and destinations,
+prepare files and checks, and perform supported reversible setup. Missing access
+can leave one manual stage without stopping independent preparation.
 
-A wizard is ephemeral by default: built for one run, saved to a scratch or `scripts/` path, deleted when the job's done. Commit it only when the user wants a repeatable setup path that should live in the repo.
+## Prepare before handoff
 
-## Process
+1. Reuse the known goal, scope and credentials policy. Inspect example/config names
+   and workflows without printing secret values. Determine each remaining stage's
+   source, destination, secret/public status, prerequisites and success check.
+2. Verify dashboard instructions against current official docs or available browser
+   evidence. Name an uncertain step honestly instead of inventing a click path.
+3. Copy [template.sh](template.sh) to the authorized scratch or project location.
+   Keep the library above `STAGES` intact. Replace the example stages, set
+   `TOTAL_STAGES`, and use its `stage`, `open_url`, `ask`/`ask_secret`, `write_env`,
+   `set_secret`/`set_var`, `pause` and `confirm` helpers as needed. An env value
+   need not also become a CI secret: follow actual workflow references.
+4. Validate required captured values in the stages before writing or making an
+   external change. Hidden entry does not validate input; blank input/EOF must
+   not advance a required credential stage. Do not source the captured .env as
+   shell code or persist values in a format that cannot represent them correctly.
+   Confirm the target and effect before an irreversible stage.
+5. Run `bash -n <script>` and `shellcheck` if available, make it executable, and
+   trace values to their destinations. Noninteractive isolated checks may exercise
+   stage logic; do not run human/browser stages end-to-end yourself. Do not put
+   credentials in examples, logs, generated source or commits.
 
-### 1. Scope the procedure
-
-Work out every manual step the human must take and every value that gets captured along the way. Read the repo first, don't ask cold:
-
-- For setup: `.env`, `.env.example`, `.env.*`, `README`, `docker-compose*`, framework config, and `.github/workflows/*` (every `secrets.*` / `vars.*` reference is a value the wizard must produce).
-- For a migration or transition: the current state, the target state, and the irreversible actions between them.
-
-Then show the user the ordered list of stages and the values each produces, and confirm: they may add, drop, or reorder.
-
-**Done when:** every stage is named in order, and for each captured value you know (a) where the human gets it, (b) where it's written (`.env`, a GitHub secret, both, or nowhere; some stages are pure actions), and (c) whether it's secret (hidden entry) or public.
-
-### 2. Map each stage's journey
-
-For each stage, write the precise path a human follows: which URL to open, what to do there, where a value is shown, which variable it fills: e.g. "Dashboard → Developers → API keys → Reveal test key → copy". Where you don't actually know the current UI or the exact command, say so and ask the user or check the docs: never invent steps that may not exist.
-
-**Done when:** every stage traces to concrete instructions a stranger could follow.
-
-### 3. Author the wizard
-
-Copy `template.sh` to the target path. Replace the example stage with one `stage` per step, in dependency order. Use the library helpers: `stage`, `say`/`step`, `open_url`, `ask`/`ask_secret`, `write_env`, `set_secret`/`set_var`, `pause`/`confirm`. Set `TOTAL_STAGES` to the number of stages you wrote.
-
-Hold the bar the template sets: open the URL before asking for its value, use `ask_secret` for anything secret, `write_env` every persisted value, `set_secret` only the values CI actually needs, and `confirm` before any irreversible action. Each `stage` clears the screen so only the current step is visible: keep a stage to one focused task so nothing the human needs scrolls away. Don't touch the library above the marker.
-
-### 4. Verify and hand off
-
-- `bash -n <script>`; run `shellcheck` if available.
-- `chmod +x <script>`.
-- Don't run it end-to-end yourself: it opens browsers and blocks on human input. Trace it statically instead: every value from step 1 is captured and lands where step 1 said, and every `set_secret` name exactly matches a `secrets.*` reference in CI.
-- Tell the user how to run it. If it's a repeatable setup path, commit it and link it from the README so the next person runs the script instead of asking an AI.
+Hand off the prepared script path, exact command, remaining stages, expected
+writes and any unverified dashboard steps. This is the point to involve the human;
+no generic stage-list approval is needed before authoring. Keep the script in
+scratch by default. For a requested repeatable setup path, retain a secret-free
+script and usage link in the project's normal locations. Generating a wizard does
+not itself authorize running its external mutations.

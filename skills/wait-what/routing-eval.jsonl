@@ -4,3 +4,11 @@
 {"intent": "explain that again simply, I'm missing the context", "expected_skill": "wait-what"}
 {"intent": "re-pitch that last message in plain language", "expected_skill": "wait-what"}
 {"intent": "wait what does that mean for the sync job?", "expected_skill": "wait-what"}
+{"intent": "I lost you; explain that last answer with the missing context.", "expected_skill": "wait-what"}
+{"intent": "The explanation is clear; continue implementing the agreed change.", "expected_skill": null}
+{"intent": "Apply the documented naming decision to this local variable.", "expected_skill": null}
+{"intent": "Return the final artifact using the already supplied requirements.", "expected_skill": null}
+{"intent": "Say that without jargon; I missed why this matters.", "expected_skill": "wait-what"}
+{"intent": "Restate your last message more simply, with an example.", "expected_skill": "wait-what"}
+{"intent": "Summarize the changes in these source files.", "expected_skill": null}
+{"intent": "Repeat the goal I gave you before planning.", "expected_skill": null}

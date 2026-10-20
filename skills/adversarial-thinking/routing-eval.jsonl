@@ -3,3 +3,7 @@
 {"intent":"Red-team this strategy and find the weakest assumption","expected_skill":"adversarial-thinking"}
 {"intent":"Distill my thinking from this session into reusable heuristics","expected_skill":"adversarial-thinking"}
 {"intent":"Convene a socratic council on this hard decision","expected_skill":"adversarial-thinking"}
+{"intent":"Distill my thinking from the worked thread; no more questions are needed.","expected_skill":"adversarial-thinking"}
+{"intent":"Auto-council this while I am away and bring back dissent.","expected_skill":"auto-council"}
+{"intent":"Grill me on this spec; I want to answer questions.","expected_skill":"grilling"}
+{"intent":"Please fix the failing build from this stack trace.","expected_skill":null}

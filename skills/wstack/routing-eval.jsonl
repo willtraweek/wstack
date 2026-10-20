@@ -1,0 +1,7 @@
+{"intent":"use wstack for this workflow","expected_skill":"wstack"}
+{"intent":"/wstack help me choose a workflow","expected_skill":"wstack"}
+{"intent":"wstack help: what capabilities are available?","expected_skill":"wstack"}
+{"intent":"which wstack skill owns PR preparation?","expected_skill":"wstack"}
+{"intent":"use wstack and apply my working conventions","expected_skill":"wstack"}
+{"intent":"Rename this local variable to count","expected_skill":null}
+{"intent":"What is two plus two?","expected_skill":null}

@@ -4,22 +4,35 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-10-19
+
 ### Added
-- `skillpack-update`: gstack-style update choices with saved opt-in, hourly checks at
-  skill startup, escalating snoozes, and an off switch. Updates fast-forward clean
+- Add Mermaid guides to the README, workflow reference and bootstrap runbook for routing, PR completion, decisions, context and live cutover recovery.
+- Make wstack the owned workflow for review, verified repairs, documentation, recoverable release preparation and PR handoff, with reversible GStack retirement. <!-- wstack-release:wstack-first-slice -->
+  Shared host/model/delegation guidance and map-generated help preserve one task
+  owner. `ship` and `interrogate` include deterministic release/receipt helpers,
+  documentation-impact checks and the owned release policy. `show-me-your-work`
+  adds stable project identity, separate runs, atomic state/handoffs and serialized,
+  spreadsheet-safe TSV appends. The GBrain v2 closure is declared but unpublished.
+- Repeatable setup/doctor preserves preferences/history, converges same-repository
+  links, reports effective-name collisions, manages policy references and supports
+  explicit cutover backups with exact rollback.
+- Complete pinned PStack dispositions distinguish tracked merges, comparison-only
+  owned rewrites and exclusions. Read-only drift status exposes additions,
+  removals, missing bases, broken references and conflicts; activated mappings
+  describe the implemented owners across the complete catalog.
+- `skillpack-update`: saved opt-in update choices, hourly caching through the shared
+  session bootstrap, escalating snoozes, and an off switch. Updates fast-forward clean
   installs on origin's default branch, sync pinned submodules, and refresh skill links.
   Local work and development worktrees are preserved; failed setup is reported explicitly.
-- `auto-council` — unattended evolution of `adversarial-thinking`, autoplan-style (auto-decide replaces Will's
-  answers, never the analysis): one intake gate, 4-8 isolated seats spawned through the host's native agents,
-  one objection round, synthesis that labels Mechanical / Taste / Will-only calls, a final gate that leads with
-  the assumptions, and targeted second passes. v0.1.0 was an unfiled draft; v0.2.0 folds in adversarial reviews
-  by Muse (`muse-wonder-full-1.0`) and Codex (`gpt-6-astra`). 0.2.1 tightened it (~4.4k to ~3.4k tokens); 0.2.2 restores what
-  the compression lost and takes the round-2 Muse/Astra findings: completion counted by handle on host events,
-  no clock; full packet on every rerun; reframe exit; cited Mechanical calls; seat record posted before the final gate;
-  steering check and the anti-patterns section cut as redundant.
+- `auto-council` runs an unattended panel with four to eight isolated seats, one
+  objection round, handle-based completion, complete packets on reruns and a
+  framing attack. It reports Mechanical, Taste and Will-only calls, preserves
+  dissent and supports a fresh synthesizer; sufficient briefs skip redundant intake.
 - Vendored `in-your-own-words` from `cursor/plugins` pstack @ `c86f349b` (user-invoked playback of the user's goal and problem). `wait-what` still re-pitches the last message.
-- `docs/WORKFLOW.md`: which gstack/skillpack skill to use when, as lanes scaled by risk.
-  README, bootstrap runbook and `skillpack.json` now state the pack is a gstack companion.
+- `docs/WORKFLOW.md`: routes scaled by task scope, with every retired GStack route
+  assigned an owned capability or explicit interim action. README, bootstrap and
+  pack description now make wstack the default and document setup and exact rollback.
 - `scripts/link-skills.sh` automatically symlinks every manifest skill into `~/.gemini/antigravity-cli/skills`
   when `~/.gemini/antigravity-cli` is present, alongside `~/.claude/skills` and `~/.codex/skills`.
 - Muse support, documented in README, bootstrap runbook and `link-skills.sh`: Muse 1.4.8 reads `~/.agents/skills`,
@@ -28,13 +41,79 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   for skills that left the manifest or whose target is gone.
 - `scripts/upstream-check.sh` + weekly `com.willtraweek.skillpack-upstream-check` LaunchAgent: read-only
   drift report that the gbrain watchdog turns into a Telegram alert. Never applies.
-- README skills table grouped by workflow lane.
+- README skills table covers the current catalog and conventions reference library.
+- Add the investigation family: `figure-it-out` for reproduced bug repairs and
+  sustained implementation, `how` for behavior, `why` for source-grounded rationale,
+  and `blast-radius` for hidden change impact.
+- Add `architect`, `arena` and `swarm` for scoped architecture, compared artifacts
+  and useful parallel work. Add reusable journey verification, verification upkeep,
+  bounded invariant checks and `benchmark-checklist` for defensible measurements.
+- Add standalone documentation coverage and writing, TypeScript modeling guidance,
+  safe comment audits, plain code explanations and bot UI workflows, backed by
+  24 conditional principle references.
+- Add `automate-me`, `recall`, `reflect`, `correct` and `ketchup` for evidence-backed
+  conventions, validated context pickup, session lessons, checked corrections and
+  current progress. Inferred preferences remain inactive until accepted.
+- Add explicit complete GStack retirement: an evidence-based plan, registration
+  and hook removal, a background-updater guard, verified pull-job disabling,
+  phase-aware doctor and retained backups with exact wiring rollback. Live
+  retirement and fresh-host acceptance remain pending; history, the pull script
+  and LaunchAgent are preserved.
 
 ### Changed
-- `adversarial-thinking` 0.4.1: description names the hand-off to `auto-council` for unattended runs, so the two
+- Shared policy: decide and continue on reversible choices with a recommendation, within existing authority.
+- Model roles: delegated subagents default to GPT-6.1-Sol or Grok 4.7 for cost; no Google model (including Gemini) is ever used; Claude Fable runs only with Will's manual approval, with Claude Opus used instead.
+- `adversarial-thinking` 0.5.1: description names the hand-off to `auto-council` for unattended runs, so the two
   skills don't route on the same job.
-- `tdd` reads the newest gstack eng-review Test Plan for the current repo + branch and uses its
-  Critical Paths as the pre-agreed seams. `codebase-design` checks new seams in a gstack plan.
+- `tdd` 1.1.1 reuses accepted plans/public contracts without requiring a GStack Test
+  Plan or invoking GStack helpers. Supplied Critical Paths remain useful behavior
+  contracts. Cleanup and test pruning are direct; review/PR work uses owned
+  `interrogate`/`ship`. `codebase-design` 1.1.1 checks new seams in any accepted task plan.
+- Communication helpers `wait-what`, `in-your-own-words` and `grill-with-docs`
+  permit their natural-language cues without unsolicited playback or interviews.
+- Move installer startup checks from leaf skills to wstack's shared bootstrap,
+  retaining explicit `skillpack-update` and existing consent/recovery protections.
+- Extend ship for existing three-/four-part releases, explicit synchronized version
+  companions, dated changelogs and complete documentation-impact checks. Preserve
+  repository-owned release commands, one release intent and no-op resumes.
+- Reshape personal decision, research, ingestion, digest, workflow and learning
+  skills around sufficient briefs and conditional procedures. Preserve unattended
+  panel guarantees, neutral source digestion and durable mastery records.
+- Refine TDD, requested interviews, module/domain design, explanation repair,
+  goal playback, guided human setup and rendered explainers. Preserve useful
+  failing-before checks, behavior and safety constraints; retain upstream licenses.
+- Route explicit updates through `wstack-setup.py update`, retaining the
+  `skillpack-update` alias and the existing consent/cache/recovery state. Retire
+  the upstream worktree-deletion/audit playbook without a replacement.
+- Document every available owner and the GStack replacement gaps, with the live
+  retirement/fresh-session/rollback sequence reserved for merge and Will's go.
+- Ground conventions in the live laptop audit without adding a standing rule,
+  retaining its source limits and inactive proposals. Document T3's inline HTML
+  visuals; editable diagram-file export remains a gap.
+
+### Fixed
+- Recover retirement safely when an outside writer changes a target after backup:
+  pre-mutation aborts permit retry, and rollback preserves entries never touched
+  by the transaction while recovering interrupted moves, writes and relinks.
+- Preserve unrelated foreign skill names during setup, require isolated state for
+  custom-target setup, share registration locks across temporary roots, and keep
+  no-op relinks/setup from invalidating cutover rollback. Unchanged rollback
+  entries preserve later work; unreadable foreign skills warn without blocking
+  owned links, foreign-byte decoding retains effective-name collision checks, and
+  repeated cutover selections preserve correct owned links. Shared locks reject
+  unsafe directories and symlinks. Ship verifies remote base freshness and reports
+  unavailable independent review before a merge-ready handoff.
+- Narrow ship's phrase triggers to avoid matching unrelated words, rephrase routing
+  fixtures, and guard routing/lint regressions with GBrain's resolver against recorded
+  baseline debt. Cutover guidance requires a fresh Claude session and doctor check
+  after GStack's SessionStart hook re-renders registrations.
+- Handle large release histories without Git stdout-buffer failures during ship.
+- Preserve already-authorized cold recovery without a new launch gate. Distinguish
+  plain transcript filing from the agent decision trail, route concurrent run
+  identity to its owner, and bind reusable ship evidence to reproducible snapshots.
+- Remove ordinary-language trigger collisions, restore personal workflow guarantees,
+  centralize principle references, and generate current delivery declarations for
+  all 43 catalog skills. Local validation does not claim remote publication.
 
 ## [0.5.0] - 2026-10-06
 

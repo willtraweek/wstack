@@ -3,7 +3,13 @@
     "Registry of third-party skills vendored under skills/, each pinned to an upstream commit.",
     "Sync tool: bun scripts/sync-vendored-skills.ts check|apply|add  (see the script header for full usage).",
     "files maps UPSTREAM repo-relative paths -> paths inside local_dir. local_only files are never touched by sync.",
-    "SECURITY: vendored SKILL.md files are instructions agents execute. Review diffs before apply; never cron apply (check is safe unattended)."
+    "SECURITY: vendored SKILL.md files are instructions agents execute. Review diffs before apply; never cron apply (check is safe unattended).",
+    "treatment defaults to tracked for existing skills; owned-rewrite is comparison-only; excluded is acknowledged and never copied.",
+    "packages pin an inventory audit independently of per-skill merge bases. A package pin never advances a skill pin.",
+    "Disposition paths ending in / are directory families; the longest matching path owns a file. New files since the inventory pin still require disposition review.",
+    "state=planned acknowledges ownership without claiming an adaptation exists. owners are capability directories, not asserted file mappings; add files mappings when implemented.",
+    "review <package> <disposition> shows owned deltas; --accept <full-head-sha> records an explicit comparison after review, without merging.",
+    "The improve submodule remains separately owned and outside vendored file merges."
   ],
   "skills": [
     {
@@ -21,9 +27,13 @@
         "LICENSE": "LICENSE.md"
       },
       "local_only": [
+        "agents/openai.yaml",
+        "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "The vendored *-FORMAT.md templates ship with no YAML frontmatter, so gbrain would title every workspace's MISSION.md/RESOURCES.md/GLOSSARY.md/NOTES.md identically from the filename (title = frontmatter.title || filename, no H1 fallback -- see markdown.ts:111). SKILL.md's local 'GBrain workspace convention' section instructs the agent to add title/type frontmatter itself rather than patching the upstream templates (keeps 3-way merges clean). If upstream ever adds frontmatter to these templates, that instruction becomes redundant, not wrong."
+      "notes": "Owned wstack mastery workspace and immutable assessment engine. Upstream templates retain MIT provenance. Conditional operation references preserve schema/ledger guarantees; apply reviewed upstream comparisons without automatic overwrite. Brain-synced Markdown gets distinct title/type frontmatter.",
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
     },
     {
       "name": "loop-me",
@@ -36,8 +46,13 @@
         "LICENSE": "LICENSE.md"
       },
       "local_only": [
+        "agents/openai.yaml",
+        "references/",
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack rewrite preserves the workflow lens without compulsory grilling; PStack authoring/planning references have separate pinned package mappings and license. Upstream changes are comparison material, never automatic merges."
     },
     {
       "name": "grilling",
@@ -52,7 +67,10 @@
       },
       "local_only": [
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "domain-modeling",
@@ -65,11 +83,15 @@
         "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": "GLOSSARY-FORMAT.md",
         "skills/engineering/domain-modeling/SKILL.md": "SKILL.md",
         "skills/engineering/domain-modeling/agents/openai.yaml": "agents/openai.yaml",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "grill-with-docs",
@@ -84,7 +106,10 @@
       },
       "local_only": [
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings.",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
     },
     {
       "name": "wizard",
@@ -100,7 +125,10 @@
       },
       "local_only": [
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "wait-what",
@@ -111,11 +139,15 @@
       "files": {
         "skills/productivity/wait-what/SKILL.md": "SKILL.md",
         "skills/productivity/wait-what/agents/openai.yaml": "agents/openai.yaml",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings.",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
     },
     {
       "name": "tdd",
@@ -128,11 +160,15 @@
         "skills/engineering/tdd/agents/openai.yaml": "agents/openai.yaml",
         "skills/engineering/tdd/mocking.md": "mocking.md",
         "skills/engineering/tdd/tests.md": "tests.md",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "codebase-design",
@@ -145,11 +181,16 @@
         "skills/engineering/codebase-design/DESIGN-IT-TWICE.md": "DESIGN-IT-TWICE.md",
         "skills/engineering/codebase-design/SKILL.md": "SKILL.md",
         "skills/engineering/codebase-design/agents/openai.yaml": "agents/openai.yaml",
-        "LICENSE": "LICENSE.md"
+        "LICENSE": "LICENSE-mattpocock.md"
       },
       "local_only": [
+        "LICENSE.md",
+        "references/",
         "routing-eval.jsonl"
-      ]
+      ],
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
       "name": "in-your-own-words",
@@ -164,6 +205,1358 @@
       "local_only": [
         "routing-eval.jsonl",
         "agents/openai.yaml"
+      ],
+      "treatment": "tracked",
+      "notes": "Invocation-policy/frontmatter edits and local-only files are local adaptations; tracked 3-way merges preserve them. Keep c86f349b as this skill's coordinated provenance/merge base; the package inventory audit at 75fabace does not replace it."
+    }
+  ],
+  "packages": [
+    {
+      "name": "pstack",
+      "repo": "cursor/plugins",
+      "pinned_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+      "license_path": "pstack/LICENSE",
+      "inventory_roots": [
+        "pstack/",
+        "harness/pstack/claude-code/"
+      ],
+      "notes": "pstack/ covers skills, agents, docs, automations, assets, LICENSE and all top-level packaging files, including future additions. The sibling Claude Code packaging is explicitly excluded. Planned owners do not assert that their directories/files have shipped.",
+      "dispositions": [
+        {
+          "id": "claude-sibling-packaging",
+          "path": "harness/pstack/claude-code/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Separate sibling packaging outside the audited pstack root; acknowledge and inventory it without importing a second host runtime."
+        },
+        {
+          "id": "cursor-packaging",
+          "path": "pstack/.cursor-plugin/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Upstream packaging is replaced by owned provider registration."
+        },
+        {
+          "id": "gitignore",
+          "path": "pstack/.gitignore",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Upstream package tooling metadata is not owned skill behavior."
+        },
+        {
+          "id": "license",
+          "path": "pstack/LICENSE",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/wstack",
+            "skills/interrogate",
+            "skills/show-me-your-work",
+            "skills/ship"
+          ],
+          "reason": "Preserve this exact package license in every adapted skill; tracked in-your-own-words retains its own license mapping. The files map records the primary copy; byte-identical copies also ship at skills/interrogate/LICENSE.md, skills/show-me-your-work/LICENSE.md and skills/ship/LICENSE.md.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/LICENSE": "skills/wstack/LICENSE.md"
+          }
+        },
+        {
+          "id": "readme",
+          "path": "pstack/README.md",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Reference material for owned docs; upstream branding is not copied."
+        },
+        {
+          "id": "comment-sicko",
+          "path": "pstack/agents/comment-sicko.md",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Retire persona and blanket comment deletion; selected checks belong to no-comments."
+        },
+        {
+          "id": "delegate-brief",
+          "path": "pstack/agents/poteto-agent.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions"
+          ],
+          "reason": "Replace with scoped native delegate briefs and explicit shared-policy delivery.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/agents/poteto-agent.md": "skills/conventions/delegation.md"
+          }
+        },
+        {
+          "id": "branding",
+          "path": "pstack/assets/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Upstream branding assets are not active instructions or copied branding."
+        },
+        {
+          "id": "benny-resources",
+          "path": "pstack/automations/benny/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Will explicitly excluded Benny skills, prompts, configuration and exclusive wiring."
+        },
+        {
+          "id": "reproduce-and-fix-issues",
+          "path": "pstack/automations/benny/skills/reproduce-and-fix-issues/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Excluded by Will; do not install Benny or its exclusive automation dependencies."
+        },
+        {
+          "id": "setup-benny",
+          "path": "pstack/automations/benny/skills/setup-benny/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Excluded by Will; do not install Benny or its exclusive automation dependencies."
+        },
+        {
+          "id": "triage-issue-reports",
+          "path": "pstack/automations/benny/skills/triage-issue-reports/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Excluded by Will; do not install Benny or its exclusive automation dependencies."
+        },
+        {
+          "id": "guide",
+          "path": "pstack/docs/guide/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Reference-only upstream docs and images; owned docs must select reusable material explicitly."
+        },
+        {
+          "id": "host-bindings",
+          "path": "pstack/docs/harness/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions"
+          ],
+          "reason": "Replace host-specific instructions with shared capability references and tested bindings. Concrete T3 operations live in skills/conventions/t3-code.md; other hosts retain explicit capability-discovery and unsupported-binding limits.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/docs/harness/claude-code.md": "skills/conventions/hosts.md"
+          }
+        },
+        {
+          "id": "plugin-manifest",
+          "path": "pstack/plugin.json",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Replaced active host registration with this repository catalogs/setup."
+        },
+        {
+          "id": "architect",
+          "path": "pstack/skills/architect/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/architect"
+          ],
+          "reason": "Adapt: Keep competing designs when useful; do not rerun merely because code crosses any function boundary. Respect sketch-only callers.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/architect/SKILL.md": "skills/architect/SKILL.md",
+            "pstack/skills/architect/references/runner-prompt.md": "skills/architect/references/candidate-brief.md",
+            "pstack/skills/architect/references/rationale-template.md": "skills/architect/references/rationale.md",
+            "pstack/skills/architect/references/design-red-flags.md": "skills/architect/references/design-lenses.md"
+          }
+        },
+        {
+          "id": "arena",
+          "path": "pstack/skills/arena/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/arena"
+          ],
+          "reason": "Adapt: Retain isolated arms and independent judgment; bind artifacts to the same brief and revision.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/arena/SKILL.md": "skills/arena/SKILL.md"
+          }
+        },
+        {
+          "id": "automate-me",
+          "path": "pstack/skills/automate-me/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/automate-me"
+          ],
+          "reason": "Adapt; foundation first: Establish and refresh the user's concise working conventions from scoped history/GBrain and explicit instructions. The initial pass informs all skill adaptations. Reuse known answers, distinguish evidence from inference, and author through the owned portable workflow.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/automate-me/SKILL.md": "skills/automate-me/SKILL.md"
+          }
+        },
+        {
+          "id": "benchmark-checklist",
+          "path": "pstack/skills/benchmark-checklist/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/benchmark-checklist"
+          ],
+          "reason": "Adapt: Use the existing harness/platform and appropriate measurement design; keep work-completed/error checks, not raw throughput alone.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/benchmark-checklist/SKILL.md": "skills/benchmark-checklist/SKILL.md"
+          }
+        },
+        {
+          "id": "blast-radius",
+          "path": "pstack/skills/blast-radius/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/blast-radius"
+          ],
+          "reason": "Adapt: Keep its narrow why code/history anchor distinct from a full why investigation; reserve arena for real alternatives.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/blast-radius/SKILL.md": "skills/blast-radius/SKILL.md"
+          }
+        },
+        {
+          "id": "bro",
+          "path": "pstack/skills/bro/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/wait-what"
+          ],
+          "reason": "Merge: concise plain-language repair and missing context live in wait-what; no second public explanation-repair skill.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/bro/SKILL.md": "skills/wait-what/SKILL.md"
+          }
+        },
+        {
+          "id": "correct",
+          "path": "pstack/skills/correct/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/correct"
+          ],
+          "reason": "Adapt: Preserve the rule-to-enforcement table and prove checks catch the old failure. Do not turn a scoped preference into a universal rule.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/correct/SKILL.md": "skills/correct/SKILL.md"
+          }
+        },
+        {
+          "id": "create-formal-verification-skill",
+          "path": "pstack/skills/create-formal-verification-skill/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/create-formal-verification-skill"
+          ],
+          "reason": "Specialist, adapt: Automatically eligible for a consequential property poorly covered by tests when a bounded check is feasible. Reuse existing checks; generate a project skill when maintained reuse warrants it. Keep code/model correspondence, deliberate failing variants, reproducible reruns and explicit bounds; a model pass is not whole-system correctness.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/create-formal-verification-skill/SKILL.md": "skills/create-formal-verification-skill/SKILL.md"
+          }
+        },
+        {
+          "id": "create-verification-skill",
+          "path": "pstack/skills/create-verification-skill/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/create-verification-skill"
+          ],
+          "reason": "Adapt: Discover existing tools first; run the generated skill before calling it ready. Register it for future automatic use.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/create-verification-skill/SKILL.md": "skills/create-verification-skill/SKILL.md",
+            "pstack/skills/create-verification-skill/references/feature-map-example/README.md": "skills/create-verification-skill/references/generated-skill-contract.md",
+            "pstack/skills/create-verification-skill/references/feature-map-example/create-note.md": "skills/create-verification-skill/references/generated-skill-contract.md",
+            "pstack/skills/create-verification-skill/references/feature-map-example/search.md": "skills/create-verification-skill/references/generated-skill-contract.md"
+          }
+        },
+        {
+          "id": "figure-it-out",
+          "path": "pstack/skills/figure-it-out/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/figure-it-out"
+          ],
+          "reason": "Adapt: Own one run; do not recursively start the global router. A checkpoint is informational unless a real decision needs the user.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/figure-it-out/SKILL.md": "skills/figure-it-out/SKILL.md"
+          }
+        },
+        {
+          "id": "how",
+          "path": "pstack/skills/how/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/how"
+          ],
+          "reason": "Adapt: Preserve explorer/explainer split for substantial scope; a small answer need not start a fresh fan-out.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/how/SKILL.md": "skills/how/SKILL.md",
+            "pstack/skills/how/references/explainer-prompt.md": "skills/how/references/explainer-prompt.md",
+            "pstack/skills/how/references/explorer-prompt.md": "skills/how/references/explorer-prompt.md"
+          }
+        },
+        {
+          "id": "in-your-own-words",
+          "path": "pstack/skills/in-your-own-words/",
+          "treatment": "tracked",
+          "state": "active",
+          "owners": [
+            "skills/in-your-own-words"
+          ],
+          "reason": "Keep the current small skill and attribution; align natural-language discovery and invocation policy without making playback mandatory.",
+          "tracked_skill": "in-your-own-words"
+        },
+        {
+          "id": "interrogate",
+          "path": "pstack/skills/interrogate/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/interrogate"
+          ],
+          "reason": "Adapt: Reuse valid findings; reviewer agreement is not proof. Review changed claims rather than resetting all panels after every fix.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/interrogate/SKILL.md": "skills/interrogate/SKILL.md",
+            "pstack/skills/interrogate/references/reviewer-prompt.md": "skills/interrogate/references/reviewer-prompt.md",
+            "pstack/skills/interrogate/references/rubric.md": "skills/interrogate/references/rubric.md",
+            "pstack/skills/interrogate/references/code-quality-review.md": "skills/interrogate/references/code-quality-review.md",
+            "pstack/skills/interrogate/references/lead-judgment.md": "skills/interrogate/references/lead-judgment.md"
+          }
+        },
+        {
+          "id": "ketchup",
+          "path": "pstack/skills/ketchup/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/ketchup"
+          ],
+          "reason": "Adapt: Automatically check available PR/agent state; work the agent can do is not a user action item. Keep useful evidence and plain language.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/ketchup/SKILL.md": "skills/ketchup/SKILL.md"
+          }
+        },
+        {
+          "id": "maintain-verification-skill",
+          "path": "pstack/skills/maintain-verification-skill/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/maintain-verification-skill"
+          ],
+          "reason": "Adapt: Upstream audits every feature with workers plus a live pass. Keep full-audit mode, add affected-journey maintenance; do not change product code under this role.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/maintain-verification-skill/SKILL.md": "skills/maintain-verification-skill/SKILL.md"
+          }
+        },
+        {
+          "id": "make-bot-ui",
+          "path": "pstack/skills/make-bot-ui/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/make-bot-ui"
+          ],
+          "reason": "Specialist: Retain the pattern, replace Cursor Grok Bot/update_state/secret handoff/Tailscale assumptions with host capabilities. Network exposure and credentials need real authorization.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/make-bot-ui/SKILL.md": "skills/make-bot-ui/SKILL.md"
+          }
+        },
+        {
+          "id": "no-comments",
+          "path": "pstack/skills/no-comments/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/no-comments"
+          ],
+          "reason": "Rewrite: Do not automatically strip comments before every review. Preserve unresolved safety intent; accepted structural fixes can call architect in sketch-only mode.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/no-comments/SKILL.md": "skills/no-comments/SKILL.md"
+          }
+        },
+        {
+          "id": "poteto-help",
+          "path": "pstack/skills/poteto-help/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/wstack"
+          ],
+          "reason": "Owned replacement: Generate discoverable help from the owned wstack catalog and aliases. Help is generated from capabilities.json by skills/wstack/scripts/help.mjs; recipes and prompting are replaced by the owned routing/return boundaries, not copied as separate commands.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-help/SKILL.md": "skills/wstack/references/capability-map.md"
+          }
+        },
+        {
+          "id": "poteto-mode",
+          "path": "pstack/skills/poteto-mode/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/wstack"
+          ],
+          "reason": "Owned replacement: Replace with the single wstack entrypoint grounded by the automate-me pass: common conventions and conditional routing, with host operations referenced once. Shared policy is skills/conventions/policy.md; routing/help is owned by skills/wstack/references/capabilities.json and capability-map.md.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/SKILL.md": "skills/wstack/SKILL.md"
+          }
+        },
+        {
+          "id": "playbook-authoring-a-skill",
+          "path": "pstack/skills/poteto-mode/playbooks/authoring-a-skill.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/loop-me"
+          ],
+          "reason": "`loop-me` plus portable authoring guidance; remove the built-in Cursor author dependency and automatic PR creation for an advisory draft.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/authoring-a-skill.md": "skills/loop-me/references/authoring-a-skill.md"
+          }
+        },
+        {
+          "id": "playbook-autonomous-run",
+          "path": "pstack/skills/poteto-mode/playbooks/autonomous-run.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/figure-it-out"
+          ],
+          "reason": "`figure-it-out`: clear outcomes, checkpoints and useful-progress rule; use native events rather than Cursor loops.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/autonomous-run.md": "skills/figure-it-out/references/autonomous-run.md"
+          }
+        },
+        {
+          "id": "playbook-autopilot-full",
+          "path": "pstack/skills/poteto-mode/playbooks/autopilot-full.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/figure-it-out"
+          ],
+          "reason": "Optional coordinated-work reference for `figure-it-out`/`swarm`; one owner per output. Automatic landing is excluded from ship and requires its own requested scope.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/autopilot-full.md": "skills/figure-it-out/references/autopilot-full.md"
+          }
+        },
+        {
+          "id": "playbook-autopilot-stack",
+          "path": "pstack/skills/poteto-mode/playbooks/autopilot-stack.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/ship"
+          ],
+          "reason": "Optional stack reference under `ship`; retain dependency order and one topology owner, using native workspace/task handling.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/autopilot-stack.md": "skills/ship/references/stacks.md"
+          }
+        },
+        {
+          "id": "playbook-babysit",
+          "path": "pstack/skills/poteto-mode/playbooks/babysit.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/ship"
+          ],
+          "reason": "`ship` feedback/check handling with the parent's native watcher; preserve requested check-only versus repair scope. Supported-finding handling also lives in skills/ship/references/finding-triage.md.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/babysit.md": "skills/ship/references/pr-handoff.md"
+          }
+        },
+        {
+          "id": "playbook-bug-fix",
+          "path": "pstack/skills/poteto-mode/playbooks/bug-fix.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/figure-it-out"
+          ],
+          "reason": "`figure-it-out` debugging reference: reproduce, diagnose, repair and verify; delegation only when useful.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/bug-fix.md": "skills/figure-it-out/references/bug-fix.md"
+          }
+        },
+        {
+          "id": "playbook-eval",
+          "path": "pstack/skills/poteto-mode/playbooks/eval.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/benchmark-checklist"
+          ],
+          "reason": "`benchmark-checklist` experiment reference: fair arms, meaningful outcome measures and stated budgets.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/eval.md": "skills/benchmark-checklist/references/eval.md"
+          }
+        },
+        {
+          "id": "playbook-feature",
+          "path": "pstack/skills/poteto-mode/playbooks/feature.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/figure-it-out"
+          ],
+          "reason": "`figure-it-out`, with `architect` when a real design choice needs it; no mandatory fan-out.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/feature.md": "skills/figure-it-out/references/feature.md"
+          }
+        },
+        {
+          "id": "playbook-hillclimb",
+          "path": "pstack/skills/poteto-mode/playbooks/hillclimb.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/benchmark-checklist"
+          ],
+          "reason": "Optional `benchmark-checklist` reference for explicit measurable optimization; preserve experimental integrity and useful stopping.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/hillclimb.md": "skills/benchmark-checklist/references/hillclimb.md"
+          }
+        },
+        {
+          "id": "playbook-investigation",
+          "path": "pstack/skills/poteto-mode/playbooks/investigation.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/how"
+          ],
+          "reason": "`why`/`how` for code questions, `brain-deep-research` for broader research; route by requested answer and return scope.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/investigation.md": "skills/how/references/investigation.md"
+          }
+        },
+        {
+          "id": "playbook-multi-phase-plan",
+          "path": "pstack/skills/poteto-mode/playbooks/multi-phase-plan.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/improve",
+            "skills/loop-me"
+          ],
+          "reason": "`improve`/`loop-me` planning reference; deliver an executable plan without silently starting implementation.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/multi-phase-plan.md": "skills/loop-me/references/multi-phase-plan.md"
+          }
+        },
+        {
+          "id": "playbook-opening-a-pr",
+          "path": "pstack/skills/poteto-mode/playbooks/opening-a-pr.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/ship"
+          ],
+          "reason": "`ship` PR preparation, registration and receipt; one owner and an existing-PR reuse path. Split detail also lives in skills/ship/references/pr-handoff.md and receipt.md; the receipt helper is new owned code.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/opening-a-pr.md": "skills/ship/SKILL.md"
+          }
+        },
+        {
+          "id": "playbook-orchestrate",
+          "path": "pstack/skills/poteto-mode/playbooks/orchestrate.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/figure-it-out"
+          ],
+          "reason": "`figure-it-out` plus native delegated tasks; retire the separate queue/runtime framework.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/orchestrate.md": "skills/figure-it-out/references/orchestrate.md"
+          }
+        },
+        {
+          "id": "playbook-pause-safely",
+          "path": "pstack/skills/poteto-mode/playbooks/pause-safely.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/recall",
+            "skills/show-me-your-work"
+          ],
+          "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; \u201ckeep going\u201d does not trigger it.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/pause-safely.md": "skills/recall/references/pause-safely.md"
+          }
+        },
+        {
+          "id": "playbook-perf-issue",
+          "path": "pstack/skills/poteto-mode/playbooks/perf-issue.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/benchmark-checklist"
+          ],
+          "reason": "`benchmark-checklist` plus diagnosis: actual baseline, affected metric and verified result.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/perf-issue.md": "skills/benchmark-checklist/references/perf-issue.md"
+          }
+        },
+        {
+          "id": "playbook-prototype",
+          "path": "pstack/skills/poteto-mode/playbooks/prototype.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/architect"
+          ],
+          "reason": "`architect`/`arena` exploration when alternatives matter; distinguish disposable evidence from production implementation. Architect owns the reference; arena loads it conditionally.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/prototype.md": "skills/architect/references/prototype.md"
+          }
+        },
+        {
+          "id": "playbook-refactoring",
+          "path": "pstack/skills/poteto-mode/playbooks/refactoring.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/codebase-design",
+            "skills/tdd"
+          ],
+          "reason": "Owned conditional refactoring reference preserves behavior, public compatibility and unique coverage; tdd supplies valuable missing regression checks.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/refactoring.md": "skills/codebase-design/references/refactoring.md"
+          }
+        },
+        {
+          "id": "playbook-runtime-forensics",
+          "path": "pstack/skills/poteto-mode/playbooks/runtime-forensics.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/how"
+          ],
+          "reason": "Diagnostic reference for `how`/`why`; inspect runtime evidence within authorized access, with fixes kept within scope.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/runtime-forensics.md": "skills/how/references/runtime-forensics.md"
+          }
+        },
+        {
+          "id": "playbook-session-pickup",
+          "path": "pstack/skills/poteto-mode/playbooks/session-pickup.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/recall"
+          ],
+          "reason": "`recall`: recover decisions and PR receipt, validate current state, reuse evidence whose conditions still hold.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/session-pickup.md": "skills/recall/references/session-pickup.md"
+          }
+        },
+        {
+          "id": "playbook-shipping",
+          "path": "pstack/skills/poteto-mode/playbooks/shipping.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/ship"
+          ],
+          "reason": "`ship` readiness/evidence logic; upstream landing is outside the default ship contract and requires separate requested merge/deploy scope. Readiness/handoff is also in skills/ship/references/pr-handoff.md; automatic landing is excluded.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/shipping.md": "skills/ship/references/evidence.md"
+          }
+        },
+        {
+          "id": "playbook-trace-forensics",
+          "path": "pstack/skills/poteto-mode/playbooks/trace-forensics.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/how"
+          ],
+          "reason": "`how`/`why` artifact diagnosis; preserve raw captures and distinguish hypothesis from confirmed cause.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/trace-forensics.md": "skills/how/references/trace-forensics.md"
+          }
+        },
+        {
+          "id": "playbook-visual-parity",
+          "path": "pstack/skills/poteto-mode/playbooks/visual-parity.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/create-verification-skill"
+          ],
+          "reason": "Relevant verification reference: agreed visual target and reliable comparisons; no global pixel-parity stage. Generation owns the reference; maintenance loads it conditionally.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/playbooks/visual-parity.md": "skills/create-verification-skill/references/visual-parity.md"
+          }
+        },
+        {
+          "id": "playbook-worktree-cleanup",
+          "path": "pstack/skills/poteto-mode/playbooks/worktree-cleanup.md",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Retired: setup/retirement has no worktree-deletion consumer. Native Git and host task inventories already expose checkout ownership; a transcript-derived safe-to-delete classification cannot establish live ownership. Do not copy deletion authority, transcript scanning, simulator cleanup or a redundant audit helper.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+        },
+        {
+          "id": "bugbot-triage",
+          "path": "pstack/skills/poteto-mode/references/bugbot-triage.md",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/ship"
+          ],
+          "reason": "Verify findings, fix supported defects and reject unsupported claims.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/poteto-mode/references/bugbot-triage.md": "skills/ship/references/finding-triage.md"
+          }
+        },
+        {
+          "id": "bootstrap",
+          "path": "pstack/skills/poteto-mode/scripts/bootstrap.ts",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Exclude retired runtime dependency bootstrap."
+        },
+        {
+          "id": "runtime-lock",
+          "path": "pstack/skills/poteto-mode/scripts/bun.lock",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Exclude retired runtime dependency lock."
+        },
+        {
+          "id": "check-plan",
+          "path": "pstack/skills/poteto-mode/scripts/check-plan.mjs",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Retire fixed-ten-lane and universal test-template enforcement."
+        },
+        {
+          "id": "check-plan-tests",
+          "path": "pstack/skills/poteto-mode/scripts/check-plan.test.ts",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Tests exclusively support the retired plan enforcement."
+        },
+        {
+          "id": "orch",
+          "path": "pstack/skills/poteto-mode/scripts/orch/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Retired in favor of native tasks/events; no second runtime/store."
+        },
+        {
+          "id": "runtime-package",
+          "path": "pstack/skills/poteto-mode/scripts/package.json",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Exclude retired runtime dependencies; retained helpers declare actual dependencies."
+        },
+        {
+          "id": "watch-pr",
+          "path": "pstack/skills/poteto-mode/scripts/watch-pr/",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Replaced by native watch/unwatch or supported forge capabilities."
+        },
+        {
+          "id": "worktree-audit",
+          "path": "pstack/skills/poteto-mode/scripts/worktree-audit.sh",
+          "treatment": "excluded",
+          "state": "active",
+          "owners": [],
+          "reason": "Retired: setup/retirement has no worktree-deletion consumer. Native Git and host task inventories already expose checkout ownership; a transcript-derived safe-to-delete classification cannot establish live ownership. Do not copy deletion authority, transcript scanning, simulator cleanup or a redundant audit helper.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b"
+        },
+        {
+          "id": "principle-attack-the-premise",
+          "path": "pstack/skills/principle-attack-the-premise/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Track premise and failed gate, not a universal retry-count stop.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-attack-the-premise/SKILL.md": "skills/conventions/principles/attack-the-premise.md"
+          }
+        },
+        {
+          "id": "principle-boundary-discipline",
+          "path": "pstack/skills/principle-boundary-discipline/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Internal queues, persistence and authorization can still be boundaries; do not remove valid checks indiscriminately.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-boundary-discipline/SKILL.md": "skills/conventions/principles/boundary-discipline.md"
+          }
+        },
+        {
+          "id": "principle-build-the-lever",
+          "path": "pstack/skills/principle-build-the-lever/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: A useful reusable artifact matters more than producing a file for every minor task.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-build-the-lever/SKILL.md": "skills/conventions/principles/build-the-lever.md"
+          }
+        },
+        {
+          "id": "principle-encode-lessons-in-structure",
+          "path": "pstack/skills/principle-encode-lessons-in-structure/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Keep context-specific preferences scoped; document an example when judgment cannot be encoded.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": "skills/conventions/principles/encode-lessons-in-structure.md"
+          }
+        },
+        {
+          "id": "principle-exhaust-the-design-space",
+          "path": "pstack/skills/principle-exhaust-the-design-space/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: No variants for an already settled or obvious choice; human taste remains distinct from empirical facts.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-exhaust-the-design-space/SKILL.md": "skills/conventions/principles/exhaust-the-design-space.md"
+          }
+        },
+        {
+          "id": "principle-experience-first",
+          "path": "pstack/skills/principle-experience-first/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: This lens does not grant new product scope.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-experience-first/SKILL.md": "skills/conventions/principles/experience-first.md"
+          }
+        },
+        {
+          "id": "principle-explain-the-number",
+          "path": "pstack/skills/principle-explain-the-number/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Preserve raw run evidence and fair comparisons; speed alone is not success.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-explain-the-number/SKILL.md": "skills/conventions/principles/explain-the-number.md"
+          }
+        },
+        {
+          "id": "principle-fix-root-causes",
+          "path": "pstack/skills/principle-fix-root-causes/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Retries and guards are valid when the underlying state is legitimate.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-fix-root-causes/SKILL.md": "skills/conventions/principles/fix-root-causes.md"
+          }
+        },
+        {
+          "id": "principle-foundational-thinking",
+          "path": "pstack/skills/principle-foundational-thinking/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Avoid speculative infrastructure that the task does not need.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-foundational-thinking/SKILL.md": "skills/conventions/principles/foundational-thinking.md"
+          }
+        },
+        {
+          "id": "principle-guard-the-context-window",
+          "path": "pstack/skills/principle-guard-the-context-window/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Choose delegation when useful; small direct reads remain appropriate.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-guard-the-context-window/SKILL.md": "skills/conventions/principles/guard-the-context-window.md"
+          }
+        },
+        {
+          "id": "principle-laziness-protocol",
+          "path": "pstack/skills/principle-laziness-protocol/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Does not mean minimizing useful skills, compute or verification.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-laziness-protocol/SKILL.md": "skills/conventions/principles/laziness-protocol.md"
+          }
+        },
+        {
+          "id": "principle-make-operations-idempotent",
+          "path": "pstack/skills/principle-make-operations-idempotent/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Needs implemented state handling, not just prose saying retries are safe.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-make-operations-idempotent/SKILL.md": "skills/conventions/principles/make-operations-idempotent.md"
+          }
+        },
+        {
+          "id": "principle-migrate-callers-then-delete-legacy-apis",
+          "path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Respect public/backward-compatibility contracts; scope is internal coordinated change.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md": "skills/conventions/principles/migrate-callers-then-delete-legacy-apis.md"
+          }
+        },
+        {
+          "id": "principle-minimize-reader-load",
+          "path": "pstack/skills/principle-minimize-reader-load/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Keep useful abstractions; wrapper count is a heuristic, not a quality score.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-minimize-reader-load/SKILL.md": "skills/conventions/principles/minimize-reader-load.md"
+          }
+        },
+        {
+          "id": "principle-model-the-domain",
+          "path": "pstack/skills/principle-model-the-domain/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Compose with existing domain-modeling; do not force an abstraction on clear local code.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-model-the-domain/SKILL.md": "skills/conventions/principles/model-the-domain.md"
+          }
+        },
+        {
+          "id": "principle-never-block-on-the-human",
+          "path": "pstack/skills/principle-never-block-on-the-human/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Existing authorization persists. Keep explicit external-action permissions separate from automatic selection.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-never-block-on-the-human/SKILL.md": "skills/conventions/principles/never-block-on-the-human.md"
+          }
+        },
+        {
+          "id": "principle-outcome-oriented-execution",
+          "path": "pstack/skills/principle-outcome-oriented-execution/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Define permitted intermediate states and verify boundary invariants; final completion still needs real checks.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-outcome-oriented-execution/SKILL.md": "skills/conventions/principles/outcome-oriented-execution.md"
+          }
+        },
+        {
+          "id": "principle-prove-it-works",
+          "path": "pstack/skills/principle-prove-it-works/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: A log link, compile result or worker claim alone is not behavioral proof.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-prove-it-works/SKILL.md": "skills/conventions/principles/prove-it-works.md"
+          }
+        },
+        {
+          "id": "principle-redesign-from-first-principles",
+          "path": "pstack/skills/principle-redesign-from-first-principles/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Consideration is not permission for a wholesale rewrite; implement in justified increments.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-redesign-from-first-principles/SKILL.md": "skills/conventions/principles/redesign-from-first-principles.md"
+          }
+        },
+        {
+          "id": "principle-separate-before-serializing-shared-state",
+          "path": "pstack/skills/principle-separate-before-serializing-shared-state/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Cover branches, files, ports, caches and external records; worktrees alone do not isolate everything.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md": "skills/conventions/principles/separate-before-serializing-shared-state.md"
+          }
+        },
+        {
+          "id": "principle-sequence-verifiable-units",
+          "path": "pstack/skills/principle-sequence-verifiable-units/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Adapt rebase instructions to the actual branch/worktree contract and planned migration boundaries.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-sequence-verifiable-units/SKILL.md": "skills/conventions/principles/sequence-verifiable-units.md"
+          }
+        },
+        {
+          "id": "principle-subtract-before-you-add",
+          "path": "pstack/skills/principle-subtract-before-you-add/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Do not delete unproven dead behavior or unrelated skills under a broad simplification mandate.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-subtract-before-you-add/SKILL.md": "skills/conventions/principles/subtract-before-you-add.md"
+          }
+        },
+        {
+          "id": "principle-test-behavior-not-implementation",
+          "path": "pstack/skills/principle-test-behavior-not-implementation/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Keep assertions about meaningful external calls; avoid pinning irrelevant private structure.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-test-behavior-not-implementation/SKILL.md": "skills/conventions/principles/test-behavior-not-implementation.md"
+          }
+        },
+        {
+          "id": "principle-type-system-discipline",
+          "path": "pstack/skills/principle-type-system-discipline/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions/principles"
+          ],
+          "reason": "Keep: Use meaningful brands and schemas; reconcile transport representations with domain interfaces.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/principle-type-system-discipline/SKILL.md": "skills/conventions/principles/type-system-discipline.md"
+          }
+        },
+        {
+          "id": "recall",
+          "path": "pstack/skills/recall/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/recall"
+          ],
+          "reason": "Adapt: Use scoped host transcripts plus GBrain; treat old summaries as leads, validate current code/PR state, and avoid repeating an adequate pickup.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/recall/SKILL.md": "skills/recall/SKILL.md"
+          }
+        },
+        {
+          "id": "reflect",
+          "path": "pstack/skills/reflect/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/reflect"
+          ],
+          "reason": "Adapt: Distinguish observations, proposed policy changes and accepted changes. Remove automatic external backlog filing without authorization.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/reflect/SKILL.md": "skills/reflect/SKILL.md"
+          }
+        },
+        {
+          "id": "setup-pstack",
+          "path": "pstack/skills/setup-pstack/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/wstack"
+          ],
+          "reason": "Owned replacement: Replace with idempotent wstack setup using this repo's catalog/linker and the ~/.wstack folder; resolve installed host/GBrain paths rather than substituting directory strings. The extended scripts/link-skills.sh delegates to this owned installer; no upstream setup code is copied.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/setup-pstack/SKILL.md": "scripts/wstack-setup.py"
+          }
+        },
+        {
+          "id": "sharpen",
+          "path": "pstack/skills/sharpen/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions"
+          ],
+          "reason": "Merge: Incorporate into initial reasoning without a mandatory question round. Latest pin removed the ban on returning a rewritten prompt.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/sharpen/SKILL.md": "skills/conventions/policy.md"
+          }
+        },
+        {
+          "id": "show-me-your-work",
+          "path": "pstack/skills/show-me-your-work/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/show-me-your-work"
+          ],
+          "reason": "Adapt: Keep sanitization and append-only corrections. One writer or deterministic log merge; adapt transcript access and reuse an eligible independent trail review. scripts/log.sh is replaced, not copied, by the shared state helper; audit and helper usage live in the local references.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/show-me-your-work/SKILL.md": "skills/show-me-your-work/SKILL.md",
+            "pstack/skills/show-me-your-work/references/decision-log-template.tsv": "skills/show-me-your-work/references/decision-log-template.tsv",
+            "pstack/skills/show-me-your-work/scripts/log.sh": "skills/conventions/scripts/wstack-state.mjs"
+          }
+        },
+        {
+          "id": "swarm",
+          "path": "pstack/skills/swarm/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/swarm"
+          ],
+          "reason": "Adapt: Use host-native delegation and worktrees; retain exact revisions, one writer per output and explicit missing coverage.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/swarm/SKILL.md": "skills/swarm/SKILL.md"
+          }
+        },
+        {
+          "id": "tdd",
+          "path": "pstack/skills/tdd/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/tdd"
+          ],
+          "reason": "Merge: failing-before/passing-after behavior evidence and practical regression checks live in owned tdd; known contracts are reused without seam approval.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/tdd/SKILL.md": "skills/tdd/SKILL.md"
+          }
+        },
+        {
+          "id": "teach",
+          "path": "pstack/skills/teach/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/explain-work"
+          ],
+          "reason": "Merge: Keep current mastery-workspace teach; adapt PStack's plain code-explanation procedure as explain-work, with how/why called only where useful.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/teach/SKILL.md": "skills/explain-work/SKILL.md"
+          }
+        },
+        {
+          "id": "technical-writing",
+          "path": "pstack/skills/technical-writing/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/technical-writing"
+          ],
+          "reason": "Adapt: Pair with a documentation-impact check; prose quality alone does not replace GStack's docs coverage audit. Repository style wins.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/technical-writing/SKILL.md": "skills/technical-writing/SKILL.md"
+          }
+        },
+        {
+          "id": "typescript-best-practices",
+          "path": "pstack/skills/typescript-best-practices/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/typescript-best-practices"
+          ],
+          "reason": "Adapt: Fix incorrect example guarantees: plain numeric duration can be negative; nonempty does not make every index valid. Separate transport from domain types.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/typescript-best-practices/SKILL.md": "skills/typescript-best-practices/SKILL.md",
+            "pstack/skills/typescript-best-practices/references/patterns.md": "skills/typescript-best-practices/references/patterns.md"
+          }
+        },
+        {
+          "id": "unslop",
+          "path": "pstack/skills/unslop/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/conventions",
+            "skills/technical-writing"
+          ],
+          "reason": "Merge: Technical-writing uses the common policy for prose and folds concrete-claim, stable-term and attribution checks into its editing pass. No separate public skill, agent or punctuation bans; broader policy wording is proposed to its owner.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/unslop/SKILL.md": "skills/technical-writing/SKILL.md"
+          }
+        },
+        {
+          "id": "why",
+          "path": "pstack/skills/why/",
+          "treatment": "owned-rewrite",
+          "state": "active",
+          "owners": [
+            "skills/why"
+          ],
+          "reason": "Adapt: Add GBrain as a source. Search relevant available categories; preserve explicit coverage gaps and workspace privacy.",
+          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "files": {
+            "pstack/skills/why/SKILL.md": "skills/why/SKILL.md",
+            "pstack/skills/why/references/epistemics.md": "skills/why/references/epistemics.md",
+            "pstack/skills/why/references/investigator-prompt.md": "skills/why/references/investigator-prompt.md",
+            "pstack/skills/why/references/source-playbook.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/code-archaeology.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/databricks.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/datadog.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/incident-postmortem.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/linear.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/notion.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/sentry.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/sources/slack.md": "skills/why/references/source-playbook.md",
+            "pstack/skills/why/references/synthesizer-prompt.md": "skills/why/references/synthesizer-prompt.md"
+          }
+        }
       ]
     }
   ]
