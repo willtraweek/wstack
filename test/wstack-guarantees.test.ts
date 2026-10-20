@@ -24,9 +24,14 @@ test('source analysis and X roles preserve the Grok quality default with task pr
   expect(models).toMatch(/`source_analyst`.*high-reasoning Grok.*highest available reasoning/);
   expect(models).toMatch(/`x_research`.*high-reasoning Grok.*actual X access/);
   expect(models.indexOf('Explicit task model/provider')).toBeLessThan(models.indexOf('Repo default'));
-  expect(models).toMatch(/Never run Gemini Argon[^.]*as the only model on a\s+task, in any role\. If it runs, another model runs alongside it/);
   expect(read('ingestion-thread/SKILL.md')).toContain('`source_analyst`');
   expect(read('longform-digest/references/workers.md')).toContain('`source_analyst`');
+});
+
+test('model roles never run Gemini Argon as the only model', () => {
+  const models = read('conventions/models.md');
+  expect(models).toMatch(/Never run Gemini Argon[^.]*as the only model on a\s+task, in any role\.\s+If it runs, another model runs alongside it/);
+  expect(models).toMatch(/Source: Will's explicit instruction in the wstack\s+ship run, 2026-10-19,[^.]*scope: global\./);
 });
 
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {

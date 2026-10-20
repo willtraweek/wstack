@@ -18,9 +18,10 @@ the **live host catalog**, including configured custom models and restrictions:
 
 Never run Gemini Argon (for example `gemini-4-argon-high`) as the only model on a
 task, in any role. If it runs, another model runs alongside it on the same brief.
-Treat an Argon claim that the other model or the evidence does not support as a
-lead to check, not a finding. Source: Will's explicit instruction in the wstack
-ship run, 2026-10-20, after a solo Argon review fabricated citations; scope: global.
+Source: Will's explicit instruction in the wstack ship run, 2026-10-19, after a solo
+Argon review fabricated citations; scope: global. As with any reviewer, treat an
+Argon claim that the other model or the evidence does not support as a lead to
+check, not a finding.
 
 Optional local values are objects with `provider`, `model`, and `options`. `provider`
 names a provider instance in the live catalog; omit it to use the current provider.

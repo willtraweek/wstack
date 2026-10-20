@@ -77,8 +77,10 @@ legacy shadowing does not waive those ownership and recovery checks.
 If setup, doctor or link reports `Malformed managed instruction block: <path>`,
 open that file. Check that the `<!-- wstack:begin -->` and `<!-- wstack:end -->`
 markers each sit alone on their own line, the lines use LF rather than CRLF,
-and the end marker line ends with a newline. Fix the file by hand; never delete
-user content around the block.
+the begin marker comes before the end marker, and the end marker line ends with
+a newline. If it reports `Malformed or duplicate managed instruction markers: <path>`,
+the file has more than one begin or end marker; keep exactly one pair. Fix the
+file by hand; never delete user content around the block.
 
 The retirement plan is JSON with `apply: false`, `registrations`, `install_roots`,
 `hooks`, `job`, `updater_processes`, `ambiguous` and `errors`. Inspect the exact paths and evidence.
@@ -90,25 +92,26 @@ and configured Hermes external sources can require explicit resolution.
 
 ## Apply and keep the rollback handle
 
-Before applying, run this manual check as its own command:
+Before applying, run this manual check:
 
 ```bash
 pgrep -fl '[g]stack-session-update|[g]stack-ff-update'
 ```
 
-The brackets keep a shell running this check from matching itself while matching
-the same real updater processes. Exit 1 with no output means none were found.
-If it prints an updater, wait for it to finish, then rerun the plan and this
-check. Resolve other errors before proceeding. The SessionStart hook forks an
-updater that outlives the session and is throttled to once an hour; closing
-sessions alone does not stop it.
+Exit 1 with no output means no updater is running. If it prints an updater, wait
+for it to finish, then rerun the plan and this check. Resolve other errors before
+proceeding. The SessionStart hook forks an updater that outlives the session and
+is throttled to once an hour; closing sessions alone does not stop it.
 
-Run the manual check and `retire-gstack --apply` as separate commands, never one
-combined shell line. Apply's automatic check matches any process whose command
-line contains the updater names and refuses before creating a checkpoint. A
-listed process that merely mentions those names, such as a shell running a check
-or an editor or `tail` on the hook file, also blocks apply; close it and rerun
-the plan and manual check before applying again.
+Apply runs its own check before creating a checkpoint and refuses if any other
+process's command line contains the updater names. `pgrep` never matches itself
+or the shell that started it, but it does match an unrelated process that merely
+mentions those names, such as an editor or `tail` on the hook file, or another
+session running an unbracketed check. Close that process and rerun the plan and
+this check.
+
+The brackets keep this manual check from tripping apply's check if it is still
+running somewhere else.
 
 If the automatic check cannot run, apply prints a warning and continues. The
 manual check beforehand is the protection: do not skip it, and resolve any

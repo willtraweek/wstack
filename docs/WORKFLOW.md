@@ -156,11 +156,11 @@ flowchart LR
 
 ## GStack is retired
 
-This table covers all 57 installed GStack routes and identifies their wstack
-owners or remaining gaps; router/upgrade meta entries (`gstack`,
-`_gstack-command`, `gstack-upgrade`) are excluded. Existing GStack registrations
-and old repository instructions must not silently select a legacy owner.
-Physical removal is an explicit, reversible
+This table covers all 57 installed GStack routes plus the built-in `simplify`
+command Will used alongside them and identifies their wstack owners or remaining
+gaps; router/upgrade meta entries (`gstack`, `_gstack-command`, `gstack-upgrade`)
+are excluded. Existing GStack registrations and old repository instructions must
+not silently select a legacy owner. Physical removal is an explicit, reversible
 [retirement operation](../runbooks/bootstrap.md), pending live authorization and
 acceptance. There is no dependency on GStack's hooks or runtime.
 
