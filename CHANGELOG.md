@@ -56,11 +56,13 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   current progress. Inferred preferences remain inactive until accepted.
 - Add explicit complete GStack retirement: an evidence-based plan, registration
   and hook removal, a background-updater guard, verified pull-job disabling,
-  phase-aware doctor and retained backups with exact wiring rollback. Live retirement and fresh-host acceptance
-  remain pending; history, the pull script and LaunchAgent are preserved.
+  phase-aware doctor and retained backups with exact wiring rollback. Live
+  retirement and fresh-host acceptance remain pending; history, the pull script
+  and LaunchAgent are preserved.
 
 ### Changed
 - Shared policy: decide and continue on reversible choices with a recommendation, within existing authority.
+- Model roles: Gemini Argon never runs as the only model on a task; another model always runs alongside it.
 - `adversarial-thinking` 0.5.1: description names the hand-off to `auto-council` for unattended runs, so the two
   skills don't route on the same job.
 - `tdd` 1.1.1 reuses accepted plans/public contracts without requiring a GStack Test
