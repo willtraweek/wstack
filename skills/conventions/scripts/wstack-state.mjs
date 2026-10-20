@@ -65,7 +65,10 @@ async function withLock(directory, action) {
     const result = [];
     for (const candidate of await fs.readdir(directory)) {
       const match = candidate.match(/^([a-f0-9]{12})-(\d+)-[a-f0-9-]{36}$/);
-      if (!match) throw new Error(`Unrecognized lock entry: ${join(directory, candidate)}`);
+      if (!match) {
+        if (/^[a-f0-9]{12}(?:-|$)/i.test(candidate)) throw new Error(`Malformed lock ticket: ${join(directory, candidate)}`);
+        continue; // Finder metadata and unrelated files are not lock contenders.
+      }
       if (match[1] === MACHINE) {
         try { process.kill(Number(match[2]), 0); }
         catch (error) {

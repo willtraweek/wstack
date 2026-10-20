@@ -282,6 +282,34 @@ describe('wstack run association, snapshots and namespaced state', () => {
 });
 
 describe('wstack append-only TSV', () => {
+
+  it('ignores stray lock files for project resolution and run appends', async () => {
+    const f = fixture();
+    const { run, directory } = await f.start();
+    const projectLock = join(f.home, 'projects/.lock');
+    const runLock = join(directory, '.lock');
+    mkdirSync(runLock, { recursive: true });
+    for (const lock of [projectLock, runLock]) {
+      writeFileSync(join(lock, '.DS_Store'), 'Finder metadata');
+      writeFileSync(join(lock, 'notes.txt'), 'unrelated');
+    }
+    await logDecision({ ...f.options, run: run.id, phase: 'check', decision: 'stray files are ignored', why: 'Do not treat metadata as tickets', evidence: '.DS_Store', result: 'pass' });
+    expect((await resolveRun({ ...f.options, run: run.id })).run.id).toBe(run.id);
+    expect((await readRun({ ...f.options, run: run.id })).recent_decisions).toHaveLength(1);
+    for (const lock of [projectLock, runLock]) expect(readFileSync(join(lock, '.DS_Store'), 'utf8')).toBe('Finder metadata');
+  });
+
+  for (const ticket of ['abcdef012345-not-a-pid-bad', 'abcdef012345-123-not-a-uuid']) {
+    it(`refuses the malformed ticket-like lock entry ${ticket}`, async () => {
+      const f = fixture();
+      const { run, directory } = await f.start();
+      const lock = join(directory, '.lock');
+      mkdirSync(lock, { recursive: true });
+      writeFileSync(join(lock, ticket), '1');
+      await expect(logDecision({ ...f.options, run: run.id, phase: 'check', decision: 'reject malformed ticket', why: 'Preserve locking', evidence: ticket, result: 'blocked' })).rejects.toThrow('Malformed lock ticket:');
+      expect(readdirSync(lock)).toEqual([ticket]);
+    });
+  }
   it('sanitizes all six columns and appends corrections without changing the original', async () => {
     const f = fixture();
     const { run, directory } = await f.start();
