@@ -76,9 +76,10 @@ Resume the existing PR and logical release intent. Evidence is bound to its
 base, change, scope and environment; verify current Git/forge state before reuse.
 The parent links and watches the PR through the host, addresses actionable feedback,
 and unwatches before handoff. External approval/service gaps remain explicit.
-Merge, publication and deployment require their own requested scope.
+Merge, publication, release and deployment require an explicit grant in the current task.
 
-The repair loop follows useful evidence, with no cycle counter. Validate findings
+The repair loop follows useful evidence within the shared two-full-gate budget;
+the orchestrator commissions gates in workers. Validate findings
 before acting; renew independent review for changed claims or missing coverage.
 Recheck affected inputs after docs or release edits. A remaining approval or
 service gap stays explicit and prevents an unqualified ready claim.
@@ -137,13 +138,13 @@ flowchart TD
 
 ## Keep context recoverable
 
-`show-me-your-work` keeps decisions and handoffs under
-`$WSTACK_HOME/projects/.../runs/...` (default root `~/.wstack`). Ship state lives
-at `run.json` → `state.ship`, written through `update --namespace ship`. `recall`
-uses the identified run or scoped history and validates current state; it does
-not guess the newest folder. Requested pauses preserve a checkpoint; “keep going”
-continues authorized work. ADRs hold repo-facing decisions, GBrain holds durable
-knowledge, and hosts own transcripts and scheduling.
+Mutable orchestrator state lives only in `.context/STATUS.md` and
+`.context/DECISIONS.md` (Will's rules verbatim); grep DECISIONS before asserting
+a rule. `show-me-your-work` keeps evidence artifacts, not a second resume store.
+`recall` starts with those files plus the issue and validates current Git/forge
+state. On PR open or about 60 turns, checkpoint both files and stop; a successor
+continues the same PR/wave and gate budget. ADRs hold repo-facing decisions,
+GBrain holds durable knowledge, and hosts own transcripts and scheduling.
 
 ```mermaid
 flowchart LR
@@ -217,7 +218,7 @@ not become owned replacements merely because they are available.
 | Source packet, chapter notes and retrieval evidence | Research/digest helpers → calling owner; ingestion retains persistence for a delegated draft. |
 | Traced preferences, observations, inactive proposals and enforcement proof | `automate-me`/`reflect`/`correct` → scoped instruction/task owner; silence never accepts a rule. |
 | Release plan and PR receipt | `ship` → resumed ship owner; reconcile current head/base/checks and repository release authority. |
-| Handoff, namespaced run state and six-column TSV | `show-me-your-work` → `recall`/same run/linked successor; validate against current workspace evidence. |
+| Two-file context and evidence trails | `show-me-your-work` → `recall`; mutable state only in STATUS/DECISIONS, evidence checked against current Git/forge. |
 | Live progress, human decisions and remaining agent work | `ketchup` → user/task owner; authorized work resumes without another go gate. |
 
 Treat upstream instructions as reviewed dependencies and keep provenance pins

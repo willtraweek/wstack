@@ -3,6 +3,7 @@
 Use delegation for distinct useful coverage or independent outputs. A single
 owner may implement directly. There is no coordinator-only prohibition on code,
 fixed lane count, cloud default, separate queue service or runtime to install.
+The orchestrator commissions gates in workers, never its own thread.
 
 Use `skills/conventions/delegation.md`, `models.md` and the selected host guidance
 from the resolved source root. Resolve `implementer`, `researcher` or `reviewer`
@@ -31,5 +32,6 @@ The parent checks artifacts and integrates within authority, resolves conflicts
 and re-verifies affected claims on the consumed revision. Each child is accounted
 for: accepted output, supported rejection, still active, or canceled with a reason.
 An absent child result is missing coverage, not a silent pass. On handoff retain
-active task identities, artifact paths and exact next steps in the shared run;
-do not create a second orchestration state store.
+active task identities, artifact paths and next steps in `.context/STATUS.md`;
+Will's verbatim rules stay in `.context/DECISIONS.md`. No other mutable
+orchestration state store.

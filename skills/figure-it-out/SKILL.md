@@ -1,6 +1,6 @@
 ---
 name: figure-it-out
-version: 0.1.1
+version: 0.1.2
 description: Diagnose and fix bugs with reproduced causes and regression evidence, or carry a substantial implementation through a concrete completion check. Use for debugging, flaky tests, root-cause repairs, or a multi-part task to figure out and finish.
 triggers:
   - "figure it out"
@@ -54,15 +54,17 @@ Load only the procedure that helps:
 
 Another pass needs a concrete next hypothesis, new evidence or useful uncovered
 scope. Repeated failure is evidence to test the shared premise, not to repeat the
-same change. There is no fixed retry count or generic “may I continue?” gate.
+same change. Useful repair stays within the common two-full-gate budget; there is no generic
+“may I continue?” gate.
 When useful approaches are exhausted, report the exact incomplete state,
 attempts, missing evidence/access/decision and best next action. Never weaken the
 completion check to claim success.
 
 For long runs, use `show-me-your-work` at meaningful decisions and checkpoints;
-short repairs need no separate trail. Keep recovery in its shared run state and
-handoff, not a second runtime. Validate delegated artifacts yourself. Finish with
-the result or confirmed cause, scoped changes, actual verification (including
-before/after evidence), remaining gaps and the trail path when one exists.
-`ship` owns PR preparation when requested; this skill does not imply publication,
-merge or deployment authority. Diagnosis-only requests keep their read-only scope.
+short repairs need no separate trail. Keep mutable recovery state only in the
+two `.context` files; trails and handoffs are evidence snapshots. Validate
+delegated artifacts yourself. Finish with the result or confirmed cause, scoped
+changes, actual verification (including before/after evidence), remaining gaps
+and the trail path when one exists. `ship` owns PR preparation when requested;
+this skill does not imply publication, merge or deployment authority.
+Diagnosis-only requests keep their read-only scope.

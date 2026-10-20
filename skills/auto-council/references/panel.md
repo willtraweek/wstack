@@ -15,7 +15,7 @@ One message: the brief's assumptions, then numbered items, each with a default; 
 1. Output type, with the hypothesis and any suspected mis-typing.
 2. The provisional cast for the default type, one line per seat; he keeps, drops, or adds in plain words. A type flip recasts, shown in the launch message, with no new gate.
 3. Up to three questions for load-bearing gaps: a fact or constraint only he holds, his lean and its firmness, stakes and reversibility. Ask only what would change a seat's input. A private fact or value defaults to "unknown, keep the result conditional," never a guess.
-4. Process line: seat count, objection round on, and, where the host exposes more than one model family, whether the framing seat and one other run on a second family. Offer the mix with a recommendation; never require it.
+4. Process line: seat count, objection round on, and `gpt-6.1-sol` for all seats unless Will names another model.
 
 Reuse a sufficient brief and cast defaults. Skip intake when non-interactive, agent-invoked, already answered, or defaults were authorized; list inferences as assumptions. Otherwise ask the one useful intake set and wait without a timer. A reply accepts unamended process defaults; silence does not. Unknown private facts and values stay conditional.
 
@@ -41,7 +41,7 @@ Once the seats are in, route each seat one unattributed objection from the other
 
 ### 6. Failed seats
 
-Count completions by handle against the launch count, on the host's completion events, never on a clock; end the turn and let them wake you rather than polling. A seat the host reports failed or blocked, one whose output is empty, off-brief, or malformed, or one that refuses the topic is retried once, on a second model family if available; never retry a seat for disagreeing, and permission-blocked work is unavailable, not a reason to ask mid-run. A seat still running is awaited; abandon it only when the host shows it cannot finish, cancel what you abandon so a late result cannot reopen a delivered gate, and hold any late result for the next pass he asks for. Never launch a duplicate while the original is active. Synthesize with at least three seats, plus their replies where the round ran, naming the missing and what their lens would have covered; with fewer, deliver what exists labeled incomplete.
+Count completions by handle against the launch count, on the host's completion events, never on a clock; end the turn and let them wake you rather than polling. A seat the host reports failed or blocked, one whose output is empty, off-brief, or malformed, or one that refuses the topic is retried once on `gpt-6.1-sol` unless Will names another model; never retry a seat for disagreeing, and permission-blocked work is unavailable, not a reason to ask mid-run. A seat still running is awaited; abandon it only when the host shows it cannot finish, cancel what you abandon so a late result cannot reopen a delivered gate, and hold any late result for the next pass he asks for. Never launch a duplicate while the original is active. Synthesize with at least three seats, plus their replies where the round ran, naming the missing and what their lens would have covered; with fewer, deliver what exists labeled incomplete.
 
 ### 7. Synthesize
 

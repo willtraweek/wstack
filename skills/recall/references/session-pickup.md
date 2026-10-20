@@ -1,24 +1,17 @@
 # Session pickup
 
-Read the identified task's handoff and recent trail first. Use `show-me-your-work`
-and its helper usage reference for run identity and state operations. Resolve an
-explicit run ID or verified task/host/workspace association; never choose the
-newest folder. The same conversation may reuse its run. A replacement starts a
-linked successor with a known local predecessor; preserve the original history.
+Start with `.context/STATUS.md`, `.context/DECISIONS.md` and the issue; grep
+DECISIONS before asserting rules. These alone hold mutable orchestrator state.
+Follow evidence pointers to worker `RESULT.md`, trails, release plans and the
+PR's `wstack-ship` receipt, never worker transcripts or the newest run folder.
+Preserve historical run artifacts without starting/updating another state store.
 
-If local state is absent on this machine, recover from the task's identified PR,
-its `wstack-ship` receipt, scoped host history and available GBrain sources. Read
-the receipt's release intent, base/head, checks/reviews and unresolved or skipped
-steps. Validate against current Git/forge state. Keep the same PR and logical
-release intent; the ship owner reconciles its version with the current base.
-A missing local predecessor cannot be passed to the helper: start a new run if
-needed and log the external receipt/source pointer through the existing helper.
-
-Inspect `run.json`, `handoff_current` and `trail_complete` when using local state.
-A stale handoff or interrupted temporary snapshot is not fresh evidence. Compare
-the goal and decisions with what actually landed and the current dirty diff.
-Do not call old code, passed checks, reverted fixes or review resolutions current
-merely because the prior agent said so. Unchanged, relevant proof can be reused.
+Validate recorded release intent, base/head, checks/reviews and unresolved/skipped
+steps against current Git/forge output. Keep the same PR and logical release
+intent; the ship owner reconciles numeric sources mechanically with the base.
+Old handoffs, temporary snapshots and prior claims are not fresh proof. Reuse
+unchanged relevant evidence only within its covered revision/scope. Preserve the
+full-gate attempt count: a successor does not reset the two-gate budget.
 
 State the resume point and route only remaining work to its existing owner. Once
 requested alignment is answered, continue within the inherited authorization;

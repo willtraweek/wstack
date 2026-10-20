@@ -6,9 +6,9 @@ verification and a return boundary. Dependent work waits for a stable contract o
 integrates in stages; do not race workers on a moving shared interface.
 
 Use host-native worktree delegation for code-writing tasks when exposed. Record
-the actual base commit. Worktrees omit parent's uncommitted changes: freeze and
-deliver a patch plus task-owned untracked inputs when needed, then have the child
-confirm their identity. If isolation is unavailable, choose genuinely disjoint
+the actual base commit. Worktrees omit the parent's uncommitted changes: commit
+the needed candidate first, branch from that commit and confirm its SHA. Transfer
+committed candidates, never patch files. If isolation is unavailable, choose genuinely disjoint
 outputs or serial work and report the limitation. Do not create a new runtime or
 pretend a shell directory change moved the host's task binding.
 
@@ -21,8 +21,9 @@ Workers return bounded artifacts; they do not push, open PRs, merge or deploy
 unless their specific brief already authorizes that action. A task ID is not a
 top-level conversation ID. Use the host's child lifecycle and completion events.
 
-Validate revision and method before reusing results. Missing measurement samples,
-stale commits and absent slices remain coverage gaps. After integrating, run
-checks for the final combined revision. Cleanup only ended tasks' owned scratch;
-inspect worktree status and host ownership before removing anything. Never blanket
+Validate revision and method before reusing results. Missing measurement
+samples, stale commits and absent slices remain coverage gaps. After
+integrating, commission a worker to check the combined revision within the
+shared full-gate budget. Cleanup only ended tasks' owned scratch; inspect
+worktree status and host ownership before removing anything. Never blanket
 force-remove worktrees or kill processes by name.

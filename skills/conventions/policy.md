@@ -9,11 +9,16 @@ round or rewritten prompt.
 Carry authorized work through to a useful handoff. Reuse known answers and make
 supported routine decisions. When a choice is reversible and you have a
 recommendation, make it and keep going instead of asking. Ask only when an
-unresolved answer or missing authority
-materially changes the work; bring a recommendation and continue useful independent
-work. Honor requested dialogue and user-set limits. Once requested alignment is
-satisfied, continue without another generic launch gate. Apply a resource limit to
-the action it restricts, rather than stopping other permitted work.
+unresolved answer or missing authority materially changes the work. Before any
+ask, search this thread, the PR, linked issues and sibling threads for an
+existing rule or answer; cite it and proceed when found. Use plain words, an
+example and your recommendation, never internal labels. Continue useful
+independent work; when the next step is Will's, end with one ask and stop
+watchers. Never draft external emails unless Will asked. Show docs inline in T3
+with `html_preview` then `html_render`, never as external links. Honor requested
+dialogue and user-set limits. Once requested alignment is satisfied, continue
+without another generic launch gate. Apply a resource limit to the action it
+restricts, rather than stopping other permitted work.
 
 Match advisory versus execution intent and preserve requested alternatives. Match
 explanation to the task and shared context: explain more while establishing
@@ -22,29 +27,62 @@ evidence and what matters next. Preserve the depth of requested research and
 learning artifacts, including a neutral account before personal application.
 
 Use focused skills when they help. Keep one owner responsible for completion;
-children return evidence or artifacts within that scope. Repeat reviews and checks
-when changed behavior, new evidence, a repair hypothesis or useful independent
-coverage warrants them. A cycle count neither ends useful repair nor creates a
-permission gate. Check sustained work against the original intent. Run meaningful
-behavior checks and required repository checks, including affected documentation;
-never turn a narrow review waiver into a standing docs waiver.
+children return evidence or artifacts within that scope. Repeat reviews and
+checks when changed behavior, new evidence, a repair hypothesis or useful
+independent coverage warrants them, within the gate budget below. Check
+sustained work against the original intent. Run meaningful behavior checks and
+required repository checks, including affected documentation; never turn a
+narrow review waiver into a standing docs waiver.
 
 Keep useful decisions, evidence and handoffs recoverable without making every task
 produce paperwork. Bind reusable evidence to relevant revisions, working changes,
 scope and environment. Distinguish source facts, inference and uncertainty. A child
 report, passing build or reviewer agreement alone does not prove behavior.
 
+## Orchestrator and worker boundaries
+
+One write-orchestrator per repository owns one PR or one work-package wave.
+Reserve migration numbers and shared resources before use. Branch worktrees from
+a commit; transfer committed candidates by SHA, never patch files. Derive gate
+commands/results, merges, versions, changelog, SHAs and status from scripts and
+current Git/`gh` output, never memory.
+
+Mutable orchestrator state lives only in `.context/STATUS.md` and
+`.context/DECISIONS.md`; keep Will's rules verbatim in DECISIONS and grep it
+before asserting a rule. Keep identities, release intent/plan, evidence pointers,
+gate attempts and next action in STATUS. Logs, worker results, release-plan JSON,
+trails and PR receipts remain evidence snapshots, not another mutable state store.
+On PR open or about 60 turns, write both files and stop. The next thread starts
+from those files plus the issue.
+
+Dispatch asynchronously and end the turn; completion delivery wakes the owner.
+Never sleep, poll or tail logs. Read workers' `RESULT.md`, not transcripts. The
+orchestrator never executes a gate in its own thread: arrange checks in workers.
+Workers return only after the repo's fast/affected gate passes; targeted tests
+alone are not done. Return `RESULT.md` under 200 words with files, exact gate
+receipt/log path, risks, decisions and actual model; report a concrete blocker
+when passing coverage is unavailable.
+
+The owner arranges one full gate per candidate head in a worker. On failure,
+collect every failure from the complete log before one repair pass. Allow at
+most two full gates total for the PR/wave; if the second fails, report the
+remaining blocker instead of retrying. A new head does not reset this budget.
+Have a child write PR bodies and summaries to files: bodies under 8 KB, reports
+three lines (changed / decisions / next). No morning page unless Will asks.
+
 ## Authority and preferences
 
-Follow the host's instruction hierarchy first. Within user-owned guidance, current
-explicit task direction takes precedence over standing defaults. Apply repository
-requirements and local overrides within their stated scope. A child procedure
-inherits the task's authority; it cannot add redundant approval gates or grant new
-external-action authority. Skill selection itself grants no additional permission
-beyond the user's established workflow. Will's ingestion-thread and longform-digest requests
-authorize their declared brain filing, scoped commit/push and verification;
-an explicit draft-only or "don't save" request overrides that default. Other
-external actions still need their own authority.
+Follow the host's instruction hierarchy first. Within user-owned guidance,
+current explicit task direction takes precedence over standing defaults. Apply
+repository requirements and local overrides within their stated scope. A child
+procedure inherits the task's authority; it cannot add redundant approval gates
+or grant new external-action authority. Skill selection itself grants no
+additional permission beyond the user's established workflow. Will's
+ingestion-thread and longform-digest requests authorize their declared brain
+filing, scoped commit/push and verification; an explicit draft-only or "don't
+save" request overrides that default. Merge, publication and release require an
+explicit grant in the current task. Other external actions still need their own
+authority.
 
 Use deliberate overrides in `$WSTACK_HOME/preferences.md` (default
 `~/.wstack/preferences.md`) when present. Missing optional preferences do not block
@@ -80,7 +118,9 @@ This owned synthesis is grounded in the two 2026-10-18 conventions reports,
 `people/will-traweek-working-conventions-macbook-2026-10-18` (M01–M08), plus the
 2026-10-19 laptop supplement,
 `people/will-traweek-working-conventions-laptop-live-2026-10-19` (L01–L43).
-The supplement corroborates this policy and adds no standing rule. Their
+The supplement corroborates this policy and adds no standing rule. The
+2026-10-20 review supplies the orchestrator, worker, asking and current-task
+release-authority rules above (Will's explicit instructions; scope: global). Their
 source-scope distinctions apply; historical configurations are not global rules.
 The reversible-choice rule is Will's explicit instruction in the wstack
 integration thread, 2026-10-19; scope: global.
