@@ -28,10 +28,13 @@ test('source analysis and X roles preserve the Grok quality default with task pr
   expect(read('longform-digest/references/workers.md')).toContain('`source_analyst`');
 });
 
-test('model roles never run Gemini Argon as the only model', () => {
-  const models = read('conventions/models.md');
-  expect(models).toMatch(/Never run Gemini Argon[^.]*as the only model on a\s+task, in any role\.\s+If it runs, another model runs alongside it/);
-  expect(models).toMatch(/Source: Will's explicit instruction in the wstack\s+ship run, 2026-10-19,[^.]*scope: global\./);
+test('model roles never use Google models and use Fable only with approval', () => {
+  const models = read('conventions/models.md').replace(/\s+/g, ' ');
+  expect(models).toContain('Never use Google models (Gemini,');
+  expect(models).toContain('in any role, alone or alongside another model.');
+  expect(models).toContain("Use Claude Fable models (for example `claude-fable-5-1`) only with Will's explicit approval for the task; otherwise use Claude Opus");
+  expect(models).toMatch(/Source: Will's explicit instructions in the wstack ship run, 2026-10-19,[^.]*scope: global\./);
+  expect(models).not.toContain('another model runs alongside it');
 });
 
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {

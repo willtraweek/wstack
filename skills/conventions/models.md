@@ -16,12 +16,12 @@ the **live host catalog**, including configured custom models and restrictions:
 | `source_analyst` | A current high-reasoning Grok for non-trivial ingestion and longform coordination/chapter analysis; resolve model and highest available reasoning option from the live catalog. |
 | `x_research` | A current high-reasoning Grok with actual X access; resolve model and highest available reasoning option from the live catalog. |
 
-Never run Gemini Argon (for example `gemini-4-argon-high`) as the only model on a
-task, in any role. If it runs, another model runs alongside it on the same brief.
-Source: Will's explicit instruction in the wstack ship run, 2026-10-19, after a solo
-Argon review fabricated citations; scope: global. As with any reviewer, treat an
-Argon claim that the other model or the evidence does not support as a lead to
-check, not a finding.
+Never use Google models (Gemini, for example `gemini-4-argon-high` or
+`gemini-3.8-flash-high`) in any role, alone or alongside another model. Use Claude
+Fable models (for example `claude-fable-5-1`) only with Will's explicit approval for
+the task; otherwise use Claude Opus (for example `claude-opus-5-5`) where Fable would
+be chosen. Source: Will's explicit instructions in the wstack ship run, 2026-10-19,
+after a Gemini Argon review fabricated citations; scope: global.
 
 Optional local values are objects with `provider`, `model`, and `options`. `provider`
 names a provider instance in the live catalog; omit it to use the current provider.
