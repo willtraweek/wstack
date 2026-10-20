@@ -21,7 +21,7 @@ flowchart TD
     update --> setup["setup"]
     setup --> before["doctor: inspect pre-retirement state"]
     before --> plan["retire-gstack: inspect plan and resolve errors"]
-    plan --> quiet["Keep agent sessions quiet"]
+    plan --> quiet["Keep agent sessions quiet; no GStack updater running"]
     quiet --> apply["retire-gstack --apply"]
     apply --> backup["Keep the printed BACKUP path and rollback ID"]
     backup --> after["doctor and resolved ship links"]
@@ -74,6 +74,12 @@ Ambiguous hooks, malformed settings, unverified pull-job guards and GStack in a
 configured Hermes external source also fail doctor before retirement; informational
 legacy shadowing does not waive those ownership and recovery checks.
 
+If setup, doctor or link reports `Malformed managed instruction block: <path>`,
+open that file. Check that the `<!-- wstack:begin -->` and `<!-- wstack:end -->`
+markers each sit alone on their own line, the lines use LF rather than CRLF,
+and the end marker line ends with a newline. Fix the file by hand; never delete
+user content around the block.
+
 The retirement plan is JSON with `apply: false`, `registrations`, `install_roots`,
 `hooks`, `job`, `updater_processes`, `ambiguous` and `errors`. Inspect the exact paths and evidence.
 Resolve all errors before applying. Only marker-owned registrations, links into
@@ -84,13 +90,29 @@ and configured Hermes external sources can require explicit resolution.
 
 ## Apply and keep the rollback handle
 
-Before applying, run `pgrep -fl 'gstack-session-update|gstack-ff-update'`.
-Exit 1 with no output means none were found. If it prints anything, wait for the
-updater to finish, then rerun the plan and this check. Resolve other errors before
-proceeding. The SessionStart hook forks an updater that outlives the session and
-is throttled to once an hour; closing sessions alone does not stop it. Apply
-refuses a detected updater before creating a checkpoint. If the automatic check
-reports a warning, verify the processes manually before proceeding.
+Before applying, run this manual check as its own command:
+
+```bash
+pgrep -fl '[g]stack-session-update|[g]stack-ff-update'
+```
+
+The brackets keep a shell running this check from matching itself while matching
+the same real updater processes. Exit 1 with no output means none were found.
+If it prints an updater, wait for it to finish, then rerun the plan and this
+check. Resolve other errors before proceeding. The SessionStart hook forks an
+updater that outlives the session and is throttled to once an hour; closing
+sessions alone does not stop it.
+
+Run the manual check and `retire-gstack --apply` as separate commands, never one
+combined shell line. Apply's automatic check matches any process whose command
+line contains the updater names and refuses before creating a checkpoint. A
+listed process that merely mentions those names, such as a shell running a check
+or an editor or `tail` on the hook file, also blocks apply; close it and rerun
+the plan and manual check before applying again.
+
+If the automatic check cannot run, apply prints a warning and continues. The
+manual check beforehand is the protection: do not skip it, and resolve any
+manual-check error before applying.
 
 ```bash
 python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py retire-gstack --apply

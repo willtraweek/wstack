@@ -156,9 +156,11 @@ flowchart LR
 
 ## GStack is retired
 
-These routes replace the GStack workflows Will used and identify the remaining
-gaps. Existing GStack registrations and old repository instructions must not
-silently select a legacy owner. Physical removal is an explicit, reversible
+This table covers all 57 installed GStack routes and identifies their wstack
+owners or remaining gaps; router/upgrade meta entries (`gstack`,
+`_gstack-command`, `gstack-upgrade`) are excluded. Existing GStack registrations
+and old repository instructions must not silently select a legacy owner.
+Physical removal is an explicit, reversible
 [retirement operation](../runbooks/bootstrap.md), pending live authorization and
 acceptance. There is no dependency on GStack's hooks or runtime.
 
@@ -166,27 +168,33 @@ acceptance. There is no dependency on GStack's hooks or runtime.
 | --- | --- |
 | `ship` | Owned `ship`; verify its effective source in fresh sessions. |
 | `review` | `interrogate`, under ship when completing a PR. |
-| `document-release` | Ship's documentation-impact audit during shipping; `technical-writing` for standalone docs coverage and writing. |
+| `document-release`, `document-generate` | Ship's documentation-impact audit during shipping; `technical-writing` for standalone docs coverage and writing. |
 | `investigate` | `figure-it-out` for find-and-fix; `how` for behavior/diagnosis-only questions, `why` for rationale/history, `blast-radius` for narrow change impact. |
-| `claude-code` | Shared [delegation](../skills/conventions/delegation.md) and host/model discovery for a requested second opinion; no fixed CLI dependency. |
+| `claude-code`, `codex` | Shared [delegation](../skills/conventions/delegation.md) and host/model discovery for a requested second opinion; no fixed CLI dependency. |
 | `plan-eng-review`, `plan-design-review`, `plan-devex-review` | `architect` for useful implementation planning and `arena` for competing artifacts. No dedicated designer/DX scorecard parity. |
 | `plan-ceo-review`, `office-hours` | `architect` for implementation shape; `adversarial-thinking` for live decisions or `auto-council` unattended. No dedicated startup-intake replacement. |
 | `autoplan` | `architect`/`arena` where alternatives help, or a requested decision council. No fixed multi-review pipeline. |
-| `qa`, `qa-only` | Existing project checks first; `create-verification-skill` for maintained reuse and `maintain-verification-skill` for drift/audits. Repairs stay with the task owner; no universal QA runner/health score. |
+| `qa`, `qa-only`, `health` | Existing project checks first; `create-verification-skill` for maintained reuse and `maintain-verification-skill` for drift/audits. Repairs stay with the task owner; no universal QA runner/health score. |
 | `design-review` | Project visual checks and verification skills' conditional visual-parity guidance. No complete designer-scorecard or automatic product-fix replacement. |
+| `design-consultation`, `design-shotgun`, `design-html` | `arena` when competing visual variants help; direct implementation for production HTML/CSS. No design-system consultation, variant-board or HTML-finalization replacement. |
+| `devex-review` | Project checks and the verification skills for relevant journeys; no replacement for a live developer-experience audit. |
 | `benchmark` | `benchmark-checklist` and the project harness; no continuous regression-monitoring service. |
+| `eval-plan` | `benchmark-checklist` for measurement design; no paid-eval preregistration or dry-run harness. |
+| `plan-tune`, `benchmark-models` | No replacement for GStack-internal tuning and benchmarking; the shared policy owns question discipline. |
 | `context-save`, `context-restore` | `show-me-your-work` for checkpoints/trails; `recall` for validated pickup and requested pauses. |
-| `simplify` | `codebase-design` guidance and scoped behavior-preserving cleanup after green. |
+| `landing-report` | `ketchup` for current PR and agent status; no ship-queue dashboard. |
+| `learn` | `reflect` for session lessons and `automate-me` for standing preferences; no per-project learnings store. |
+| `simplify`, `deslop-shared-libs` | `codebase-design` guidance and scoped behavior-preserving cleanup after green. |
 | `spec` | `loop-me` for recurring workflows, `improve` for assessment plans; direct scoped briefs/issues through authorized host tools. No dedicated general spec-to-issue replacement. |
 | `test-audit` | Direct affected-test review using TDD's behavior criteria; no dedicated test-audit replacement. |
-| `land-and-deploy`, `canary` | No replacement. Follow separately authorized repository deploy/monitoring procedures. |
+| `land-and-deploy`, `canary`, `setup-deploy` | No replacement. Follow separately authorized repository deploy/monitoring procedures. |
 | `cso` | No replacement. Required security tools/audit coverage remain explicit. |
 | `retro` | No replacement for engineering retrospectives. `reflect` covers agent-session lessons. |
 | `careful`, `guard`, `freeze`, `unfreeze` | No replacement. Use actual host/repository safeguards and explicit edit scope. |
 | `diagram` | In T3, [show diagrams inline](../skills/conventions/t3-code.md) with `html_preview` then `html_render`. Editable diagram-file export is not replaced. |
 | `ios-*` | No replacement for iOS device QA, repair or debug-bridge tooling. |
 | `make-pdf` | No general PDF-export replacement. |
-| `browse`, `scrape`, `open-gstack-browser`, `setup-browser-cookies`, `pair-agent` | Shared host browser capabilities where available; no GStack browser/runtime dependency or guaranteed authenticated-session tooling. |
+| `browse`, `scrape`, `open-gstack-browser`, `connect-chrome`, `setup-browser-cookies`, `pair-agent`, `skillify` | Shared host browser capabilities where available; no GStack browser/runtime dependency, guaranteed authenticated-session tooling or browser-skill authoring replacement. |
 | `sync-gbrain`, `setup-gbrain` | Existing GBrain tools when authorized; no owned indexing/bootstrap wrapper or automatic indexing dependency. |
 
 Missing required browser, security, deployment or remote-delivery evidence remains
