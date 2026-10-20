@@ -55,8 +55,8 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   conventions, validated context pickup, session lessons, checked corrections and
   current progress. Inferred preferences remain inactive until accepted.
 - Add explicit complete GStack retirement: an evidence-based plan, registration
-  and hook removal, verified pull-job disabling, phase-aware doctor and retained
-  backups with exact wiring rollback. Live retirement and fresh-host acceptance
+  and hook removal, a background-updater guard, verified pull-job disabling,
+  phase-aware doctor and retained backups with exact wiring rollback. Live retirement and fresh-host acceptance
   remain pending; history, the pull script and LaunchAgent are preserved.
 
 ### Changed

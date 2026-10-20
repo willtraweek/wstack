@@ -20,6 +20,10 @@ function fixture() {
     GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com' };
   mkdirSync(join(repo, 'scripts'), { recursive: true });
   mkdirSync(home);
+  const bin = join(dir, 'bin');
+  mkdirSync(bin);
+  writeFileSync(join(bin, 'pgrep'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+  env.PATH = `${bin}:${process.env.PATH}`;
   for (const name of ['wstack-setup.py', 'link-skills.sh', 'skillpack-update.py']) copyFileSync(join(ROOT, 'scripts', name), join(repo, 'scripts', name));
   const git = (cwd: string, ...args: string[]) => {
     const p = spawnSync('git', args, { cwd, env, encoding: 'utf8' });
@@ -50,6 +54,11 @@ function fixture() {
   };
   const backup = (stdout: string) => stdout.match(/^BACKUP (.+)$/m)![1];
   return { dir, repo, home, state, env, git, commit, original, command, link, json, occupied, backup };
+}
+
+function injected(f: ReturnType<typeof fixture>, code: string, ...args: string[]) {
+  const load = "import importlib.util,sys\ns=importlib.util.spec_from_file_location('install',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n";
+  return spawnSync('python3', ['-c', load + code, join(f.repo, 'scripts/wstack-setup.py'), ...args], { env: f.env, encoding: 'utf8' });
 }
 
 function contents(path: string): unknown {
@@ -122,6 +131,88 @@ function retirementFixture() {
 }
 
 describe('complete GStack retirement (isolated real-layout fixtures)', () => {
+
+  for (const updater of ['gstack-session-update', 'gstack-ff-update']) it(`lists and blocks a running ${updater} before checkpointing`, () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    writeFileSync(join(f.dir, 'bin/pgrep'), `#!/bin/sh\n[ "$1" = -fl ] && [ "$2" = 'gstack-session-update|gstack-ff-update' ] || exit 2\nprintf '%s\\n' '123 ${updater}'\n`);
+    const before = f.providerState();
+    const install = readFileSync(join(f.state, 'install.json'));
+    const plan = f.command(['retire-gstack']);
+    expect(plan.status).toBe(0);
+    expect(JSON.parse(plan.stdout).updater_processes).toEqual([`123 ${updater}`]);
+    const p = f.command(['retire-gstack', '--apply']);
+    expect(p.status).toBe(1);
+    expect(p.stderr).toContain(`RETIREMENT_BLOCKED: GStack background updater is running (123 ${updater}); wait for it to finish, then rerun; nothing was retired`);
+    expect(p.stdout).not.toContain('BACKUP');
+    expect(existsSync(join(f.state, 'backups/cutovers'))).toBe(false);
+    expect(f.providerState()).toEqual(before);
+    expect(readFileSync(join(f.state, 'install.json'))).toEqual(install);
+  });
+
+  for (const problem of ['exit 2', 'missing executable']) it(`warns without crashing when the updater check has ${problem}`, () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    if (problem === 'exit 2') writeFileSync(join(f.dir, 'bin/pgrep'), '#!/bin/sh\necho unexpected pgrep failure >&2\nexit 2\n');
+    const result = problem === 'exit 2' ? f.command(['retire-gstack']) : injected(f, `original=m.subprocess.run
+def missing(command,**kwargs):
+ if command[0]=='pgrep': raise FileNotFoundError('injected missing pgrep')
+ return original(command,**kwargs)
+m.subprocess.run=missing
+sys.argv=[sys.argv[1],'retire-gstack']
+m.main()
+`);
+    expect(result.status).toBe(0);
+    expect(result.stderr).toContain('WARNING cannot check GStack background updaters:');
+    expect(JSON.parse(result.stdout).updater_processes).toEqual([]);
+    if (problem === 'exit 2') expect(f.command(['retire-gstack', '--apply']).status).toBe(0);
+  });
+
+  for (const failure of ['OSError', 'KeyboardInterrupt']) it(`cleans partial checkpoint copies on ${failure} without changing targets`, () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const before = f.providerState();
+    const p = injected(f, `def fail(source,destination,**kwargs):
+ destination.mkdir()
+ (destination/'partial').write_text('interrupted copy')
+ raise ${failure}('injected copy failure')
+m.shutil.copytree=fail
+sys.argv=[sys.argv[1],'retire-gstack','--apply']
+m.main()
+`);
+    expect(p.status).not.toBe(0);
+    expect(p.stderr).toContain('injected copy failure');
+    expect(p.stdout).not.toContain('BACKUP');
+    expect(readdirSync(join(f.state, 'backups/cutovers'))).toEqual([]);
+    expect(f.providerState()).toEqual(before);
+    expect(f.command(['retire-gstack', '--apply']).status).toBe(0);
+  });
+
+  it('atomically restores regular files without an absent settings window', () => {
+    const f = retirementFixture();
+    expect(f.command(['setup']).status).toBe(0);
+    const original = contents(f.settings);
+    const result = f.command(['retire-gstack', '--apply']);
+    expect(result.status).toBe(0);
+    const p = injected(f, `original=m.os.replace
+settings=m.Path(sys.argv[3])
+def replace(source,destination):
+ if destination==settings:
+  assert settings.is_file(), 'settings disappeared before replacement'
+  print('SETTINGS_ATOMIC_REPLACE')
+ return original(source,destination)
+m.os.replace=replace
+original_unlink=m.Path.unlink
+def unlink(path,*args,**kwargs):
+ assert path!=settings, 'settings unlinked during rollback'
+ return original_unlink(path,*args,**kwargs)
+m.Path.unlink=unlink
+m.rollback(sys.argv[2])
+`, f.backup(result.stdout), f.settings);
+    expect(p.status).toBe(0);
+    expect(p.stdout).toContain('SETTINGS_ATOMIC_REPLACE');
+    expect(contents(f.settings)).toEqual(original);
+  });
   it('plans exactly evidenced registrations and hooks without creating state or changing anything', () => {
     const f = retirementFixture();
     const before = contents(f.home);
@@ -972,5 +1063,110 @@ describe('wstack setup, doctor and explicit cutover (isolated user state)', () =
     expect(f.command(['rollback', f.backup(p.stdout)]).status).toBe(0);
     expect(contents(occupied)).toEqual(before);
     expect(existsSync(join(f.home, '.codex/skills/tdd'))).toBe(false);
+  });
+});
+
+
+describe('ship repair regressions', () => {
+  for (const mode of ['setup', 'link', 'unlink', 'prune']) for (const kind of ['directory', 'file']) {
+    it(`refuses a real ${kind} racing ${mode}, preserving all user data`, () => {
+      const f = fixture();
+      const victim = join(f.home, '.claude/skills/ship');
+      if (mode === 'unlink' || mode === 'prune') expect(f.link().status).toBe(0);
+      if (mode === 'prune') writeFileSync(join(f.repo, 'skills/manifest.json'), JSON.stringify({
+        skills: ['tdd', 'wstack'].map(name => ({ name, path: `${name}/SKILL.md` })),
+      }));
+      const args = mode === 'setup' ? ['setup'] : mode === 'unlink' ? ['link', '--unlink'] : ['link'];
+      const p = injected(f, `original=m.apply
+victim=m.Path(sys.argv[2])
+kind=sys.argv[3]
+def race(path,desired):
+ if path==victim:
+  if path.is_symlink(): path.unlink()
+  path.parent.mkdir(parents=True,exist_ok=True)
+  if kind=='directory':
+   path.mkdir()
+   (path/'SKILL.md').write_bytes(b'foreign registration')
+   (path/'user-notes.md').write_bytes(b'irreplaceable user data\\x00\\xff')
+  else:
+   path.write_bytes(b'irreplaceable user data\\x00\\xff')
+ return original(path,desired)
+m.apply=race
+sys.argv=[sys.argv[1],*sys.argv[4:]]
+m.main()
+`, victim, kind, ...args);
+      expect(p.status).toBe(1);
+      expect(p.stderr).toContain(`Registration became a real entry after planning: ${victim}; rerun`);
+      expect(lstatSync(victim).isSymbolicLink()).toBe(false);
+      if (kind === 'directory') expect(readFileSync(join(victim, 'SKILL.md'), 'utf8')).toBe('foreign registration');
+      expect(readFileSync(kind === 'directory' ? join(victim, 'user-notes.md') : victim)).toEqual(Buffer.from('irreplaceable user data\0\xff', 'latin1'));
+      expect(readdirSync(join(victim, '..')).some(name => name.startsWith('.wstack-link-'))).toBe(false);
+      expect(existsSync(join(f.state, 'backups/cutovers'))).toBe(false);
+    });
+  }
+
+  it('creates new instruction surfaces with the marker at byte zero', () => {
+    const f = fixture();
+    expect(f.command(['setup']).status).toBe(0);
+    for (const rel of ['.claude/CLAUDE.md', '.codex/AGENTS.md']) {
+      expect(readFileSync(join(f.home, rel), 'utf8').startsWith('<!-- wstack:begin -->\n')).toBe(true);
+    }
+    const generated = readFileSync(join(f.home, '.claude/CLAUDE.md'));
+    expect(f.command(['doctor']).status).toBe(0);
+    expect(f.command(['instructions', 'remove']).status).toBe(0);
+    expect(existsSync(join(f.home, '.claude/CLAUDE.md'))).toBe(false);
+    const backups = join(f.state, 'backups/instructions');
+    const removed = readdirSync(backups).flatMap(name => readdirSync(join(backups, name))
+      .filter(file => file.startsWith('removed-')).map(file => readFileSync(join(backups, name, file))));
+    expect(removed).toHaveLength(2);
+    expect(removed.every(bytes => bytes.equals(generated))).toBe(true);
+  });
+
+  for (const format of ['trimmed', 'old leading newline']) for (const operation of ['setup', 'doctor', 'instructions write', 'link']) {
+    it(`accepts ${format} instruction blocks in ${operation} and removes them without changing user bytes`, () => {
+      const f = fixture();
+      expect(f.command(['setup']).status).toBe(0);
+      const path = join(f.home, '.claude/CLAUDE.md');
+      const block = readFileSync(path, 'utf8').replace(/^\n/, '');
+      const suffix = Buffer.from('user suffix\r\n\0\xff', 'latin1');
+      writeFileSync(path, Buffer.concat([Buffer.from((format === 'old leading newline' ? '\n' : '') + block), suffix]));
+      if (operation !== 'doctor') {
+        writeFileSync(join(f.repo, 'new-revision'), 'refresh the managed block');
+        f.commit();
+      }
+      const result = operation === 'link' ? f.link() : f.command(operation.split(' '));
+      expect(result.status).toBe(0);
+      expect(readFileSync(path, 'utf8').match(/<!-- wstack:begin -->/g)).toHaveLength(1);
+      if (operation !== 'instructions write') expect(f.command(['doctor']).status).toBe(0);
+      expect(f.command(['instructions', 'remove']).status).toBe(0);
+      expect(readFileSync(path)).toEqual(suffix);
+    });
+  }
+
+  it('fast-forwards with the documented fetch/merge sequence and refuses ignored-file overwrite', () => {
+    const f = fixture();
+    const origin = join(f.dir, 'origin');
+    const clone = join(f.dir, 'clone');
+    mkdirSync(origin);
+    f.git(origin, 'init', '-b', 'master');
+    writeFileSync(join(origin, 'base'), 'base');
+    f.git(origin, 'add', '.');
+    f.git(origin, 'commit', '-m', 'base');
+    f.git(f.dir, 'clone', origin, clone);
+    writeFileSync(join(origin, 'incoming'), 'upstream bytes');
+    f.git(origin, 'add', '.');
+    f.git(origin, 'commit', '-m', 'advance');
+    const fetch = ['-c', 'core.hooksPath=/dev/null', 'fetch', 'origin', 'master'];
+    const merge = ['-c', 'core.hooksPath=/dev/null', 'merge', '--ff-only', '--no-autostash', '--no-overwrite-ignore', 'origin/master'];
+    writeFileSync(join(clone, '.git/info/exclude'), 'incoming\n');
+    writeFileSync(join(clone, 'incoming'), 'local ignored bytes');
+    f.git(clone, ...fetch);
+    const blocked = spawnSync('git', merge, { cwd: clone, env: f.env, encoding: 'utf8' });
+    expect(blocked.status).not.toBe(0);
+    expect(readFileSync(join(clone, 'incoming'), 'utf8')).toBe('local ignored bytes');
+    rmSync(join(clone, 'incoming'));
+    f.git(clone, ...merge);
+    expect(f.git(clone, 'rev-parse', 'HEAD')).toBe(f.git(origin, 'rev-parse', 'HEAD'));
+    expect(readFileSync(join(clone, 'incoming'), 'utf8')).toBe('upstream bytes');
   });
 });

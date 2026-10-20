@@ -33,7 +33,7 @@ from urllib.parse import unquote, urlsplit
 # Importing the existing updater's validator must not dirty the install clone.
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
-BEGIN = b"\n<!-- wstack:begin -->\n"
+BEGIN = b"<!-- wstack:begin -->\n"
 END = b"<!-- wstack:end -->\n"
 HOOK_MARKER = "# skillpack: relink skills after pull"
 
@@ -376,7 +376,9 @@ def target_locks(extra=()):
         yield
 
 
-def remove(path):
+def remove(path, *, restoring=False):
+    if not restoring and os.path.lexists(path) and not path.is_symlink():
+        raise InstallError(f"Registration became a real entry after planning: {path}; rerun")
     if path.is_dir() and not path.is_symlink():
         shutil.rmtree(path)
     else:
@@ -393,7 +395,7 @@ def apply(path, desired):
         # Existing symlinks are atomically replaced. Real entries are only
         # removed by explicit cutover, after the transaction backup is durable.
         if os.path.lexists(path) and not path.is_symlink():
-            remove(path)
+            raise InstallError(f"Registration became a real entry after planning: {path}; rerun")
         temporary = path.parent / (".wstack-link-" + uuid.uuid4().hex)
         try:
             temporary.symlink_to(desired["target"])
@@ -408,19 +410,32 @@ def managed_block(source):
                     f"Install revision: `{source['revision']}`.\n").encode() + END
 
 
+def instruction_span(before, path):
+    if before.count(b"<!-- wstack:begin -->") != before.count(b"<!-- wstack:end -->") or before.count(b"<!-- wstack:begin -->") > 1:
+        raise InstallError(f"Malformed or duplicate managed instruction markers: {path}")
+    if b"<!-- wstack:begin -->" in before:
+        start = re.search(rb"(?m)^" + re.escape(BEGIN), before)
+        end = re.search(rb"(?m)^" + re.escape(END), before)
+        if not start or not end or end.start() < start.end():
+            raise InstallError(f"Malformed managed instruction block: {path}")
+        return start.start(), end.end()
+    return None
+
+
 def instruction_change(path, block):
     if path.is_symlink():
         raise InstallError(f"Instruction surface is a symlink; preserve it and configure the actual host surface explicitly: {path}")
     before = path.read_bytes() if path.exists() else b""
-    if before.count(b"<!-- wstack:begin -->") != before.count(b"<!-- wstack:end -->") or before.count(b"<!-- wstack:begin -->") > 1:
-        raise InstallError(f"Malformed or duplicate managed instruction markers: {path}")
-    if b"<!-- wstack:begin -->" in before:
-        start, end = before.find(BEGIN), before.find(END)
-        if start < 0 or end < start:
-            raise InstallError(f"Malformed managed instruction block: {path}")
-        after = before[:start] + block + before[end + len(END):]
+    span = instruction_span(before, path)
+    if span:
+        start, end = span
+        # The separator inserted before a nonempty surface (and by the old
+        # format even on empty surfaces) belongs to the managed block.
+        start = max(0, start - 1)
+        prefix = before[:start]
+        after = prefix + (b"\n" if prefix and block else b"") + block + before[end:]
     else:
-        after = before + block
+        after = before + (b"\n" if before and block else b"") + block
     if not block and not after:
         record = state_root() / "backups/instructions" / digest(str(path).encode()) / "record.json"
         if not path.exists() or (record.exists() and json.loads(record.read_text())["before"]["kind"] == "absent"):
@@ -438,6 +453,19 @@ def remember_instruction(path):
     if before["kind"] == "file":
         atomic_write(directory / "before", path.read_bytes(), before["mode"])
     save(directory / "record.json", {"path": str(path), "at": now(), "before": before})
+
+
+def apply_instruction(path, desired, before):
+    remember_instruction(path)
+    if fingerprint(path) != before:
+        raise InstallError(f"Instruction surface changed after planning: {path}; rerun")
+    if desired["kind"] == "absent" and before["kind"] == "file":
+        # Removing a surface created by setup is intentional. Retain the whole
+        # generated file by moving it, rather than allowing apply() to delete
+        # arbitrary real entries that appeared after planning.
+        saved = state_root() / "backups/instructions" / digest(str(path).encode()) / ("removed-" + uuid.uuid4().hex)
+        os.rename(path, saved)
+    apply(path, desired)
 
 
 def updater_state():
@@ -716,7 +744,13 @@ def doctor(source, entries):
     report_collisions(blocking)
     failures.extend(f"effective-name collision: {c['name']} at {c['path']}" for c in blocking)
     for path in instruction_paths():
-        if not path.is_file() or managed_block(source) not in path.read_bytes():
+        try:
+            data = path.read_bytes() if path.is_file() else b""
+            span = instruction_span(data, path)
+            current = bool(span and data[span[0]:span[1]] == managed_block(source))
+        except InstallError:
+            current = False
+        if not current:
             failures.append(f"managed instruction reference missing or stale: {path}")
     for path in (state_root() / "config.json", state_root() / "preferences.md", state_root() / "logs/setup.log"):
         if not path.is_file():
@@ -742,6 +776,16 @@ def doctor(source, entries):
 def checkpoint(changes, source, move_paths=(), operation="cutover"):
     directory = state_root() / "backups/cutovers" / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8])
     directory.mkdir(parents=True)
+    try:
+        return prepare_checkpoint(directory, changes, source, move_paths, operation)
+    except BaseException:
+        # No target mutation starts before this complete receipt is durable.
+        # An interrupted copy must not leave an unreported, unusable backup.
+        shutil.rmtree(directory)
+        raise
+
+
+def prepare_checkpoint(directory, changes, source, move_paths, operation):
     records = []
     for index, (path, desired) in enumerate(changes.items()):
         before = fingerprint(path)
@@ -796,7 +840,13 @@ def rollback(directory):
         path, before, saved = Path(item["path"]), item["before"], Path(item["backup"])
         if fingerprint(path) == before:
             continue
-        remove(path)
+        if before["kind"] == "file" and path.is_file() and not path.is_symlink():
+            if item.get("moved") and fingerprint(Path(item["moved"])) == before:
+                os.replace(item["moved"], path)
+            else:
+                atomic_write(path, saved.read_bytes(), before["mode"])
+            continue
+        remove(path, restoring=True)
         if item.get("moved") and fingerprint(Path(item["moved"])) == before:
             os.rename(item["moved"], path)
         elif before["kind"] == "file":
@@ -821,10 +871,27 @@ def unfinished_retirement():
                 raise InstallError(f"RETIREMENT_INCOMPLETE: rollback {path.parent} before retrying")
 
 
+def gstack_updaters():
+    try:
+        result = subprocess.run(["pgrep", "-fl", "gstack-session-update|gstack-ff-update"],
+                                capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        print(f"WARNING cannot check GStack background updaters: {error}", file=sys.stderr)
+        return []
+    if result.returncode == 0:
+        return result.stdout.strip().splitlines()
+    if result.returncode != 1:
+        print(f"WARNING cannot check GStack background updaters: pgrep exited {result.returncode}: {result.stderr.strip()}", file=sys.stderr)
+    return []
+
+
 def retire_gstack(source, entries):
     previous = load_install()
     validate_designation(previous)
     unfinished_retirement()
+    updaters = gstack_updaters()
+    if updaters:
+        raise InstallError("RETIREMENT_BLOCKED: GStack background updater is running (" + "; ".join(updaters) + "); wait for it to finish, then rerun; nothing was retired")
     inventory, settings_after = gstack_inventory(previous)
     if inventory["errors"]:
         raise InstallError("RETIREMENT_BLOCKED: " + "; ".join(inventory["errors"]))
@@ -1013,7 +1080,7 @@ def main():
             return rollback(args.backup)
     if args.command == "retire-gstack" and not args.apply:
         inventory, _ = gstack_inventory()
-        print(json.dumps({"command": "retire-gstack", "apply": False, **inventory}, indent=2))
+        print(json.dumps({"command": "retire-gstack", "apply": False, **inventory, "updater_processes": gstack_updaters()}, indent=2))
         return 0
     if args.command == "link":
         install_source()  # Refuse before creating even a target lock directory.
@@ -1050,10 +1117,10 @@ def main():
             common_dependencies()
         if args.command == "instructions":
             for path in instruction_paths(providers):
+                before = fingerprint(path)
                 desired = instruction_change(path, managed_block(source) if args.action == "write" else b"")
-                if fingerprint(path) != descriptor_fingerprint(desired):
-                    remember_instruction(path)
-                    apply(path, desired)
+                if before != descriptor_fingerprint(desired):
+                    apply_instruction(path, desired, before)
             save(state_root() / "install.json", metadata(source, entries, previous, providers))
             log("instructions " + args.action)
             return 0

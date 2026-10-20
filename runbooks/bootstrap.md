@@ -48,12 +48,13 @@ For the designated installation:
 cd /Users/willtraweek/skillpack
 git status --short
 git rev-parse HEAD
-git -c core.hooksPath=/dev/null pull --ff-only --no-autostash --no-overwrite-ignore origin master
+git -c core.hooksPath=/dev/null fetch origin master
+git -c core.hooksPath=/dev/null merge --ff-only --no-autostash --no-overwrite-ignore origin/master
 git -c core.hooksPath=/dev/null submodule update --init --recursive
 ```
 
-Stop on an unexpected branch, dirty tree or pull refusal. Do not reset, stash,
-force-update or switch branches to bypass it. Disabling hooks for the pull avoids
+Stop on an unexpected branch, dirty tree, fetch failure or fast-forward refusal. Do not reset, stash,
+force-update or switch branches to bypass it. Disabling hooks for the fetch/merge avoids
 running the old post-merge linker before the replacement setup is ready.
 
 ## Set up and inspect the retirement plan
@@ -74,7 +75,7 @@ configured Hermes external source also fail doctor before retirement; informatio
 legacy shadowing does not waive those ownership and recovery checks.
 
 The retirement plan is JSON with `apply: false`, `registrations`, `install_roots`,
-`hooks`, `job`, `ambiguous` and `errors`. Inspect the exact paths and evidence.
+`hooks`, `job`, `updater_processes`, `ambiguous` and `errors`. Inspect the exact paths and evidence.
 Resolve all errors before applying. Only marker-owned registrations, links into
 verified GStack installs or evidenced generated copies are selected. Ambiguous
 name-only entries stay in place; this pack's links, unrelated synced skills and
@@ -82,6 +83,14 @@ name-only entries stay in place; this pack's links, unrelated synced skills and
 and configured Hermes external sources can require explicit resolution.
 
 ## Apply and keep the rollback handle
+
+Before applying, run `pgrep -fl 'gstack-session-update|gstack-ff-update'`.
+Exit 1 with no output means none were found. If it prints anything, wait for the
+updater to finish, then rerun the plan and this check. Resolve other errors before
+proceeding. The SessionStart hook forks an updater that outlives the session and
+is throttled to once an hour; closing sessions alone does not stop it. Apply
+refuses a detected updater before creating a checkpoint. If the automatic check
+reports a warning, verify the processes manually before proceeding.
 
 ```bash
 python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py retire-gstack --apply
@@ -91,14 +100,24 @@ readlink /Users/willtraweek/.codex/skills/ship
 readlink /Users/willtraweek/.gemini/antigravity-cli/skills/ship
 ```
 
-Run the Antigravity link check when that host is installed. Expected output:
+Run the Antigravity link check when that host is installed. Expected stdout
+(doctor runs twice before the backup and once after relinking; informational
+GStack diagnostics may also repeat on stderr):
 
 ```text
+DOCTOR_OK: <N> skills, <T> targets, 0 failures
+DOCTOR_OK: <N> skills, <T> targets, 0 failures
 BACKUP /Users/willtraweek/.wstack/backups/cutovers/<id>
+linked /Users/willtraweek/.claude/skills/ship
+linked /Users/willtraweek/.codex/skills/ship
+... additional linked/removed lines for changed registrations ...
+LINKED: <C> changes, 0 collisions; names=
+DOCTOR_OK: <N> skills, <T> targets, 0 failures
 GSTACK_RETIRED: <R> registrations, <H> hooks; rollback <id>
 DOCTOR_OK: <N> skills, <T> targets, 0 failures
 ```
 
+The last doctor line comes from the separate `doctor` command above.
 Each checked `ship` link must print `/Users/willtraweek/skillpack/skills/ship`.
 Retain the actual printed BACKUP path/ID. Original registrations are moved there;
 backups and registrations must share a filesystem and have room for retained
@@ -165,10 +184,10 @@ alias, sharing the designated clone's `.git/skillpack-update/` state.
 ## Complete acceptance separately
 
 Existing isolated acceptance covers two-provider policy loading, targeted skill
-selection, safe behavior and delegated loading. The relocated-copy
-retirement/rollback rehearsal ran at `342190a`, before journaled recovery.
-Unit fixtures cover the new recovery paths; repeat the relocated-copy rehearsal
-at the intended release revision before the live operation. The journal saves
+selection, safe behavior and delegated loading. Repeat the relocated-copy
+retirement/rollback rehearsal whenever the installer, its tests or retirement
+inputs change. The PR receipt records the latest passing rehearsal and its
+revision. Complete that rehearsal before the live operation. The journal saves
 the complete receipt around each mutation, so allow extra I/O time and keep
 outside writers quiet throughout.
 
