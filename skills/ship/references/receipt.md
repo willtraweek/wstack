@@ -3,7 +3,8 @@
 The block between `<!-- wstack-ship:start -->` and `<!-- wstack-ship:end -->` holds
 a JSON evidence index in the PR body. It is not fresh authority, an approval or
 proof. Read it with current Git/forge state and accessible artifacts on every cold
-resume. Never require the previous machine's run directory.
+resume alongside the two `.context` files and issue. Never require the previous
+machine's run directory or use the receipt as mutable orchestrator state.
 
 ```json
 {
@@ -12,14 +13,14 @@ resume. Never require the previous machine's run directory.
   "head": "pushed-sha",
   "diff": "candidate-content-fingerprint",
   "release": {
-    "id": "task-8-wstack",
-    "targets": [{"path": "skillpack.json", "level": "minor", "from": "0.5.0", "to": "0.6.0"}],
+    "id": "task-42",
+    "targets": [{"path": "package.json", "level": "patch", "from": "0.5.0", "to": "0.5.1"}],
     "plan": "retain the complete release plan here when the helper is used"
   },
   "checks": [{
-    "id": "bun test test",
+    "id": "repo fast/affected gate",
     "base": "base-sha", "revision": "pushed-sha", "diff": "candidate-content-fingerprint",
-    "scope": ["skills/", "test/", "package.json"],
+    "scope": ["affected-source/", "tests/", "repo-manifest"],
     "environment": "node/bun versions and relevant execution inputs",
     "result": "pass", "evidence": "accessible artifact location and exact counts"
   }],
@@ -80,14 +81,14 @@ Keep provider/model/session identity in review fields `reviewer` and `model`,
 with `coverage`, `dispositions` and an accessible `evidence` pointer. Do not append
 "read-only reviewer" or host/session labels to the execution environment.
 
-Store those complete evidence objects in the shared helper's existing
-`state.ship` namespace (`update --namespace ship --json @ship.json`), and copy
-them unchanged into receipt `checks`/`reviews`. The receipt's top-level `head` and
-`diff` describe the final candidate; each evidence item's identities describe
-what it actually covered. A commit, staging change or later edit may change the
-snapshot fingerprint: never relabel old evidence with final candidate identities.
-Retain the old result and establish the documented complete comparison or refresh
-only the affected evidence.
+Retain those complete evidence objects as artifacts indexed in
+`.context/STATUS.md`, and copy them unchanged into receipt `checks`/`reviews`.
+Do not write `run.json` or `state.ship` for orchestrator state. The receipt's
+top-level `head` and `diff` describe the final candidate; each evidence item's
+identities describe what it actually covered. A commit, staging change or later
+edit may change the snapshot fingerprint: never relabel old evidence with final
+candidate identities. Retain the old result and establish the documented
+complete comparison or refresh only the affected evidence.
 
 On cold resume, parse the receipt and obtain a new read-only snapshot. Build
 `current.json` with the verified `base`, snapshot `head`, literal

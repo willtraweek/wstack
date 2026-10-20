@@ -7,6 +7,11 @@ as a mandatory PR-size exercise. One topology owner coordinates the branches and
 bases. Independent work targets the repository base; dependent work targets its
 parent branch. Native workspace/tasks own isolation and lifecycle.
 
+Only the PR next to merge bumps VERSION or equivalent numeric sources; other
+layers write under `## Unreleased`. Do not re-bump after a base merge. Resolve
+VERSION/CHANGELOG conflicts mechanically using scripts/current Git, without
+re-review for those conflicts alone.
+
 Record each link's head, intended parent, release intent and evidence. Review each
 actual base-to-head diff and validate lower-link changes against affected upper
 links. A rebase or parent change needs comparison of content and dependencies,

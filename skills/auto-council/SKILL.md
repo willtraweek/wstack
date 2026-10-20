@@ -1,6 +1,6 @@
 ---
 name: auto-council
-version: 0.3.1
+version: 0.3.2
 description: Run an independent panel on a difficult decision and return a recommendation with evidence, dissent, assumptions, and unresolved questions. Use for auto-council or a council that should work without ongoing user participation.
 triggers:
   - "auto-council"
@@ -37,8 +37,8 @@ before drafting the brief or intake; load [second-pass rules](references/second-
 The parent alone owns the method and final handoff; a fresh synthesizer may
 work from the full packet under the panel procedure. Four isolated seats by default,
 up to eight with reasons, represent different information and incentives; one
-attacks the framing. Offer mixed model families at intake when available, never
-require them. Resolve `council_seat` through shared model policy. Each seat gets
+attacks the framing. All seats default to `gpt-6.1-sol` unless Will names another
+model. Resolve `council_seat` through shared model policy. Each seat gets
 a self-contained brief, relevant method text and the scoped delegation capsule;
 it sees no other seat or synthesis except its one routed, unattributed objection.
 No nested councils. Never impersonate Will or the person the decision concerns.

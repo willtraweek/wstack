@@ -1,6 +1,6 @@
 ---
 name: benchmark-checklist
-version: 0.1.1
+version: 0.1.2
 description: Design and vet measurements using the project's existing harness, with correct-work and error checks alongside speed or quality. Use for performance regressions, page speed, benchmark claims or measured optimization and experiment comparisons.
 triggers:
   - "/benchmark-checklist"

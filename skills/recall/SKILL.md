@@ -1,6 +1,6 @@
 ---
 name: recall
-version: 0.2.0
+version: 0.2.1
 description: Recover the relevant decisions and resume point from scoped history, GBrain, and current workspace or PR evidence. Use when prior work is missing from context or a cold agent needs to pick it up; reuse an adequate handoff.
 triggers:
   - "where did we leave off"
@@ -13,7 +13,7 @@ license: MIT
 metadata:
   author: Lauren Tan; adapted by Will Traweek
   upstream: https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/recall
-  notes: Owned scoped recovery with validated PR receipts and requested-pause references; reuses the shared run store.
+  notes: Owned scoped recovery with validated PR receipts and requested-pause references; uses the two-file context contract and evidence artifacts.
 ---
 
 # Recall
@@ -37,7 +37,7 @@ IDs and scoped search locate history; newest timestamps never select a session
 or run. Keep unrelated workspace and private source content out of the pickup.
 
 For a specific continuation read [session pickup](references/session-pickup.md).
-Start with its handoff/recent decisions and the PR's `wstack-ship` receipt when
+Start with its two `.context` files and issue, then the PR's `wstack-ship` receipt when
 present, then recover only missing decision points. For topic recall across
 sessions, search scoped host history and available GBrain knowledge for related
 decisions, attempted fixes and reversions. Retrieve relevant full records and

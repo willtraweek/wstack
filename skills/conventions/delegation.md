@@ -16,8 +16,13 @@ the parent's conversation. Supply a capsule containing:
   date. Alternatively deliver the declared GBrain assets at the exact fetched
   skill revision using [delivery.md](delivery.md). No local path substitutes for
   remote delivery. Never include credentials or unrelated private history.
-- The required evidence/artifacts and final response format, including actual
-  checks, limitations, model used and enough revision identity to evaluate reuse.
+- Required evidence/artifacts and final format: `RESULT.md` under 200 words with
+  files, exact gate receipt/log path, risks, decisions, actual model and revision.
+  Workers pass the repo's fast/affected gate before returning; targeted tests
+  alone are insufficient. A blocker is explicit, never a false pass.
+- Select `gpt-6.1-sol` for every seat unless Will names another model; follow
+  [models](models.md). Carry the full-gate attempt count and remaining budget;
+  the owner commissions gates in workers and never executes one itself.
 
 Compact inline policy capsule (fill in task-specific authority and decisions):
 
@@ -27,7 +32,7 @@ Compact inline policy capsule (fill in task-specific authority and decisions):
 > Return evidence or artifacts to the parent. Do not restart global routing,
 > re-ask settled decisions, start a competing PR/release, or turn a helper call
 > into a user interview. Verify material claims; label missing coverage honestly.
-> Repeat work for changed evidence or a useful next hypothesis, not a cycle count.
+> Repeat useful work within the shared gate budget; never reset it in a child.
 > Keep source facts, inference and accepted preferences distinct. Inferred standing
 > preferences remain inactive proposals. Preserve requested dialogue, alternatives
 > and neutral source scope when those are part of the assignment.

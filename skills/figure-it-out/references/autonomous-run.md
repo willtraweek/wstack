@@ -13,13 +13,15 @@ Use verified, not verified, or inconclusive accurately; inconclusive is not a pa
 
 At meaningful decisions, changes in direction and handoff, use `show-me-your-work`.
 Retain the outcome predicate, attempts, revision-bound evidence and next action in
-the shared run. An informational checkpoint does not pause authorized work.
+`.context/STATUS.md`, with Will's verbatim rules in `.context/DECISIONS.md`.
+Keep evidence artifacts separate from mutable state. On PR open or about 60 turns,
+checkpoint both and stop; otherwise an informational checkpoint does not pause work.
 
-Use native task completion/events or watchers when actually waiting for an event;
-follow the shared host guidance for lifecycle and recovery. A recurring scheduler
-requires requested recurring scope. Do not install a background runtime or poll
-forever. Before retrying a lost call, inspect the task's known identity to avoid
-duplicating active work.
+Use native task completion/events or watchers when actually waiting for an
+event; follow the shared host guidance for lifecycle and recovery. A recurring
+scheduler requires requested recurring scope. Never sleep, poll or tail logs;
+dispatch and end the turn for completion delivery. Before retrying a lost call,
+inspect the task's known identity to avoid duplicating active work.
 
 Another pass needs new evidence, a testable hypothesis or a concrete coverage
 purpose. On a plateau, question the common premise and try a useful discriminating

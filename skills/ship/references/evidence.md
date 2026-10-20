@@ -1,5 +1,12 @@
 # Resume and evidence
 
+Start from `.context/STATUS.md`, `.context/DECISIONS.md` and the issue; grep
+DECISIONS before asserting rules. Those two files alone hold mutable orchestrator
+state. Logs, trails, worker RESULT files, release plans and PR receipts are
+revision-bound evidence snapshots; use them without creating a second run store.
+Read worker results, not their transcripts. Checkpoint both context files and stop
+on PR open or about 60 turns; a successor carries the same gate budget.
+
 Resolve the intended PR target from the task or existing PR; otherwise use the
 forge's default branch. For a remote target, compare its head through Git/forge
 with the chosen remote-tracking ref before reviewing or planning a release.
@@ -39,7 +46,8 @@ why each retained result still applies. Docs and version changes get their own
 affected checks; they do not invalidate unrelated code review automatically.
 
 Repeated objections without new evidence receive the prior disposition plus its
-proof. A useful next hypothesis can justify a fourth or later repair. If no useful
-approach remains, retain the failed behavior, commands/attempts and exact missing
+proof. Further useful work stays within the shared two-full-gate budget; a new
+hypothesis never resets it. If no useful approach remains, retain the failed
+behavior, commands/attempts and exact missing
 capability or decision in an incomplete handoff. Do not turn an unresolved item
 into repeated identical review, a request to reauthorize completion, or a pass.

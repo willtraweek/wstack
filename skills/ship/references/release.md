@@ -5,10 +5,10 @@ changelog. When the repository provides a release/restamp command, that command
 owns release preparation; prefer it to this helper. Use the helper only for
 remaining sources the repository command does not own, or when no command exists.
 
-Do not assume a VERSION file exists. For this repository, use
-`docs/RELEASING.md`: owned skill frontmatter and `skillpack.json` are authoritative;
-upstream `metadata.version` is provenance. Other repositories may use other sources
-or require generated lockfiles. Choose increment and target scope from behavior.
+Do not assume a VERSION file exists. Use the target repo's authoritative numeric
+sources and release policy; provenance pins are not owned release counters.
+Some repositories require generated lockfiles. Choose increment and target
+scope from behavior.
 Follow repo-specific overrides such as an automatic patch increment, synchronized
 plugin manifests, release-summary prose or a version-prefixed PR title. Read
 recent release diffs to distinguish companion stamps from independent packages,
@@ -48,11 +48,11 @@ and unsupported policies need explicit repository-specific handling by the owner
   "repo": "/absolute/target/repo",
   "base": "origin/main",
   "intent": {
-    "id": "task-8-wstack",
-    "date": "2026-10-18",
-    "summary": "Add the owned ship workflow and safe release resumption.",
-    "targets": [{"path": "skillpack.json", "level": "minor"}],
-    "changelog": {"path": "CHANGELOG.md", "target": "skillpack.json"}
+    "id": "task-42",
+    "date": "2026-10-20",
+    "summary": "Repair interrupted task recovery.",
+    "targets": [{"path": "package.json", "level": "patch"}],
+    "changelog": {"path": "CHANGELOG.md", "target": "package.json"}
   }
 }
 ```
@@ -81,8 +81,9 @@ and existing releases. It does not add an Unreleased heading. Other heading
 formats need repository-specific handling. The inserted bullet is a scaffold;
 finish any required release summary, upgrade steps and categories before handoff.
 
-Save the returned plan through the shared state helper at `run.json` → `state.ship` via `update --namespace ship` and
-in the PR receipt's `release` before applying. `apply` input is
+Record the stable intent and plan identity in `.context/STATUS.md` before applying;
+retain the complete plan as an evidence artifact and snapshot it in the PR receipt's
+`release`. Neither is a second mutable state store. `apply` input is
 `{"repo":"/absolute/target/repo","plan":{...the saved output...}}`.
 The helper locks its writer, preflights every target, and atomically replaces
 individual files. It never changes upstream metadata. An interruption can leave
@@ -101,20 +102,22 @@ For a deliberate target-list revision, retain the old plan and reason, plan the
 amended intent without `previous`, and confirm existing targets keep their valid
 numbers before saving and applying the replacement. This is not interruption recovery.
 
-The changelog marker `<!-- wstack-release:task-8-wstack -->` identifies only this
+The changelog marker `<!-- wstack-release:task-42 -->` identifies only this
 task's bullet. Moving it to a new release number removes that bullet from the old
 section and retains other entries, including a competing release. It never moves
 unrelated Unreleased entries. Resolve Git conflicts before applying; this helper
 does not merge branches or allocate numbers globally. Inspect the final diff,
 reconcile required generated metadata, and run affected checks before publication.
 
-For repositories with an owned restamp/generation command, use it at the point
-their policy requires rather than duplicating migration numbering or generators.
-For example, gbrain's `release:restamp` owns next-to-merge integration, migration
-renumbering, numeric sources, runbook stamps and generation. Defer that whole
-release to the repository command instead of making a competing helper plan.
-Preserve the logical intent and record the
-restamp's resulting version/plan in the receipt instead of applying an older plan
-after it. Refresh lockfiles, generated templates/plugin trees, documentation
-bundles and required stamps with repository commands; inspect the result and run
-their drift checks. A numeric-helper dry run alone does not prove release readiness.
+In a PR stack, only the PR next to merge bumps VERSION or the repo's equivalent
+numeric sources; other layers write under `## Unreleased`. Do not re-bump after
+a base merge. Resolve VERSION/CHANGELOG conflicts mechanically from scripts and
+current Git output, without another review round for those conflicts alone.
+
+Use the repository's restamp/generation command where its policy requires it;
+do not duplicate its numbering or generated sources. Preserve the logical intent
+and record its resulting version/plan in STATUS and the receipt snapshot rather
+than applying an older plan. Refresh required generated outputs with repository
+commands and have a worker run drift checks. A helper dry run alone does not
+prove release readiness. Preparing metadata does not authorize tags or releases;
+publication requires an explicit grant in the current task.

@@ -136,7 +136,8 @@ preserves existing preferences/history, and creates missing state under
 `$WSTACK_HOME` (default `~/.wstack`):
 
 - `config.json`, `preferences.md`, `install.json` and setup logs hold local configuration.
-- `projects/.../runs/...` holds recoverable run state, handoffs, decisions and artifacts.
+- `projects/.../runs/...` preserves historical trails/artifacts; mutable orchestrator
+  state lives only in `.context/STATUS.md` and `.context/DECISIONS.md` in the project.
 - `backups/` retains wiring and instruction recovery evidence.
 
 Use `setup --adopt` to deliberately designate another same-repository regular

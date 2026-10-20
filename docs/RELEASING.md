@@ -29,15 +29,21 @@ next pack release. Keep associated owned
 manifests/generated metadata consistent; run their declared generation checks.
 
 One task has one stable logical release intent, authoritative target list and
-identified changelog entry. Persist that intent/plan through the run's `ship`
-state and PR receipt. A rerun, check repair or interruption retains a number that
-is still valid against the current base; it does not create another release.
-If another release consumed the number, integrate the base, reconcile this
-intent once against it, and preserve the other release's entry. Resume again
-without another bump unless genuinely new base contention requires it.
+identified changelog entry. Keep mutable intent/plan identity in
+`.context/STATUS.md`; complete plan artifacts and PR receipts are evidence
+snapshots, not additional mutable state stores. A rerun, check repair or
+interruption retains a number that is still valid against the current base; it
+does not create another release. If another release consumed the number,
+integrate the base, reconcile this intent once against it, and preserve the
+other release's entry. Resume again without another bump unless genuinely new
+base contention requires it.
+
+In a PR stack, only the PR next to merge bumps numeric versions; other layers
+write under `## Unreleased`. Do not re-bump after a base merge. Resolve numeric
+and changelog conflicts mechanically from scripts/current Git without re-review.
 
 The optional ship release helper handles simple semantic versions in JSON,
 SKILL.md frontmatter and VERSION, plus identified changelog entries. It does
 not choose release scope, alter provenance, regenerate lockfiles or invent
 unsupported project conventions. Inspect its plan and final diff. Publishing
-tags/releases and merging/deployment require separately requested scope.
+tags/releases and merging/deployment require an explicit grant in the current task.

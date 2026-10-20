@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-10-20
+
+### Changed
+- Apply Oct 20 WStack policy for scoped orchestrators, GPT-6.1-sol workers, bounded gates and release handoffs. <!-- wstack-release:wstack-oct20-policy -->
+
 ## [0.6.0] - 2026-10-19
 
 ### Added

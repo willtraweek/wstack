@@ -1,6 +1,6 @@
 ---
 name: swarm
-version: 0.1.1
+version: 0.1.2
 description: Coordinate useful parallel workers with exact revisions, isolated outputs and a consolidated coverage report. Use for partitioned investigation, independent verification slices or explicitly requested worker races.
 triggers:
   - "swarm this"
@@ -27,16 +27,16 @@ Load `skills/conventions/policy.md` and selected host guidance once; remote
 consumers use the supplied revision-bound conventions capsule. Report missing
 delivery. Use `skills/conventions/delegation.md` and `skills/conventions/models.md`
 for every child: `implementer`, `researcher` or `reviewer` according to its job,
-resolved from the live catalog without fixed provider/model defaults.
+resolved from the live catalog with the shared `gpt-6.1-sol` default.
 
 1. State the done predicate, required slices and the parent-owned final output.
    For a race, declare first verified success, rank all, or best-of before launch.
    Record the exact base/head and relevant working changes; measurement briefs
    also specify workloads, sample unit, order and method.
 2. Assign one writer per file/output. Use host-native child tasks and separate
-   worktrees for code writers. A worktree starts from a commit: deliver any needed
-   uncommitted changes explicitly and verify their identity, or commit the intended
-   input first. Never assume isolation copied the parent's dirty state. Read
+   worktrees for code writers. Commit the intended input first and branch from its
+   verified SHA; never transfer patch files. Never assume isolation copied the
+   parent's dirty state. Read
    [isolation](references/isolation.md) for overlapping resources and staged work.
 3. Give each worker a self-contained brief with known answers, authority, owned
    outputs, exact input revisions, checks and return boundary. Workers report

@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.3.0
+version: 0.3.1
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -44,9 +44,11 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    useful, but give an incomplete handoff unless a scoped user waiver applies.
    Reviewer agreement is not proof. Read [finding triage](references/finding-triage.md)
    when handling findings or forge feedback.
-3. **Verify affected behavior.** Reuse eligible recorded checks; run remaining
-   appropriate repository checks and meaningful regression, integration or browser
-   tests. Bind evidence to base, commit or
+3. **Verify affected behavior.** Reuse eligible recorded checks; commission workers
+   for the repo's fast/affected gate and meaningful regression, integration or
+   browser checks. The owner never executes gates. Arrange one full gate per head,
+   at most two total; gather all failures before one repair pass, following
+   [verification](references/verification.md). Bind evidence to base, commit or
    working-diff identity, scope and environment. Recheck changed claims and
    invalidated evidence, whoever authored the change; reuse unaffected evidence.
    A docs edit or mechanical version update does not restart every reviewer.
@@ -59,34 +61,35 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    logical intent and changelog entry across reruns; keep its number while valid
    against the base, reconcile consumed numbers, and preserve unrelated entries.
    Repairing a check or resuming unchanged work makes no additional bump.
-6. **Publish the PR.** Inspect the final diff after all updates, rerun affected
-   checks, commit/push the authorized work, and reuse the task's PR with the correct
-   base. Read [PR preparation and handoff](references/pr-handoff.md): a concise
-   problem/result description includes validation, docs/release outcomes and material
+6. **Publish the PR.** With an explicit current-task publication grant, inspect
+   the final diff, have workers rerun affected checks, commit/push authorized work
+   and reuse the task's PR with the correct base. Read
+   [PR preparation and handoff](references/pr-handoff.md): a concise problem/result
+   description includes validation, docs/release outcomes and material
    limitations, plus the compact receipt. Link the PR to the host thread.
-7. **Finish the handoff.** Handle existing feedback first. The parent uses the
-   native watcher for pending checks/feedback, fixes agent-actionable failures and
-   conflicts within scope, then verifies checks and mergeability on the latest
-   pushed head. Unwatch before returning control. Follow the host reference for
-   operations and the supported-forge fallback when native watching is unavailable.
+7. **Checkpoint and stop.** On PR open, update both `.context` files and stop;
+   a successor reads those files plus the issue. For an existing PR, handle feedback
+   first; use native event delivery for pending checks and end the turn. Never poll.
+   Unwatch when Will's action is next, end with one plain ask, and stop.
 
 **Completion:** the PR is open, non-draft, free of agent-actionable blockers and
 meets the repository's required check/review/merge conditions. Report external
 approvals or unavailable services exactly; never invent approval or call a blocked
 PR merge-ready. Record a user-waived step as skipped with its scoped source,
 never passed; host and externally enforced requirements still apply. Stop at the
-handoff; merge, release publication and deployment need their own requested scope.
+handoff; merge, publication, release and deployment need an explicit grant in
+this current task.
 
 **Useful continuation:** another pass needs a concrete next hypothesis, changed
-evidence or distinct coverage purpose. There is no cycle counter or generic
-“may I continue?” gate. When useful approaches are exhausted, give an explicitly
-incomplete handoff naming the defect, attempts and missing capability/decision.
+evidence or distinct coverage purpose within the two-full-gate budget. There is
+no generic “may I continue?” gate. When useful approaches are exhausted, give an
+explicitly incomplete handoff naming the defect, attempts and missing capability/decision.
 
-Use `show-me-your-work` for meaningful checkpoints and the shared state helper
-for atomic resume updates under `run.json` → `state.ship` via `update --namespace ship`. Keep the task identity,
-PR, release intent/plan, evidence index and next action there; do not create a
-second state store. The PR receipt supports cold recovery without that folder.
-Before handoff, self-audit the final trail against its evidence and receipt.
+Keep mutable task/PR/release state only in `.context/STATUS.md` and Will's
+verbatim rules in `.context/DECISIONS.md`; grep the latter before asserting rules.
+Evidence artifacts and the PR receipt are snapshots, not competing resume stores.
+Have a child write the PR body (under 8 KB) and three-line report to files.
+Before handoff, self-audit claims against evidence and current Git/forge output.
 Reuse independent review only for claims it actually covered; further independent
 trail review needs material uncovered claims, not merely later checkpoint rows.
 For an explicitly requested stack, read [stacks](references/stacks.md).

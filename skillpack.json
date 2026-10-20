@@ -1,7 +1,7 @@
 {
   "api_version": "gbrain-skillpack-v1",
   "name": "skillpack",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Will's owned wstack skills and default workflow (see docs/WORKFLOW.md), consumed by T3 Code, Claude Code, Codex, Grok, Muse, Hermes, Antigravity and GBrain MCP; filesystem MCP serves entrypoint prose only.",
   "author": "Will Traweek",
   "license": "UNLICENSED",

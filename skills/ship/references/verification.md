@@ -8,6 +8,16 @@ formal verification is conditional on the affected contract. Record unavailable
 checks and distinguish environmental failures from product defects with evidence.
 Do not weaken checks to make a ship green.
 
+Workers must pass the repo's broad fast/affected gate before
+returning; selected targeted tests alone do not satisfy it. Return a `RESULT.md`
+under 200 words with files, exact gate receipt/log path, risks, decisions and model.
+The orchestrator arranges all gates in workers, never its own thread. Commission
+one full gate per head with at most two full gates total across the PR/wave. After
+a failure, collect every failure from the complete log and make one repair pass
+before the second gate; report remaining failures as blockers. Keep attempts in
+`.context/STATUS.md`; dispatch and yield for completion, without sleeping,
+polling or tailing logs. Do not restart the budget after a new commit or thread.
+
 Audit the final candidate against the verified base, including committed, staged,
 unstaged and selected new files. Inventory tracked and unignored documentation,
 then follow repository instructions, doc links and build configuration to relevant
@@ -43,6 +53,6 @@ tool references in the handoff. Repeat only coverage invalidated by later edits.
 
 After all fixes, docs, generated outputs and release edits, inspect the complete
 task diff, verify release consistency and rerun checks whose inputs changed.
-Bind the final evidence to that candidate. Run final required forge checks for
+Bind the final evidence to that candidate. Have a worker run required checks for
 the latest pushed commit even when local evidence remains reusable. Report exact
 commands/results, skipped sources and limitations; absent evidence is not a pass.

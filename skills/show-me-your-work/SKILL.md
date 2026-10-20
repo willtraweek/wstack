@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-version: 0.1.2
+version: 0.1.3
 description: "Keep the agent’s own decision trail and handoff for substantial implementation or investigation. Owns project/run identity and separate trails when agents or worktrees act concurrently. Use for agent-work checkpoints and trail audits; plain transcript saving belongs to GBrain ingest."
 triggers:
   - "/show-me-your-work"
@@ -31,29 +31,28 @@ consumers use revision-bound delivered assets.
 Resolve this `SKILL.md` through symlinks and walk to the root containing
 `skillpack.json`. Resolve helpers and shared references from that real root,
 never from a host's skill registration directory or a guessed install path.
-Read [helper usage](references/helper-usage.md) when starting or resuming a run.
+Read [helper usage](references/helper-usage.md) when capturing or reusing evidence.
 
-The parent owns the canonical `decisions.tsv` in the run folder under
-`$WSTACK_HOME` (default `~/.wstack`). Helpers return separate evidence artifacts;
-the parent checks their claims and appends the useful results. Commit a trail to
-the project only when a reviewer needs it to trust the result.
+Mutable orchestrator state lives only in `.context/STATUS.md` and
+`.context/DECISIONS.md` (Will's rules verbatim); grep DECISIONS before asserting a
+rule. The parent indexes evidence and next action in STATUS. Helpers return
+separate artifacts; append-only decision trails remain evidence, never a second
+mutable task/PR/release store. Commit a trail only when reviewers need it.
 
 Log meaningful choices, pivots, verified progress and real blockers. Skip the
 self-evident. Use plain words: what happened, why, evidence that resolves, and
 the actual result. The [template](references/decision-log-template.tsv) defines
-the six columns; the helper supplies timestamps, locking and cell sanitation.
+the six columns. Timestamp evidence rows and sanitize cells; existing helper logs
+remain reusable artifacts. Do not create run state merely to record a row.
 Keep credentials out of rows and artifacts. A wrong row gets a correction that
 names the row it supersedes; never edit or delete history.
 
-Checkpoint `run.json` and `handoff.md` after useful progress or a requested pause.
-The snapshot names the task, known decisions, present state, next useful action,
-relevant evidence and blockers. Preserve completed runs. Use `cache/` and `tmp/`
-only for rebuildable scratch, never as the only evidence behind a claim.
-
-For a pickup, read the handoff and recent rows first, then verify current Git and
-task state before reusing evidence. The same conversation can reuse its verified
-run; another conversation or replacement agent starts a linked successor. Never
-select the newest folder as a substitute for knowing which task it belongs to.
+Checkpoint the two context files after useful progress or a requested pause.
+On PR open or about 60 turns, write both and stop. A successor starts from those
+files plus the issue, verifies current Git/forge state and follows evidence
+pointers; never select the newest run folder. Preserve existing trails and logs,
+but do not start/update `run.json`, `state.ship` or `handoff.md` as resume state.
+Use scratch only for rebuildable data, never as the only proof behind a claim.
 
 Before handing back, [audit the trail](references/audit.md). Reuse an eligible
 independent review that already covered this run's claims and evidence, such as

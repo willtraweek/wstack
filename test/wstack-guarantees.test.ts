@@ -19,28 +19,31 @@ test('ingestion and longform declare the established filing authority with expli
   expect(read('brain-deep-research/SKILL.md')).toContain('save to GBrain when requested or already authorized');
 });
 
-test('source analysis and X roles preserve the Grok quality default with task precedence', () => {
+test('source analysis and X roles use the shared Sol default with task precedence', () => {
   const models = read('conventions/models.md');
-  expect(models).toMatch(/`source_analyst`.*high-reasoning Grok.*highest available reasoning/);
-  expect(models).toMatch(/`x_research`.*high-reasoning Grok.*actual X access/);
-  expect(models.indexOf('Explicit task model/provider')).toBeLessThan(models.indexOf('Repo default'));
+  expect(models).toMatch(/`source_analyst`.*`gpt-6\.1-sol`/);
+  expect(models).toMatch(/`x_research`.*`gpt-6\.1-sol`.*actual X access/);
+  expect(models).toMatch(/unless\s+Will names another model/);
   expect(read('ingestion-thread/SKILL.md')).toContain('`source_analyst`');
   expect(read('longform-digest/references/workers.md')).toContain('`source_analyst`');
 });
 
-test('model roles default to cheap subagents, never use Google models and gate Fable', () => {
+test('all model roles default to Sol, never use Google models and gate Fable', () => {
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
-  expect(models).toContain('default delegated subagents to GPT-6.1-Sol (`gpt-6.1-sol`) or Grok 4.7 (`grok-4.7`)');
+  expect(models).toContain('All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned reviewers');
   expect(models).toContain('Never use any Google model, including Gemini');
   expect(models).toContain('in any role, alone or alongside another model.');
-  expect(models).toContain("only with Will's manual approval for the task, and use Claude Opus");
-  expect(models).toContain('a parent session already running on Fable is not that approval');
-  expect(models).toContain('These rules take precedence over the role defaults and `inherit` above.');
-  expect(models).toContain("Source: Will's explicit instructions in the wstack ship run, 2026-10-19; scope: global.");
+  expect(models).toContain("only with Will's manual approval for the task");
+  expect(models).toContain('a parent already on Fable is not approval');
+  expect(models).toContain('When Will authorizes another model choice for which Fable would otherwise be selected, use Claude Opus instead.');
+  expect(models).toContain("These restrictions remain from Will's 2026-10-19 ship instructions (scope: global)");
   for (const superseded of ['another model runs alongside it', 'Never run Gemini Argon']) expect(models).not.toContain(superseded);
   // No role default may name a banned or approval-gated model.
-  for (const row of raw.split('\n').filter(line => line.startsWith('| `'))) expect(row).not.toMatch(/gemini|fable/i);
+  for (const row of raw.split('\n').filter(line => line.startsWith('| `'))) {
+    expect(row).not.toMatch(/gemini|fable/i);
+    expect(row).toContain('`gpt-6.1-sol`');
+  }
 });
 
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {
