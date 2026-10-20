@@ -3,7 +3,6 @@ name: interrogate
 version: 0.1.0
 description: Independently challenge a code change or design, verify objections, and synthesize actionable findings. Use for adversarial code review, multi-model review, or finding blind spots in an implementation.
 triggers:
-  - "/interrogate"
   - "adversarial code review"
   - "multi-model review"
   - "find blind spots in this implementation"

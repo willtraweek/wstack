@@ -1,6 +1,6 @@
 // Routing eval fixtures for skills/grilling.
 {"intent": "grill me on this migration plan before I start", "expected_skill": "grilling"}
-{"intent": "stress-test my plan for the new ingestion pipeline, one round of questions at a time", "expected_skill": "grilling"}
+{"intent": "Grill me on my plan for the new ingestion pipeline, one round of questions at a time", "expected_skill": "grilling"}
 {"intent": "interview me about this design until the important choices are clear", "expected_skill": "grilling"}
 {"intent": "Ask me hard questions about the rollout and recommend an answer to each.", "expected_skill": "grilling"}
 {"intent": "Interview me before we settle the data ownership rules.", "expected_skill": "grilling"}
@@ -9,3 +9,4 @@
 {"intent": "Grill me and record the big design decisions for this migration.", "expected_skill": "grill-with-docs"}
 {"intent": "Sharpen this plan using the known requirements and your recommendation.", "expected_skill": null}
 {"intent": "Check the repository to see which database it uses.", "expected_skill": null}
+{"intent": "Stress-test my plan and recommend a path using the available evidence.", "expected_skill": null}

@@ -3,7 +3,6 @@ name: no-comments
 version: 0.1.0
 description: Review comments and suppressions for stale claims or code that can express its intent more clearly. Use for a focused comment audit or an authorized comment cleanup, preserving unresolved safety constraints and useful public contracts.
 triggers:
-  - "/no-comments"
   - "audit these comments"
   - "clean up redundant comments"
   - "review comment suppressions"

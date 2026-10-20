@@ -3,10 +3,9 @@ name: explain-work
 version: 0.1.0
 description: Explain a code change or subsystem plainly, connecting its purpose, behavior and design reasons to the reader's question. Use for a bounded walkthrough of work; ongoing courses and mastery reviews belong to teach, and confusion about the last answer belongs to wait-what.
 triggers:
-  - "/explain-work"
   - "explain this subsystem"
+  - "explain the work you did"
   - "walk me through this code"
-  - "explain the work"
   - "explain this implementation"
   - "walk me through this diff"
 mutating: false

@@ -1,7 +1,9 @@
 {"intent": "Run an adversarial code review on this diff", "expected_skill": "interrogate"}
 {"intent": "Use multi-model review to challenge this implementation", "expected_skill": "interrogate"}
-{"intent": "/interrogate the current branch", "expected_skill": "interrogate"}
+{"intent": "Run an adversarial code review of the current branch", "expected_skill": "interrogate"}
 {"intent": "Please find blind spots in this implementation before merge", "expected_skill": "interrogate"}
 {"intent": "An adversarial code review of the proposed cache design, without applying changes", "expected_skill": "interrogate"}
 {"intent": "Write a birthday card", "expected_skill": null}
 {"intent": "Explain this change plainly", "expected_skill": null}
+{"intent": "Interrogate the database schema and list the foreign keys.", "expected_skill": null}
+{"intent": "Let's interrogate these logs for the root cause.", "expected_skill": null}

@@ -1,6 +1,6 @@
 // Routing eval fixtures for skills/in-your-own-words.
-{"intent": "/in-your-own-words before you touch the scheduler", "expected_skill": "in-your-own-words"}
-{"intent": "in your own words, what do you think I'm trying to do here", "expected_skill": "in-your-own-words"}
+{"intent": "Play back my goal before you touch the scheduler", "expected_skill": "in-your-own-words"}
+{"intent": "Restate your understanding of what I'm trying to do here", "expected_skill": "in-your-own-words"}
 {"intent": "play back my goal and the problem before you start", "expected_skill": "in-your-own-words"}
 {"intent": "play back the problem before you start, then say what you think I'm solving", "expected_skill": "in-your-own-words"}
 {"intent": "restate my goal in your own words before writing any code", "expected_skill": "in-your-own-words"}
@@ -11,3 +11,5 @@
 {"intent": "Play back my goal using the constraints I already supplied.", "expected_skill": "in-your-own-words"}
 {"intent": "Make your previous answer easier to understand.", "expected_skill": null}
 {"intent": "Explain the changes in this diff.", "expected_skill": null}
+{"intent": "Please explain this algorithm in your own words.", "expected_skill": null}
+{"intent": "Summarize the paper in your own words.", "expected_skill": null}

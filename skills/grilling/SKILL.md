@@ -5,7 +5,6 @@ description: "Interview the user to clarify a plan or decision, asking focused q
 triggers:
   - "grill me on"
   - "grill me through"
-  - "stress-test my plan"
   - "interview me about this design"
   - "ask me hard questions"
   - "interview me before"

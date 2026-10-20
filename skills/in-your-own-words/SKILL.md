@@ -3,8 +3,6 @@ name: in-your-own-words
 version: 1.0.2
 description: "Play back the user's goal and the problem they are trying to solve. Use when they ask you to restate your understanding before continuing."
 triggers:
-  - "/in-your-own-words"
-  - "in your own words"
   - "play back my goal"
   - "play back the problem before you start"
   - "restate your understanding"

@@ -7,3 +7,5 @@
 {"intent": "Find blind spots in this implementation before merge.", "expected_skill": "interrogate"}
 {"intent": "Fix the empty-input behavior in this function.", "expected_skill": null}
 {"intent": "Tell me what changed in the cache module.", "expected_skill": null}
+{"intent": "Return only the SQL query, no comments or explanation.", "expected_skill": null}
+{"intent": "Write the parser with no comments in the code.", "expected_skill": null}
