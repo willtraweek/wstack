@@ -80,9 +80,12 @@ or grant new external-action authority. Skill selection itself grants no
 additional permission beyond the user's established workflow. Will's
 ingestion-thread and longform-digest requests authorize their declared brain
 filing, scoped commit/push and verification; an explicit draft-only or "don't
-save" request overrides that default. Merge, publication and release require an
-explicit grant in the current task. Other external actions still need their own
-authority.
+save" request overrides that default. An explicit ship invocation or request to
+ship or prepare a PR authorizes scoped commits, branch push and PR creation or
+update once review and required checks pass, unless the task limits those actions.
+Do not ask again to publish that PR. Merge, auto-merge, release publication and
+deployment require a separate explicit grant in the current task. Other external
+actions still need their own authority.
 
 Use deliberate overrides in `$WSTACK_HOME/preferences.md` (default
 `~/.wstack/preferences.md`) when present. Missing optional preferences do not block
@@ -124,3 +127,5 @@ release-authority rules above (Will's explicit instructions; scope: global). The
 source-scope distinctions apply; historical configurations are not global rules.
 The reversible-choice rule is Will's explicit instruction in the wstack
 integration thread, 2026-10-19; scope: global.
+The ship PR-creation rule is Will's explicit correction, 2026-10-20; scope: ship;
+source: T3 thread `39a03efe-a1b0-449f-911a-2288830a58bc`.

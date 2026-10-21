@@ -80,6 +80,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`why`](skills/why/SKILL.md) | Investigate the reasons behind code or a design decision across relevant history, GBrain and available workspace sources. |
 | [`explain-work`](skills/explain-work/SKILL.md) | Explain a code change or subsystem plainly, connecting its purpose, behavior and design reasons to the reader's question. |
 | [`technical-writing`](skills/technical-writing/SKILL.md) | Write or update technical documentation and check its coverage against actual behavior. |
+| [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing using Poteto's original checklist, including its punctuation rules. Explicit invocation only. |
 | [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | Improve TypeScript models, signatures and validation so their guarantees match runtime behavior. |
 | [`no-comments`](skills/no-comments/SKILL.md) | Review comments and suppressions for stale claims or code that can express its intent more clearly. |
 | [`make-bot-ui`](skills/make-bot-ui/SKILL.md) | Build a page or dashboard whose controls send structured actions to a bot through a server-side webhook adapter. |

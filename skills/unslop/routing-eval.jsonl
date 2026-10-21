@@ -1,0 +1,9 @@
+{"intent":"Use /unslop on this draft and keep its meaning.","expected_skill":"unslop"}
+{"intent":"Please run unslop on the release announcement.","expected_skill":"unslop"}
+{"intent":"Apply unslop to this paragraph.","expected_skill":"unslop"}
+{"intent":"Give this blog post an unslop pass.","expected_skill":"unslop"}
+{"intent":"Run /unslop over these landing-page sentences.","expected_skill":"unslop"}
+{"intent":"Use unslop to remove formulaic language from the supplied text.","expected_skill":"unslop"}
+{"intent":"Rewrite this paragraph with a warmer tone.","expected_skill":null}
+{"intent":"Explain why this sentence is confusing.","expected_skill":null}
+{"intent":"Format this paragraph as a quotation.","expected_skill":null}

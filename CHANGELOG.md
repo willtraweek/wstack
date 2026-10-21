@@ -4,6 +4,20 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-10-20
+
+### Added
+- Add `unslop` as a separate tracked upstream skill from Poteto's PStack at
+  `75fabace`. Preserve all 28 editing rules, examples, punctuation restrictions
+  and explicit-only invocation; add only skillpack packaging metadata. <!-- wstack-release:unslop-original-20261020 -->
+
+### Changed
+- Technical-writing allows the separately requested unslop pass while retaining
+  documentation coverage and factual verification.
+- Invoking ship now explicitly authorizes the scoped commit, branch push and PR
+  creation/update after review and required checks pass, without another
+  publication prompt. Merge and release authority remain separate.
+
 ## [0.6.1] - 2026-10-20
 
 ### Changed
