@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.3.1
+version: 0.3.2
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -18,6 +18,12 @@ metadata:
 # Ship
 
 One owner finishes the authorized change and hands the user a PR ready to merge.
+An explicit `ship` invocation or request to ship or prepare a PR authorizes the
+task's commits, branch push and PR creation or update. Once independent review
+and required checks pass, perform those actions without another publication
+question. A successful review alone is not the handoff. Honor explicit local-only,
+draft-only or no-push limits; merging and releasing need separate authority.
+
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`
 before opening sibling resources. Load `skills/conventions/policy.md` and its
 selected host guidance once; remote consumers use the supplied revision-bound
@@ -61,9 +67,10 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    logical intent and changelog entry across reruns; keep its number while valid
    against the base, reconcile consumed numbers, and preserve unrelated entries.
    Repairing a check or resuming unchanged work makes no additional bump.
-6. **Publish the PR.** With an explicit current-task publication grant, inspect
-   the final diff, have workers rerun affected checks, commit/push authorized work
-   and reuse the task's PR with the correct base. Read
+6. **Create or update the PR.** After review and required checks pass, inspect
+   the final diff, commit/push the scoped work and open a non-draft PR, or update
+   the task's existing PR with the correct base. The ship request supplies this
+   authority; do not stop at a review summary or ask again to publish the PR. Read
    [PR preparation and handoff](references/pr-handoff.md): a concise problem/result
    description includes validation, docs/release outcomes and material
    limitations, plus the compact receipt. Link the PR to the host thread.
@@ -77,7 +84,7 @@ meets the repository's required check/review/merge conditions. Report external
 approvals or unavailable services exactly; never invent approval or call a blocked
 PR merge-ready. Record a user-waived step as skipped with its scoped source,
 never passed; host and externally enforced requirements still apply. Stop at the
-handoff; merge, publication, release and deployment need an explicit grant in
+handoff; merge, auto-merge, release publication and deployment need an explicit grant in
 this current task.
 
 **Useful continuation:** another pass needs a concrete next hypothesis, changed

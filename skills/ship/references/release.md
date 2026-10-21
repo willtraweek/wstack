@@ -120,4 +120,4 @@ and record its resulting version/plan in STATUS and the receipt snapshot rather
 than applying an older plan. Refresh required generated outputs with repository
 commands and have a worker run drift checks. A helper dry run alone does not
 prove release readiness. Preparing metadata does not authorize tags or releases;
-publication requires an explicit grant in the current task.
+publishing release artifacts requires an explicit grant in the current task.

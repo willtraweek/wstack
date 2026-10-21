@@ -208,6 +208,24 @@
       ],
       "treatment": "tracked",
       "notes": "Invocation-policy/frontmatter edits and local-only files are local adaptations; tracked 3-way merges preserve them. Keep c86f349b as this skill's coordinated provenance/merge base; the package inventory audit at 75fabace does not replace it."
+    },
+    {
+      "name": "unslop",
+      "local_dir": "skills/unslop",
+      "repo": "cursor/plugins",
+      "upstream_path": "pstack/skills/unslop",
+      "pinned_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+      "files": {
+        "pstack/skills/unslop/SKILL.md": "SKILL.md",
+        "pstack/LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "agents/openai.yaml",
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "treatment": "tracked",
+      "notes": "Original instructions and explicit-only invocation are preserved verbatim. Local frontmatter adds only skillpack packaging and provenance; Codex metadata preserves the invocation policy. Reviewed tracked merges retain these packaging additions."
     }
   ],
   "packages": [
@@ -1519,17 +1537,13 @@
         {
           "id": "unslop",
           "path": "pstack/skills/unslop/",
-          "treatment": "owned-rewrite",
+          "treatment": "tracked",
           "state": "active",
           "owners": [
-            "skills/conventions",
-            "skills/technical-writing"
+            "skills/unslop"
           ],
-          "reason": "Merge: Technical-writing uses the common policy for prose and folds concrete-claim, stable-term and attribution checks into its editing pass. No separate public skill, agent or punctuation bans; broader policy wording is proposed to its owner.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
-          "files": {
-            "pstack/skills/unslop/SKILL.md": "skills/technical-writing/SKILL.md"
-          }
+          "reason": "Vendor the original editing checklist, including all punctuation rules and explicit-only invocation. Local additions are packaging metadata; technical-writing remains the documentation workflow.",
+          "tracked_skill": "unslop"
         },
         {
           "id": "why",

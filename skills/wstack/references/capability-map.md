@@ -31,6 +31,7 @@ map for the exact owner and incoming helper contract.
 | Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger; reuse the selected root and keep reviews pull-based. |
 | Bounded code or change walkthrough | `explain-work`; use how/why only for useful missing evidence; no mastery workspace or quiz. Repair of the last confusing answer remains wait-what. |
 | Standalone documentation or technical prose | `technical-writing`; check documentation impact for change-driven work, then write and verify. Inside ship, return scoped docs work to its owner. |
+| Explicit request to use unslop | `unslop`; apply the original upstream editing checklist to the supplied writing. Preserve its explicit-only invocation. |
 | TypeScript model or validation guarantees | `typescript-best-practices`; distinguish transport from domain and validate runtime invariants. |
 | Focused comment and suppression audit | `no-comments`; preserve unresolved safety intent and repair supported structural issues; no automatic deletion before review. |
 | Custom controls for bot webhook actions | `make-bot-ui`; local server owns credentials; live networking and delivery follow actual authorization. |
@@ -169,7 +170,7 @@ Supporting resources have these owners (detailed paths/treatments stay in the re
   watch-pr scripts. Retire fixed-ten-lane plan enforcement and the retired runtime's
   dependency bootstrap. The upstream worktree-audit script is retired with no
   owned replacement; use native Git/host inventories when needed.
-- setup-pstack → owned setup/linker/updater; unslop merges into writing policy;
+- setup-pstack → owned setup/linker/updater; unslop remains a separate tracked upstream skill;
   sharpen merges into initial reasoning without a mandatory question round.
 - Benny's setup/triage/reproduce skills and exclusive automation wiring are excluded.
   Upstream guides/branding are reference material; host packaging is replaced by

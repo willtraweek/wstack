@@ -1,5 +1,11 @@
 # PR preparation and handoff
 
+An explicit ship invocation or request to ship or prepare a PR supplies authority
+for the scoped commit, branch push and PR creation/update. After review and required
+checks pass, continue to the actual PR without another permission prompt. Respect
+any explicit local-only, draft-only or no-push limit. A review result or an offer
+to open a PR is not a completed ship handoff.
+
 Resolve forge, repository, correct base and task branch from Git and current task
 context. Reuse its open PR. Inspect branch protection and existing feedback before
 publication. Preserve unrelated work and follow repository commit conventions;
@@ -39,5 +45,5 @@ step as skipped, and cannot waive a host/forge requirement. Unwatch before retur
 one plain ask when Will's step is next. Show documents inline in T3 with
 `html_preview` then `html_render`, never external links. On PR open or about
 60 turns, write both context files and stop; the successor starts there plus the
-issue. Merge, auto-merge, publication, release and deployment require an explicit
+issue. Merge, auto-merge, release publication and deployment require an explicit
 grant in the current task.

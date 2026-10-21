@@ -42,6 +42,7 @@ flowchart LR
 | Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants. |
 | Performance or experimental claims | `benchmark-checklist` with the existing project harness. |
 | Standalone docs or focused code guidance | `technical-writing`, `typescript-best-practices` or `no-comments`, according to the result. |
+| Explicit request to use unslop | `unslop` applies Poteto's original prose-editing checklist, including its punctuation rules. It does not run automatically. |
 | Useful independent work slices | `swarm` plus the host's native tasks/worktrees; one parent integrates. |
 | Hard decision, interview or unattended panel | `adversarial-thinking` for dialogue, `grilling` for a requested interview, `auto-council` for an unattended panel. `grill-with-docs` adds settled decision capture to an interview. |
 | Research, saved links or nonfiction digest | `brain-deep-research`, `ingestion-thread` or `longform-digest`; keep neutral source notes separate from application. |
@@ -58,6 +59,11 @@ Small questions stay direct. `wait-what` repairs a confusing explanation;
 intake gate. Inferred preferences remain inactive proposals.
 
 ## Ship is the PR path
+
+Invoking `ship` or asking to ship or prepare a PR authorizes the scoped commits,
+branch push and PR creation/update. Once review and required checks pass, ship
+opens or updates the actual PR without another permission prompt. Explicit
+local-only, draft-only or no-push instructions still limit that scope.
 
 `ship` owns independent review through `interrogate`, supported repairs, affected
 verification, the documentation-impact audit and updates, stable version/changelog
@@ -76,7 +82,8 @@ Resume the existing PR and logical release intent. Evidence is bound to its
 base, change, scope and environment; verify current Git/forge state before reuse.
 The parent links and watches the PR through the host, addresses actionable feedback,
 and unwatches before handoff. External approval/service gaps remain explicit.
-Merge, publication, release and deployment require an explicit grant in the current task.
+Merge, auto-merge, release publication and deployment require a separate explicit
+grant in the current task.
 
 The repair loop follows useful evidence within the shared two-full-gate budget;
 the orchestrator commissions gates in workers. Validate findings
@@ -116,8 +123,8 @@ Reuse known answers and existing authority. Ask only when an unresolved answer
 or missing authority materially changes the work; bring a recommendation and
 continue useful independent work. Raise an unresolved consequential or
 irreversible decision once, then reuse its answer. Honor requested dialogue and
-user-set limits. Merge, publication, deployment and live machine changes need
-their own authority; choosing a skill grants none.
+user-set limits. Merge, release publication, deployment and live machine changes
+need their own authority; an agent's skill selection grants none.
 
 ```mermaid
 flowchart TD

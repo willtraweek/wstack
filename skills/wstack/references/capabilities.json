@@ -907,6 +907,16 @@
       ]
     },
     {
+      "name": "unslop",
+      "status": "available",
+      "owner": "skills/unslop/SKILL.md",
+      "purpose": "Cut AI tells from any writing using the original upstream editing checklist.",
+      "invocation": {
+        "mode": "explicit-only"
+      },
+      "automatic_edges": []
+    },
+    {
       "name": "wait-what",
       "status": "available",
       "owner": "skills/wait-what/SKILL.md",

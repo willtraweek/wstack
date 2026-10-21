@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-version: 0.1.0
+version: 0.1.1
 description: Write or update technical documentation and check its coverage against actual behavior. Use for a standalone docs pass, README or guide work, documentation drift, or editing technical prose. Inside ship, return the requested docs work to its owner.
 triggers:
   - "/technical-writing"
@@ -15,7 +15,7 @@ license: MIT
 metadata:
   author: Lauren Tan; adapted by Will Traweek
   upstream: https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/technical-writing
-  notes: Owned documentation coverage and writing; uses the common policy and concrete-claim checks adapted from unslop, with no separate persona or punctuation bans.
+  notes: Owned documentation coverage and writing; retains factual editing checks and uses the separate upstream unslop skill when requested.
 ---
 
 # Technical writing
@@ -45,7 +45,8 @@ task's requested format guide this document.
    with the behavior they describe. Remove invented jargon and unsupported
    attributions; keep one name for each concept. Preserve qualified findings,
    uncertainty, quotations and exact code spelling. Use the common policy's prose
-   guidance as the editing pass; do not start a separate unslop workflow.
+   guidance as the editing pass. When the user requests `unslop`, load that skill
+   and apply its original checklist within the requested editing scope.
 5. Verify examples, links and cross-document consistency using the repository's
    checks and safe representative commands. Regenerate derived docs from their
    source. Report untested commands and unavailable evidence plainly.
