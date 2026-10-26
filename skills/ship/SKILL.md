@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.3.2
+version: 0.3.3
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -12,7 +12,7 @@ license: MIT
 metadata:
   author: Will Traweek; adapted from Lauren Tan
   upstream: https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/poteto-mode
-  notes: Owned PR handoff workflow adapted from opening-a-pr, babysit, shipping and autopilot-stack. No automatic landing.
+  notes: Owned PR handoff workflow adapted from opening-a-pr, babysit, shipping and autopilot-stack, plus PR-writing and watching rules from tstack's file-pr and babysit-pr (MIT, Theo Browne; LICENSE-tstack.md). No automatic landing.
 ---
 
 # Ship
@@ -41,9 +41,13 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    Preserve unrelated files and commits. On resume, read the PR's
    `wstack-ship` receipt alongside current Git/forge state; follow
    [resume and evidence](references/evidence.md).
-2. **Review independently.** Reuse eligible recorded reviews first; use
-   `interrogate` for remaining coverage of the actual diff and relevant
-   callers/invariants, with reviewer models from `skills/conventions/models.md`.
+2. **Review independently.** A `sol-loop` approval, or a `council` round where
+   every member is satisfied or has only nits open before the round limit (the
+   Gemini guest does not count), completes this step when it covers the current
+   diff. A rebase keeps it current when `git range-diff` shows the diff unchanged.
+   Otherwise reuse eligible recorded reviews first; use `interrogate` for remaining
+   coverage of the actual diff and relevant callers/invariants, with reviewer
+   models from `skills/conventions/models.md` (the council roster for `interrogate`).
    Extra seats need a distinct purpose. Validate objections; fix supported defects,
    dismiss unsupported claims with evidence, and retain unresolved findings.
    Unavailable required independent review stays unresolved: prepare what is
@@ -75,7 +79,8 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    description includes validation, docs/release outcomes and material
    limitations, plus the compact receipt. Link the PR to the host thread.
 7. **Checkpoint and stop.** On PR open, update both `.context` files and stop;
-   a successor reads those files plus the issue. For an existing PR, handle feedback
+   a successor reads those files plus the issue. When `full-send` or `full-stop`
+   is running, update the files and keep watching instead. For an existing PR, handle feedback
    first; use native event delivery for pending checks and end the turn. Never poll.
    Unwatch when Will's action is next, end with one plain ask, and stop.
 

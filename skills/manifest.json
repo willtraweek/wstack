@@ -41,6 +41,10 @@
       "path": "correct/SKILL.md"
     },
     {
+      "name": "council",
+      "path": "council/SKILL.md"
+    },
+    {
       "name": "create-formal-verification-skill",
       "path": "create-formal-verification-skill/SKILL.md"
     },
@@ -63,6 +67,14 @@
     {
       "name": "figure-it-out",
       "path": "figure-it-out/SKILL.md"
+    },
+    {
+      "name": "full-send",
+      "path": "full-send/SKILL.md"
+    },
+    {
+      "name": "full-stop",
+      "path": "full-stop/SKILL.md"
     },
     {
       "name": "grill-with-docs",
@@ -97,6 +109,10 @@
       "path": "ketchup/SKILL.md"
     },
     {
+      "name": "leaving-pr-comments",
+      "path": "leaving-pr-comments/SKILL.md"
+    },
+    {
       "name": "longform-digest",
       "path": "longform-digest/SKILL.md"
     },
@@ -111,6 +127,10 @@
     {
       "name": "make-bot-ui",
       "path": "make-bot-ui/SKILL.md"
+    },
+    {
+      "name": "modernize",
+      "path": "modernize/SKILL.md"
     },
     {
       "name": "no-comments",
@@ -135,6 +155,10 @@
     {
       "name": "skillpack-update",
       "path": "skillpack-update/SKILL.md"
+    },
+    {
+      "name": "sol-loop",
+      "path": "sol-loop/SKILL.md"
     },
     {
       "name": "swarm",

@@ -5,7 +5,8 @@ DECISIONS before asserting rules. Those two files alone hold mutable orchestrato
 state. Logs, trails, worker RESULT files, release plans and PR receipts are
 revision-bound evidence snapshots; use them without creating a second run store.
 Read worker results, not their transcripts. Checkpoint both context files and stop
-on PR open or about 60 turns; a successor carries the same gate budget.
+on PR open or about 60 turns; a successor carries the same gate budget. While
+`full-send` or `full-stop` is running, write them at PR open and keep watching.
 
 Resolve the intended PR target from the task or existing PR; otherwise use the
 forge's default branch. For a remote target, compare its head through Git/forge
@@ -35,7 +36,9 @@ insufficient when working files changed. Unknown dependency coverage means stale
 evidence against a supplied current identity. Read [receipt format](receipt.md)
 before using it. The caller establishes identities and a complete changed-file
 list from Git/content comparisons; this helper does not prove those assertions.
-Base or environment drift is conservatively stale. Same revision/diff is reusable;
+Base or environment drift is conservatively stale, except that a `sol-loop` or
+`council` approval stays current across a rebase when `git range-diff` shows the
+diff unchanged; record that comparison. Same revision/diff is reusable;
 changed files outside an explicitly complete evidence scope can retain evidence.
 Reusability retains the original result: a reusable failure is still a failure.
 Remote artifact locations must be accessible before their claims are relied on.

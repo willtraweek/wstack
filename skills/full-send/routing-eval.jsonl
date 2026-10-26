@@ -1,0 +1,6 @@
+{"intent":"Full send this fix; I'm not watching the thread.","expected_skill":"full-send"}
+{"intent":"Take the login bug all the way to a merged PR, full send.","expected_skill":"full-send"}
+{"intent":"full send it and merge when everything is green","expected_skill":"full-send"}
+{"intent":"Go full send on the dependency bump.","expected_skill":"full-send"}
+{"intent":"Please full send the docs change while I sleep.","expected_skill":"full-send"}
+{"intent":"Send the full report to the team.","expected_skill":null}

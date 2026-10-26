@@ -1,0 +1,6 @@
+{"intent":"Modernize this PR; it has been open since August.","expected_skill":"modernize"}
+{"intent":"Can you rebase this PR onto main and tell me if it still makes sense?","expected_skill":"modernize"}
+{"intent":"Rebase my PR for the cache refactor.","expected_skill":"modernize"}
+{"intent":"Please modernize the PR for the search filters.","expected_skill":"modernize"}
+{"intent":"Rebase the PR and check whether it is still needed.","expected_skill":"modernize"}
+{"intent":"Modernize the CSS on the settings page.","expected_skill":null}

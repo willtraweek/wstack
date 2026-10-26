@@ -4,6 +4,35 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-10-26
+
+### Added
+- Add tstack's `council`, `full-send`, `full-stop`, `sol-loop`, `modernize`
+  and `leaving-pr-comments` as tracked upstream skills at `7de017b`. Their
+  instructions are preserved, except that full-send files and babysits its PR
+  through `ship` and accepts a helper agent's test log it has read as proof,
+  and council stops after 3 rounds unless Will asks for more. <!-- wstack-release:tstack-skills-20261026 -->
+
+### Changed
+- Model policy defines one council roster: GPT Sol, Claude Opus and Muse Wonder Full.
+  `council` uses all three, and `interrogate` reviewers and `auto-council`
+  seats now draw from it instead of using Sol for every seat. The Google ban
+  names Gemini 4 Argon and Antigravity explicitly, with one exception: council
+  may seat Gemini 4 Argon as a read-only guest whose score is ignored, only to
+  log its mistakes under `GEMINI_FLUB`; it never counts as a member or drives
+  changes.
+- The README and workflow flowcharts end with either Will merging or
+  `full-send` merging at its merge gate.
+- `ship` treats a `sol-loop` approval, or a `council` round where every member is
+  satisfied or has only nits open, on the current diff as its completed review
+  step (a rebase that leaves the diff unchanged keeps it current), and keeps watching after PR open while `full-send` or
+  `full-stop` is running.
+- `ship` adopts tstack's PR title and description rules, a secrets check before
+  submission, PR-size discipline for review findings, and watcher rules: act
+  only on feedback newer than the latest push, check for a branch behind its
+  base before calling a PR ready, and stay silent on no-op wakes. Replies to
+  review threads go through `leaving-pr-comments`.
+
 ## [0.7.0] - 2026-10-20
 
 ### Added

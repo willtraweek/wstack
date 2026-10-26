@@ -226,6 +226,112 @@
       ],
       "treatment": "tracked",
       "notes": "Original instructions and explicit-only invocation are preserved verbatim. Local frontmatter adds only skillpack packaging and provenance; Codex metadata preserves the invocation policy. Reviewed tracked merges retain these packaging additions."
+    },
+    {
+      "name": "council",
+      "local_dir": "skills/council",
+      "repo": "t3dotgg/tstack",
+      "upstream_path": "skills/council",
+      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "treatment": "tracked",
+      "files": {
+        "skills/council/SKILL.md": "SKILL.md",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "notes": "Upstream instructions preserved except a local round limit (3 rounds unless Will asks for more; Will, 2026-10-26); local frontmatter adds only skillpack packaging and provenance. Will's council roster lives in skills/conventions/models.md because upstream's Gemini example conflicts with the Google ban. The local Gemini 4 Argon guest section copies Theo's posted text ahead of its upstream release and adds read-only and no-influence rules; it is Will's single exception to the Google ban (2026-10-26). Reconcile it by hand when upstream publishes its own version."
+    },
+    {
+      "name": "full-send",
+      "local_dir": "skills/full-send",
+      "repo": "t3dotgg/tstack",
+      "upstream_path": "skills/full-send",
+      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "treatment": "tracked",
+      "files": {
+        "skills/full-send/SKILL.md": "SKILL.md",
+        "skills/full-send/agents/openai.yaml": "agents/openai.yaml",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "notes": "Upstream instructions preserved except that tstack's file-pr and babysit-pr steps name this pack's ship skill and a helper agent's read test log counts as proof (Will, 2026-10-26); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
+    },
+    {
+      "name": "full-stop",
+      "local_dir": "skills/full-stop",
+      "repo": "t3dotgg/tstack",
+      "upstream_path": "skills/full-stop",
+      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "treatment": "tracked",
+      "files": {
+        "skills/full-stop/SKILL.md": "SKILL.md",
+        "skills/full-stop/agents/openai.yaml": "agents/openai.yaml",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "notes": "Upstream instructions preserved; local frontmatter adds only skillpack packaging and provenance. Its full-send link resolves to the sibling tracked skill."
+    },
+    {
+      "name": "sol-loop",
+      "local_dir": "skills/sol-loop",
+      "repo": "t3dotgg/tstack",
+      "upstream_path": "skills/sol-loop",
+      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "treatment": "tracked",
+      "files": {
+        "skills/sol-loop/SKILL.md": "SKILL.md",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "notes": "Upstream instructions preserved; local frontmatter adds only skillpack packaging and provenance."
+    },
+    {
+      "name": "leaving-pr-comments",
+      "local_dir": "skills/leaving-pr-comments",
+      "repo": "t3dotgg/tstack",
+      "upstream_path": "skills/leaving-pr-comments",
+      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "treatment": "tracked",
+      "files": {
+        "skills/leaving-pr-comments/SKILL.md": "SKILL.md",
+        "skills/leaving-pr-comments/agents/openai.yaml": "agents/openai.yaml",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "notes": "Upstream instructions preserved; local frontmatter adds only skillpack packaging and provenance."
+    },
+    {
+      "name": "modernize",
+      "local_dir": "skills/modernize",
+      "repo": "t3dotgg/tstack",
+      "upstream_path": "skills/modernize",
+      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "treatment": "tracked",
+      "files": {
+        "skills/modernize/SKILL.md": "SKILL.md",
+        "skills/modernize/agents/openai.yaml": "agents/openai.yaml",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "notes": "Upstream instructions preserved; local frontmatter adds only skillpack packaging and provenance. Its leaving-pr-comments dependency is the sibling tracked skill."
     }
   ],
   "packages": [

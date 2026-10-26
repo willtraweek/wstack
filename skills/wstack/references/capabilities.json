@@ -255,6 +255,25 @@
       ]
     },
     {
+      "name": "council",
+      "status": "available",
+      "owner": "skills/council/SKILL.md",
+      "purpose": "Get review or feedback from three models at different providers, and loop for up to 3 rounds until they agree, without letting scope creep.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "Will says 'council' for review or feedback."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Will says 'council' for review or feedback.",
+          "input": "The request, relevant context and the change or artifact under review.",
+          "output": "Useful findings, disagreements and next steps; per-round scores in the PR description for a code review.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
       "name": "create-formal-verification-skill",
       "status": "available",
       "owner": "skills/create-formal-verification-skill/SKILL.md",
@@ -403,6 +422,45 @@
           "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
         }
       ]
+    },
+    {
+      "name": "full-send",
+      "status": "available",
+      "owner": "skills/full-send/SKILL.md",
+      "purpose": "Take a change to a merged PR with nobody watching: prove it, review it, file it, babysit it and merge it.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "Will explicitly says 'full send'."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Will explicitly says 'full send'.",
+          "input": "The requested change, its current state and repository.",
+          "output": "A merged PR with proof and listed decisions, or the PR left open with a blocking question.",
+          "return_to_parent": "Full-send owns the task through merge; its question tool carries any blocking ask."
+        }
+      ]
+    },
+    {
+      "name": "full-stop",
+      "status": "available",
+      "owner": "skills/full-stop/SKILL.md",
+      "purpose": "Do full-send's work but stop with the PR ready for Will to merge; never merge it.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "Will explicitly says 'full stop'."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Will explicitly says 'full stop'.",
+          "input": "The requested change, its current state and repository.",
+          "output": "An open, unmerged PR with a ready, waiting-for-approval or blocked verdict, proof and remaining risks.",
+          "return_to_parent": "Full-stop owns the task through the handoff; merging stays with Will."
+        }
+      ],
+      "method_reference": "skills/full-send/SKILL.md; follows its workflow and helpers (sol-loop, ship) without its merge permission"
     },
     {
       "name": "grill-with-docs",
@@ -581,6 +639,38 @@
       ]
     },
     {
+      "name": "leaving-pr-comments",
+      "status": "available",
+      "owner": "skills/leaving-pr-comments/SKILL.md",
+      "purpose": "Format comments an agent posts on GitHub for Will, with model attribution, a secrets check and a direct style.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "An agent is about to post a GitHub comment, review reply or dismissal reason on Will's behalf.",
+          "input": "The comment text, its target and the posting model.",
+          "output": "An attributed comment, posted and confirmed by its returned URL.",
+          "return_to_parent": "Return the posted comment URL to the calling owner; no other PR actions."
+        },
+        {
+          "caller": "ship",
+          "when": "Ship replies to review feedback or posts a PR comment the request needs.",
+          "input": "The reply or comment text, its thread or PR and the posting model.",
+          "output": "An attributed comment, posted and confirmed by its returned URL.",
+          "return_to_parent": "Return to ship; thread resolution stays within the task's feedback authority."
+        },
+        {
+          "caller": "modernize",
+          "when": "Modernize posts a comment Will asked for.",
+          "input": "The comment text, the PR and the posting model.",
+          "output": "An attributed comment, posted and confirmed by its returned URL.",
+          "return_to_parent": "Return to modernize; no merge, close or base change."
+        }
+      ]
+    },
+    {
       "name": "longform-digest",
       "status": "available",
       "owner": "skills/longform-digest/SKILL.md",
@@ -674,6 +764,25 @@
       ]
     },
     {
+      "name": "modernize",
+      "status": "available",
+      "owner": "skills/modernize/SKILL.md",
+      "purpose": "Rebase an old PR onto its current base and decide whether it should be modernized, reworked or closed.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "Will asks to rebase an old PR or says 'modernize'."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Will asks to rebase an old PR or says 'modernize'.",
+          "input": "The PR, its base branch and current head.",
+          "output": "A MODERNIZE, REWORK or CLOSE verdict with evidence; a rebased, lease-pushed branch only for MODERNIZE.",
+          "return_to_parent": "Return the verdict and evidence to the calling owner; no merge, close or base change."
+        }
+      ]
+    },
+    {
       "name": "no-comments",
       "status": "available",
       "owner": "skills/no-comments/SKILL.md",
@@ -742,6 +851,13 @@
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Finish review, verification, affected docs and release metadata, then hand off a merge-ready PR.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "full-send",
+          "when": "Full-send files and babysits the proven, Sol-reviewed change in place of tstack's file-pr and babysit-pr.",
+          "input": "The proven change, the sol-loop ledger and a one-line proof summary for the description.",
+          "output": "An open PR with findings and CI failures handled under the native PR watcher.",
+          "return_to_parent": "Return to full-send, which keeps merge authority under its merge gate."
         }
       ]
     },
@@ -785,6 +901,32 @@
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Update the installed skillpack or manage its saved update preference.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
+      "name": "sol-loop",
+      "status": "available",
+      "owner": "skills/sol-loop/SKILL.md",
+      "purpose": "Review a change with GPT Sol in a bounded loop until both agents agree, with the smallest fixes.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "Will says 'sol loop'."
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Will says 'sol loop'.",
+          "input": "The change's base, intent, out-of-scope paths and check results.",
+          "output": "Sol's verdict, a findings ledger, minimal fixes and the diff size before and after; pushed only when asked.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "full-send",
+          "when": "Full-send's feedback step, after proof and before filing the PR.",
+          "input": "The proven change, its base, intent and check results.",
+          "output": "Sol's verdict, a findings ledger and minimal fixes, or a stuck item for Will.",
+          "return_to_parent": "Return to full-send; no push during the loop and no competing PR."
         }
       ]
     },

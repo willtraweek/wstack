@@ -20,8 +20,9 @@ the parent's conversation. Supply a capsule containing:
   files, exact gate receipt/log path, risks, decisions, actual model and revision.
   Workers pass the repo's fast/affected gate before returning; targeted tests
   alone are insufficient. A blocker is explicit, never a false pass.
-- Select `gpt-6.1-sol` for every seat unless Will names another model; follow
-  [models](models.md). Carry the full-gate attempt count and remaining budget;
+- Select `gpt-6.1-sol` for every seat unless Will names another model;
+  `interrogate` reviewers and `auto-council` seats use the council roster.
+  Follow [models](models.md). Carry the full-gate attempt count and remaining budget;
   the owner commissions gates in workers and never executes one itself.
 
 Compact inline policy capsule (fill in task-specific authority and decisions):

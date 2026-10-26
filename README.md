@@ -14,7 +14,8 @@ only after these changes reach `master` and Will authorizes the live operation.
 ## How work flows
 
 Start with the result wanted. For a code change, the path ends with a reviewed
-PR for Will to merge. Answers and research return their requested artifact.
+PR for Will to merge, or merged by `full-send` when Will says "full send".
+Answers and research return their requested artifact.
 
 ```mermaid
 flowchart TD
@@ -28,7 +29,8 @@ flowchart TD
     knowledge --> answer
     implement -->|"PR requested"| ship["ship: review, verify, docs and release metadata"]
     ship --> pr["PR ready to merge"]
-    pr --> will["Will merges"]
+    pr -->|"Default or full stop"| will["Will merges"]
+    pr -->|"Full send"| fullsend["full-send merges at its merge gate"]
 ```
 
 See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules.
@@ -43,7 +45,13 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | --- | --- |
 | [`figure-it-out`](skills/figure-it-out/SKILL.md) | Diagnose and fix bugs with reproduced causes and regression evidence, or carry a substantial implementation through a concrete completion check. |
 | [`ship`](skills/ship/SKILL.md) | Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. |
+| [`full-send`](skills/full-send/SKILL.md) | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. Say "full send". |
+| [`full-stop`](skills/full-stop/SKILL.md) | Same as `full-send`, but stops when the PR is ready for you to merge. Say "full stop". |
+| [`modernize`](skills/modernize/SKILL.md) | Rebases an old PR and decides if it should still exist. Say "modernize this PR" or "rebase this PR". |
+| [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on your behalf. Used automatically. |
 | [`interrogate`](skills/interrogate/SKILL.md) | Independently challenge a code change or design, verify objections, and synthesize actionable findings. |
+| [`sol-loop`](skills/sol-loop/SKILL.md) | Reviews a change with GPT Sol in a loop until both agents agree. Say "sol loop". |
+| [`council`](skills/council/SKILL.md) | Gets review from three models from different providers, and loops until they agree, for up to 3 rounds. Say "council". |
 | [`blast-radius`](skills/blast-radius/SKILL.md) | Check what a change could break beyond its diff and test the facts its safety depends on. |
 | [`swarm`](skills/swarm/SKILL.md) | Coordinate useful parallel workers with exact revisions, isolated outputs and a consolidated coverage report. |
 | [`wizard`](skills/wizard/SKILL.md) | Generate a guided script for setup or cutover steps that require human access or judgment. |
