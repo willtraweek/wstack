@@ -17,7 +17,9 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 - Model policy defines one council roster: GPT Sol, Claude Opus and Muse.
   `council` uses all three, and `interrogate` reviewers and `auto-council`
   seats now draw from it instead of using Sol for every seat. The Google ban
-  names Gemini 4 Argon and Antigravity explicitly.
+  names Gemini 4 Argon and Antigravity explicitly, with one exception: council
+  may seat Gemini 4 Argon as a read-only guest whose score is ignored, only to
+  log its mistakes under `GEMINI_FLUB`.
 - The README and workflow flowcharts end with either Will merging or
   `full-send` merging at its merge gate.
 - `ship` treats a `sol-loop` approval, or a `council` round with every member

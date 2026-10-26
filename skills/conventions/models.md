@@ -25,7 +25,9 @@ the required model explicitly; never fall back to an arbitrary host model.
 
 Never use any Google model, including Gemini, in any role, alone or alongside
 another model. That includes Gemini 4 Argon and anything served through
-Antigravity. Use Claude Fable only with Will's manual approval for the task;
+Antigravity. The single exception: `council` may seat Gemini 4 Argon as a
+read-only guest whose score is ignored, only to record its mistakes under
+`GEMINI_FLUB` (Will, 2026-10-26). Use Claude Fable only with Will's manual approval for the task;
 a parent already on Fable is not approval. When Will authorizes another model
 choice for which Fable would otherwise be selected, use Claude Opus instead.
 These restrictions remain from Will's 2026-10-19 ship instructions (scope:
