@@ -26,7 +26,7 @@ map for the exact owner and incoming helper contract.
 | Agent-posted GitHub comment | `leaving-pr-comments`; attributed note format, secrets check and a confirmed comment URL. PR descriptions and commit messages are out of scope. |
 | Independent code or design findings | `interrogate`; verifies objections and returns supported findings to the caller. |
 | Will says "sol loop" | `sol-loop`; one GPT Sol reviewer in a bounded loop with the smallest fixes and no push during the loop. |
-| Will says "council" for review or feedback | `council`; the council roster from `skills/conventions/models.md`, one model per provider, looping for up to 3 rounds until they are satisfied without scope creep. Gemini 4 Argon may join only as a read-only guest whose score is ignored. An unattended decision panel remains auto-council's. |
+| Will says "council" for review or feedback | `council`; the council roster from `skills/conventions/models.md`, one model per provider, looping for up to 3 rounds until they are satisfied without scope creep. Gemini 4 Argon may join only as a read-only guest whose score and findings never steer the loop. An unattended decision panel remains auto-council's. |
 | Recoverable run trail and handoff | `show-me-your-work`; owns the agent’s own project/run identity, namespaced run data and separate append-only decision trails, including concurrent agents/worktrees. Recall validates pickup. |
 | Live reasoning about a difficult decision | `adversarial-thinking`; preserve requested Socratic dialogue. |
 | Unattended decision panel | `auto-council`; reuse a sufficient brief and return dissent/assumptions. Load adversarial-thinking/references/method.md for method reuse, without starting its live-dialogue workflow. |

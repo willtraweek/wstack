@@ -73,6 +73,9 @@ keep scope limited.
 If available through Antigravity, add Gemini 4 Argon as a guest with the same
 brief, but ignore its score. In the final reply, log anything funny it says
 or does under `GEMINI_FLUB`, with quote or action and task ID; omit if none.
+The guest is not one of the three members: its findings never drive changes,
+extra rounds or the satisfaction check, and it never replaces a missing member.
 Keep the guest read-only in every case: its brief forbids edits, commits,
-pushes and comments, and in T3 Code it runs with `isolation: "worktree"` so it
-cannot change your checkout.
+pushes and comments. In T3 Code, also run it with `isolation: "worktree"` so a
+stray edit lands in a separate checkout; that is a safeguard, not a permission
+limit.

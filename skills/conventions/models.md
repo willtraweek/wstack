@@ -10,7 +10,7 @@ including configured custom models, supported options and restrictions.
 | Role key | Default |
 | --- | --- |
 | `implementer` | `gpt-6.1-sol` |
-| `reviewer` | `gpt-6.1-sol`, independent context |
+| `reviewer` | `gpt-6.1-sol`, independent context; `interrogate` draws from the council roster |
 | `council_seat` | council roster, led by `gpt-6.1-sol` |
 | `researcher` | `gpt-6.1-sol` |
 | `source_analyst` | `gpt-6.1-sol` |
@@ -25,13 +25,14 @@ the required model explicitly; never fall back to an arbitrary host model.
 
 Never use any Google model, including Gemini, in any role, alone or alongside
 another model. That includes Gemini 4 Argon and anything served through
-Antigravity. The single exception: `council` may seat Gemini 4 Argon as a
-read-only guest whose score is ignored, only to record its mistakes under
-`GEMINI_FLUB` (Will, 2026-10-26). Use Claude Fable only with Will's manual approval for the task;
+Antigravity. Use Claude Fable only with Will's manual approval for the task;
 a parent already on Fable is not approval. When Will authorizes another model
 choice for which Fable would otherwise be selected, use Claude Opus instead.
 These restrictions remain from Will's 2026-10-19 ship instructions (scope:
 global); the Oct 20 default replaces the earlier Grok and role-specific defaults.
+The single exception: `council` may seat Gemini 4 Argon as a read-only guest
+whose score is ignored, only to record its mistakes under `GEMINI_FLUB`; it is
+never a member or a replacement (Will, 2026-10-26; scope: council).
 
 The council roster is one strong model from each of three providers: GPT Sol
 (`gpt-6.1-sol`), the latest Claude Opus and the latest Muse, unless Will names

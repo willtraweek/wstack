@@ -41,11 +41,13 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    Preserve unrelated files and commits. On resume, read the PR's
    `wstack-ship` receipt alongside current Git/forge state; follow
    [resume and evidence](references/evidence.md).
-2. **Review independently.** A `sol-loop` approval or a `council` round with every
-   member satisfied completes this step when it covers the current diff; a rebase
-   that leaves the diff unchanged keeps it current. Otherwise reuse eligible
-   recorded reviews first; use `interrogate` for remaining coverage of the actual diff and relevant
-   callers/invariants, with reviewer models from `skills/conventions/models.md`.
+2. **Review independently.** A `sol-loop` approval, or a `council` round where
+   every member is satisfied or has only nits open before the round limit (the
+   Gemini guest does not count), completes this step when it covers the current
+   diff. A rebase keeps it current when `git range-diff` shows the diff unchanged.
+   Otherwise reuse eligible recorded reviews first; use `interrogate` for remaining
+   coverage of the actual diff and relevant callers/invariants, with reviewer
+   models from `skills/conventions/models.md` (the council roster for `interrogate`).
    Extra seats need a distinct purpose. Validate objections; fix supported defects,
    dismiss unsupported claims with evidence, and retain unresolved findings.
    Unavailable required independent review stays unresolved: prepare what is

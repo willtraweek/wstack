@@ -19,11 +19,13 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   seats now draw from it instead of using Sol for every seat. The Google ban
   names Gemini 4 Argon and Antigravity explicitly, with one exception: council
   may seat Gemini 4 Argon as a read-only guest whose score is ignored, only to
-  log its mistakes under `GEMINI_FLUB`.
+  log its mistakes under `GEMINI_FLUB`; it never counts as a member or drives
+  changes.
 - The README and workflow flowcharts end with either Will merging or
   `full-send` merging at its merge gate.
-- `ship` treats a `sol-loop` approval, or a `council` round with every member
-  satisfied, on the current diff as its completed review step, and keeps watching after PR open while `full-send` or
+- `ship` treats a `sol-loop` approval, or a `council` round where every member is
+  satisfied or has only nits open, on the current diff as its completed review
+  step (a rebase that leaves the diff unchanged keeps it current), and keeps watching after PR open while `full-send` or
   `full-stop` is running.
 - `ship` adopts tstack's PR title and description rules, a secrets check before
   submission, PR-size discipline for review findings, and watcher rules: act

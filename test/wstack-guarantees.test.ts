@@ -42,6 +42,8 @@ test('model roles default to Sol or the Sol-led council roster, never use Google
   const council = read('council/SKILL.md').replace(/\s+/g, ' ');
   expect(council).toContain('but ignore its score');
   expect(council).toContain('Keep the guest read-only in every case');
+  expect(council).toContain('its findings never drive changes, extra rounds or the satisfaction check');
+  expect(models).toContain('it is never a member or a replacement');
   expect(models).toContain('in any role, alone or alongside another model.');
   expect(models).toContain("only with Will's manual approval for the task");
   expect(models).toContain('a parent already on Fable is not approval');

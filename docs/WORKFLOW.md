@@ -70,9 +70,10 @@ local-only, draft-only or no-push instructions still limit that scope.
 
 `ship` owns independent review through `interrogate`, supported repairs, affected
 verification, the documentation-impact audit and updates, stable version/changelog
-preparation, and the current PR's merge-ready handoff. A `sol-loop` approval
-or a `council` round with every member satisfied completes ship's review step
-when it covers the current diff. `technical-writing` can
+preparation, and the current PR's merge-ready handoff. A `sol-loop` approval,
+or a `council` round where every member is satisfied or has only nits open (the
+Gemini guest does not count), completes ship's review step when it covers the
+current diff. `technical-writing` can
 return substantial prose work to ship. Audit the final candidate's behavior,
 commands, configuration, examples, nested docs/templates and diagram drift;
 prose polish alone does not establish coverage. Renew review only for materially
@@ -157,7 +158,8 @@ Mutable orchestrator state lives only in `.context/STATUS.md` and
 a rule. `show-me-your-work` keeps evidence artifacts, not a second resume store.
 `recall` starts with those files plus the issue and validates current Git/forge
 state. On PR open or about 60 turns, checkpoint both files and stop; a successor
-continues the same PR/wave and gate budget. ADRs hold repo-facing decisions,
+continues the same PR/wave and gate budget. While `full-send` or `full-stop` is
+running, checkpoint at PR open and keep watching instead. ADRs hold repo-facing decisions,
 GBrain holds durable knowledge, and hosts own transcripts and scheduling.
 
 ```mermaid
