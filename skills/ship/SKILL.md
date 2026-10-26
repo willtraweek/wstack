@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.3.3
+version: 0.3.4
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -80,8 +80,10 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    limitations, plus the compact receipt. Link the PR to the host thread.
 7. **Checkpoint and stop.** On PR open, update both `.context` files and stop;
    a successor reads those files plus the issue. When `full-send` or `full-stop`
-   is running, update the files and keep watching instead. For an existing PR, handle feedback
-   first; use native event delivery for pending checks and end the turn. Never poll.
+   is running, update the files and keep watching instead; at about 60 turns,
+   hand off to a fresh thread as the shared policy describes. For an existing PR,
+   handle feedback first; use native event delivery for pending checks and end the
+   turn. Never poll.
    Unwatch when Will's action is next, end with one plain ask, and stop.
 
 **Completion:** the PR is open, non-draft, free of agent-actionable blockers and

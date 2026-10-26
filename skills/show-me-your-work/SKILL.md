@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-version: 0.1.3
+version: 0.1.4
 description: "Keep the agent’s own decision trail and handoff for substantial implementation or investigation. Owns project/run identity and separate trails when agents or worktrees act concurrently. Use for agent-work checkpoints and trail audits; plain transcript saving belongs to GBrain ingest."
 triggers:
   - "/show-me-your-work"
@@ -48,7 +48,8 @@ Keep credentials out of rows and artifacts. A wrong row gets a correction that
 names the row it supersedes; never edit or delete history.
 
 Checkpoint the two context files after useful progress or a requested pause.
-On PR open or about 60 turns, write both and stop. A successor starts from those
+On PR open or about 60 turns, write both and stop; a `full-send` or `full-stop`
+run keeps watching and hands off as the shared policy describes. A successor starts from those
 files plus the issue, verifies current Git/forge state and follows evidence
 pointers; never select the newest run folder. Preserve existing trails and logs,
 but do not start/update `run.json`, `state.ship` or `handoff.md` as resume state.

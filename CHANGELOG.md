@@ -4,6 +4,14 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-10-26
+
+### Changed
+- A `full-send` or `full-stop` run now hands off to a fresh thread on the same
+  worktree at the roughly 60-turn context checkpoint instead of stopping, at most
+  twice; after that, or on a host that cannot launch threads, it stops and asks
+  with the question tool. <!-- wstack-release:full-send-handoff-20261026 -->
+
 ## [0.8.0] - 2026-10-26
 
 ### Added

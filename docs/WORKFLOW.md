@@ -159,7 +159,8 @@ a rule. `show-me-your-work` keeps evidence artifacts, not a second resume store.
 `recall` starts with those files plus the issue and validates current Git/forge
 state. On PR open or about 60 turns, checkpoint both files and stop; a successor
 continues the same PR/wave and gate budget. While `full-send` or `full-stop` is
-running, checkpoint at PR open and keep watching instead. ADRs hold repo-facing decisions,
+running, checkpoint at PR open and keep watching instead; at about 60 turns such a
+run hands off to a fresh thread, at most twice, then stops and asks. ADRs hold repo-facing decisions,
 GBrain holds durable knowledge, and hosts own transcripts and scheduling.
 
 ```mermaid

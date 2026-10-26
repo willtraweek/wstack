@@ -15,6 +15,7 @@ Presence/schema inspection is not an end-to-end execution claim.
 | Schedule | `schedule_task` creates persistent work only when requested. Pass a structured schedule object (for example `{ "type": "interval", "everyMs": 3600000 }`), retain `scheduledTaskId`, and report `nextRunAt`. Use `update_scheduled_task`/`delete_scheduled_task` for the existing schedule; do not implement a polling daemon. |
 | Link PRs | `link_pull_request({url})` immediately after creating or starting work on each PR, including every stack layer. `list_thread_pull_requests` audits links before handoff. Forge writes do not register PRs automatically. Report linking failures honestly. |
 | Watch/unwatch PRs | Parent calls `watch_pull_request`, then ends its turn for events instead of polling or starting another watcher. Handle existing feedback before watching. Children return PR state to the parent; they cannot own the watch. Call `unwatch_pull_request` before handing back so the thread returns to the user's inbox. |
+| Hand off a long full-send or full-stop run | After writing both `.context` files and calling `unwatch_pull_request`, call `t3_thread_launch` with `workspaceStrategy: {"type": "existing_worktree", "worktreePath": ..., "branch": ...}` and a `message` naming the run (full-send or full-stop), the PR, the handoff count and the two context files. The new thread links and watches the PR, then continues. Retain the returned thread ID; after an ambiguous launch error, check `t3_thread_list` before retrying. |
 | Own transcript | Use `t3_thread_read` with the verified current `threadId` and bounded pagination (`afterPosition`, then `nextPosition`). Recover truncated items via `itemId`/`textOffset`. Filter to the identified run and relevant inherited task context; do not browse unrelated threads for a current-run trail. IDs come from the host, not guessed paths or newest timestamps. |
 | Browser | First `preview_status`; if no automation tab is attached, `preview_open`. Then `preview_navigate`, `preview_snapshot`, and focused locator-based tools. Read a human-controlled tab with snapshots; interact only with an agent-owned or unclaimed tab. Use a profile ID only from status. |
 | Show a visual | Use a self-contained HTML document for a diagram, chart, table or mockup that says more than prose. `html_preview({html})` renders it in T3's headless browser and returns a PNG screenshot, `contentHeight` and console output. Check it, then use `html_render({html, title, height})` to show the finished page inline above the final reply; `height` is 80–2000 pixels. Use inline style and script; local absolute image paths are inlined and T3 injects theme CSS variables. This binding does not provide an editable diagram file or image export. |
@@ -26,7 +27,8 @@ not transcripts. Do not infer identities from filesystem timestamps. Mutable
 orchestrator state stays in the two `.context` files, not the shared run helper.
 
 `t3_thread_launch` and `create_threads` create ordinary top-level conversations,
-only for an explicit request for separate/new conversations. They are not child
+only for an explicit request for separate/new conversations or a full-send or
+full-stop handoff under the shared policy. They are not child
 delegation. A returned `childThreadId` is backing storage: do not send another
 review round to it through `t3_thread_send`. A launch has no retry key; retain its
 thread ID and inspect existing threads after an ambiguous error before retrying.
