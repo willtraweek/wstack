@@ -5,3 +5,5 @@
 {"intent":"I want a council review of the migration plan.","expected_skill":"council"}
 {"intent":"Run the council unattended on the pricing decision and report back.","expected_skill":"auto-council"}
 {"intent":"Summarize the city council's zoning vote.","expected_skill":null}
+{"intent":"Use council to review the auth refactor before it merges.","expected_skill":"council"}
+{"intent":"Run council on this branch and fix what they agree on.","expected_skill":"council"}

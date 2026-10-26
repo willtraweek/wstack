@@ -7,6 +7,8 @@ triggers:
   - "council feedback"
   - "council this pr"
   - "council this change"
+  - "use council"
+  - "run council"
 mutating: true
 writes_pages: false
 license: MIT

@@ -31,8 +31,8 @@ test('source analysis and X roles use the shared Sol default with task precedenc
 test('model roles default to Sol or the Sol-led council roster, never use Google models and gate Fable', () => {
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
-  expect(models).toContain('All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned implementers');
-  expect(models).toContain('Reviewers and council seats use the council roster below instead.');
+  expect(models).toContain('All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned reviewers');
+  expect(models).toContain('`interrogate` reviewers and `auto-council` seats use the council roster below instead.');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats draw from it');
   expect(read('auto-council/SKILL.md').replace(/\s+/g, ' ')).toContain('Seats draw from the council roster');
   expect(models).toContain('Never use any Google model, including Gemini');

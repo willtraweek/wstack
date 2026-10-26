@@ -1,16 +1,16 @@
 # Model roles
 
 All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned
-implementers, researchers, source analysts and X researchers, unless
+reviewers, researchers, source analysts and X researchers, unless
 Will names another model. Source: Will's explicit Oct 20 review, 2026-10-20;
-scope: global. Reviewers and council seats use the council roster below instead.
-Resolve the selection against the live host catalog, including configured custom
-models, supported options and restrictions.
+scope: global. `interrogate` reviewers and `auto-council` seats use the council
+roster below instead. Resolve the selection against the live host catalog,
+including configured custom models, supported options and restrictions.
 
 | Role key | Default |
 | --- | --- |
 | `implementer` | `gpt-6.1-sol` |
-| `reviewer` | council roster, led by `gpt-6.1-sol`; independent context |
+| `reviewer` | `gpt-6.1-sol`, independent context |
 | `council_seat` | council roster, led by `gpt-6.1-sol` |
 | `researcher` | `gpt-6.1-sol` |
 | `source_analyst` | `gpt-6.1-sol` |

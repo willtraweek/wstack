@@ -115,7 +115,9 @@ inference. Propose a scoped policy delta, preserving unaffected conventions.
 Refresh is not a prerequisite for routine work or recurring full-history mining.
 
 Use the shared [host capabilities](hosts.md) and [model roles](models.md) when
-needed. Leaf outcome contracts remain usable without optional personal context.
+needed. Every model choice follows models.md, including `council` members: no
+Google model in any role, and Claude Fable only with Will's approval. Leaf
+outcome contracts remain usable without optional personal context.
 
 This owned synthesis is grounded in the two 2026-10-18 conventions reports,
 `people/will-traweek-working-conventions-wstack-2026-10-18` (S01–S15) and

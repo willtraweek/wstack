@@ -20,8 +20,8 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   names Gemini 4 Argon and Antigravity explicitly.
 - The README and workflow flowcharts end with either Will merging or
   `full-send` merging at its merge gate.
-- `ship` counts a `sol-loop` or `council` approval of the current diff as a
-  completed review, and keeps watching after PR open while `full-send` or
+- `ship` treats a `sol-loop` approval, or a `council` round with every member
+  satisfied, on the current diff as its completed review step, and keeps watching after PR open while `full-send` or
   `full-stop` is running.
 - `ship` adopts tstack's PR title and description rules, a secrets check before
   submission, PR-size discipline for review findings, and watcher rules: act

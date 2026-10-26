@@ -70,8 +70,9 @@ local-only, draft-only or no-push instructions still limit that scope.
 
 `ship` owns independent review through `interrogate`, supported repairs, affected
 verification, the documentation-impact audit and updates, stable version/changelog
-preparation, and the current PR's merge-ready handoff. A `sol-loop` or `council`
-approval of the current diff counts as a completed review. `technical-writing` can
+preparation, and the current PR's merge-ready handoff. A `sol-loop` approval
+or a `council` round with every member satisfied completes ship's review step
+when it covers the current diff. `technical-writing` can
 return substantial prose work to ship. Audit the final candidate's behavior,
 commands, configuration, examples, nested docs/templates and diagram drift;
 prose polish alone does not establish coverage. Renew review only for materially
