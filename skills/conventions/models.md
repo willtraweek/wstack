@@ -35,12 +35,12 @@ whose score is ignored, only to record its mistakes under `GEMINI_FLUB`; it is
 never a member or a replacement (Will, 2026-10-26; scope: council).
 
 The council roster is one strong model from each of three providers: GPT Sol
-(`gpt-6.1-sol`), the latest Claude Opus and the latest Muse, unless Will names
-others. `council` uses all three. `interrogate` reviewers and `auto-council`
-seats draw from it, starting with Sol and spreading further seats across the
-other two. Will agreed to that use on 2026-10-26 (scope: council, interrogate,
-auto-council); the members follow the council author's roster that he shared
-then, pending his confirmation.
+(`gpt-6.1-sol`), the latest Claude Opus and Muse Wonder Full
+(`muse-wonder-full-1.0`), unless Will names others. Muse Wonder Full is the only
+Muse model for this roster. `council` uses all three. `interrogate` reviewers and
+`auto-council` seats draw from it, starting with Sol and spreading further seats
+across the other two. Will agreed to that use and confirmed these members on
+2026-10-26 (scope: council, interrogate, auto-council).
 
 Never silently replace an unavailable selection. Report it, continue independent
 work and ask for a substitute only if needed; an unattended worker returns the

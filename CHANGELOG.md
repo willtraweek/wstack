@@ -14,7 +14,7 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   and council stops after 3 rounds unless Will asks for more. <!-- wstack-release:tstack-skills-20261026 -->
 
 ### Changed
-- Model policy defines one council roster: GPT Sol, Claude Opus and Muse.
+- Model policy defines one council roster: GPT Sol, Claude Opus and Muse Wonder Full.
   `council` uses all three, and `interrogate` reviewers and `auto-council`
   seats now draw from it instead of using Sol for every seat. The Google ban
   names Gemini 4 Argon and Antigravity explicitly, with one exception: council
