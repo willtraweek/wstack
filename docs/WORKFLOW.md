@@ -38,6 +38,9 @@ flowchart LR
 | Scoped module or domain design | `codebase-design` for interfaces/refactoring; `domain-modeling` for concepts and consequential ADRs. |
 | Codebase assessment for another implementer | `improve` returns self-contained executor plans. |
 | Independent review or hidden change impact | `interrogate` for adversarial findings; `blast-radius` for a focused safety assessment. |
+| Will says "council" or "sol loop" | `council` gets review from three models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT Sol in a loop until both agents agree. |
+| Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` does the same work but stops when the PR is ready for Will to merge. Both use `sol-loop` for review and `ship` to file and babysit the PR. |
+| Old PR to rebase, or a GitHub comment for Will | `modernize` rebases an old PR and decides if it should still exist; `leaving-pr-comments` formats every comment an agent posts on Will's behalf. |
 | Code behavior, reasons or a bounded explanation | `how` traces behavior; `why` investigates rationale/history; `explain-work` answers a walkthrough request. |
 | Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants. |
 | Performance or experimental claims | `benchmark-checklist` with the existing project harness. |
@@ -67,7 +70,8 @@ local-only, draft-only or no-push instructions still limit that scope.
 
 `ship` owns independent review through `interrogate`, supported repairs, affected
 verification, the documentation-impact audit and updates, stable version/changelog
-preparation, and the current PR's merge-ready handoff. `technical-writing` can
+preparation, and the current PR's merge-ready handoff. A `sol-loop` or `council`
+approval of the current diff counts as a completed review. `technical-writing` can
 return substantial prose work to ship. Audit the final candidate's behavior,
 commands, configuration, examples, nested docs/templates and diagram drift;
 prose polish alone does not establish coverage. Renew review only for materially
@@ -83,7 +87,8 @@ base, change, scope and environment; verify current Git/forge state before reuse
 The parent links and watches the PR through the host, addresses actionable feedback,
 and unwatches before handoff. External approval/service gaps remain explicit.
 Merge, auto-merge, release publication and deployment require a separate explicit
-grant in the current task.
+grant in the current task. Saying "full send" is that grant for its own PR once
+full-send's merge gate passes; "full stop" never merges.
 
 The repair loop follows useful evidence within the shared two-full-gate budget;
 the orchestrator commissions gates in workers. Validate findings
@@ -110,7 +115,8 @@ flowchart TD
     triage -->|"Supported repair"| fix
     triage -->|"Unsupported; record evidence"| watch
     watch -->|"Required conditions met; unwatch"| ready["Handoff: ready to merge"]
-    ready --> will["Will merges"]
+    ready -->|"Default or full stop"| will["Will merges"]
+    ready -->|"Full send"| fullsend["full-send merges at its merge gate"]
 ```
 
 ## Decisions while working

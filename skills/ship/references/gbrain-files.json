@@ -56,6 +56,15 @@
       "depends_on": []
     },
     {
+      "path": "skills/ship/LICENSE-tstack.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
       "path": "skills/ship/LICENSE.md",
       "file_class": "reference",
       "audience": [
@@ -78,6 +87,7 @@
         "skills/conventions/models.md",
         "skills/conventions/policy.md",
         "skills/conventions/t3-code.md",
+        "skills/ship/LICENSE-tstack.md",
         "skills/ship/LICENSE.md",
         "skills/ship/agents/openai.yaml",
         "skills/ship/references/evidence.md",

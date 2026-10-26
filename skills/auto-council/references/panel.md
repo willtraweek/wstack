@@ -15,7 +15,7 @@ One message: the brief's assumptions, then numbered items, each with a default; 
 1. Output type, with the hypothesis and any suspected mis-typing.
 2. The provisional cast for the default type, one line per seat; he keeps, drops, or adds in plain words. A type flip recasts, shown in the launch message, with no new gate.
 3. Up to three questions for load-bearing gaps: a fact or constraint only he holds, his lean and its firmness, stakes and reversibility. Ask only what would change a seat's input. A private fact or value defaults to "unknown, keep the result conditional," never a guess.
-4. Process line: seat count, objection round on, and `gpt-6.1-sol` for all seats unless Will names another model.
+4. Process line: seat count, objection round on, and seats spread across the council roster unless Will names another model.
 
 Reuse a sufficient brief and cast defaults. Skip intake when non-interactive, agent-invoked, already answered, or defaults were authorized; list inferences as assumptions. Otherwise ask the one useful intake set and wait without a timer. A reply accepts unamended process defaults; silence does not. Unknown private facts and values stay conditional.
 

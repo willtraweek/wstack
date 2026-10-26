@@ -1,16 +1,17 @@
 # Model roles
 
 All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned
-reviewers, council seats, researchers, source analysts and X researchers, unless
+implementers, researchers, source analysts and X researchers, unless
 Will names another model. Source: Will's explicit Oct 20 review, 2026-10-20;
-scope: global. Resolve the selection against the live host catalog, including
-configured custom models, supported options and restrictions.
+scope: global. Reviewers and council seats use the council roster below instead.
+Resolve the selection against the live host catalog, including configured custom
+models, supported options and restrictions.
 
 | Role key | Default |
 | --- | --- |
 | `implementer` | `gpt-6.1-sol` |
-| `reviewer` | `gpt-6.1-sol`, independent context |
-| `council_seat` | `gpt-6.1-sol` |
+| `reviewer` | council roster, led by `gpt-6.1-sol`; independent context |
+| `council_seat` | council roster, led by `gpt-6.1-sol` |
 | `researcher` | `gpt-6.1-sol` |
 | `source_analyst` | `gpt-6.1-sol` |
 | `x_research` | `gpt-6.1-sol`, with actual X access |
@@ -23,11 +24,20 @@ when the parent's actual model matches the required selection. Otherwise pass
 the required model explicitly; never fall back to an arbitrary host model.
 
 Never use any Google model, including Gemini, in any role, alone or alongside
-another model. Use Claude Fable only with Will's manual approval for the task;
+another model. That includes Gemini 4 Argon and anything served through
+Antigravity. Use Claude Fable only with Will's manual approval for the task;
 a parent already on Fable is not approval. When Will authorizes another model
 choice for which Fable would otherwise be selected, use Claude Opus instead.
 These restrictions remain from Will's 2026-10-19 ship instructions (scope:
 global); the Oct 20 default replaces the earlier Grok and role-specific defaults.
+
+The council roster is one strong model from each of three providers: GPT Sol
+(`gpt-6.1-sol`), the latest Claude Opus and the latest Muse, unless Will names
+others. `council` uses all three. `interrogate` reviewers and `auto-council`
+seats draw from it, starting with Sol and spreading further seats across the
+other two. Will agreed to that use on 2026-10-26 (scope: council, interrogate,
+auto-council); the members follow the council author's roster that he shared
+then, pending his confirmation.
 
 Never silently replace an unavailable selection. Report it, continue independent
 work and ask for a substitute only if needed; an unattended worker returns the

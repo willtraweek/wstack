@@ -1,0 +1,6 @@
+{"intent":"Full stop on this one: get the PR ready but leave the merge to me.","expected_skill":"full-stop"}
+{"intent":"full stop the refactor and hand it back ready to merge","expected_skill":"full-stop"}
+{"intent":"Do a full stop run on the flaky test fix.","expected_skill":"full-stop"}
+{"intent":"Take this to a ready PR, full stop, and I'll merge it.","expected_skill":"full-stop"}
+{"intent":"Use full stop for the auth change.","expected_skill":"full-stop"}
+{"intent":"Stop the dev server before the demo.","expected_skill":null}

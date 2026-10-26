@@ -1,0 +1,6 @@
+{"intent":"Leave a PR comment explaining why we skipped the bot's suggestion.","expected_skill":"leaving-pr-comments"}
+{"intent":"Post a comment on the PR saying the flake is an infrastructure issue.","expected_skill":"leaving-pr-comments"}
+{"intent":"Reply on the PR thread that the fix landed in the next commit.","expected_skill":"leaving-pr-comments"}
+{"intent":"Write a GitHub comment telling the reviewer this is intentional.","expected_skill":"leaving-pr-comments"}
+{"intent":"Draft the PR comment for the dismissed CodeRabbit finding.","expected_skill":"leaving-pr-comments"}
+{"intent":"Add a code comment above the retry loop.","expected_skill":null}
