@@ -59,11 +59,15 @@ test('model roles default to Sol or the Sol-led council roster, never use Google
 
 test('full-send and full-stop hand off at the 60-turn checkpoint instead of stalling', () => {
   const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
+  expect(policy).toContain('At about 60 turns such a run writes both files, stops watching and hands off');
   expect(policy).toContain('hands off to a fresh thread on the same worktree that continues the run under its recorded grant');
+  expect(policy).toContain('record the handoff count in STATUS');
   expect(policy).toContain('After two handoffs, or on a host that cannot launch threads, stop and ask with the question tool instead.');
-  expect(read('conventions/t3-code.md')).toContain('"existing_worktree"');
-  for (const path of ['ship/SKILL.md', 'ship/references/pr-handoff.md', 'ship/references/evidence.md']) {
-    expect(read(path).replace(/\s+/g, ' '), path).toContain('hand off to a fresh thread as the shared policy describes');
+  const t3 = read('conventions/t3-code.md');
+  expect(t3).toContain('"existing_worktree"');
+  expect(t3).toContain('handles existing feedback first, then watches it');
+  for (const path of ['ship/SKILL.md', 'ship/references/pr-handoff.md', 'ship/references/evidence.md', 'show-me-your-work/SKILL.md', 'figure-it-out/references/autonomous-run.md']) {
+    expect(read(path).replace(/\s+/g, ' '), path).toContain('as the shared policy describes');
   }
 });
 
