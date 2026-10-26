@@ -258,7 +258,7 @@
       "name": "council",
       "status": "available",
       "owner": "skills/council/SKILL.md",
-      "purpose": "Get review or feedback from three models at different providers, and loop for up to 3 rounds until they agree, without letting scope creep.",
+      "purpose": "Get review or feedback from the four-model council roster at different providers, and loop for up to 3 rounds until they agree, without letting scope creep.",
       "invocation": {
         "mode": "implicit-on-cue",
         "cue": "Will says 'council' for review or feedback."

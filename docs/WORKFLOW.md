@@ -38,7 +38,7 @@ flowchart LR
 | Scoped module or domain design | `codebase-design` for interfaces/refactoring; `domain-modeling` for concepts and consequential ADRs. |
 | Codebase assessment for another implementer | `improve` returns self-contained executor plans. |
 | Independent review or hidden change impact | `interrogate` for adversarial findings; `blast-radius` for a focused safety assessment. |
-| Will says "council" or "sol loop" | `council` gets review from three models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT Sol in a loop until both agents agree. |
+| Will says "council" or "sol loop" | `council` gets review from four models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT Sol in a loop until both agents agree. |
 | Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` does the same work but stops when the PR is ready for Will to merge. Both use `sol-loop` for review and `ship` to file and babysit the PR. |
 | Old PR to rebase, or a GitHub comment for Will | `modernize` rebases an old PR and decides if it should still exist; `leaving-pr-comments` formats every comment an agent posts on Will's behalf. |
 | Code behavior, reasons or a bounded explanation | `how` traces behavior; `why` investigates rationale/history; `explain-work` answers a walkthrough request. |

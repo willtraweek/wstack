@@ -34,13 +34,14 @@ The single exception: `council` may seat Gemini 4 Argon as a read-only guest
 whose score is ignored, only to record its mistakes under `GEMINI_FLUB`; it is
 never a member or a replacement (Will, 2026-10-26; scope: council).
 
-The council roster is one strong model from each of three providers: GPT Sol
-(`gpt-6.1-sol`), the latest Claude Opus and Muse Wonder Full
-(`muse-wonder-full-1.0`), unless Will names others. Muse Wonder Full is the only
-Muse model for this roster. `council` uses all three. `interrogate` reviewers and
-`auto-council` seats draw from it, starting with Sol and spreading further seats
-across the other two. Will agreed to that use and confirmed these members on
-2026-10-26 (scope: council, interrogate, auto-council).
+The council roster is one strong model from each of four providers: GPT Sol
+(`gpt-6.1-sol`), the latest Claude Opus, Muse Wonder Full
+(`muse-wonder-full-1.0`) and Grok 4.7 (`grok-4.7`), unless Will names others.
+Muse Wonder Full is the only Muse model for this roster. `council` uses all four,
+which overrides the three-delegate default in its text. `interrogate` reviewers
+and `auto-council` seats draw from it, starting with Sol and spreading further
+seats across the other three. Will agreed to that use and confirmed these members
+on 2026-10-26 (scope: council, interrogate, auto-council).
 
 Never silently replace an unavailable selection. Report it, continue independent
 work and ask for a substitute only if needed; an unattended worker returns the

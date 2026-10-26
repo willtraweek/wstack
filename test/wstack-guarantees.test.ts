@@ -34,6 +34,8 @@ test('model roles default to Sol or the Sol-led council roster, never use Google
   expect(models).toContain('All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned reviewers');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats use the council roster below instead.');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats draw from it');
+  // Will's confirmed roster (2026-10-26): four providers, Muse Wonder Full and Grok 4.7 included.
+  for (const member of ['`gpt-6.1-sol`', 'the latest Claude Opus', '`muse-wonder-full-1.0`', '`grok-4.7`']) expect(models).toContain(member);
   expect(read('auto-council/SKILL.md').replace(/\s+/g, ' ')).toContain('Seats draw from the council roster');
   expect(models).toContain('Never use any Google model, including Gemini');
   expect(models).toContain('That includes Gemini 4 Argon and anything served through Antigravity.');
