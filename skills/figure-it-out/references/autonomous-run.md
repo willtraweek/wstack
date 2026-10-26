@@ -15,7 +15,9 @@ At meaningful decisions, changes in direction and handoff, use `show-me-your-wor
 Retain the outcome predicate, attempts, revision-bound evidence and next action in
 `.context/STATUS.md`, with Will's verbatim rules in `.context/DECISIONS.md`.
 Keep evidence artifacts separate from mutable state. On PR open or about 60 turns,
-checkpoint both and stop; otherwise an informational checkpoint does not pause work.
+checkpoint both and stop; a `full-send` or `full-stop` run keeps watching and
+hands off as the shared policy describes. Otherwise an informational checkpoint
+does not pause work.
 
 Use native task completion/events or watchers when actually waiting for an
 event; follow the shared host guidance for lifecycle and recovery. A recurring

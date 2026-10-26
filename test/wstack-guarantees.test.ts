@@ -28,12 +28,15 @@ test('source analysis and X roles use the shared Sol default with task precedenc
   expect(read('longform-digest/references/workers.md')).toContain('`source_analyst`');
 });
 
-test('model roles default to Sol or the Sol-led council roster, never use Google models and gate Fable', () => {
+test('model roles default to Sol or the council roster, never use Google models and gate Fable', () => {
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
   expect(models).toContain('All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned reviewers');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats use the council roster below instead.');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats draw from it');
+  // Will's confirmed roster (2026-10-26): four providers; Astra replaces Sol; Muse Wonder Full and Grok 4.7 included.
+  for (const member of ['`gpt-6-astra`', 'the latest Claude Opus', '`muse-wonder-full-1.0`', '`grok-4.7`']) expect(models).toContain(member);
+  expect(models).toContain('starting with Astra');
   expect(read('auto-council/SKILL.md').replace(/\s+/g, ' ')).toContain('Seats draw from the council roster');
   expect(models).toContain('Never use any Google model, including Gemini');
   expect(models).toContain('That includes Gemini 4 Argon and anything served through Antigravity.');
@@ -53,7 +56,22 @@ test('model roles default to Sol or the Sol-led council roster, never use Google
   // No role default may name a banned or approval-gated model.
   for (const row of raw.split('\n').filter(line => line.startsWith('| `'))) {
     expect(row).not.toMatch(/gemini|fable/i);
-    expect(row).toContain('`gpt-6.1-sol`');
+    // Council seats follow the roster; every other role defaults to Sol.
+    expect(row).toContain(row.startsWith('| `council_seat`') ? 'council roster' : '`gpt-6.1-sol`');
+  }
+});
+
+test('full-send and full-stop hand off at the 60-turn checkpoint instead of stalling', () => {
+  const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
+  expect(policy).toContain('At about 60 turns such a run writes both files, stops watching and hands off');
+  expect(policy).toContain('hands off to a fresh thread on the same worktree that continues the run under its recorded grant');
+  expect(policy).toContain('record the handoff count in STATUS');
+  expect(policy).toContain('After two handoffs, or on a host that cannot launch threads, stop and ask with the question tool instead.');
+  const t3 = read('conventions/t3-code.md');
+  expect(t3).toContain('"existing_worktree"');
+  expect(t3).toContain('handles existing feedback first, then watches it');
+  for (const path of ['ship/SKILL.md', 'ship/references/pr-handoff.md', 'ship/references/evidence.md', 'show-me-your-work/SKILL.md', 'figure-it-out/references/autonomous-run.md']) {
+    expect(read(path).replace(/\s+/g, ' '), path).toContain('as the shared policy describes');
   }
 });
 

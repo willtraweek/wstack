@@ -70,5 +70,5 @@ one plain ask when Will's step is next. Show documents inline in T3 with
 `html_preview` then `html_render`, never external links. On PR open or about
 60 turns, write both context files and stop; the successor starts there plus the
 issue. When `full-send` or `full-stop` is running, write them at PR open and keep
-watching instead. Merge, auto-merge, release publication and deployment require an explicit
+watching instead; at about 60 turns, hand off to a fresh thread as the shared policy describes. Merge, auto-merge, release publication and deployment require an explicit
 grant in the current task.

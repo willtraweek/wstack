@@ -54,7 +54,11 @@ gate attempts and next action in STATUS. Logs, worker results, release-plan JSON
 trails and PR receipts remain evidence snapshots, not another mutable state store.
 On PR open or about 60 turns, write both files and stop. The next thread starts
 from those files plus the issue. While `full-send` or `full-stop` is running,
-write them at PR open and keep watching instead.
+write them at PR open and keep watching instead. At about 60 turns such a run
+writes both files, stops watching and hands off to a fresh thread on the same
+worktree that continues the run under its recorded grant; record the handoff
+count in STATUS. After two handoffs, or on a host that cannot launch threads,
+stop and ask with the question tool instead.
 
 Dispatch asynchronously and end the turn; completion delivery wakes the owner.
 Never sleep, poll or tail logs. Read workers' `RESULT.md`, not transcripts. The
@@ -133,5 +137,6 @@ The reversible-choice rule is Will's explicit instruction in the wstack
 integration thread, 2026-10-19; scope: global.
 The ship PR-creation rule is Will's explicit correction, 2026-10-20; scope: ship;
 source: T3 thread `39a03efe-a1b0-449f-911a-2288830a58bc`.
-The full-send/full-stop keep-watching exception is Will's agreement, 2026-10-26;
+The full-send/full-stop keep-watching exception and 60-turn handoff are Will's
+decisions, 2026-10-26;
 scope: full-send, full-stop; source: T3 thread `d03a0e1f-45f1-4b34-b782-6810697c11e7`.
