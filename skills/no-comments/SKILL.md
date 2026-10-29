@@ -1,6 +1,6 @@
 ---
 name: no-comments
-version: 0.1.0
+version: 0.1.1
 description: Review comments and suppressions for stale claims or code that can express its intent more clearly. Use for a focused comment audit or an authorized comment cleanup, preserving unresolved safety constraints and useful public contracts.
 triggers:
   - "audit these comments"
@@ -14,7 +14,7 @@ license: MIT
 metadata:
   author: Lauren Tan; adapted by Will Traweek
   upstream: https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/no-comments
-  notes: Owned evidence-first comment audit; retires comment-sicko, automatic deletion and ambiguity-as-permission.
+  notes: Owned evidence-first comment audit; retires comment-sicko, blanket deletion and ambiguity-as-permission. Ship runs it on its own diff before review, as upstream opening-a-pr did (Will, 2026-10-29).
 ---
 
 # No comments
@@ -27,8 +27,9 @@ path.
 
 Use the caller's scope and requested mode. An audit or review returns findings;
 apply fixes when cleanup or implementation is authorized. Without explicit files,
-resolve the task's actual diff, including its selected working changes. Never run
-this as an automatic deletion pass before `interrogate` or another review.
+resolve the task's actual diff, including its selected working changes. `ship`
+runs this in cleanup mode on its own diff before review; that is still an
+evidence-first audit, never a blanket deletion pass.
 
 1. Read each comment with the surrounding code, callers and relevant tests.
    Distinguish a redundant narration or obsolete fragment from a real invariant,

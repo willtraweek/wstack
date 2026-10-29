@@ -75,6 +75,20 @@ test('full-send and full-stop hand off at the 60-turn checkpoint instead of stal
   }
 });
 
+test('ship runs no-comments on its own diff before review without restarting a covering review', () => {
+  const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
+  expect(ship).toContain("**Clean up comments.** Before review, run `no-comments` in cleanup mode on the change's own diff");
+  expect(ship.indexOf('**Clean up comments.**')).toBeLessThan(ship.indexOf('**Review independently.**'));
+  expect(ship).toContain('and so does step 2 when it changed only comments, not code, directives or suppressions');
+  const noComments = read('no-comments/SKILL.md').replace(/\s+/g, ' ');
+  expect(noComments).toContain('`ship` runs this in cleanup mode on its own diff before review');
+  expect(noComments).toContain('never a blanket deletion pass');
+  expect(noComments).not.toContain('Never run this as an automatic deletion pass');
+  const { capabilities } = JSON.parse(read('wstack/references/capabilities.json'));
+  const edges = capabilities.find((entry: { name: string }) => entry.name === 'no-comments').automatic_edges;
+  expect(edges.some((edge: { caller: string }) => edge.caller === 'ship')).toBe(true);
+});
+
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {
   const entry = read('auto-council/SKILL.md');
   const panel = read('auto-council/references/panel.md');

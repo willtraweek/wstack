@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.3.4
+version: 0.3.5
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -41,20 +41,27 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    Preserve unrelated files and commits. On resume, read the PR's
    `wstack-ship` receipt alongside current Git/forge state; follow
    [resume and evidence](references/evidence.md).
-2. **Review independently.** A `sol-loop` approval, or a `council` round where
+2. **Clean up comments.** Before review, run `no-comments` in cleanup mode on the
+   change's own diff, so reviewers see the cleaned code. The ship request
+   authorizes that cleanup; leave comments outside the diff alone. Small repairs
+   that replace a comment, such as a clearer name, are in scope. Record a larger
+   structural fix as a finding instead of redesigning the change at ship time.
+3. **Review independently.** A `sol-loop` approval, or a `council` round where
    every member is satisfied or has only nits open before the round limit (the
    Gemini guest does not count), completes this step when it covers the current
-   diff. A rebase keeps it current when `git range-diff` shows the diff unchanged.
-   Otherwise reuse eligible recorded reviews first; use `interrogate` for remaining
-   coverage of the actual diff and relevant callers/invariants, with reviewer
-   models from `skills/conventions/models.md` (the council roster for `interrogate`).
+   diff. A rebase keeps it current when `git range-diff` shows the diff unchanged,
+   and so does step 2 when it changed only comments, not code, directives or
+   suppressions. Otherwise reuse eligible recorded reviews first; use
+   `interrogate` for remaining coverage of the actual diff and relevant
+   callers/invariants, with reviewer models from `skills/conventions/models.md`
+   (the council roster for `interrogate`).
    Extra seats need a distinct purpose. Validate objections; fix supported defects,
    dismiss unsupported claims with evidence, and retain unresolved findings.
    Unavailable required independent review stays unresolved: prepare what is
    useful, but give an incomplete handoff unless a scoped user waiver applies.
    Reviewer agreement is not proof. Read [finding triage](references/finding-triage.md)
    when handling findings or forge feedback.
-3. **Verify affected behavior.** Reuse eligible recorded checks; commission workers
+4. **Verify affected behavior.** Reuse eligible recorded checks; commission workers
    for the repo's fast/affected gate and meaningful regression, integration or
    browser checks. The owner never executes gates. Arrange one full gate per head,
    at most two total; gather all failures before one repair pass, following
@@ -62,23 +69,23 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    working-diff identity, scope and environment. Recheck changed claims and
    invalidated evidence, whoever authored the change; reuse unaffected evidence.
    A docs edit or mechanical version update does not restart every reviewer.
-4. **Audit documentation impact.** Inspect user/developer instructions, examples,
+5. **Audit documentation impact.** Inspect user/developer instructions, examples,
    APIs, configuration, architecture, installation, and skill/workflow docs against
    the final behavior. Follow [docs and verification](references/verification.md).
    Update affected docs or record an evidenced no-change result.
-5. **Prepare the release.** Follow the repository's authoritative version sources
+6. **Prepare the release.** Follow the repository's authoritative version sources
    and policy using [release preparation](references/release.md). Preserve one
    logical intent and changelog entry across reruns; keep its number while valid
    against the base, reconcile consumed numbers, and preserve unrelated entries.
    Repairing a check or resuming unchanged work makes no additional bump.
-6. **Create or update the PR.** After review and required checks pass, inspect
+7. **Create or update the PR.** After review and required checks pass, inspect
    the final diff, commit/push the scoped work and open a non-draft PR, or update
    the task's existing PR with the correct base. The ship request supplies this
    authority; do not stop at a review summary or ask again to publish the PR. Read
    [PR preparation and handoff](references/pr-handoff.md): a concise problem/result
    description includes validation, docs/release outcomes and material
    limitations, plus the compact receipt. Link the PR to the host thread.
-7. **Checkpoint and stop.** On PR open, update both `.context` files and stop;
+8. **Checkpoint and stop.** On PR open, update both `.context` files and stop;
    a successor reads those files plus the issue. When `full-send` or `full-stop`
    is running, update the files and keep watching instead; at about 60 turns,
    hand off to a fresh thread as the shared policy describes. For an existing PR,
