@@ -74,7 +74,8 @@ documentation-impact audit and updates, stable version/changelog preparation,
 and the current PR's merge-ready handoff. A `sol-loop` approval, or a `council`
 round where every member is satisfied or has only nits open (the Gemini guest
 does not count), completes ship's review step when it covers the current diff.
-A comment-only cleanup keeps that review current. `technical-writing` can
+Files the comment cleanup changes after such a review are reviewed again.
+`technical-writing` can
 return substantial prose work to ship. Audit the final candidate's behavior,
 commands, configuration, examples, nested docs/templates and diagram drift;
 prose polish alone does not establish coverage. Renew review only for materially
