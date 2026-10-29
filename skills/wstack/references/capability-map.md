@@ -19,7 +19,7 @@ map for the exact owner and incoming helper contract.
 | Requested result | Owner and boundary |
 | --- | --- |
 | Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
-| Reviewed change and merge-ready PR | `ship`; owns review, repairs, verification, affected docs, release metadata and the existing PR. Merge/deploy need their own requested scope. |
+| Reviewed change and merge-ready PR | `ship`; owns comment cleanup, review, repairs, verification, affected docs, release metadata and the existing PR. Merge/deploy need their own requested scope. |
 | Will says "full send" | `full-send`; owns the change through proof, sol-loop review, ship's filing and babysitting, and merge at its merge gate. The explicit request is the merge grant for that PR. |
 | Will says "full stop" | `full-stop`; follows full-send's workflow but never merges, and hands off a ready, waiting-for-approval or blocked PR. |
 | Rebase or reassess an old PR | `modernize`; returns MODERNIZE, REWORK or CLOSE with evidence and pushes a lease-pinned rebase only for MODERNIZE. No merge, close or base change. |
@@ -39,7 +39,7 @@ map for the exact owner and incoming helper contract.
 | Standalone documentation or technical prose | `technical-writing`; check documentation impact for change-driven work, then write and verify. Inside ship, return scoped docs work to its owner. |
 | Explicit request to use unslop | `unslop`; apply the original upstream editing checklist to the supplied writing. Preserve its explicit-only invocation. |
 | TypeScript model or validation guarantees | `typescript-best-practices`; distinguish transport from domain and validate runtime invariants. |
-| Focused comment and suppression audit | `no-comments`; preserve unresolved safety intent and repair supported structural issues; no automatic deletion before review. |
+| Focused comment and suppression audit | `no-comments`; preserve unresolved safety intent and repair supported structural issues; never a blanket deletion pass. `ship` runs it on its own diff before review. |
 | Custom controls for bot webhook actions | `make-bot-ui`; local server owns credentials; live networking and delivery follow actual authorization. |
 | Test-first implementation/regression | `tdd`; reuse known contracts and show the intended failure before the passing change. No second public tdd. |
 | Requested interview | `grilling`; research observable facts independently. Critique alone does not imply an interview. |
@@ -83,8 +83,9 @@ explanation to explain-work.
 `ship` owns review, fixes, meaningful verification, the documentation-impact
 audit, release metadata and a
 merge-ready PR handoff. Its parent owns the PR watcher. Merge, publication and
-deployment need their own requested scope. It calls interrogate for independent
-code/design findings, and show-me-your-work for useful recoverable checkpoints.
+deployment need their own requested scope. It calls no-comments to clean up
+comments in its own diff before review, interrogate for independent code/design
+findings, and show-me-your-work for useful recoverable checkpoints.
 After the documentation-impact audit, it can call `technical-writing`
 for substantial prose and retain ownership of the release and PR.
 Interrogate and auto-council do not automatically start each other.

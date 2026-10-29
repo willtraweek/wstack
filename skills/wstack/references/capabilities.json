@@ -797,6 +797,13 @@
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Review structural alternatives while preserving unresolved safety intent.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ship",
+          "when": "Before independent review, clean up comments in the change's own diff.",
+          "input": "Diff identity, task scope and known decisions.",
+          "output": "Comment dispositions, small in-scope repairs and preserved unresolved constraints; larger structural fixes become review findings.",
+          "return_to_parent": "Return to ship; it keeps review, PR and release ownership."
         }
       ]
     },

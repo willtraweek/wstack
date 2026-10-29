@@ -75,6 +75,22 @@ test('full-send and full-stop hand off at the 60-turn checkpoint instead of stal
   }
 });
 
+test('ship runs no-comments on its own diff before review and reviews what the cleanup changes', () => {
+  const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
+  const cleanup = ship.indexOf("Before review, run `no-comments` in cleanup mode on the change's own diff");
+  expect(cleanup).toBeGreaterThan(-1);
+  expect(cleanup).toBeLessThan(ship.indexOf('**Review independently.**'));
+  expect(ship).toContain('no longer covers the files it changed, so the next step reviews them');
+  const noComments = read('no-comments/SKILL.md').replace(/\s+/g, ' ');
+  expect(noComments).toContain('`ship` runs this in cleanup mode on its own diff before review');
+  expect(noComments).toContain('never a blanket deletion pass');
+  expect(noComments).toContain('ambiguity never authorizes deletion');
+  expect(noComments).not.toContain('Never run this as an automatic deletion pass');
+  const { capabilities } = JSON.parse(read('wstack/references/capabilities.json'));
+  const edges = capabilities.find((entry: { name: string }) => entry.name === 'no-comments').automatic_edges;
+  expect(edges.some((edge: { caller: string }) => edge.caller === 'ship')).toBe(true);
+});
+
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {
   const entry = read('auto-council/SKILL.md');
   const panel = read('auto-council/references/panel.md');

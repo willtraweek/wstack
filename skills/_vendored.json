@@ -728,7 +728,7 @@
           "owners": [
             "skills/no-comments"
           ],
-          "reason": "Rewrite: Do not automatically strip comments before every review. Preserve unresolved safety intent; accepted structural fixes can call architect in sketch-only mode.",
+          "reason": "Rewrite: Replace Comment Sicko's blanket deletion with an evidence-first audit. Ship runs it on its own diff before review, as upstream opening-a-pr did (Will, 2026-10-29). Preserve unresolved safety intent; accepted structural fixes can call architect in sketch-only mode.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/skills/no-comments/SKILL.md": "skills/no-comments/SKILL.md"

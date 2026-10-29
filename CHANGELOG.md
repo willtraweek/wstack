@@ -4,6 +4,16 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-10-29
+
+### Changed
+- `ship` now runs `no-comments` on the change's own diff before review, as
+  upstream PStack's PR flow did, so reviewers see the cleaned code. The pass
+  stays evidence-first. It keeps unresolved safety warnings and never deletes
+  comments in bulk. `full-send` and `full-stop` file their PRs through `ship`,
+  so their runs get the same cleanup. When a review ran first, as full-send's
+  `sol-loop` does, ship reviews the files the cleanup changed. <!-- wstack-release:ship-no-comments-20261029 -->
+
 ## [0.8.1] - 2026-10-26
 
 ### Changed
