@@ -1,7 +1,7 @@
 ---
 name: council
 description: Trigger this if the user says 'council'.
-version: 0.1.0
+version: 0.1.1
 triggers:
   - "council review"
   - "council feedback"
@@ -14,12 +14,17 @@ writes_pages: false
 license: MIT
 metadata:
   author: Theo Browne
-  upstream: https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills/council
+  upstream: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/council
   conventions: skills/conventions/policy.md
   notes: "Upstream instructions preserved except a round limit and a read-only Gemini guest section Will approved on 2026-10-26 (Theo's guest text predates its upstream release); otherwise only skillpack packaging metadata is added. Will's council roster lives in skills/conventions/models.md."
 ---
 
 # Council
+
+Before an audit, address outstanding PR comments, fix known issues, and run
+relevant checks. Give council the updated implementation; do not defer known
+fixes until reviews return. If the user wants to discard the implementation
+and explore new ideas, skip fixes to code being replaced.
 
 Bring in three delegates to help with the user's request, usually for review
 or feedback. Use one strong model from each of three different providers, at

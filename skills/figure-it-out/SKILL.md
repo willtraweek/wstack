@@ -1,6 +1,6 @@
 ---
 name: figure-it-out
-version: 0.1.3
+version: 0.1.4
 description: Diagnose and fix bugs with reproduced causes and regression evidence, or carry a substantial implementation through a concrete completion check. Use for debugging, flaky tests, root-cause repairs, or a multi-part task to figure out and finish.
 triggers:
   - "figure it out"

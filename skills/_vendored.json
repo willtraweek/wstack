@@ -33,7 +33,7 @@
       ],
       "notes": "Owned wstack mastery workspace and immutable assessment engine. Upstream templates retain MIT provenance. Conditional operation references preserve schema/ledger guarantees; apply reviewed upstream comparisons without automatic overwrite. Brain-synced Markdown gets distinct title/type frontmatter.",
       "treatment": "owned-rewrite",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
+      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"
     },
     {
       "name": "loop-me",
@@ -69,7 +69,7 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
@@ -127,7 +127,7 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
@@ -167,7 +167,7 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
@@ -189,7 +189,7 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
@@ -232,7 +232,7 @@
       "local_dir": "skills/council",
       "repo": "t3dotgg/tstack",
       "upstream_path": "skills/council",
-      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "pinned_commit": "1085050f3baed1ac724caa4a8166145fb2ac88af",
       "treatment": "tracked",
       "files": {
         "skills/council/SKILL.md": "SKILL.md",
@@ -267,7 +267,7 @@
       "local_dir": "skills/full-stop",
       "repo": "t3dotgg/tstack",
       "upstream_path": "skills/full-stop",
-      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "pinned_commit": "1085050f3baed1ac724caa4a8166145fb2ac88af",
       "treatment": "tracked",
       "files": {
         "skills/full-stop/SKILL.md": "SKILL.md",
@@ -669,7 +669,7 @@
             "skills/interrogate"
           ],
           "reason": "Adapt: Reuse valid findings; reviewer agreement is not proof. Review changed claims rather than resetting all panels after every fix.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+          "last_compared_commit": "6b0300214a09fd6029cfb7077043125758cd1fd2",
           "files": {
             "pstack/skills/interrogate/SKILL.md": "skills/interrogate/SKILL.md",
             "pstack/skills/interrogate/references/reviewer-prompt.md": "skills/interrogate/references/reviewer-prompt.md",
@@ -954,7 +954,7 @@
             "skills/recall",
             "skills/show-me-your-work"
           ],
-          "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; \u201ckeep going\u201d does not trigger it.",
+          "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; “keep going” does not trigger it.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/skills/poteto-mode/playbooks/pause-safely.md": "skills/recall/references/pause-safely.md"

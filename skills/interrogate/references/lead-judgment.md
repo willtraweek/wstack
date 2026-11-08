@@ -9,10 +9,14 @@ Notice reviewers filling an empty review with preferences. Dismiss impossible
 paths, missing-context claims and premature abstraction with concrete evidence.
 Do not dismiss a supported defect merely because its repair is uncomfortable.
 
-- **Act on:** supported correctness, security or consequential maintainability
-  defects that block the actual goal. Name evidence, consequence and remaining repair.
-- **Consider:** legitimate tradeoffs whose benefit versus cost is unresolved.
-  State what information or decision would settle them.
+- **Act on:** correctness, security or consequential maintainability defects
+  that block the actual goal and whose run you reran yourself: the output shows
+  the failure and the failure breaks the intent. Name the command, output,
+  consequence and remaining repair.
+- **Consider:** legitimate tradeoffs whose benefit versus cost is unresolved, and
+  defect claims no run has yet shown, including design and maintainability
+  findings a run cannot express. State what information, decision or run would
+  settle them.
 - **Noted:** valid context with no justified action in this task.
 - **Dismissed:** wrong or discretionary claims, with disproof or the absent contract.
 

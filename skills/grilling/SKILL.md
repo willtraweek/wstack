@@ -1,6 +1,6 @@
 ---
 name: grilling
-version: 1.1.1
+version: 1.1.2
 description: "Interview the user to clarify a plan or decision, asking focused questions with recommended answers. Use when they ask to be grilled or interviewed; research facts independently."
 triggers:
   - "grill me on"
@@ -39,8 +39,8 @@ to interview the user about something you can check.
 
 Track the decisions that matter to the requested outcome and their dependencies.
 Ask the next useful questions whose prerequisites are settled, in manageable
-rounds. Each question gets a recommended answer and the tradeoff behind it;
-batch independent questions only. Wait for answers before deciding the dependent
+rounds. Each question gets a recommended answer and the tradeoff behind it, worded so
+a plain "yes" accepts that recommendation; batch independent questions only. Wait for answers before deciding the dependent
 work, and use those answers to choose the next round. Continue independent fact
 finding while an answer is pending.
 

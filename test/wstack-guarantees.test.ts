@@ -134,3 +134,23 @@ test('principle consumers load the canonical library while keeping their workflo
     }
   }
 });
+
+test('interrogate proves Act-on findings with reruns and keeps unprovable findings visible', () => {
+  const entry = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
+  expect(entry).toContain('proves each defect with a run against the real code');
+  expect(entry).toContain('A claim without a run is reported as unproven, not dropped.');
+  expect(entry).toContain('Rerun the command behind each proven finding');
+  expect(entry).toContain('**Act on** holds only findings whose rerun confirmed the failure');
+  const lead = read('interrogate/references/lead-judgment.md').replace(/\s+/g, ' ');
+  expect(lead).toContain('whose run you reran yourself');
+  expect(lead).toContain('defect claims no run has yet shown');
+  expect(read('interrogate/references/reviewer-prompt.md')).toContain('Mark a claim you could not run as unproven');
+});
+
+test('children start with a fresh context window and council fixes known issues before the audit', () => {
+  const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
+  expect(delegation).toContain('Start every child with a fresh context window, never a fork of the parent conversation.');
+  const council = read('council/SKILL.md').replace(/\s+/g, ' ');
+  expect(council).toContain('Before an audit, address outstanding PR comments, fix known issues, and run relevant checks.');
+  expect(read('full-stop/SKILL.md')).toContain('even as a closing "Full stop." that reads like emphasis');
+});

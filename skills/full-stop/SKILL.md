@@ -1,7 +1,7 @@
 ---
 name: full-stop
-description: Trigger this if the user says 'full stop'.
-version: 0.1.0
+description: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
+version: 0.1.1
 triggers:
   - "full stop"
 mutating: true
@@ -9,7 +9,7 @@ writes_pages: false
 license: MIT
 metadata:
   author: Theo Browne
-  upstream: https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills/full-stop
+  upstream: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/full-stop
   conventions: skills/conventions/policy.md
   notes: "Upstream instructions preserved; only skillpack packaging metadata is added."
 ---

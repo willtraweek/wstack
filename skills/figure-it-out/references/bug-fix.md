@@ -60,7 +60,8 @@ not every function boundary.
 Add a meaningful regression check through the public behavior. Use `tdd` when its
 test-first cadence helps; provide the known contract and reproduction, not a fresh
 interview. Show that the check fails on the unfixed implementation and passes on
-the fix. Use an isolated snapshot when comparing revisions; do not reset another
+the fix. If you forced that red by mutating code or a fixture, diff against a
+pristine copy to prove the mutation landed before trusting the failure. Use an isolated snapshot when comparing revisions; do not reset another
 writer's changes. A useful repro script or integration check can serve when a unit
 test cannot express the failure. If the old failure cannot be demonstrated, report
 the verification gap rather than calling the check a proven regression test.
