@@ -113,6 +113,14 @@
       "path": "sol-loop/SKILL.md"
     },
     {
+      "name": "state-machines",
+      "path": "state-machines/SKILL.md"
+    },
+    {
+      "name": "statechart",
+      "path": "statechart/SKILL.md"
+    },
+    {
       "name": "swarm",
       "path": "swarm/SKILL.md"
     },

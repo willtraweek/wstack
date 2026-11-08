@@ -24,7 +24,9 @@ Eligible automatically when a consequential property is poorly covered by tests
 and a proportionate bounded check is feasible within the authorized change.
 Routine labels, docs and ordinary low-risk changes gain no proof stage. Existing
 project checks are the first choice; generating a maintained skill requires a
-reuse case, not just a property that could be modeled.
+reuse case, not just a property that could be modeled. When the model is a TLA+
+state machine, `/statechart` checks it with TLC and draws the states and the
+shortest path to each broken rule for the reader.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`.
 Load `skills/conventions/policy.md` and selected host guidance once; remote

@@ -272,6 +272,13 @@
           "input": "Concrete property, changed implementation, existing checks and allowed scope.",
           "output": "Check/counterexample and limits; no automatic tooling project.",
           "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
+        },
+        {
+          "caller": "state-machines",
+          "when": "An inventoried machine has several interleaving actors and nothing referees them.",
+          "input": "Family ID, actors, the rule in the reader's words and the owning code.",
+          "output": "A bounded model and check, drawn with /statechart when the user asks for the chart.",
+          "return_to_parent": "Return the check result and model location to state-machines; no implementation beyond the check."
         }
       ]
     },
@@ -853,6 +860,34 @@
           "return_to_parent": "Return to full-send; no push during the loop and no competing PR."
         }
       ]
+    },
+    {
+      "name": "state-machines",
+      "status": "available",
+      "owner": "skills/state-machines/SKILL.md",
+      "purpose": "Inventory the implicit state machines from an existing record forward, record keep/make-explicit/bug/verify dispositions, challenge them, and hand off fixes and formal checks.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "The user asks to find or make explicit the implicit state machines in a repository.",
+          "input": "Repository revision, any earlier inventory record, and the user's execution authority.",
+          "output": "Refreshed record with dispositions, challenged findings, bug paths, and handoffs to implementers and formal verification.",
+          "return_to_parent": "Return to the task owner; PR filing stays with ship, full-stop or full-send under the user's grant."
+        }
+      ]
+    },
+    {
+      "name": "statechart",
+      "status": "available",
+      "owner": "skills/statechart/SKILL.md",
+      "purpose": "Check a TLA+ model with TLC and draw it as a Mermaid statechart with the shortest path to each rule that breaks; explicit /statechart only.",
+      "invocation": {
+        "mode": "explicit-only"
+      },
+      "automatic_edges": []
     },
     {
       "name": "swarm",

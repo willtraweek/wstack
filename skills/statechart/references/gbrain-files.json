@@ -1,0 +1,395 @@
+{
+  "name": "statechart",
+  "files": [
+    {
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/hosts.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/policy.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/t3-code.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/SKILL.md",
+      "file_class": "prose",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [
+        "skills/conventions/delegation.md",
+        "skills/conventions/delivery.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/models.md",
+        "skills/conventions/policy.md",
+        "skills/conventions/t3-code.md",
+        "skills/statechart/LICENSE.md",
+        "skills/statechart/agents/openai.yaml",
+        "skills/statechart/references/render.md",
+        "skills/statechart/scripts/backends/cfg.ts",
+        "skills/statechart/scripts/backends/mermaid.ts",
+        "skills/statechart/scripts/backends/plain-text.ts",
+        "skills/statechart/scripts/backends/report.ts",
+        "skills/statechart/scripts/frontends/config.ts",
+        "skills/statechart/scripts/frontends/dot.ts",
+        "skills/statechart/scripts/frontends/marks.ts",
+        "skills/statechart/scripts/frontends/messages.ts",
+        "skills/statechart/scripts/frontends/spec.ts",
+        "skills/statechart/scripts/frontends/trace.ts",
+        "skills/statechart/scripts/frontends/value.ts",
+        "skills/statechart/scripts/frontends/verdict.ts",
+        "skills/statechart/scripts/frontends/view.ts",
+        "skills/statechart/scripts/ir.ts",
+        "skills/statechart/scripts/package.json",
+        "skills/statechart/scripts/passes/annotate.ts",
+        "skills/statechart/scripts/passes/label.ts",
+        "skills/statechart/scripts/passes/lift.ts",
+        "skills/statechart/scripts/passes/loop-check.ts",
+        "skills/statechart/scripts/passes/paths.ts",
+        "skills/statechart/scripts/passes/reach.ts",
+        "skills/statechart/scripts/passes/region-check.ts",
+        "skills/statechart/scripts/passes/regions.ts",
+        "skills/statechart/scripts/pipeline.ts",
+        "skills/statechart/scripts/run.ts",
+        "skills/statechart/scripts/statechart",
+        "skills/statechart/scripts/statechart.ts",
+        "skills/statechart/scripts/tsconfig.json",
+        "skills/statechart/scripts/worker.ts"
+      ]
+    },
+    {
+      "path": "skills/statechart/agents/openai.yaml",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/references/render.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/backends/cfg.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/backends/mermaid.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/backends/plain-text.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/backends/report.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/config.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/dot.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/marks.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/messages.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/spec.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/trace.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/value.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/verdict.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/frontends/view.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/ir.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/package.json",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "application/json",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/annotate.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/label.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/lift.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/loop-check.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/paths.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/reach.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/region-check.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/passes/regions.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/pipeline.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/run.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/statechart",
+      "file_class": "asset",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "application/octet-stream",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/statechart.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/tsconfig.json",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "application/json",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/worker.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    }
+  ]
+}
