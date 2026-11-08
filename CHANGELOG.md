@@ -4,6 +4,41 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-08
+
+### Added
+- `look-at-this-tweet`: read a shared X post, its thread, replies and linked
+  pages through Grok 4.7 (the roster model with X access, unless Will names
+  another), then answer the question asked about it. No GBrain filing, council
+  or deep research without a request. Added after the 18 Oct to 8 Nov usage
+  audit found seven link-drop threads with no matching route. <!-- wstack-release:usage-audit-20261108 -->
+
+### Changed
+- `ketchup` now covers a chat, a project or an epic. For project and epic scope
+  it reads GitHub first (issues, PRs, checks, merge state), then the threads that
+  touched those issues and their recorded state, and reports a checklist per
+  item with a diagram when dependencies matter. New cues: "where do we sit on",
+  "where do we stand", "status of the epics", "what happened here".
+- Survivors absorb the archived skills' routes: `how` answers rationale and
+  walkthrough questions, `recall` covers session lessons, `grilling` records
+  glossary/ADR decisions on request through `domain-modeling`, `automate-me`
+  writes a recurring-work spec, `create-verification-skill` maintains an existing
+  verification skill, and `architect` builds isolated candidates when a
+  comparison needs them. `models.md` names Grok 4.7 as `look-at-this-tweet`'s
+  X reader.
+- `capabilities.json` gains an `archived` status with `route_to`; catalog tests
+  require archived owners to exist in git, stay out of both catalogs and carry
+  no automatic edges.
+
+### Removed
+- Archived from every catalog and route, directories kept in git: `arena`,
+  `blast-radius`, `correct`, `explain-work`, `explainer-video`, `grill-with-docs`,
+  `in-your-own-words`, `ingestion-thread`, `longform-digest`, `loop-me`,
+  `maintain-verification-skill`, `make-bot-ui`, `reflect` and `why`. Each was
+  loaded in two sessions or fewer across T3 Code, Claude Code and Codex between
+  18 Oct and 8 Nov 2026, and none was ever invoked by name. Installed links to
+  them are removed on the next update.
+
 ## [0.8.3] - 2026-11-08
 
 ### Changed

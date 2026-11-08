@@ -24,8 +24,8 @@ and the check that could refute it. Choose a discriminating observation, not an
 unexplained patch. Trace the incorrect state to its first producer or the missing
 handling of a legitimate state; compare working and failing paths, recent changes,
 and relevant history. Use scoped GBrain/history evidence as leads when available,
-validating against the current code. `how` can trace a complex path and `why` can
-investigate consequential history without taking over the repair.
+validating against the current code. `how` can trace a complex path or investigate
+consequential history without taking over the repair.
 
 Run the check and record confirmed, refuted, or inconclusive. Confirm the surviving
 mechanism with runtime evidence before calling it a root cause. A green suite or

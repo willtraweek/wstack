@@ -2,12 +2,8 @@
 name: ingestion-thread
 version: 1.1.2
 description: Research supplied links and save useful, cited knowledge to GBrain with provenance and retrieval checks. Use when the user asks to research and file supplied URLs, including an ongoing link-drop thread. Plain transcript saving with highlights belongs to GBrain ingest.
-triggers:
-  - "ingestion thread"
-  - "ingest this link"
-  - "add this link to gbrain"
-  - "save this link to brain"
-  - "research and file this"
+triggers: []
+archived: 2026-11-08
 mutating: true
 writes_pages: true
 writes_to:

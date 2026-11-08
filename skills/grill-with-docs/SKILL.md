@@ -2,13 +2,8 @@
 name: grill-with-docs
 version: 1.1.0
 description: "Interview the user about a design and capture settled concepts in GLOSSARY.md and consequential decisions in ADRs. Use when they want both grilling and documentation."
-triggers:
-  - "grill with docs"
-  - "grill me and write the glossary"
-  - "grill me and record ADRs"
-  - "grill me about this architecture and record ADRs"
-  - "interview me on the plan and capture terms"
-  - "grill me and record the big design decisions"
+triggers: []
+archived: 2026-11-08
 mutating: true
 writes_pages: false
 license: MIT

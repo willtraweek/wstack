@@ -1,12 +1,14 @@
 ---
 name: recall
-version: 0.2.1
+version: 0.2.2
 description: Recover the relevant decisions and resume point from scoped history, GBrain, and current workspace or PR evidence. Use when prior work is missing from context or a cold agent needs to pick it up; reuse an adequate handoff.
 triggers:
   - "where did we leave off"
   - "recover the context for"
   - "pick up the prior session"
   - "recall my work on"
+  - "reflect on this session"
+  - "what went wrong this session"
 mutating: true
 writes_pages: false
 license: MIT
@@ -22,7 +24,9 @@ Recover enough context to make the next useful move. If the user supplied an
 adequate pickup, use it and check only current facts that could change the next
 action. Do not repeat the search because a new agent arrived. A progress update
 within this chat belongs to `ketchup`; keeping a trail belongs to
-`show-me-your-work`.
+`show-me-your-work`. A requested session retrospective ("what went wrong") is
+answered here from the same evidence: observed failures first, then proposed
+changes kept apart from rules the user actually adopted.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`.
 Load `skills/conventions/policy.md` and the applicable transcript/PR capabilities

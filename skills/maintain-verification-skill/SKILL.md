@@ -2,12 +2,8 @@
 name: maintain-verification-skill
 version: 0.1.1
 description: Keep an existing project's verification skill, harness and journey map accurate through affected-journey maintenance or a full audit. Use for stale QA recipes, visual checks or changed user flows; report product regressions without editing product code.
-triggers:
-  - "/maintain-verification-skill"
-  - "maintain the verification skill"
-  - "audit the verify skill"
-  - "refresh the verification journeys"
-  - "the verification skill is stale"
+triggers: []
+archived: 2026-11-08
 mutating: true
 writes_pages: false
 license: MIT

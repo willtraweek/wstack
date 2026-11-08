@@ -8,7 +8,7 @@ const ROOT = resolve(import.meta.dir, '..');
 const read = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 type Edge = { caller: string; when: string; input: string; output: string; return_to_parent: string };
 type Capability = {
-  name: string; status: 'available' | 'planned'; owner: string; purpose: string;
+  name: string; status: 'available' | 'planned' | 'archived'; owner: string; purpose: string;
   invocation: { mode: 'implicit' | 'explicit-only' | 'implicit-on-cue'; cue?: string };
   automatic_edges: Edge[];
 };
@@ -32,13 +32,20 @@ describe('owned capability catalog', () => {
   });
 
   it('only exposes available owners and every owner exists with its declared name', () => {
-    const localNames = readdirSync(join(ROOT, 'skills')).filter(name => name !== 'improve' && existsSync(join(ROOT, 'skills', name, 'SKILL.md'))).sort();
+    const archived = new Set(capabilities.filter(entry => entry.status === 'archived').map(entry => entry.name));
+    const localNames = readdirSync(join(ROOT, 'skills')).filter(name => name !== 'improve' && !archived.has(name) && existsSync(join(ROOT, 'skills', name, 'SKILL.md'))).sort();
     expect(localNames).toEqual(available.map(entry => entry.name).filter(name => name !== 'improve'));
+    for (const entry of capabilities.filter(entry => entry.status === 'archived')) {
+      expect(existsSync(join(ROOT, entry.owner))).toBe(true);
+      expect(entry.automatic_edges).toEqual([]);
+      expect((entry as any).archived.route_to === null || available.some(item => item.name === (entry as any).archived.route_to)).toBe(true);
+    }
+    for (const entry of available) expect(entry.automatic_edges.every(edge => !archived.has(edge.caller))).toBe(true);
     for (const entry of available) {
       expect(entry.owner).toMatch(/^skills\/[a-z0-9/-]+\/SKILL\.md$/);
       expect(read(entry.owner).split('\n---\n')[0]).toContain(`\nname: ${entry.name}\n`);
     }
-    for (const entry of capabilities.filter(entry => entry.status === 'planned')) {
+    for (const entry of capabilities.filter(entry => entry.status !== 'available')) {
       expect(manifest.skills.some((item: { name: string }) => item.name === entry.name)).toBe(false);
       expect(pack.skills).not.toContain(dirname(entry.owner));
     }
@@ -56,7 +63,7 @@ describe('owned capability catalog', () => {
       }
       if (entry.invocation.mode === 'implicit-on-cue') expect(entry.invocation.cue?.trim().length).toBeGreaterThan(0);
     }
-    for (const name of ['wait-what', 'in-your-own-words', 'grill-with-docs']) {
+    for (const name of ['wait-what', 'look-at-this-tweet']) {
       expect(available.find(entry => entry.name === name)?.invocation.mode).toBe('implicit-on-cue');
     }
   });
@@ -64,7 +71,7 @@ describe('owned capability catalog', () => {
   it('gives every automatic call a known caller, input, result and return boundary', () => {
     const names = new Set(['host', ...capabilities.map(entry => entry.name)]);
     for (const entry of capabilities) {
-      expect(['available', 'planned']).toContain(entry.status);
+      expect(['available', 'planned', 'archived']).toContain(entry.status);
       expect(['implicit', 'explicit-only', 'implicit-on-cue']).toContain(entry.invocation.mode);
       expect(entry.purpose.trim().length).toBeGreaterThan(0);
       for (const edge of entry.automatic_edges) {
@@ -87,7 +94,7 @@ describe('owned capability catalog', () => {
 });
 
 describe('communication helper cue fixtures', () => {
-  for (const name of ['wait-what', 'in-your-own-words', 'grill-with-docs']) {
+  for (const name of ['wait-what', 'look-at-this-tweet']) {
     it(`${name} has positive and negative cases that match its own triggers`, () => {
       const source = read(`skills/${name}/SKILL.md`).split('\n---\n')[0];
       const list = source.split('\ntriggers:\n')[1].split('\nmutating:')[0];

@@ -2,12 +2,8 @@
 name: blast-radius
 version: 0.1.1
 description: Check what a change could break beyond its diff and test the facts its safety depends on. Use for a focused impact assessment, hidden consumers, or a small change whose safety needs proof.
-triggers:
-  - "blast radius"
-  - "what could this break"
-  - "check the hidden consumers"
-  - "prove this change is safe"
-  - "impact of this diff"
+triggers: []
+archived: 2026-11-08
 mutating: false
 writes_pages: false
 license: MIT

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Look At This Tweet"
+  short_description: "Read an X post and its thread, then answer what was asked about it"
+policy:
+  allow_implicit_invocation: true

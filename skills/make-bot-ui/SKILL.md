@@ -2,13 +2,8 @@
 name: make-bot-ui
 version: 0.1.0
 description: Build a page or dashboard whose controls send structured actions to a bot through a server-side webhook adapter. Use when a custom bot UI is requested, with credentials kept on the server and network exposure limited to the task's authorization.
-triggers:
-  - "/make-bot-ui"
-  - "build a bot UI"
-  - "make a bot dashboard"
-  - "buttons that wake my bot"
-  - "webhook control panel"
-  - "page that sends actions to my bot"
+triggers: []
+archived: 2026-11-08
 mutating: true
 writes_pages: false
 license: MIT

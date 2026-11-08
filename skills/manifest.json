@@ -9,10 +9,6 @@
       "path": "architect/SKILL.md"
     },
     {
-      "name": "arena",
-      "path": "arena/SKILL.md"
-    },
-    {
       "name": "auto-council",
       "path": "auto-council/SKILL.md"
     },
@@ -25,20 +21,12 @@
       "path": "benchmark-checklist/SKILL.md"
     },
     {
-      "name": "blast-radius",
-      "path": "blast-radius/SKILL.md"
-    },
-    {
       "name": "brain-deep-research",
       "path": "brain-deep-research/SKILL.md"
     },
     {
       "name": "codebase-design",
       "path": "codebase-design/SKILL.md"
-    },
-    {
-      "name": "correct",
-      "path": "correct/SKILL.md"
     },
     {
       "name": "council",
@@ -57,14 +45,6 @@
       "path": "domain-modeling/SKILL.md"
     },
     {
-      "name": "explain-work",
-      "path": "explain-work/SKILL.md"
-    },
-    {
-      "name": "explainer-video",
-      "path": "explainer-video/SKILL.md"
-    },
-    {
       "name": "figure-it-out",
       "path": "figure-it-out/SKILL.md"
     },
@@ -75,10 +55,6 @@
     {
       "name": "full-stop",
       "path": "full-stop/SKILL.md"
-    },
-    {
-      "name": "grill-with-docs",
-      "path": "grill-with-docs/SKILL.md"
     },
     {
       "name": "grilling",
@@ -93,14 +69,6 @@
       "path": "improve/skills/improve/SKILL.md"
     },
     {
-      "name": "in-your-own-words",
-      "path": "in-your-own-words/SKILL.md"
-    },
-    {
-      "name": "ingestion-thread",
-      "path": "ingestion-thread/SKILL.md"
-    },
-    {
       "name": "interrogate",
       "path": "interrogate/SKILL.md"
     },
@@ -113,20 +81,8 @@
       "path": "leaving-pr-comments/SKILL.md"
     },
     {
-      "name": "longform-digest",
-      "path": "longform-digest/SKILL.md"
-    },
-    {
-      "name": "loop-me",
-      "path": "loop-me/SKILL.md"
-    },
-    {
-      "name": "maintain-verification-skill",
-      "path": "maintain-verification-skill/SKILL.md"
-    },
-    {
-      "name": "make-bot-ui",
-      "path": "make-bot-ui/SKILL.md"
+      "name": "look-at-this-tweet",
+      "path": "look-at-this-tweet/SKILL.md"
     },
     {
       "name": "modernize",
@@ -139,10 +95,6 @@
     {
       "name": "recall",
       "path": "recall/SKILL.md"
-    },
-    {
-      "name": "reflect",
-      "path": "reflect/SKILL.md"
     },
     {
       "name": "ship",
@@ -187,10 +139,6 @@
     {
       "name": "wait-what",
       "path": "wait-what/SKILL.md"
-    },
-    {
-      "name": "why",
-      "path": "why/SKILL.md"
     },
     {
       "name": "wizard",

@@ -1,7 +1,7 @@
 # Code questions
 
-Match the requested answer. `how` traces behavior and ownership; `why` investigates
-motivation; `blast-radius` checks a diff's hidden safety constraints. Broad topic
+Match the requested answer. `how` traces behavior and ownership and investigates
+motivation when asked; `interrogate` reviews a change's hidden impact. Broad topic
 research belongs to `brain-deep-research`. A code investigation is read-only unless
 the caller has requested a repair; requested find-and-fix work uses `figure-it-out`.
 

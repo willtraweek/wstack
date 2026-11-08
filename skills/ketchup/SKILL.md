@@ -1,28 +1,46 @@
 ---
 name: ketchup
-version: 0.1.0
-description: Catch you up on this chat's progress and current PR or agent state, with only decisions or steps that actually need you. Use for a status update while work is underway; preparing a PR belongs to ship.
+version: 0.2.0
+description: "Catch you up on a chat, a project or an epic: GitHub issues, PRs and checks first, then the threads and agents that touched them, with only decisions or steps that actually need you. Use for 'where do we sit', epic status or a progress update; preparing a PR belongs to ship."
 triggers:
   - "/ketchup"
   - "catch me up on this chat"
   - "what changed while I was away"
   - "what is waiting on me"
   - "give me a progress update"
+  - "where do we sit on"
+  - "where do we stand"
+  - "how are we doing on the epics"
+  - "status of the epics"
+  - "what happened here"
 mutating: false
 writes_pages: false
 license: MIT
 metadata:
   author: Lauren Tan; adapted by Will Traweek
   upstream: https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/ketchup
-  notes: Owned read-only progress summary with live state checks and human-only action items.
+  notes: Owned read-only progress summary with live state checks and human-only action items. Widened in Nov 2026 to project and epic scope after ten status threads were opened fresh in three weeks.
 ---
 
 # Ketchup
 
-Catch the user up on this chat since their last substantive message before the
-status request. Agent results and notifications are not human messages. Include
-older unresolved user decisions when still relevant. Missing prior working context
-belongs to `recall`; preparing or updating a PR belongs to `ship`.
+Catch the user up on one scope. The default scope is this chat since their last
+substantive message before the status request. A named project, epic, issue list
+or another thread ("where do we sit on the epics", "what happened in that thread")
+is the wider scope; take the widest one the question names. Agent results and
+notifications are not human messages. Include older unresolved user decisions
+when still relevant. Missing prior working context belongs to `recall`; preparing
+or updating a PR belongs to `ship`.
+
+For a project or epic scope, GitHub is the source of record and is read first:
+the epic and child issues, their PRs, check results, merge state and the latest
+comments. Then find the threads that touched those issues (in T3 Code,
+`t3_thread_search` and `t3_thread_read`; otherwise the host's transcript access)
+and their recorded state in `.context/STATUS.md`, `.context/DECISIONS.md` and
+workers' `RESULT.md`. A thread's claim that an issue is done counts only when
+GitHub shows it. Lay the result out as a checklist per issue: done, open with a
+PR, in progress in a named thread, blocked, or not started. When more than a
+handful of items have dependencies, show the tree inline as a diagram as well.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`.
 Load `skills/conventions/policy.md` and applicable PR/task/transcript capabilities
@@ -30,7 +48,7 @@ in `skills/conventions/hosts.md`; remote consumers need revision-bound delivered
 assets. Reuse the current chat and its evidence, keeping unrelated work private.
 
 Automatically read the available current state of PRs/checks and delegated tasks
-this chat touched. Inspect reported results against the latest head and actual
+the scope touched. Inspect reported results against the latest head and actual
 task status; do not present a stale agent claim as completed work. Check numbers
 against their source, and correct earlier claims plainly. If access is unavailable,
 label the exact state unknown and explain the limit. Do not poll, start a watcher,

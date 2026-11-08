@@ -2,13 +2,8 @@
 name: loop-me
 version: 1.1.0
 description: Turn recurring work into an executable workflow spec with clear triggers, inputs, outputs, and exceptions. Use to identify useful automations or specify a workflow for another agent to build.
-triggers:
-  - "loop me"
-  - "what loops in my life could I delegate"
-  - "spec out this workflow"
-  - "design a workflow for"
-  - "find loops worth automating"
-  - "write a workflow spec"
+triggers: []
+archived: 2026-11-08
 argument-hint: "A recurring workflow to specify, or context to find one"
 mutating: true
 writes_pages: false

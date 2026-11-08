@@ -1,6 +1,6 @@
 ---
 name: wstack
-version: 0.1.1
+version: 0.1.2
 description: Apply shared working conventions and route a task to its owning capability. Use for wstack, workflow selection, or help finding the right skill.
 triggers:
   - "use wstack"
@@ -57,8 +57,8 @@ Help comes from that map (locally, `node "<skillpack-root>/skills/wstack/scripts
 Every capability currently listed is available. Simple work needs no new
 workflow. An existing parent keeps ownership when it calls a helper.
 
-Use `figure-it-out` for repairs, `how`/`why` for code questions, and
-`architect`/`arena` for unsettled designs or compared artifacts. `ship` owns PR
+Use `figure-it-out` for repairs, `how` for code questions, `architect` for
+unsettled designs or compared artifacts, and `look-at-this-tweet` for an X link. `ship` owns PR
 completion, including `interrogate`, verification, docs and release preparation;
 `technical-writing` owns standalone docs. Reuse project checks before creating
 verification skills. `recall` recovers context; `show-me-your-work` preserves it.

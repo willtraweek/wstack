@@ -6,3 +6,8 @@
 {"intent": "Ship this change and hand me the merge-ready PR", "expected_skill": "ship"}
 {"intent": "Where did we leave off on the API work?", "expected_skill": "recall"}
 {"intent": "Explain this function", "expected_skill": null}
+{"intent": "Where do we sit on the epics for the board meeting?", "expected_skill": "ketchup"}
+{"intent": "Where do we stand on 133 and 134? Check GitHub first", "expected_skill": "ketchup"}
+{"intent": "How are we doing on the epics here; give me a checklist and diagram it", "expected_skill": "ketchup"}
+{"intent": "What happened here? thread:project:957f7f34:d60524e1", "expected_skill": "ketchup"}
+{"intent": "Status of the epics, which are done and which are blocked", "expected_skill": "ketchup"}

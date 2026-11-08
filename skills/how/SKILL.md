@@ -1,7 +1,7 @@
 ---
 name: how
-version: 0.1.1
-description: Trace code and runtime flow into a cited explanation of how a subsystem works, where behavior lives, and which boundaries it crosses. Use for code walkthroughs, ownership questions, or diagnosis without a requested repair.
+version: 0.1.2
+description: Trace code and runtime flow into a cited explanation of how a subsystem works, where behavior lives, which boundaries it crosses, and why it was built that way. Use for code walkthroughs, ownership or rationale questions, or diagnosis without a requested repair.
 triggers:
   - "how does this code"
   - "how does this subsystem"
@@ -9,6 +9,9 @@ triggers:
   - "where are these enforced in code"
   - "which package owns"
   - "walk me through the runtime"
+  - "why did we choose this code"
+  - "why does this code"
+  - "explain this change to me"
 mutating: false
 writes_pages: false
 license: MIT
@@ -22,7 +25,9 @@ metadata:
 
 Give the reader a working mental model grounded in the relevant code and runtime.
 Explain the requested scope; keep product code and external state unchanged.
-Find-and-fix work belongs to `figure-it-out`; motivation belongs to `why`.
+Find-and-fix work belongs to `figure-it-out`. Rationale questions ("why does
+this code do that") and bounded walkthroughs of a change belong here too: cite
+history, GBrain or workspace evidence, label inference and name coverage gaps.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`.
 Load `skills/conventions/policy.md` and its selected host guidance once; remote
@@ -49,7 +54,7 @@ For a substantial subsystem, separate evidence gathering from explanation:
 For a code investigation, read [investigation](references/investigation.md).
 For a live process, read [runtime forensics](references/runtime-forensics.md);
 for an existing capture, read [trace forensics](references/trace-forensics.md).
-These shared references also serve `why`. Load only the relevant one.
+Load only the relevant one.
 
 Lead with the answer, then the trigger, data/state transitions, important boundaries
 and locations needed to follow it. Cite actual files/symbols and runtime artifacts;

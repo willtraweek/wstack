@@ -5,5 +5,5 @@
 {"intent": "Create a verification skill, register it locally, and run it before calling it ready.", "expected_skill": "create-verification-skill"}
 {"intent": "Run the current checkout smoke checks once.", "expected_skill": null}
 {"intent": "The existing QA recipe needs a selector update.", "expected_skill": null}
-{"intent": "Maintain the verification skill for the existing checkout map.", "expected_skill": "maintain-verification-skill"}
+{"intent": "Maintain the verification skill for the existing checkout map.", "expected_skill": "create-verification-skill"}
 {"intent": "Model-check this race using the existing state model.", "expected_skill": "create-formal-verification-skill"}

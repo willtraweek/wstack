@@ -12,6 +12,6 @@
 {"intent": "Run an adversarial code review on this diff", "expected_skill": "interrogate"}
 {"intent": "Use red-green-refactor for the sync command", "expected_skill": "tdd"}
 {"intent": "Deep research this topic", "expected_skill": "brain-deep-research"}
-{"intent": "why did we choose this code for the retry budget", "expected_skill": "why"}
+{"intent": "why did we choose this code for the retry budget", "expected_skill": "how"}
 {"intent": "how does this code implement the sync pipeline", "expected_skill": "how"}
 {"intent": "What should I cook tonight?", "expected_skill": null}

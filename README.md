@@ -52,7 +52,6 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`interrogate`](skills/interrogate/SKILL.md) | Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. |
 | [`sol-loop`](skills/sol-loop/SKILL.md) | Reviews a change with GPT Sol in a loop until both agents agree. Say "sol loop". |
 | [`council`](skills/council/SKILL.md) | Gets review from four models from different providers (GPT Astra, Claude Opus, Muse Wonder Full, Grok 4.7), and loops until they agree, for up to 3 rounds. Say "council". |
-| [`blast-radius`](skills/blast-radius/SKILL.md) | Check what a change could break beyond its diff and test the facts its safety depends on. |
 | [`swarm`](skills/swarm/SKILL.md) | Coordinate useful parallel workers with exact revisions, isolated outputs and a consolidated coverage report. |
 | [`wizard`](skills/wizard/SKILL.md) | Generate a guided script for setup or cutover steps that require human access or judgment. |
 
@@ -61,22 +60,19 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | Skill | Result |
 | --- | --- |
 | [`architect`](skills/architect/SKILL.md) | Sketch interfaces, module ownership and data flow, compare useful alternatives, and review an architecture plan before implementation. |
-| [`arena`](skills/arena/SKILL.md) | Compare isolated candidate artifacts against one brief and revision, obtain independent judgment, and verify a coherent synthesis. |
 | [`codebase-design`](skills/codebase-design/SKILL.md) | Design simpler module interfaces and choose where behavior belongs. |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | Clarify domain concepts and relationships, maintain GLOSSARY.md, and record consequential tradeoffs in ADRs. |
 | [`improve`](skills/improve/skills/improve/SKILL.md) | Audit a codebase, identify worthwhile improvements or product directions, and write self-contained plans for another agent to execute. |
 | [`adversarial-thinking`](skills/adversarial-thinking/SKILL.md) | Pressure-test a difficult decision through a live Socratic dialogue, exposing assumptions, counterarguments, and stronger options. |
 | [`auto-council`](skills/auto-council/SKILL.md) | Run an independent panel on a difficult decision and return a recommendation with evidence, dissent, assumptions, and unresolved questions. |
 | [`grilling`](skills/grilling/SKILL.md) | Interview the user to clarify a plan or decision, asking focused questions with recommended answers. |
-| [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | Interview the user about a design and capture settled concepts in GLOSSARY.md and consequential decisions in ADRs. |
 
 ### Verify and measure
 
 | Skill | Result |
 | --- | --- |
 | [`tdd`](skills/tdd/SKILL.md) | Implement a feature or fix through a failing behavior test followed by the smallest passing change. |
-| [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Create and register a project verification skill, proven by driving a real user journey with existing tools. |
-| [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | Keep an existing project's verification skill, harness and journey map accurate through affected-journey maintenance or a full audit. |
+| [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Create, register or maintain a project verification skill, proven by driving a real user journey with existing tools. |
 | [`create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) | Check a consequential invariant that ordinary tests cover poorly using a feasible formal or bounded check, and create a reusable project skill when warranted. |
 | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | Design and vet measurements using the project's existing harness, with correct-work and error checks alongside speed or quality. |
 
@@ -84,23 +80,18 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 
 | Skill | Result |
 | --- | --- |
-| [`how`](skills/how/SKILL.md) | Trace code and runtime flow into a cited explanation of how a subsystem works, where behavior lives, and which boundaries it crosses. |
-| [`why`](skills/why/SKILL.md) | Investigate the reasons behind code or a design decision across relevant history, GBrain and available workspace sources. |
-| [`explain-work`](skills/explain-work/SKILL.md) | Explain a code change or subsystem plainly, connecting its purpose, behavior and design reasons to the reader's question. |
+| [`how`](skills/how/SKILL.md) | Trace code and runtime flow into a cited explanation of how a subsystem works, where behavior lives, which boundaries it crosses, and why it was built that way. |
 | [`technical-writing`](skills/technical-writing/SKILL.md) | Write or update technical documentation and check its coverage against actual behavior. |
 | [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing using Poteto's original checklist, including its punctuation rules. Explicit invocation only. |
 | [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | Improve TypeScript models, signatures and validation so their guarantees match runtime behavior. |
 | [`no-comments`](skills/no-comments/SKILL.md) | Review comments and suppressions for stale claims or code that can express its intent more clearly. |
-| [`make-bot-ui`](skills/make-bot-ui/SKILL.md) | Build a page or dashboard whose controls send structured actions to a bot through a server-side webhook adapter. |
-| [`explainer-video`](skills/explainer-video/SKILL.md) | Create a short narrated animation that explains an idea through visual reasoning. |
 
 ### Research and learn
 
 | Skill | Result |
 | --- | --- |
 | [`brain-deep-research`](skills/brain-deep-research/SKILL.md) | Research a question using GBrain context and current sources, producing a cited brief or report. |
-| [`ingestion-thread`](skills/ingestion-thread/SKILL.md) | Research supplied links and save useful, cited knowledge to GBrain with provenance and retrieval checks. |
-| [`longform-digest`](skills/longform-digest/SKILL.md) | Create source-faithful chapter notes and a whole-work synthesis from long-form nonfiction books, podcasts, or videos. |
+| [`look-at-this-tweet`](skills/look-at-this-tweet/SKILL.md) | Read an X post, its thread and what it links to, then answer what you asked about it. Say "look at this tweet". |
 | [`teach`](skills/teach/SKILL.md) | Build and continue a learning program with practice, spaced review, and evidence of mastery. |
 
 ### Context and conventions
@@ -111,13 +102,22 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep the agent’s own decision trail and handoff for substantial implementation or investigation. |
 | [`recall`](skills/recall/SKILL.md) | Recover the relevant decisions and resume point from scoped history, GBrain, and current workspace or PR evidence. |
 | [`automate-me`](skills/automate-me/SKILL.md) | Update the instructions agents follow from your actual words and working preferences. |
-| [`reflect`](skills/reflect/SKILL.md) | Extract useful lessons from a conversation and separate observed failures, proposed changes, and accepted changes. |
-| [`correct`](skills/correct/SKILL.md) | Turn a supported recurring mistake into a scoped structural fix or check, and prove it catches the old failure. |
-| [`ketchup`](skills/ketchup/SKILL.md) | Catch you up on this chat's progress and current PR or agent state, with only decisions or steps that actually need you. |
-| [`loop-me`](skills/loop-me/SKILL.md) | Turn recurring work into an executable workflow spec with clear triggers, inputs, outputs, and exceptions. |
-| [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | Play back the user's goal and the problem they are trying to solve. |
+| [`ketchup`](skills/ketchup/SKILL.md) | Catch you up on a chat, a project or an epic: GitHub issues, PRs and checks first, then the threads that touched them, with only decisions that need you. Say "where do we sit". |
 | [`wait-what`](skills/wait-what/SKILL.md) | Re-explain the previous answer in plain language with the missing context. |
 | [`skillpack-update`](skills/skillpack-update/SKILL.md) | Update the installed skillpack or manage its update preference. |
+
+### Archived
+
+These skills stay in `skills/` for history but are out of every catalog and route,
+after the 18 Oct to 8 Nov 2026 usage audit found each loaded in two sessions or
+fewer: `arena` (use `architect`), `blast-radius` (use `interrogate`), `correct`
+and `reflect` (use `recall`), `explain-work` and `why` (use `how`),
+`grill-with-docs` (use `grilling`), `in-your-own-words` (use `wait-what`),
+`loop-me` (use `automate-me`), `maintain-verification-skill` (use
+`create-verification-skill`), `ingestion-thread` and `longform-digest` (use GBrain's
+own ingest or `brain-deep-research`), `explainer-video` and `make-bot-ui`. Restore
+one by setting its status back to `available` in `capabilities.json` and
+regenerating the catalogs.
 
 <!-- wstack-catalog:end -->
 

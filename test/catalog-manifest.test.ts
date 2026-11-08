@@ -9,10 +9,12 @@ import { join, resolve } from 'node:path';
 // every local skill too, or a newly added skill silently disappears from MCP.
 const SKILLS = resolve(import.meta.dir, '..', 'skills');
 const manifest = JSON.parse(readFileSync(join(SKILLS, 'manifest.json'), 'utf8')) as { skills: { name: string; path: string }[] };
+// Archived skills keep their directories in git but leave every catalog.
+const archived = new Set((JSON.parse(readFileSync(join(SKILLS, 'wstack/references/capabilities.json'), 'utf8')).capabilities as { name: string; status: string }[]).filter(c => c.status === 'archived').map(c => c.name));
 
 describe('skills/manifest.json (gbrain MCP catalog)', () => {
   it('lists every local skill directory', () => {
-    const local = readdirSync(SKILLS).filter(n => n !== 'improve' && existsSync(join(SKILLS, n, 'SKILL.md'))).sort();
+    const local = readdirSync(SKILLS).filter(n => n !== 'improve' && !archived.has(n) && existsSync(join(SKILLS, n, 'SKILL.md'))).sort();
     const listed = manifest.skills.map(s => s.name).filter(n => n !== 'improve').sort();
     expect(listed).toEqual(local);
   });

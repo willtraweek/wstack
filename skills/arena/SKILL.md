@@ -2,11 +2,8 @@
 name: arena
 version: 0.1.1
 description: Compare isolated candidate artifacts against one brief and revision, obtain independent judgment, and verify a coherent synthesis. Use when materially different implementations, designs or drafts are worth producing and comparing.
-triggers:
-  - "arena this"
-  - "compare isolated alternatives"
-  - "run competing implementations"
-  - "produce competing design candidates"
+triggers: []
+archived: 2026-11-08
 mutating: true
 writes_pages: false
 license: MIT

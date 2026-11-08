@@ -2,17 +2,8 @@
 name: explainer-video
 version: 0.2.0
 description: "Create a short narrated animation that explains an idea through visual reasoning. Use when the user asks for an explainer video or a 3Blue1Brown-style film; deliver a rendered video with checked audio and visuals."
-triggers:
-  - "3b1b"
-  - "3b1b style"
-  - "3blue1brown"
-  - "3 blue 1 brown"
-  - "grant sanderson style"
-  - "explainer video"
-  - "explainer film"
-  - "video explainer"
-  - "narrated explainer"
-  - "create a 3b1b style video explainer"
+triggers: []
+archived: 2026-11-08
 tools:
   - exec
 mutating: true

@@ -1,6 +1,6 @@
 ---
 name: grilling
-version: 1.1.2
+version: 1.1.4
 description: "Interview the user to clarify a plan or decision, asking focused questions with recommended answers. Use when they ask to be grilled or interviewed; research facts independently."
 triggers:
   - "grill me on"
@@ -8,6 +8,7 @@ triggers:
   - "interview me about this design"
   - "ask me hard questions"
   - "interview me before"
+  - "grill me and record"
 mutating: false
 writes_pages: false
 license: MIT
@@ -28,8 +29,9 @@ consumers use the supplied revision-bound conventions capsule.
 
 Use this for a requested interview. A critique or request to sharpen a plan alone
 can be answered directly; `adversarial-thinking` owns live pressure-testing of a
-hard decision. When both interviewing and glossary/ADR capture are requested,
-`grill-with-docs` owns the composition.
+hard decision. When glossary/ADR capture is requested alongside the interview,
+record settled concepts and consequential decisions with `domain-modeling` after
+the answers settle.
 
 Read the conversation, plan and repository before asking anything. Reuse settled
 answers. Find environmental facts yourself through repository inspection or
