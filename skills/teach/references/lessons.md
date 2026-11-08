@@ -107,7 +107,7 @@ Use:
 - automaticity drills for low-level subskills,
 - remediation lessons for missed subskills.
 
-Feedback should be tight and immediate. For quizzes, keep answer choices format-balanced so length or formatting does not hint at the answer.
+Feedback should be tight and immediate. For quizzes, keep answer choices format-balanced so length or formatting does not hint at the answer, and vary which position holds the correct answer so order does not hint at it either.
 
 ## Acquiring Wisdom
 

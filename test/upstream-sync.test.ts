@@ -233,7 +233,8 @@ describe('PStack disposition registry', () => {
     expect(registry.skills.find((s: any) => s.name === 'in-your-own-words').pinned_commit).toBe('c86f349b102feb91f1966f8a6a60882a4e601b50');
     for (const d of p.dispositions) {
       expect(d.reason.length).toBeGreaterThan(0);
-      if (d.treatment === 'owned-rewrite') expect(d.last_compared_commit).toBe(p.pinned_commit);
+      // `review --accept` advances a disposition's comparison receipt without moving the inventory pin.
+      if (d.treatment === 'owned-rewrite') expect(d.last_compared_commit).toMatch(/^[0-9a-f]{40}$/);
     }
   });
 });

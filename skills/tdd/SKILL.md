@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: 1.1.1
+version: 1.1.2
 description: "Implement a feature or fix through a failing behavior test followed by the smallest passing change. Use for test-first work or a valuable regression test; focus on public behavior and independent expected results."
 triggers:
   - "test-first"
@@ -39,7 +39,8 @@ find-and-fix work stays with `figure-it-out`; interface uncertainty may need
 1. Choose one valuable observable behavior and the closest practical test surface.
    A caller-visible result, error, persisted state or external effect is a contract.
    Public here means the interface its actual caller uses, including an internal
-   module interface; it does not mean exporting private helpers for tests.
+   module interface; it does not mean exporting private helpers for tests. Give
+   each candidate seam a one-line note on what it catches and what it misses.
 2. Write the smallest test that distinguishes the intended behavior from the bug
    or missing feature. Derive its expected result independently from a requirement,
    worked example or known fixture, never by repeating the implementation.

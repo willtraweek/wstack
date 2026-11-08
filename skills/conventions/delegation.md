@@ -20,6 +20,9 @@ the parent's conversation. Supply a capsule containing:
   files, exact gate receipt/log path, risks, decisions, actual model and revision.
   Workers pass the repo's fast/affected gate before returning; targeted tests
   alone are insufficient. A blocker is explicit, never a false pass.
+- Start every child with a fresh context window, never a fork of the parent
+  conversation. Some hosts fork by default; a forked child inherits the parent's
+  context and conclusions, which defeats independent review and research.
 - Select `gpt-6.1-sol` for every seat unless Will names another model;
   `interrogate` reviewers and `auto-council` seats use the council roster.
   Follow [models](models.md). Carry the full-gate attempt count and remaining budget;

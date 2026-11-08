@@ -4,6 +4,28 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-11-08
+
+### Changed
+- `interrogate` reviewers now try to break the change and prove each defect
+  with a run against the real code, such as a failing test, a repro script or
+  command output, and the lead reruns that command before a finding reaches
+  **Act on**. Unlike upstream PStack's 2026-10-27 rewrite, design and
+  maintainability findings a run cannot show stay in **Consider** and **Noted**
+  instead of being dropped, and an unproven defect claim is reported with the
+  run that would settle it. `ship` reviews inherit this. <!-- wstack-release:upstream-sync-20261108 -->
+- Every delegated child now starts with a fresh context window, never a fork of
+  the parent conversation, following Matt Pocock's skills. A forked child
+  inherits the parent's conclusions, which defeats independent review.
+- `council` now addresses outstanding PR comments, fixes known issues and runs
+  relevant checks before the audit, from upstream tstack, and `full-stop` also
+  triggers on a closing "Full stop." that reads like emphasis.
+- Upstream nits: `grilling` words each question so a plain "yes" accepts the
+  recommendation; `tdd` notes what each candidate seam catches and misses;
+  `figure-it-out` proves a forced red by diffing against a pristine copy;
+  `teach` varies the position of the correct quiz answer; the `wizard` template
+  takes upstream's readline, `.env` quoting, symlink, EOF and browser-opener fixes.
+
 ## [0.8.2] - 2026-10-29
 
 ### Changed

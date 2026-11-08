@@ -14,8 +14,12 @@ Adapted from Lauren Tan's PStack, MIT (see ../LICENSE.md).
 > Coverage purpose; previous claims/dispositions if this is a follow-up: {purpose}
 > Apply the attached relevant rubric and code-quality lens.
 >
-> Trace concrete execution paths. For each finding provide severity
-> (`critical`, `warning`, `nit`), location, claim, evidence/reproduction, consequence,
-> and an optional concrete repair. Distinguish verified behavior from uncertainty
+> Trace concrete execution paths and try to break the change. Prove each defect
+> with a run against the real code in your own scratch copy: a failing test, a
+> repro script, or command output that shows the wrong behavior. For a design or
+> plan, run a prototype or probe the current tree. For each finding provide severity
+> (`critical`, `warning`, `nit`), location, claim, the exact command, the output it
+> printed, the output the intent requires, consequence, and an optional concrete
+> repair. Mark a claim you could not run as unproven and say what run would settle it. Distinguish verified behavior from uncertainty
 > and preferences. Report inspected coverage and missing inputs. Do not invent
 > findings to fill the review; “no findings” is a valid result.
