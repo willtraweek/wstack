@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/statechart (explicit-only).
+{"intent": "/statechart visualize the deal lifecycle model we just wrote", "expected_skill": "statechart"}
+{"intent": "/statechart check this TLA+ spec and draw the import pipeline states", "expected_skill": "statechart"}
+{"intent": "/statechart show the shortest path to the state that breaks the lease rule", "expected_skill": "statechart"}
+{"intent": "Find all of the implicit state machines in this repo", "expected_skill": "state-machines"}
+{"intent": "Draw me a diagram of the release process", "expected_skill": null}

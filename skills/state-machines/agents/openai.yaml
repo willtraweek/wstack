@@ -1,0 +1,5 @@
+interface:
+  display_name: "State Machines"
+  short_description: "Find the implicit state machines, record dispositions, hand off the fixes"
+policy:
+  allow_implicit_invocation: true

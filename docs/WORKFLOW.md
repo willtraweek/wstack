@@ -42,7 +42,8 @@ flowchart LR
 | Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` does the same work but stops when the PR is ready for Will to merge. Both use `sol-loop` for review and `ship` to file and babysit the PR. |
 | Old PR to rebase, or a GitHub comment for Will | `modernize` rebases an old PR and decides if it should still exist; `leaving-pr-comments` formats every comment an agent posts on Will's behalf. |
 | Code behavior, reasons or a bounded explanation | `how` traces behavior, investigates rationale and history, and answers a walkthrough request. |
-| Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants. |
+| Implicit state machines | `state-machines` inventories them from the last record forward with dispositions; `create-formal-verification-skill` models the ones several actors fight over; `/statechart` draws the model. |
+| Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants, and `/statechart` to check and draw a TLA+ model of the states. |
 | Performance or experimental claims | `benchmark-checklist` with the existing project harness. |
 | Standalone docs or focused code guidance | `technical-writing`, `typescript-best-practices` or `no-comments`, according to the result. |
 | Explicit request to use unslop | `unslop` applies Poteto's original prose-editing checklist, including its punctuation rules. It does not run automatically. |
