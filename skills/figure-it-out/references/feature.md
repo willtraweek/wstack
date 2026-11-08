@@ -5,8 +5,8 @@ the subsystem needs tracing. Establish a behavior contract and baseline; build
 only verification needed to evaluate the authorized change. Reuse project checks.
 
 Use `architect` when a real unresolved interface, data model or design tradeoff
-would change the result. Use `arena` only for materially different alternatives
-worth comparing against the same brief. Mechanical work, a function boundary,
+would change the result. Compare materially different alternatives against the
+same brief only when that could change the choice. Mechanical work, a function boundary,
 or multiple possible spellings do not require another design exercise.
 
 For a migration, load

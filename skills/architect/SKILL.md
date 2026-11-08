@@ -1,12 +1,13 @@
 ---
 name: architect
-version: 0.1.1
+version: 0.1.2
 description: Sketch interfaces, module ownership and data flow, compare useful alternatives, and review an architecture plan before implementation. Use when a consequential design choice is unsettled; preserve sketch-only requests and adequate existing plans.
 triggers:
   - "architect this"
   - "sketch the module boundaries"
   - "review the architecture plan"
   - "design the interfaces"
+  - "compare isolated alternatives"
 mutating: true
 writes_pages: false
 license: MIT
@@ -31,15 +32,16 @@ delivery rather than guessing installed paths. Delegation uses
 
 1. Ground the requested change in relevant callers, state owners and existing
    constraints. Reuse an adequate plan and evidence for the same revision and
-   working changes. Use `how` or `why` only for a material unanswered question.
+   working changes. Use `how` only for a material unanswered question.
 2. Write realistic caller usage before deriving types and signatures. Trace
    inputs, validation, state transitions, errors and outputs. Keep sketches out
    of executable product paths unless an authorized implementation needs them.
    Load [design lenses](references/design-lenses.md) when screening a shape.
 3. Compare materially different viable designs when that could change the choice.
-   A local comparison may suffice. Use `arena` for isolated candidate artifacts
-   and independent judgment when those add useful evidence; do not start another
-   contest over a settled choice. Use [candidate brief](references/candidate-brief.md)
+   A local comparison usually suffices. When isolated candidate artifacts and
+   independent judgment would add useful evidence, build them in separate
+   worktrees from the same brief and revision (see [prototype](references/prototype.md));
+   do not start another contest over a settled choice. Use [candidate brief](references/candidate-brief.md)
    and [rationale](references/rationale.md) for substantial alternatives.
    For an empirical or visual fork, use [prototype](references/prototype.md).
 4. Select a coherent shape, state accepted tradeoffs and distinguish measured

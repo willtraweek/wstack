@@ -29,54 +29,42 @@ map for the exact owner and incoming helper contract.
 | Will says "council" for review or feedback | `council`; the council roster from `skills/conventions/models.md`, one model per provider, looping for up to 3 rounds until they are satisfied without scope creep. Gemini 4 Argon may join only as a read-only guest whose score and findings never steer the loop. An unattended decision panel remains auto-council's. |
 | Recoverable run trail and handoff | `show-me-your-work`; owns the agent’s own project/run identity, namespaced run data and separate append-only decision trails, including concurrent agents/worktrees. Recall validates pickup. |
 | Live reasoning about a difficult decision | `adversarial-thinking`; preserve requested Socratic dialogue. |
+| Archived capability named by an old prompt | Route to the survivor recorded in `capabilities.json` (`archived.route_to`): `architect` for arena, `interrogate` for blast-radius, `recall` for reflect and correct, `how` for why and explain-work, `grilling` for grill-with-docs, `wait-what` for in-your-own-words, `automate-me` for loop-me, `create-verification-skill` for maintain-verification-skill, `brain-deep-research` or GBrain's own ingest for ingestion-thread and longform-digest. explainer-video and make-bot-ui have no route; say so. |
 | Unattended decision panel | `auto-council`; reuse a sufficient brief and return dissent/assumptions. Load adversarial-thinking/references/method.md for method reuse, without starting its live-dialogue workflow. |
 | Deep cited research | `brain-deep-research`; preserve requested depth; save only within the task's authority. |
-| Research and file supplied links | `ingestion-thread`; provenance and retrieval verification matter. |
 | Save a transcript/media source with summary or highlights | GBrain’s own `ingest` routes ordinary filing to `media-ingest` or `conversation-archive` for chat/session exports. wstack defers to those installed owners; no agent run trail or chaptered digest is implied. If unavailable, report the capability gap or file directly within the request’s scope. |
-| Chaptered nonfiction digest | `longform-digest`; source-faithful neutral synthesis first, application separately. Ingestion may request a read-only draft bundle and retain persistence. Ordinary filing is not a deep digest. |
 | Ongoing course, due reviews, mastery | `teach`; preserve its durable workspace and ledger; reuse the selected root and keep reviews pull-based. |
-| Bounded code or change walkthrough | `explain-work`; use how/why only for useful missing evidence; no mastery workspace or quiz. Repair of the last confusing answer remains wait-what. |
 | Standalone documentation or technical prose | `technical-writing`; check documentation impact for change-driven work, then write and verify. Inside ship, return scoped docs work to its owner. |
 | Explicit request to use unslop | `unslop`; apply the original upstream editing checklist to the supplied writing. Preserve its explicit-only invocation. |
 | TypeScript model or validation guarantees | `typescript-best-practices`; distinguish transport from domain and validate runtime invariants. |
 | Focused comment and suppression audit | `no-comments`; preserve unresolved safety intent and repair supported structural issues; never a blanket deletion pass. `ship` runs it on its own diff before review. |
-| Custom controls for bot webhook actions | `make-bot-ui`; local server owns credentials; live networking and delivery follow actual authorization. |
 | Test-first implementation/regression | `tdd`; reuse known contracts and show the intended failure before the passing change. No second public tdd. |
 | Requested interview | `grilling`; research observable facts independently. Critique alone does not imply an interview. |
-| Interview plus durable design decisions | `grill-with-docs`; composes grilling and domain-modeling only on that combined cue. |
 | Simpler module/interface design | `codebase-design`; scoped interface judgment and conditional behavior-preserving refactoring. Broader exploration stays with architect. |
 | Changed domain concepts or consequential tradeoffs | `domain-modeling`; glossary/ADRs when warranted, not an interview over every term. |
-| Recurring-work spec | `loop-me`; use known context without a compulsory interview. Owned authoring/planning references produce a spec without silently starting implementation. A conventions refresh belongs to automate-me, not this workflow. |
 | Update the instructions agents follow | `automate-me`; trace human evidence, preserve unaffected conventions, keep inferences inactive. No routine questionnaire. |
 | Recover prior working context | `recall`; scoped history/GBrain plus current Git/PR evidence. Reuse an adequate pickup; requested pauses use its checkpoint reference. |
-| Lessons from a session | `reflect`; separate observations, proposed rules and evidenced accepted changes. No automatic external backlog filing. |
-| Enforce a supported correction | `correct`; scoped rule-to-enforcement table and proof the check rejects the old failure. |
-| Current-chat progress and waiting decisions | `ketchup`; check available PR/agent state, distinguish human decisions from agent work, return to the task owner. |
-| Goal playback requested | `in-your-own-words`; no unsolicited alignment ceremony. |
+| Progress for this chat, a project or an epic | `ketchup`; GitHub issues, PRs and checks first, then the threads that touched them; checklist per item, diagram when dependencies matter; human decisions separated from agent work; return to the task owner. |
+| Shared X post with a question | `look-at-this-tweet`; reads the post, thread, replies and linked pages through the model named in models.md, answers what was asked, and names the reader. No filing, council or deep research without a request. |
 | Confusion about the last explanation | `wait-what`; includes upstream bro's concise plain-language repair, with one owner. |
 | Codebase assessment and executor plans | `improve`; separately owned Git submodule, in the host manifest but intentionally absent from skillpack.json. No silent implementation. |
-| Rendered narrated animation | `explainer-video`; verify the delivered audio and visuals. |
 | Guided human-only setup/cutover steps | `wizard`; prepare what the agent can before involving the user. |
 | Installer update/preference | Setup/update owns this path; `skillpack-update` remains the public alias. Both use the existing consent/cache/recovery owner and continue ordinary work while an optional update decision is pending. |
 | Find and fix a bug/error, or finish one substantial run | `figure-it-out`; reproduce, test hypotheses, repair within scope and verify. Checkpoints inform; no recursive global routing. |
 | Code behavior, runtime flow or ownership | `how`; direct answers for small questions, exploration then synthesis for substantial scope. Owns shared investigation/runtime/trace references. |
-| Code or design rationale | `why`; relevant available history/GBrain/workspace evidence, calibrated confidence and explicit coverage/privacy gaps. |
-| Hidden impact of a change | `blast-radius`; narrow code/history safety anchor and executable evidence when feasible. A broad rationale hunt or alternatives exercise needs a reason. |
 | Architecture sketch or plan review | `architect`; useful design alternatives and ownership/data-flow decisions. Preserve sketch-only scope; a function boundary alone does not restart design. |
-| Competing artifact comparison | `arena`; isolated candidates, common brief/revision, independent judgment and verified synthesis. A decision panel remains auto-council's scope. |
 | Parallel work coverage | `swarm`; host-native workers/worktrees, exact revisions and one writer per output. Missing slices remain gaps. |
 | Reusable UI, CLI or service QA | `create-verification-skill`; discover and reuse existing tools first. Generate only when maintained reuse warrants it; execute and register through the project. |
-| Existing verification upkeep or audit | `maintain-verification-skill`; affected journeys or a requested full audit, with live evidence. Never edit product code or hide regressions in the map. |
 | Consequential invariant beyond ordinary tests | `create-formal-verification-skill`; reuse existing checks before proportionate bounded verification. Explicit code correspondence, failing variants and bounds; a model pass is not whole-system correctness. |
 | Fair performance or experimental measurement | `benchmark-checklist`; existing harness, meaningful work/error/correctness checks and workload-appropriate design. A number alone does not establish an improvement. |
 
 Host-selection case: “Grill me and record the big design decisions” belongs to
-`grill-with-docs` because it requests both an interview and durable decisions.
+`grilling`, which records the settled decisions through `domain-modeling`.
 Grilling's phrase triggers exclude the bare “grill me” catchall to keep these
 fixtures distinct; semantic selection still uses the requested result. A critique
 alone can be direct or use adversarial-thinking. Confusion about the last answer
-belongs to wait-what, requested goal playback to in-your-own-words, and a code/change
-explanation to explain-work.
+belongs to wait-what, requested goal playback to wait-what as well, and a code/change
+explanation to how.
 
 ## PR completion and replacement limits
 

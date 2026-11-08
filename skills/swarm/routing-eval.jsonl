@@ -6,4 +6,4 @@
 {"intent": "Check this small diff directly.", "expected_skill": null}
 {"intent": "Explain parallel computing to me briefly.", "expected_skill": null}
 {"intent": "Why do bees form a swarm?", "expected_skill": null}
-{"intent": "Compare isolated alternatives and select a coherent synthesis.", "expected_skill": "arena"}
+{"intent": "Compare isolated alternatives and select a coherent synthesis.", "expected_skill": "architect"}

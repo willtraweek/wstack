@@ -1,6 +1,6 @@
 ---
 name: brain-deep-research
-version: 0.2.1
+version: 0.2.2
 description: Research a question using GBrain context and current sources, producing a cited brief or report. Use for deep research, dossiers, and evidence-backed comparisons; save to GBrain when requested or already authorized.
 triggers:
   - "deep research"
@@ -40,7 +40,8 @@ to guess an installed path.
    GBrain skills are sibling files in skillpack or assume `~/brain` is the target.
    If access is missing, disclose the missing context and continue useful public
    research within scope. A codebase mechanism/motivation question belongs to
-   `how`/`why`; a supplied URL alone does not authorize ingestion.
+   `how`; an X link with a question belongs to `look-at-this-tweet`; a supplied
+   URL alone does not authorize filing to GBrain.
 2. **Plan and research.** State the core questions, scope and useful source
    classes. Read [research standards](references/research.md). Use shared
    `models.md` role `researcher`, or `x_research` for needed X access; current task

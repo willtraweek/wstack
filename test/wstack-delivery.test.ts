@@ -105,17 +105,13 @@ describe('generated leaf delivery declarations', () => {
   it('delivers moved council, teaching and shared forensic assets at valid per-skill aliases', () => {
     for (const [name, source] of [
       ['auto-council', 'skills/adversarial-thinking/references/method.md'],
-      ['arena', 'skills/architect/references/prototype.md'],
-      ['maintain-verification-skill', 'skills/create-verification-skill/references/visual-parity.md'],
-      ['why', 'skills/how/references/runtime-forensics.md'],
-      ['why', 'skills/how/references/trace-forensics.md'],
       ['tdd', 'skills/codebase-design/references/refactoring.md'],
     ]) {
       const file = generateDeclaration(ROOT, name).files.find((file: any) => file.source_path === source)!;
       expect(file.path).toBe(`skills/${name}/references/shared/${source.slice('skills/'.length)}`);
     }
     expect(generateDeclaration(ROOT, 'show-me-your-work').files.some((file: File) => file.path === 'skills/conventions/scripts/wstack-state.mjs')).toBe(true);
-    for (const [name, path] of [['teach', 'references/graph-operations.md'], ['longform-digest', 'references/source-digest.md'], ['brain-deep-research', 'references/research.md']]) {
+    for (const [name, path] of [['teach', 'references/graph-operations.md'], ['brain-deep-research', 'references/research.md']]) {
       expect(generateDeclaration(ROOT, name).files.some((file: any) => file.path === `skills/${name}/${path}`)).toBe(true);
     }
   });

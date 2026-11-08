@@ -1,6 +1,6 @@
 ---
 name: no-comments
-version: 0.1.1
+version: 0.1.2
 description: Review comments and suppressions for stale claims or code that can express its intent more clearly. Use for a focused comment audit or an authorized comment cleanup, preserving unresolved safety constraints and useful public contracts.
 triggers:
   - "audit these comments"
@@ -36,7 +36,7 @@ evidence-first audit, never a blanket deletion pass.
    external constraint, public API contract, legal notice or tool directive.
    A long comment is a signal to investigate, not proof of bad code.
 2. Verify surprising claims against current behavior and available history. Use
-   `how` for unclear mechanics or `why` for unresolved rationale only when useful.
+   `how` for unclear mechanics or unresolved rationale only when useful.
    Classify the claim as supported, contradicted or unresolved. Preserve unresolved
    safety intent and explain what evidence is missing; ambiguity never authorizes
    deletion. A warning about our own code can still describe a real dependency.

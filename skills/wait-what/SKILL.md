@@ -1,6 +1,6 @@
 ---
 name: wait-what
-version: 1.1.0
+version: 1.1.1
 description: "Re-explain the previous answer in plain language with the missing context. Use when the user says they are confused, lost the thread, or wants the explanation pitched again."
 triggers:
   - "wait what"
@@ -36,6 +36,6 @@ do not repeat the same dense answer with synonyms. Define a necessary domain ter
 using the relevant `GLOSSARY.md` when available.
 
 Correct a wrong claim openly instead of simplifying it into another wrong claim.
-Answer here and return to the existing task. `in-your-own-words` plays back the
-user's goal; `explain-work` explains code or changes. This helper owns confusion
+Answer here and return to the existing task. A requested playback of the user's
+goal is answered the same way; `how` explains code or changes. This helper owns confusion
 about the last answer and does not start a course, interview or approval round.

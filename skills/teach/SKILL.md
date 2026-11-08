@@ -1,6 +1,6 @@
 ---
 name: teach
-version: 1.2.2
+version: 1.2.3
 description: Build and continue a learning program with practice, spaced review, and evidence of mastery. Use for ongoing study, lessons, due reviews, learning-workspace progress, or TEACH-RESULT submissions.
 triggers:
   - "teach me"
@@ -31,7 +31,7 @@ metadata:
 # Teach
 
 Continue a durable learning program or start one for a concrete goal. Ordinary
-code explanation belongs to `explain-work`; it does not create a curriculum or
+code explanation belongs to `how`; it does not create a curriculum or
 quiz. A progress or due-review request need not create a new lesson artifact.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`

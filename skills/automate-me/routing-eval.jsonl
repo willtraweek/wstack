@@ -4,6 +4,6 @@
 {"intent": "Capture my working preferences without another questionnaire", "expected_skill": "automate-me"}
 {"intent": "Revise my agent conventions; that docs-skip memory was invented", "expected_skill": "automate-me"}
 {"intent": "Turn this recurring workflow into an executable spec", "expected_skill": null}
-{"intent": "Reflect on this session and tell me what went wrong", "expected_skill": "reflect"}
+{"intent": "Reflect on this session and tell me what went wrong", "expected_skill": "recall"}
 {"intent": "Fix this label typo", "expected_skill": null}
 {"intent": "Please automate merges after the checks pass", "expected_skill": null}

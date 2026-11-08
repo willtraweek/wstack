@@ -1,6 +1,6 @@
 ---
 name: automate-me
-version: 0.1.1
+version: 0.1.2
 description: Update the instructions agents follow from your actual words and working preferences. Use to refresh working conventions or capture a change in how you want agents to work, while preserving rules that still apply.
 triggers:
   - "refresh my working conventions"
@@ -19,8 +19,10 @@ metadata:
 # Automate me
 
 Produce a small, evidence-backed change to the conventions agents follow. This
-is a requested refresh, not intake before ordinary work. Task-specific workflow
-authoring belongs to `loop-me`.
+is a requested refresh, not intake before ordinary work. A requested recurring-work
+spec (triggers, inputs, outputs, exceptions) is written here from known context,
+without a compulsory interview or silent implementation; scheduling uses the host's
+own scheduler when asked.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`.
 Load `skills/conventions/policy.md` and the applicable guidance in

@@ -83,7 +83,7 @@ repository requirements and local overrides within their stated scope. A child
 procedure inherits the task's authority; it cannot add redundant approval gates
 or grant new external-action authority. Skill selection itself grants no
 additional permission beyond the user's established workflow. Will's
-ingestion-thread and longform-digest requests authorize their declared brain
+requests to research and file sources into GBrain authorize that declared brain
 filing, scoped commit/push and verification; an explicit draft-only or "don't
 save" request overrides that default. An explicit ship invocation or request to
 ship or prepare a PR authorizes scoped commits, branch push and PR creation or

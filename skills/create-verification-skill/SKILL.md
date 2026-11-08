@@ -1,13 +1,14 @@
 ---
 name: create-verification-skill
-version: 0.1.0
-description: Create and register a project verification skill, proven by driving a real user journey with existing tools. Use when repeated UI, CLI or service QA needs a reusable check; maintain an existing verification skill rather than duplicating it.
+version: 0.1.1
+description: Create, register or maintain a project verification skill, proven by driving a real user journey with existing tools. Use when repeated UI, CLI or service QA needs a reusable check or an existing one has drifted.
 triggers:
   - "/create-verification-skill"
   - "create a verification skill"
   - "make a control skill for this repo"
   - "build reusable user journey checks"
   - "give this project a QA skill"
+  - "maintain the verification skill"
 mutating: true
 writes_pages: false
 license: MIT
@@ -31,7 +32,8 @@ delivery rather than guessing paths. Any useful delegation follows
 
 1. Discover project instructions, existing verification skills, feature maps,
    scripts, browser/API/CLI harnesses and CI. Reuse adequate checks. If a skill
-   exists, return it or use `maintain-verification-skill` for relevant drift.
+   exists, return it, or maintain it for the affected journeys instead of
+   duplicating it; report product regressions without editing product code.
    Read the actual launch/seed/auth requirements and available interaction tools.
 2. Identify the user surface, usable readiness condition, observables and isolated
    runtime resources. A process responding is insufficient if migrations or seed

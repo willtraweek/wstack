@@ -1,11 +1,12 @@
 ---
 name: interrogate
-version: 0.2.0
+version: 0.2.1
 description: Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. Use for adversarial code review, multi-model review, or finding blind spots in an implementation.
 triggers:
   - "adversarial code review"
   - "multi-model review"
   - "find blind spots in this implementation"
+  - "what could this break"
 mutating: false
 writes_pages: false
 license: MIT

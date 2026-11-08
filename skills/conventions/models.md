@@ -44,6 +44,10 @@ Astra and spreading further seats across the other three. Will agreed to that us
 and confirmed these members on 2026-10-26 (scope: council, interrogate,
 auto-council).
 
+`look-at-this-tweet` reads X through Grok 4.7, the roster model with X access,
+unless Will names another model (Will's repeated instruction "have grok look at
+this tweet", 2026-10-18 to 2026-11-03; scope: look-at-this-tweet).
+
 Never silently replace an unavailable selection. Report it, continue independent
 work and ask for a substitute only if needed; an unattended worker returns the
 precise missing coverage. Missing X access is a capability gap: ordinary web

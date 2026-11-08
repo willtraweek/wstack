@@ -2,25 +2,8 @@
 name: longform-digest
 version: 0.4.1
 description: Create source-faithful chapter notes and a whole-work synthesis from long-form nonfiction books, podcasts, or videos. Use for deep digests and timestamped breakdowns; preserve provenance and keep personal application separate.
-triggers:
-  - "long form digest"
-  - "longform digest"
-  - "deep digest this book"
-  - "deep digest this podcast"
-  - "deep digest this three hour podcast"
-  - "read this book well"
-  - "digest this long podcast"
-  - "watch this long form content"
-  - "summarize this whole book by chapter"
-  - "summarize it chapter by chapter"
-  - "break this down section by section"
-  - "timestamped segments"
-  - "semantic topic chapters"
-  - "chapter this podcast"
-  - "strip ads before digesting"
-  - "remove sponsor reads"
-  - "ad-stripped digest"
-  - "chronology, stories, claims, and business lessons"
+triggers: []
+archived: 2026-11-08
 tools:
   - search
   - query

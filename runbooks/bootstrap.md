@@ -239,7 +239,7 @@ The targeted final selection set retains one podcast-saving router mismatch.
 Reuse that recorded evidence within its scope. After live retirement, use disposable
 projects and isolated state for remaining representative behavioral probes
 on two providers: named/implicit ship and standalone docs; reproduced bug repair;
-small how/why answers; interview versus playback; context recovery; and sufficient
+small how answers; interview versus playback; context recovery; and sufficient
 research/workflow briefs without another intake. Replay the memory fixtures,
 check revision-bound helper references and record outcomes rather than treating
 phrase-routing tests as live behavior. Keep actual repository gates and generators.

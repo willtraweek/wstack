@@ -1,0 +1,9 @@
+// Routing eval fixtures for skills/look-at-this-tweet.
+{"intent": "https://x.com/theo/status/2117737616124920267 look at this tweet and tell me if it applies to catalog-ops", "expected_skill": "look-at-this-tweet"}
+{"intent": "Have grok look at this https://x.com/poteto/status/2115880102601101414 then tell me whether the tool is worth it", "expected_skill": "look-at-this-tweet"}
+{"intent": "Check this tweet https://x.com/mattpocockuk/status/2111708560715292675 what is he announcing?", "expected_skill": "look-at-this-tweet"}
+{"intent": "What does this tweet say about the new skills format? https://x.com/michael_chomsky/status/2107235505620521274", "expected_skill": "look-at-this-tweet"}
+{"intent": "Read this x post and research the sub it mentions https://x.com/theo/status/2117737616124920267", "expected_skill": "look-at-this-tweet"}
+{"intent": "Look at this x post and summarize the thread for me https://x.com/karpathy/status/2110000000000000000", "expected_skill": "look-at-this-tweet"}
+{"intent": "Research the idle game genre deeply and write me a brief", "expected_skill": null}
+{"intent": "Ingest these three article links into GBrain with sources", "expected_skill": null}

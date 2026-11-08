@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_policy": "Expose exactly available entries in skills/manifest.json; skillpack.json omits only improve. Planned entries never auto-load.",
+  "catalog_policy": "Expose exactly available entries in skills/manifest.json; skillpack.json omits only improve. Planned and archived entries never auto-load; archived owners stay in git and route to their survivor.",
   "upstream_registry": "skills/_vendored.json; refer to audited upstream entries by name rather than duplicating paths/pins.",
   "capabilities": [
     {
@@ -55,28 +55,18 @@
     },
     {
       "name": "arena",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/arena/SKILL.md",
       "purpose": "Compare isolated alternatives against the same brief and revision.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "Producing materially different artifacts can resolve a consequential choice.",
-          "input": "Frozen brief, source state, acceptance constraints and permitted resources.",
-          "output": "Verified coherent synthesis with independent judgment and explicit gaps.",
-          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
-        },
-        {
-          "caller": "architect",
-          "when": "Isolated candidate designs add evidence beyond the existing sketch.",
-          "input": "Common design brief, grounding, source revision and candidate constraints.",
-          "output": "Compared candidates and synthesis rationale; no second architecture owner.",
-          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "architect"
+      }
     },
     {
       "name": "auto-council",
@@ -149,35 +139,18 @@
     },
     {
       "name": "blast-radius",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/blast-radius/SKILL.md",
       "purpose": "Check breakage outside a diff and establish the narrow code/history safety anchor.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "A change needs a focused impact assessment beyond edited lines.",
-          "input": "Actual diff, code identity and suspected safety constraints.",
-          "output": "Hidden-contract risks and checked or explicitly unproven safety facts.",
-          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
-        },
-        {
-          "caller": "figure-it-out",
-          "when": "A scoped repair or migration has a material hidden-consumer or boundary risk.",
-          "input": "Candidate change, code identity and specific safety assumption.",
-          "output": "Focused risks and executable/static safety evidence returned to the execution owner.",
-          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
-        },
-        {
-          "caller": "interrogate",
-          "when": "A supported review question needs a focused hidden-contract check.",
-          "input": "Review identity, relevant diff and testable safety claim.",
-          "output": "Evidence for the review claim, without applying repairs.",
-          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "interrogate"
+      }
     },
     {
       "name": "brain-deep-research",
@@ -238,21 +211,18 @@
     },
     {
       "name": "correct",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/correct/SKILL.md",
       "purpose": "Turn a supported lesson into scoped enforcement that catches the old failure.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "An authorized correction has a supported enforceable invariant.",
-          "input": "Failure evidence, accepted rule, allowed counterexamples and repository scope.",
-          "output": "Scoped enforcement with old-failure rejection and allowed-behavior proof.",
-          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "recall"
+      }
     },
     {
       "name": "council",
@@ -352,51 +322,38 @@
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Clarify domain concepts, maintain GLOSSARY.md and record consequential tradeoffs in ADRs.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        },
-        {
-          "caller": "grill-with-docs",
-          "when": "The interview settles concepts or consequential choices.",
-          "input": "Settled answers with scope and evidence.",
-          "output": "Updated glossary and warranted ADRs.",
-          "return_to_parent": "Return to grill-with-docs; no rerouting, competing PR/release or new interview."
         }
       ]
     },
     {
       "name": "explain-work",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/explain-work/SKILL.md",
       "purpose": "Explain code or a change plainly without creating a learning workspace.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "A bounded code explanation is requested.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Explain code or a change plainly without creating a learning workspace.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "how"
+      }
     },
     {
       "name": "explainer-video",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/explainer-video/SKILL.md",
       "purpose": "Create a rendered narrated animation with checked audio and visuals.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "A rendered explainer video is requested.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Real MP4, editable sources, runtime/narrator and actual audio/visual checks or exact missing coverage.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": null
+      }
     },
     {
       "name": "figure-it-out",
@@ -464,22 +421,19 @@
     },
     {
       "name": "grill-with-docs",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/grill-with-docs/SKILL.md",
       "purpose": "Interview the user and capture settled concepts and consequential decisions.",
       "invocation": {
         "mode": "implicit-on-cue",
         "cue": "The user requests both an interview and glossary/ADR capture."
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "The user requests both an interview and glossary/ADR capture.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Interview the user and capture settled concepts and consequential decisions.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "grilling"
+      }
     },
     {
       "name": "grilling",
@@ -497,20 +451,6 @@
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Interview the user to clarify a plan or decision with focused recommended answers.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        },
-        {
-          "caller": "grill-with-docs",
-          "when": "Interview plus decision capture requested.",
-          "input": "Known design context and unanswered user decisions.",
-          "output": "Settled answers and remaining questions.",
-          "return_to_parent": "Return to grill-with-docs; no rerouting, competing PR/release or new interview."
-        },
-        {
-          "caller": "loop-me",
-          "when": "The caller needs a focused user interview about a material unresolved workflow decision.",
-          "input": "Existing brief and only unanswered decisions.",
-          "output": "Answers to the caller without restarted intake.",
-          "return_to_parent": "Return to loop-me; no rerouting, competing PR/release or new interview."
         }
       ]
     },
@@ -560,40 +500,34 @@
     },
     {
       "name": "in-your-own-words",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/in-your-own-words/SKILL.md",
       "purpose": "Play back the user's goal and the problem they are trying to solve.",
       "invocation": {
         "mode": "implicit-on-cue",
         "cue": "The user requests playback of the goal before continuing."
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "The user requests playback of the goal before continuing.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Play back the user's goal and the problem they are trying to solve.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "wait-what"
+      }
     },
     {
       "name": "ingestion-thread",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/ingestion-thread/SKILL.md",
       "purpose": "Research supplied links and save useful cited knowledge to GBrain with provenance and retrieval checks.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "The user requests ingesting or filing supplied links.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Research supplied links and save useful cited knowledge to GBrain with provenance and retrieval checks.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "brain-deep-research"
+      }
     },
     {
       "name": "interrogate",
@@ -624,16 +558,16 @@
       "name": "ketchup",
       "status": "available",
       "owner": "skills/ketchup/SKILL.md",
-      "purpose": "Summarize progress and available PR/agent state with real user action items.",
+      "purpose": "Report progress for this chat, a project or an epic: GitHub issues, PRs and checks first, then the threads and agents that touched them, with only decisions that need the user.",
       "invocation": {
         "mode": "implicit"
       },
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "The user asks for current-chat progress or decisions waiting on them.",
-          "input": "Current chat, identified PR/checks, task IDs and pending user decisions.",
-          "output": "Verified progress, exact unknowns, human-only decisions and agent-owned next work.",
+          "when": "The user asks for progress, where an epic or project stands, what happened in a thread, or what is waiting on them.",
+          "input": "Scope (this chat, a project, epic or issue), GitHub state, related threads, task IDs and pending user decisions.",
+          "output": "Verified progress with a checklist or diagram, exact unknowns, human-only decisions and agent-owned next work.",
           "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
         }
       ]
@@ -672,96 +606,82 @@
     },
     {
       "name": "longform-digest",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/longform-digest/SKILL.md",
       "purpose": "Create source-faithful chapter notes and whole-work synthesis from long-form nonfiction.",
       "invocation": {
         "mode": "implicit"
       },
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "brain-deep-research"
+      }
+    },
+    {
+      "name": "look-at-this-tweet",
+      "status": "available",
+      "owner": "skills/look-at-this-tweet/SKILL.md",
+      "purpose": "Read an X post, its thread and what it links to, then answer the question asked about it; no filing or panel unless requested.",
+      "invocation": {
+        "mode": "implicit-on-cue",
+        "cue": "The user shares an X or Twitter link and asks to look at it, or says to have Grok look at a tweet."
+      },
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "A substantial chaptered digest is requested; ordinary filing stays ordinary.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Create source-faithful chapter notes and whole-work synthesis from long-form nonfiction.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        },
-        {
-          "caller": "ingestion-thread",
-          "when": "An ingested nonfiction source needs substantive chapter notes and whole-work synthesis.",
-          "input": "Canonical source, user scope, read-only source access and draft return contract.",
-          "output": "Validated neutral chapter drafts, synthesis, provenance and QA artifacts; separate requested lenses.",
-          "return_to_parent": "Return the draft bundle without GBrain writes; ingestion-thread retains persistence and final reporting."
+          "when": "An X link arrives with a question or a request to look at it.",
+          "input": "The link(s), the question asked, and relevant local context such as the current repository or GBrain notes.",
+          "output": "What the post says, what is relevant to the user, and a recommendation, with the model that read X named.",
+          "return_to_parent": "Return the answer to the existing task owner; no GBrain filing, council or deep research without a request."
         }
       ]
     },
     {
       "name": "loop-me",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/loop-me/SKILL.md",
       "purpose": "Turn recurring work into an executable workflow spec using known inputs, outputs and exceptions.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "The task is workflow authoring, not personal-conventions refresh.",
-          "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Turn recurring work into an executable workflow spec using known inputs, outputs and exceptions.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "automate-me"
+      }
     },
     {
       "name": "maintain-verification-skill",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/maintain-verification-skill/SKILL.md",
       "purpose": "Maintain affected verification journeys or perform a requested full audit.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "An existing verification skill needs affected-journey upkeep or a full audit.",
-          "input": "Target skill, change evidence, intended behavior and audit mode.",
-          "output": "Verification-only corrections, live evidence and product findings.",
-          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
-        },
-        {
-          "caller": "ship",
-          "when": "The change invalidates existing project verification instructions.",
-          "input": "Target project skill, affected behavior and current revision/working state.",
-          "output": "Updated and re-driven affected journeys; no product edits.",
-          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
-        },
-        {
-          "caller": "figure-it-out",
-          "when": "Relevant behavior changes expose stale project verification journeys.",
-          "input": "Target skill and affected paths, intended behavior and source evidence.",
-          "output": "Checked maintenance corrections with explicit unverified paths.",
-          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "create-verification-skill"
+      }
     },
     {
       "name": "make-bot-ui",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/make-bot-ui/SKILL.md",
       "purpose": "Build a UI backed by authorized host automation and credential handling.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "A custom UI for bot webhook actions is requested.",
-          "input": "Requested actions, receiver contract, workspace and existing network/credential authority.",
-          "output": "Local UI/server and verification, plus live setup or authority gaps.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": null
+      }
     },
     {
       "name": "modernize",
@@ -827,21 +747,18 @@
     },
     {
       "name": "reflect",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/reflect/SKILL.md",
       "purpose": "Separate observations, proposed scoped rules and accepted changes.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "A session retrospective or lessons for agent guidance are requested.",
-          "input": "Identified conversation, artifacts, source corrections and current guidance/checks.",
-          "output": "Observations, inactive proposals, evidenced accepted changes and dropped claims.",
-          "return_to_parent": "Return to the existing task owner; no new external-action authority or repeated launch gate."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "recall"
+      }
     },
     {
       "name": "ship",
@@ -872,7 +789,7 @@
       "name": "show-me-your-work",
       "status": "available",
       "owner": "skills/show-me-your-work/SKILL.md",
-      "purpose": "Keep the agent’s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
+      "purpose": "Keep the agent\u2019s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
       "invocation": {
         "mode": "implicit"
       },
@@ -881,7 +798,7 @@
           "caller": "wstack",
           "when": "Long or unattended work needs recoverable evidence.",
           "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Keep the agent’s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
+          "output": "Keep the agent\u2019s own decision trail and recoverable handoff, including project/run identity and separate trails for concurrent agents or worktrees.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         },
         {
@@ -1086,35 +1003,18 @@
     },
     {
       "name": "why",
-      "status": "available",
+      "status": "archived",
       "owner": "skills/why/SKILL.md",
       "purpose": "Investigate reasons across code/history/GBrain with explicit coverage gaps.",
       "invocation": {
         "mode": "implicit"
       },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "A code/design rationale question needs evidence beyond a narrow safety anchor.",
-          "input": "Question, target code identity and authorized source/workspace scope.",
-          "output": "Cited rationale, inference, competing explanations and explicit source coverage.",
-          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
-        },
-        {
-          "caller": "figure-it-out",
-          "when": "An unresolved consequential historical constraint bears on the repair or implementation.",
-          "input": "Code anchor, precise rationale question and known hypothesis.",
-          "output": "Source-grounded constraints and gaps returned to the execution owner.",
-          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
-        },
-        {
-          "caller": "blast-radius",
-          "when": "A consequential safety assumption cannot be settled by its narrow code/history anchor.",
-          "input": "Change identity, unresolved assumption and bounded rationale question.",
-          "output": "Historical constraint and supporting or missing evidence for the safety assessment.",
-          "return_to_parent": "Return scoped findings/artifacts to the calling owner; no global rerouting, competing PR/release or expanded authority."
-        }
-      ]
+      "automatic_edges": [],
+      "archived": {
+        "date": "2026-11-08",
+        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
+        "route_to": "how"
+      }
     },
     {
       "name": "wizard",

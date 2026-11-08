@@ -1,6 +1,6 @@
 ---
 name: swarm
-version: 0.1.2
+version: 0.1.3
 description: Coordinate useful parallel workers with exact revisions, isolated outputs and a consolidated coverage report. Use for partitioned investigation, independent verification slices or explicitly requested worker races.
 triggers:
   - "swarm this"
@@ -20,7 +20,7 @@ metadata:
 
 The parent owns completion; workers return scoped evidence or artifacts. Use
 parallel work only when useful independent slices or a justified race exist.
-Small direct work needs no swarm. Candidate synthesis belongs to `arena`.
+Small direct work needs no swarm. Candidate synthesis belongs to `architect`.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`.
 Load `skills/conventions/policy.md` and selected host guidance once; remote

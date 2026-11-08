@@ -6,5 +6,5 @@
 {"intent": "Fix this label typo.", "expected_skill": null}
 {"intent": "Explain the current module ownership in one paragraph.", "expected_skill": null}
 {"intent": "The plan is settled; implement the approved shape.", "expected_skill": null}
-{"intent": "Compare isolated alternatives for the new persistence layout.", "expected_skill": "arena"}
+{"intent": "Compare isolated alternatives for the new persistence layout.", "expected_skill": "architect"}
 {"intent": "Run the council unattended on the product decision.", "expected_skill": "auto-council"}
