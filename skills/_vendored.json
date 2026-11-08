@@ -128,7 +128,7 @@
       ],
       "treatment": "owned-rewrite",
       "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings. template.sh follows upstream 4ae2317 except that _existing decodes an escaped apostrophe through a variable so bash 3.2 round-trips it (Sol review, 2026-11-08)."
     },
     {
       "name": "wait-what",
