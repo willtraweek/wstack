@@ -246,8 +246,8 @@ version companions, generators, changelog format and gates.
 
 ```bash
 git submodule update --init
-bun test test
-bun test e2e
+bun run test
+bun run test:e2e
 gbrain skillpack doctor .
 ```
 

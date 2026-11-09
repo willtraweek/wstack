@@ -4,6 +4,27 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-08
+
+### Added
+- `state-machines`: find the implicit state machines in a repository starting
+  from the last inventory record, record each family with a keep, make-explicit,
+  bug or verify disposition, have it challenged, then hand fixes to implementers
+  and interleaving machines to `create-formal-verification-skill`. Added after
+  the 3 and 5 Nov catalog-ops runs of Steve Ruiz's prompt re-derived the same
+  inventory twice. <!-- wstack-release:state-machines-20261108 -->
+- `statechart`, tracked from Poteto's PStack at `6b03002`: check a TLA+ model
+  with TLC and draw it as a Mermaid statechart with the shortest path to each
+  rule that breaks. Instructions, scripts and explicit-only invocation are
+  preserved; only packaging metadata is added. Its first run installs TLC and
+  Java through mise and needs the network. `create-formal-verification-skill`
+  points at it for drawing the model it writes.
+
+### Changed
+- `bun run test` and `bun run test:e2e` now run only `./test/` and `./e2e/`, so a
+  vendored skill's own test suite (statechart ships one that needs Java and
+  TLC) is not picked up by the pack's unit run.
+
 ## [0.9.0] - 2026-11-08
 
 ### Added
@@ -12,18 +33,6 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   another), then answer the question asked about it. No GBrain filing, council
   or deep research without a request. Added after the 18 Oct to 8 Nov usage
   audit found seven link-drop threads with no matching route. <!-- wstack-release:usage-audit-20261108 -->
-
-- `state-machines`: find the implicit state machines in a repository starting
-  from the last inventory record, record each family with a keep, make-explicit,
-  bug or verify disposition, have it challenged, then hand fixes to implementers
-  and interleaving machines to `create-formal-verification-skill`. Added after
-  the 3 and 5 Nov catalog-ops runs of Steve Ruiz's prompt re-derived the same
-  inventory twice.
-- `statechart`, tracked from Poteto's PStack at `6b03002`: check a TLA+ model
-  with TLC and draw it as a Mermaid statechart with the shortest path to each
-  rule that breaks. Instructions, scripts and explicit-only invocation are
-  preserved; only packaging metadata is added. `create-formal-verification-skill`
-  points at it for drawing the model it writes.
 
 ### Changed
 - `ketchup` now covers a chat, a project or an epic. For project and epic scope
@@ -38,9 +47,6 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
   verification skill, and `architect` builds isolated candidates when a
   comparison needs them. `models.md` names Grok 4.7 as `look-at-this-tweet`'s
   X reader.
-- `bun run test` and `bun run test:e2e` now run only `./test/` and `./e2e/`, so a
-  vendored skill's own test suite (statechart ships one that needs Java and
-  TLC) is not picked up by the pack's unit run.
 - `capabilities.json` gains an `archived` status with `route_to`; catalog tests
   require archived owners to exist in git, stay out of both catalogs and carry
   no automatic edges.
