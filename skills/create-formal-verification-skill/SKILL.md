@@ -1,6 +1,6 @@
 ---
 name: create-formal-verification-skill
-version: 0.1.0
+version: 0.1.1
 description: Check a consequential invariant that ordinary tests cover poorly using a feasible formal or bounded check, and create a reusable project skill when warranted. Use for races, retries or state-machine properties; reuse existing verification before generating tooling.
 triggers:
   - "/create-formal-verification-skill"

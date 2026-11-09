@@ -752,6 +752,7 @@
       },
       "local_only": [
         "agents/openai.yaml",
+        "references/gbrain-files.json",
         "routing-eval.jsonl"
       ],
       "notes": "Original instructions, scripts and explicit-only invocation are preserved verbatim. Local frontmatter adds only skillpack packaging and provenance; Codex metadata preserves the invocation policy. Taken 2026-11-08 after poteto paired it with create-formal-verification-skill (x.com/poteto/status/2119521036660314339)."
@@ -1377,7 +1378,7 @@
             "skills/recall",
             "skills/show-me-your-work"
           ],
-          "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; \u201ckeep going\u201d does not trigger it.",
+          "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; “keep going” does not trigger it.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/skills/poteto-mode/playbooks/pause-safely.md": "skills/recall/references/pause-safely.md"
@@ -1991,6 +1992,17 @@
             "pstack/skills/show-me-your-work/references/decision-log-template.tsv": "skills/show-me-your-work/references/decision-log-template.tsv",
             "pstack/skills/show-me-your-work/scripts/log.sh": "skills/conventions/scripts/wstack-state.mjs"
           }
+        },
+        {
+          "id": "statechart",
+          "path": "pstack/skills/statechart/",
+          "treatment": "tracked",
+          "state": "active",
+          "owners": [
+            "skills/statechart"
+          ],
+          "reason": "Vendor the TLC checker and Mermaid statechart compiler verbatim with explicit-only invocation, as the 2026-10-29 council agreed for a later adoption; taken 2026-11-08 after poteto paired it with create-formal-verification-skill. Local additions are packaging metadata.",
+          "tracked_skill": "statechart"
         },
         {
           "id": "swarm",
