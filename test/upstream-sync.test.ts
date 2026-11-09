@@ -222,11 +222,11 @@ describe('ownership-aware vendoring with local Git fixtures (no network)', () =>
 describe('PStack disposition registry', () => {
   const registry = JSON.parse(readFileSync(join(ROOT, 'skills/_vendored.json'), 'utf8'));
   const p = registry.packages.find((p: any) => p.name === 'pstack');
-  it('preserves independent provenance and has all 58 skill / 23 playbook dispositions', () => {
+  it('preserves independent provenance and has all 59 skill / 23 playbook dispositions', () => {
     expect(p.pinned_commit).toBe('75fabace38ce507ee044546eaca64167c8c1e21b');
     expect(p.license_path).toBe('pstack/LICENSE'); expect(p.inventory_roots).toContain('pstack/');
     const skills = p.dispositions.filter((d: any) => /^pstack\/(skills\/[^/]+\/|automations\/benny\/skills\/[^/]+\/)$/.test(d.path));
-    expect(skills).toHaveLength(58);
+    expect(skills).toHaveLength(59);
     expect(skills.filter((d: any) => d.id.startsWith('principle-'))).toHaveLength(24);
     expect(skills.filter((d: any) => d.treatment === 'excluded')).toHaveLength(3);
     expect(p.dispositions.filter((d: any) => d.path.includes('/playbooks/'))).toHaveLength(23);

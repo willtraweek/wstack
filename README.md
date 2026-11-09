@@ -74,6 +74,8 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`tdd`](skills/tdd/SKILL.md) | Implement a feature or fix through a failing behavior test followed by the smallest passing change. |
 | [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Create, register or maintain a project verification skill, proven by driving a real user journey with existing tools. |
 | [`create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) | Check a consequential invariant that ordinary tests cover poorly using a feasible formal or bounded check, and create a reusable project skill when warranted. |
+| [`state-machines`](skills/state-machines/SKILL.md) | Find the implicit state machines, starting from the last inventory record; record keep, make-explicit, bug or verify for each; hand off the fixes and the formal checks. |
+| [`statechart`](skills/statechart/SKILL.md) | Check a TLA+ model with TLC and draw it as a Mermaid statechart, with the shortest path to each rule that breaks. Poteto's original; say "/statechart". |
 | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | Design and vet measurements using the project's existing harness, with correct-work and error checks alongside speed or quality. |
 
 ### Explain, write and build
@@ -244,8 +246,8 @@ version companions, generators, changelog format and gates.
 
 ```bash
 git submodule update --init
-bun test test
-bun test e2e
+bun run test
+bun run test:e2e
 gbrain skillpack doctor .
 ```
 

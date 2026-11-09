@@ -4,6 +4,32 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-08
+
+### Added
+- `state-machines`: find the implicit state machines in a repository starting
+  from the last inventory record, record each family with a keep, make-explicit,
+  bug or verify disposition, have it challenged, then hand fixes to implementers
+  and interleaving machines to `create-formal-verification-skill`. Added after
+  the 3 and 5 Nov catalog-ops runs of Steve Ruiz's prompt re-derived the same
+  inventory twice. <!-- wstack-release:state-machines-20261108 -->
+- `statechart`, tracked from Poteto's PStack at `6b03002`: check a TLA+ model
+  with TLC and draw it as a Mermaid statechart with the shortest path to each
+  rule that breaks. Instructions, scripts and explicit-only invocation are
+  preserved, including the executable bits on its launcher and Java test
+  helper; only packaging metadata and a tracked `pstack/skills/statechart/`
+  disposition are added. Its first run installs TLC and Java through mise and
+  needs the network unless `TLA2TOOLS` and `JAVA` are set.
+  `create-formal-verification-skill` points at it for drawing the model it
+  writes.
+
+### Changed
+- `bun run test` and `bun run test:e2e` now run only `./test/` and `./e2e/`, so a
+  vendored skill's own test suite (statechart ships one that needs Java and
+  TLC) is not picked up by the pack's unit run.
+- `create-formal-verification-skill` 0.1.1 names `/statechart` as the checker
+  and chart for a TLA+ state machine it writes.
+
 ## [0.9.0] - 2026-11-08
 
 ### Added
