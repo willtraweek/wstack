@@ -45,7 +45,7 @@ flowchart LR
 | Implicit state machines | `state-machines` inventories them from the last record forward with dispositions; `create-formal-verification-skill` models the ones several actors fight over; `/statechart` draws the model. |
 | Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants, and `/statechart` to check and draw a TLA+ model of the states. |
 | Performance or experimental claims | `benchmark-checklist` with the existing project harness. |
-| Standalone docs or focused code guidance | `technical-writing`, `typescript-best-practices` or `no-comments`, according to the result. |
+| Standalone docs or focused code guidance | `technical-writing`, `typescript-best-practices`, `no-comments` or `prune-tests`, according to the result. |
 | Explicit request to use unslop | `unslop` applies Poteto's original prose-editing checklist, including its punctuation rules. It does not run automatically. |
 | Useful independent work slices | `swarm` plus the host's native tasks/worktrees; one parent integrates. |
 | Hard decision, interview or unattended panel | `adversarial-thinking` for dialogue, `grilling` for a requested interview, `auto-council` for an unattended panel. `grilling` records settled decisions through `domain-modeling` when asked. |
@@ -68,13 +68,14 @@ branch push and PR creation/update. Once review and required checks pass, ship
 opens or updates the actual PR without another permission prompt. Explicit
 local-only, draft-only or no-push instructions still limit that scope.
 
-`ship` owns comment cleanup through `no-comments` before review, independent
+`ship` owns comment cleanup through `no-comments` and pruning of its own tests
+through `prune-tests` before review, independent
 review through `interrogate`, supported repairs, affected verification, the
 documentation-impact audit and updates, stable version/changelog preparation,
 and the current PR's merge-ready handoff. A `sol-loop` approval, or a `council`
 round where every member is satisfied or has only nits open (the Gemini guest
 does not count), completes ship's review step when it covers the current diff.
-Files the comment cleanup changes after such a review are reviewed again.
+Files the comment or test cleanup changes after such a review are reviewed again.
 `technical-writing` can
 return substantial prose work to ship. Audit the final candidate's behavior,
 commands, configuration, examples, nested docs/templates and diagram drift;

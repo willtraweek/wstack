@@ -4,6 +4,21 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-17
+
+### Added
+- `prune-tests`, tracked from caldoai/skills at `bd73b2e`: delete or rewrite
+  tests that guard no behavior (tests of removed code, tests no change could
+  fail, tests tied to the implementation, duplicates) and production code that
+  only served them. Upstream instructions are preserved; only packaging
+  metadata and a fuller routing description are added.
+  <!-- wstack-release:prune-tests-20261117 -->
+
+### Changed
+- `ship` 0.4.0 runs `prune-tests` before review on the tests its diff adds or
+  edits and on tests the change left guarding removed code. The rest of the
+  suite is left alone; a wider pruning need is reported as a finding.
+
 ## [0.10.0] - 2026-11-08
 
 ### Added

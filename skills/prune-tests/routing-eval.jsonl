@@ -1,0 +1,6 @@
+// Routing eval fixtures for skills/prune-tests.
+{"intent": "/prune-tests src/billing", "expected_skill": "prune-tests"}
+{"intent": "Prune the tests that guard no behavior in this repo", "expected_skill": "prune-tests"}
+{"intent": "Prune tests that only assert private state or mock the unit under test", "expected_skill": "prune-tests"}
+{"intent": "Write a failing test first for the discount bug", "expected_skill": "tdd"}
+{"intent": "Why is this test flaky?", "expected_skill": null}
