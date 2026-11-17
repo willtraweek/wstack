@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.3.5
+version: 0.4.0
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -41,11 +41,15 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    Preserve unrelated files and commits. On resume, read the PR's
    `wstack-ship` receipt alongside current Git/forge state; follow
    [resume and evidence](references/evidence.md).
-2. **Clean up comments.** Before review, run `no-comments` in cleanup mode on the
+2. **Clean up comments and tests.** Before review, run `no-comments` in cleanup mode on the
    change's own diff, so reviewers see the cleaned code. The ship request
    authorizes that cleanup; leave comments outside the diff alone. Small repairs
    that replace a comment, such as a clearer name, are in scope. Record a larger
    structural fix as a finding instead of redesigning the change at ship time.
+   Then run `prune-tests` on the tests the diff adds or edits, and on tests the
+   change left guarding code it removed. Leave the rest of the suite alone; a
+   wider pruning need is a finding. Keep a pruned test's behavior covered: rewrite
+   it against that behavior rather than dropping coverage the change relies on.
    A review from before the cleanup, such as full-send's `sol-loop`, no longer
    covers the files it changed, so the next step reviews them.
 3. **Review independently.** A `sol-loop` approval, or a `council` round where

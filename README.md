@@ -72,6 +72,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | Skill | Result |
 | --- | --- |
 | [`tdd`](skills/tdd/SKILL.md) | Implement a feature or fix through a failing behavior test followed by the smallest passing change. |
+| [`prune-tests`](skills/prune-tests/SKILL.md) | Delete or rewrite tests that guard no behavior: removed code, nothing a change could break, implementation details or duplicates. From caldoai; `ship` runs it on its own tests. |
 | [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Create, register or maintain a project verification skill, proven by driving a real user journey with existing tools. |
 | [`create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) | Check a consequential invariant that ordinary tests cover poorly using a feasible formal or bounded check, and create a reusable project skill when warranted. |
 | [`state-machines`](skills/state-machines/SKILL.md) | Find the implicit state machines, starting from the last inventory record; record keep, make-explicit, bug or verify for each; hand off the fixes and the formal checks. |

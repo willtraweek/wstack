@@ -93,6 +93,10 @@
       "path": "no-comments/SKILL.md"
     },
     {
+      "name": "prune-tests",
+      "path": "prune-tests/SKILL.md"
+    },
+    {
       "name": "recall",
       "path": "recall/SKILL.md"
     },

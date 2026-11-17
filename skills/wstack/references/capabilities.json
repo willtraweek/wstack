@@ -735,6 +735,31 @@
       ]
     },
     {
+      "name": "prune-tests",
+      "status": "available",
+      "owner": "skills/prune-tests/SKILL.md",
+      "purpose": "Delete or rewrite tests that guard no behavior: tests of removed code, tests no change could fail, implementation-tied tests and duplicates, plus production code that only served them.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Pruning or cleaning up a test suite or path is requested.",
+          "input": "Task scope, target path and known decisions.",
+          "output": "Deleted or rewritten tests with the reason for each, and removed test-only production code.",
+          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
+        },
+        {
+          "caller": "ship",
+          "when": "Before independent review, prune tests in the change's own diff and tests the change left guarding removed code.",
+          "input": "Diff identity, task scope and known decisions.",
+          "output": "Pruned or rewritten tests within the diff's reach; suite-wide pruning becomes a finding, not ship work.",
+          "return_to_parent": "Return to ship; it keeps review, PR and release ownership."
+        }
+      ]
+    },
+    {
       "name": "recall",
       "status": "available",
       "owner": "skills/recall/SKILL.md",

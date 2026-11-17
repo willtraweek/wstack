@@ -40,6 +40,7 @@ map for the exact owner and incoming helper contract.
 | Explicit request to use unslop | `unslop`; apply the original upstream editing checklist to the supplied writing. Preserve its explicit-only invocation. |
 | TypeScript model or validation guarantees | `typescript-best-practices`; distinguish transport from domain and validate runtime invariants. |
 | Focused comment and suppression audit | `no-comments`; preserve unresolved safety intent and repair supported structural issues; never a blanket deletion pass. `ship` runs it on its own diff before review. |
+| Prune tests that guard no behavior | `prune-tests`; deletes or rewrites tests of removed code, tests no change could fail, implementation-tied tests and duplicates, plus production code that only served them. Upstream instructions preserved. `ship` runs it on its own diff's tests before review. |
 | Test-first implementation/regression | `tdd`; reuse known contracts and show the intended failure before the passing change. No second public tdd. |
 | Requested interview | `grilling`; research observable facts independently. Critique alone does not imply an interview. |
 | Simpler module/interface design | `codebase-design`; scoped interface judgment and conditional behavior-preserving refactoring. Broader exploration stays with architect. |

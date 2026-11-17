@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prune tests"
+  short_description: "Delete or rewrite tests that guard no behavior"
+policy:
+  allow_implicit_invocation: true
