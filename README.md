@@ -51,7 +51,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on your behalf. Used automatically. |
 | [`interrogate`](skills/interrogate/SKILL.md) | Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. |
 | [`sol-loop`](skills/sol-loop/SKILL.md) | Reviews a change with GPT Sol in a loop until both agents agree. Say "sol loop". |
-| [`council`](skills/council/SKILL.md) | Gets review from four models from different providers (GPT Astra, Claude Opus, Muse Wonder Full, Grok 4.7), and loops until they agree, for up to 3 rounds. Say "council". |
+| [`council`](skills/council/SKILL.md) | Gets review from five models from different providers (GPT Astra, Claude Opus, Muse Wonder Full, Grok 4.7, Gemini 4 Neon), and loops until they agree, for up to 3 rounds. Say "council". |
 | [`swarm`](skills/swarm/SKILL.md) | Coordinate useful parallel workers with exact revisions, isolated outputs and a consolidated coverage report. |
 | [`wizard`](skills/wizard/SKILL.md) | Generate a guided script for setup or cutover steps that require human access or judgment. |
 

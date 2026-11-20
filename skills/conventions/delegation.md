@@ -23,7 +23,7 @@ the parent's conversation. Supply a capsule containing:
 - Start every child with a fresh context window, never a fork of the parent
   conversation. Some hosts fork by default; a forked child inherits the parent's
   context and conclusions, which defeats independent review and research.
-- Select `gpt-6.1-sol` for every seat unless Will names another model;
+- Select `gpt-6.2-sol` for every seat unless Will names another model;
   `interrogate` reviewers and `auto-council` seats use the council roster.
   Follow [models](models.md). Carry the full-gate attempt count and remaining budget;
   the owner commissions gates in workers and never executes one itself.
