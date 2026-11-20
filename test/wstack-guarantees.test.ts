@@ -21,8 +21,8 @@ test('ingestion and longform declare the established filing authority with expli
 
 test('source analysis and X roles use the shared Sol default with task precedence', () => {
   const models = read('conventions/models.md');
-  expect(models).toMatch(/`source_analyst`.*`gpt-6\.1-sol`/);
-  expect(models).toMatch(/`x_research`.*`gpt-6\.1-sol`.*actual X access/);
+  expect(models).toMatch(/`source_analyst`.*`gpt-6\.2-sol`/);
+  expect(models).toMatch(/`x_research`.*`gpt-6\.2-sol`.*actual X access/);
   expect(models).toMatch(/unless\s+Will names another model/);
   expect(read('ingestion-thread/SKILL.md')).toContain('`source_analyst`');
   expect(read('longform-digest/references/workers.md')).toContain('`source_analyst`');
@@ -31,23 +31,26 @@ test('source analysis and X roles use the shared Sol default with task precedenc
 test('model roles default to Sol or the council roster, never use Google models and gate Fable', () => {
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
-  expect(models).toContain('All subagents default to GPT-6.1-sol (`gpt-6.1-sol`), including skill-spawned reviewers');
+  expect(models).toContain('All subagents default to GPT-6.2-sol (`gpt-6.2-sol`), including skill-spawned reviewers');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats use the council roster below instead.');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats draw from it');
-  // Will's confirmed roster (2026-10-26): four providers; Astra replaces Sol; Muse Wonder Full and Grok 4.7 included.
-  for (const member of ['`gpt-6-astra`', 'the latest Claude Opus', '`muse-wonder-full-1.0`', '`grok-4.7`']) expect(models).toContain(member);
+  // Will's confirmed roster (2026-10-26, Neon added 2026-11-20): five providers; Astra replaces Sol.
+  for (const member of ['`gpt-6-astra`', 'the latest Claude Opus', '`muse-wonder-full-1.0`', '`grok-4.7`', '`gemini-4-neon`']) expect(models).toContain(member);
+  expect(models).toContain('`council` uses all five');
+  expect(models).toContain('Will added Neon as a full, scored member on 2026-11-20');
   expect(models).toContain('starting with Astra');
   expect(read('auto-council/SKILL.md').replace(/\s+/g, ' ')).toContain('Seats draw from the council roster');
   expect(models).toContain('Never use any Google model, including Gemini');
-  expect(models).toContain('That includes Gemini 4 Argon and anything served through Antigravity.');
+  expect(models).toContain('except Gemini 4 Neon as a council roster member (below). That includes Gemini 4 Argon and anything else served through Antigravity.');
+  expect(models).toContain('Neon is the only Google model allowed outside the Argon guest seat, and only in this roster');
   // The jester guest is the only Google exception: council-only, read-only and unscored.
-  expect(models).toContain('The single exception: `council` may seat Gemini 4 Argon as a read-only guest whose score is ignored');
+  expect(models).toContain('The Argon exception: `council` may seat Gemini 4 Argon as a read-only guest whose score is ignored');
   const council = read('council/SKILL.md').replace(/\s+/g, ' ');
   expect(council).toContain('but ignore its score');
   expect(council).toContain('Keep the guest read-only in every case');
   expect(council).toContain('its findings never drive changes, extra rounds or the satisfaction check');
   expect(models).toContain('it is never a member or a replacement');
-  expect(models).toContain('in any role, alone or alongside another model.');
+  expect(models).toContain('in any role, alone or alongside another model, except Gemini 4 Neon');
   expect(models).toContain("only with Will's manual approval for the task");
   expect(models).toContain('a parent already on Fable is not approval');
   expect(models).toContain('When Will authorizes another model choice for which Fable would otherwise be selected, use Claude Opus instead.');
@@ -57,7 +60,7 @@ test('model roles default to Sol or the council roster, never use Google models 
   for (const row of raw.split('\n').filter(line => line.startsWith('| `'))) {
     expect(row).not.toMatch(/gemini|fable/i);
     // Council seats follow the roster; every other role defaults to Sol.
-    expect(row).toContain(row.startsWith('| `council_seat`') ? 'council roster' : '`gpt-6.1-sol`');
+    expect(row).toContain(row.startsWith('| `council_seat`') ? 'council roster' : '`gpt-6.2-sol`');
   }
 });
 

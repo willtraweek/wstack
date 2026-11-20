@@ -4,6 +4,18 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-20
+
+### Changed
+- The council roster gains Gemini 4 Neon (`gemini-4-neon`, through
+  Antigravity) as a fifth, full, scored member, so `council` now seats five
+  providers and `interrogate` and `auto-council` seats may draw Neon. Neon is
+  the only Google model allowed outside the Argon guest seat, and only in the
+  roster; Gemini 4 Argon stays a read-only, unscored guest.
+  <!-- wstack-release:council-neon-20261120 -->
+- The shared subagent default moves from GPT-6.1-sol to GPT-6.2-sol
+  (`gpt-6.2-sol`) in every role and skill that names it.
+
 ## [0.11.0] - 2026-11-17
 
 ### Added
