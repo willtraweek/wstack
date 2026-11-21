@@ -52,7 +52,16 @@ def run(args, timeout=15, check=True):
             # installation lock, just like a timeout.
             try:
                 if IS_WINDOWS:
-                    proc.kill()
+                    # Kill the full process tree so git-remote-https/ssh children
+                    # cannot keep stdout/stderr pipes open and hang communicate().
+                    killed = subprocess.run(
+                        ["taskkill", "/T", "/F", "/PID", str(proc.pid)],
+                        stdin=subprocess.DEVNULL,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    if killed.returncode != 0:
+                        proc.kill()
                 else:
                     os.killpg(proc.pid, signal.SIGKILL)
             except (ProcessLookupError, OSError):
@@ -200,7 +209,8 @@ def finish_update(state, path):
         )
         linked, code = run(link_cmd, timeout=30, check=False)
         if code not in (0, 3):
-            raise UpdateError("Skill relinking or managed-reference refresh failed; run scripts/link-skills.sh for diagnostics")
+            diag = "python3 scripts/wstack-setup.py link" if IS_WINDOWS else "scripts/link-skills.sh"
+            raise UpdateError(f"Skill relinking or managed-reference refresh failed; run {diag} for diagnostics")
     except (UpdateError, OSError) as error:
         return result("UPDATE_INCOMPLETE", **pending, reason=str(error),
                       recovery="The checkout advanced but setup did not finish. Resolve submodule/access issues, then rerun update. No rollback was performed.")

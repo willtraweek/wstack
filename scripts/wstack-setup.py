@@ -25,6 +25,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from urllib.parse import unquote, urlsplit
 
@@ -91,7 +92,15 @@ def is_link(path):
         return True
     if IS_WINDOWS and os.path.lexists(p):
         try:
-            return bool(os.lstat(p).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+            st = os.lstat(p)
+            if not (st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                return False
+            tag = getattr(st, "st_reparse_tag", 0)
+            link_tags = (
+                getattr(stat, "IO_REPARSE_TAG_SYMLINK", 0xA000000C),
+                getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", 0xA0000003),
+            )
+            return tag in link_tags
         except OSError:
             return False
     return False
@@ -110,12 +119,15 @@ def create_link(link_path, target):
     if not IS_WINDOWS:
         link_path.symlink_to(target_str)
         return
-    is_dir = os.path.isdir(target_str)
+    resolved_target = Path(target_str)
+    if not resolved_target.is_absolute():
+        resolved_target = (link_path.parent / resolved_target).resolve()
+    is_dir = resolved_target.is_dir()
     try:
         os.symlink(target_str, link_path, target_is_directory=is_dir)
     except OSError as error:
         if getattr(error, "winerror", None) == 1314 and is_dir:
-            _winapi.CreateJunction(target_str, str(link_path))
+            _winapi.CreateJunction(str(resolved_target), str(link_path))
         else:
             raise
 
@@ -412,7 +424,15 @@ def lock(path):
     fd = os.open(path, flags, 0o600)
     with os.fdopen(fd, "a") as stream:
         if IS_WINDOWS:
-            msvcrt.locking(stream.fileno(), msvcrt.LK_LOCK, 1)
+            # msvcrt.LK_LOCK gives up after ~10s with EDEADLK; poll LK_NBLCK to
+            # match fcntl.flock(LOCK_EX) blocking semantics.
+            while True:
+                stream.seek(0)
+                try:
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    time.sleep(0.05)
             try:
                 yield
             finally:
@@ -479,6 +499,7 @@ def apply(path, desired):
         if os.path.lexists(path) and not is_link(path):
             raise InstallError(f"Registration became a real entry after planning: {path}; rerun")
         if IS_WINDOWS:
+            # Windows cannot atomically os.replace() an existing directory link/junction.
             if is_link(path):
                 remove_link(path)
             create_link(path, desired["target"])
@@ -1073,7 +1094,7 @@ def install_hook():
     hook = Path(git(ROOT, "rev-parse", "--git-path", "hooks")) / "post-merge"
     if not hook.is_absolute():
         hook = ROOT / hook
-    if hook.exists() and HOOK_MARKER not in hook.read_text():
+    if hook.exists() and HOOK_MARKER not in hook.read_text(encoding="utf-8"):
         print(f"HOOK_SKIPPED {hook}: foreign hook; invoke scripts/link-skills.sh from it explicitly", file=sys.stderr)
         return
     text = ('#!/bin/sh\n' + HOOK_MARKER + '\n'
@@ -1158,7 +1179,10 @@ def main():
         # then invokes the normal linker. Both command names share one state file.
         cmd = [sys.executable, str(ROOT / "scripts/skillpack-update.py"), *(args.update_args or ["update"])]
         if IS_WINDOWS:
-            return subprocess.call(cmd)
+            try:
+                return subprocess.call(cmd)
+            except KeyboardInterrupt:
+                return 130
         os.execv(sys.executable, cmd)
     if (args.command not in ("link", "doctor") and os.environ.get("SKILLPACK_TARGETS")
             and not os.environ.get("WSTACK_HOME") and not isolated_home()):
