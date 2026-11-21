@@ -11,7 +11,7 @@ including configured custom models, supported options and restrictions.
 | --- | --- |
 | `implementer` | `gpt-6.2-sol` |
 | `reviewer` | `gpt-6.2-sol`, independent context; `interrogate` draws from the council roster |
-| `council_seat` | council roster, led by `gpt-6-astra` |
+| `council_seat` | council roster, led by `gpt-6.2-astra` |
 | `researcher` | `gpt-6.2-sol` |
 | `source_analyst` | `gpt-6.2-sol` |
 | `x_research` | `gpt-6.2-sol`, with actual X access |
@@ -31,10 +31,11 @@ choice for which Fable would otherwise be selected, use Claude Opus instead.
 These restrictions remain from Will's 2026-10-19 ship instructions (scope:
 global); the Oct 20 default replaces the earlier Grok and role-specific defaults.
 
-The council roster is one strong model from each of five providers: GPT Astra
-(`gpt-6-astra`), the latest Claude Opus, Muse Wonder Full
+The council roster is one strong model from each of five providers: GPT-6.2 Astra
+(`gpt-6.2-astra`), the latest Claude Opus, Muse Wonder Full
 (`muse-wonder-full-1.0`), Grok 4.7 (`grok-4.7`) and Gemini 4 Neon
 (`gemini-4-neon`, served through Antigravity), unless Will names others.
+Will upgraded the Astra seat to 6.2 on 2026-11-21 (scope: this roster).
 Astra takes Sol's place here, and Muse Wonder Full is the only Muse model for this
 roster. `council` uses all five, which overrides the three-delegate default in its
 text. `interrogate` reviewers and `auto-council` seats draw from it, starting with

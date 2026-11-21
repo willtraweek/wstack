@@ -35,7 +35,7 @@ test('model roles default to Sol or the council roster, restrict Google models t
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats use the council roster below instead.');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats draw from it');
   // Will's confirmed roster (2026-10-26, Neon added 2026-11-20): five providers; Astra replaces Sol.
-  for (const member of ['`gpt-6-astra`', 'the latest Claude Opus', '`muse-wonder-full-1.0`', '`grok-4.7`', '`gemini-4-neon`']) expect(models).toContain(member);
+  for (const member of ['`gpt-6.2-astra`', 'the latest Claude Opus', '`muse-wonder-full-1.0`', '`grok-4.7`', '`gemini-4-neon`']) expect(models).toContain(member);
   expect(models).toContain('`council` uses all five');
   expect(models).toContain('Will added Neon as a full, scored member on 2026-11-20');
   expect(models).toContain('starting with Astra');

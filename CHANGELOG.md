@@ -4,6 +4,13 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-11-21
+
+### Changed
+- The council Astra seat now uses GPT-6.2 Astra (`gpt-6.2-astra`), including
+  reviewers and auto-council seats drawn from the shared roster.
+  <!-- wstack-release:council-astra62-20261121 -->
+
 ## [0.12.1] - 2026-11-21
 
 ### Removed
