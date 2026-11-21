@@ -30,9 +30,6 @@ a parent already on Fable is not approval. When Will authorizes another model
 choice for which Fable would otherwise be selected, use Claude Opus instead.
 These restrictions remain from Will's 2026-10-19 ship instructions (scope:
 global); the Oct 20 default replaces the earlier Grok and role-specific defaults.
-The Argon exception: `council` may seat Gemini 4 Argon as a read-only guest
-whose score is ignored, only to record its mistakes under `GEMINI_FLUB`; it is
-never a member or a replacement (Will, 2026-10-26; scope: council).
 
 The council roster is one strong model from each of five providers: GPT Astra
 (`gpt-6-astra`), the latest Claude Opus, Muse Wonder Full
@@ -45,9 +42,9 @@ Astra and spreading further seats across the other four. Will agreed to that use
 and confirmed the first four members on 2026-10-26 (scope: council, interrogate,
 auto-council). Will added Neon as a full, scored member on 2026-11-20, after it
 held a weighted seat in his 19 Nov catalog-ops audit: its findings and score count
-like any other member's. Neon is the only Google model allowed outside the Argon
-guest seat, and only in this roster; Argon stays a read-only guest. If Antigravity
-cannot open a Neon session, report the gap rather than substituting.
+like any other member's. Neon is the only Google model allowed, and only in this
+roster. If Antigravity cannot open a Neon session, report the gap rather than
+substituting.
 
 `look-at-this-tweet` reads X through Grok 4.7, the roster model with X access,
 unless Will names another model (Will's repeated instruction "have grok look at

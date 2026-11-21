@@ -1,7 +1,7 @@
 ---
 name: council
 description: Trigger this if the user says 'council'.
-version: 0.1.1
+version: 0.1.2
 triggers:
   - "council review"
   - "council feedback"
@@ -16,7 +16,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/council
   conventions: skills/conventions/policy.md
-  notes: "Upstream instructions preserved except a round limit and a read-only Gemini guest section Will approved on 2026-10-26 (Theo's guest text predates its upstream release); otherwise only skillpack packaging metadata is added. Will's council roster lives in skills/conventions/models.md."
+  notes: "Upstream instructions preserved except a round limit; otherwise only skillpack packaging metadata is added. Will's council roster lives in skills/conventions/models.md."
 ---
 
 # Council
@@ -74,13 +74,3 @@ disputed.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.
-
-If available through Antigravity, add Gemini 4 Argon as a guest with the same
-brief, but ignore its score. In the final reply, log anything funny it says
-or does under `GEMINI_FLUB`, with quote or action and task ID; omit if none.
-The guest is not one of the three members: its findings never drive changes,
-extra rounds or the satisfaction check, and it never replaces a missing member.
-Keep the guest read-only in every case: its brief forbids edits, commits,
-pushes and comments. In T3 Code, also run it with `isolation: "worktree"` so a
-stray edit lands in a separate checkout; that is a safeguard, not a permission
-limit.

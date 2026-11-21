@@ -120,7 +120,7 @@ Refresh is not a prerequisite for routine work or recurring full-history mining.
 
 Use the shared [host capabilities](hosts.md) and [model roles](models.md) when
 needed. Every model choice follows models.md, including `council` members: no
-Google model in any role except council's read-only Gemini guest, and Claude
+Google model in any role except Gemini 4 Neon as a council roster member, and Claude
 Fable only with Will's approval. Leaf
 outcome contracts remain usable without optional personal context.
 

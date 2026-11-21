@@ -4,6 +4,14 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-11-21
+
+### Removed
+- Removed the council jester guest, its Gemini 4 Argon exception and flub logging.
+  Gemini 4 Neon remains a full, scored council member.
+  Council 0.1.2 and ship 0.4.1 remove the guest instructions from review workflows.
+  <!-- wstack-release:remove-council-jester-20261121 -->
+
 ## [0.12.0] - 2026-11-20
 
 ### Changed

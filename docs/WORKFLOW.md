@@ -73,8 +73,7 @@ through `prune-tests` before review, independent
 review through `interrogate`, supported repairs, affected verification, the
 documentation-impact audit and updates, stable version/changelog preparation,
 and the current PR's merge-ready handoff. A `sol-loop` approval, or a `council`
-round where every member is satisfied or has only nits open (the Gemini guest
-does not count), completes ship's review step when it covers the current diff.
+round where every member is satisfied or has only nits open, completes ship's review step when it covers the current diff.
 Files the comment or test cleanup changes after such a review are reviewed again.
 `technical-writing` can
 return substantial prose work to ship. Audit the final candidate's behavior,
