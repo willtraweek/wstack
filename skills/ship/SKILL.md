@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.4.0
+version: 0.4.1
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -53,8 +53,7 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    A review from before the cleanup, such as full-send's `sol-loop`, no longer
    covers the files it changed, so the next step reviews them.
 3. **Review independently.** A `sol-loop` approval, or a `council` round where
-   every member is satisfied or has only nits open before the round limit (the
-   Gemini guest does not count), completes this step when it covers the current
+   every member is satisfied or has only nits open before the round limit, completes this step when it covers the current
    diff. A rebase keeps it current when `git range-diff` shows the diff unchanged.
    Otherwise reuse eligible recorded reviews first; use `interrogate` for remaining
    coverage of the actual diff and relevant callers/invariants, with reviewer

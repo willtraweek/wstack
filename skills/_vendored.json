@@ -242,7 +242,7 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved except a local round limit (3 rounds unless Will asks for more; Will, 2026-10-26); local frontmatter adds only skillpack packaging and provenance. Will's council roster lives in skills/conventions/models.md because upstream's Gemini example conflicts with the Google ban. The local Gemini 4 Argon guest section copies Theo's posted text ahead of its upstream release and adds read-only and no-influence rules; it is one of Will's two exceptions to the Google ban (2026-10-26); the other is Gemini 4 Neon as a full roster member (2026-11-20). Reconcile it by hand when upstream publishes its own version."
+      "notes": "Upstream instructions preserved except a local round limit (3 rounds unless Will asks for more; Will, 2026-10-26); local frontmatter adds only skillpack packaging and provenance. Will's council roster lives in skills/conventions/models.md because upstream's Gemini example conflicts with the Google ban. The former Gemini 4 Argon guest section was removed at Will's request on 2026-11-21. Gemini 4 Neon remains a full roster member (2026-11-20), the sole council exception to the Google ban."
     },
     {
       "name": "full-send",
