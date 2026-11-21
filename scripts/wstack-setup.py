@@ -12,14 +12,12 @@ After retirement, any returning legacy registration or hook fails doctor.
 import argparse
 from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
-import fcntl
 import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
 import plistlib
-import pwd
 import re
 import shlex
 import shutil
@@ -29,6 +27,14 @@ import sys
 import tempfile
 import uuid
 from urllib.parse import unquote, urlsplit
+
+IS_WINDOWS = os.name == "nt"
+if IS_WINDOWS:
+    import _winapi
+    import msvcrt
+else:
+    import fcntl
+    import pwd
 
 # Importing the existing updater's validator must not dirty the install clone.
 sys.dont_write_bytecode = True
@@ -58,8 +64,17 @@ def absolute(path):
     return Path(os.path.abspath(os.path.expanduser(str(path))))
 
 
+def real_home():
+    if IS_WINDOWS:
+        return Path(os.environ.get("USERPROFILE") or Path.home()).resolve()
+    return Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+
+
 def home():
-    return absolute(os.environ.get("HOME") or pwd.getpwuid(os.getuid()).pw_dir)
+    env_home = os.environ.get("HOME")
+    if env_home:
+        return absolute(env_home)
+    return absolute(str(real_home()))
 
 
 def state_root():
@@ -67,7 +82,52 @@ def state_root():
 
 
 def isolated_home():
-    return home().resolve() != Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    return home().resolve() != real_home()
+
+
+def is_link(path):
+    p = Path(path)
+    if p.is_symlink():
+        return True
+    if IS_WINDOWS and os.path.lexists(p):
+        try:
+            return bool(os.lstat(p).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+        except OSError:
+            return False
+    return False
+
+
+def read_link(path):
+    target = os.readlink(path)
+    if IS_WINDOWS and target.startswith("\\\\?\\"):
+        target = target[4:]
+    return target
+
+
+def create_link(link_path, target):
+    link_path = Path(link_path)
+    target_str = str(target)
+    if not IS_WINDOWS:
+        link_path.symlink_to(target_str)
+        return
+    is_dir = os.path.isdir(target_str)
+    try:
+        os.symlink(target_str, link_path, target_is_directory=is_dir)
+    except OSError as error:
+        if getattr(error, "winerror", None) == 1314 and is_dir:
+            _winapi.CreateJunction(target_str, str(link_path))
+        else:
+            raise
+
+
+def remove_link(path):
+    p = Path(path)
+    if not os.path.lexists(p):
+        return
+    if IS_WINDOWS and p.is_dir():
+        os.rmdir(p)
+    else:
+        p.unlink(missing_ok=True)
 
 
 def isolated():
@@ -218,7 +278,7 @@ def effective_name(path, foreign=False):
 
 
 def catalog():
-    manifest = json.loads((ROOT / "skills/manifest.json").read_text())
+    manifest = json.loads((ROOT / "skills/manifest.json").read_text(encoding="utf-8"))
     entries = {}
     for item in manifest["skills"]:
         name, rel = item["name"], Path(item["path"])
@@ -234,7 +294,7 @@ def catalog():
 
 
 def owned(path):
-    if not path.is_symlink():
+    if not is_link(path):
         return False
     source = path.resolve()
     for root in source.parents:
@@ -309,9 +369,9 @@ def digest(data):
 def fingerprint(path):
     if not os.path.lexists(path):
         return {"kind": "absent"}
-    mode = stat.S_IMODE(path.lstat().st_mode)
-    if path.is_symlink():
-        return {"kind": "symlink", "target": os.readlink(path)}
+    mode = 0 if IS_WINDOWS else stat.S_IMODE(path.lstat().st_mode)
+    if is_link(path):
+        return {"kind": "symlink", "target": read_link(path)}
     if path.is_file():
         return {"kind": "file", "sha256": digest(path.read_bytes()), "mode": mode}
     if path.is_dir():
@@ -321,22 +381,24 @@ def fingerprint(path):
 
 def descriptor_fingerprint(desired):
     if desired["kind"] == "file":
-        return {"kind": "file", "sha256": digest(desired["data"]), "mode": desired["mode"]}
+        return {"kind": "file", "sha256": digest(desired["data"]), "mode": 0 if IS_WINDOWS else desired["mode"]}
     return desired
 
 
 def atomic_write(path, data, mode=0o600):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
-        temporary = Path(out.name)
-        try:
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent)
+    temporary = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as out:
             out.write(data)
             out.flush()
-            os.fchmod(out.fileno(), mode)
+            if hasattr(os, "fchmod"):
+                os.fchmod(out.fileno(), mode)
             os.fsync(out.fileno())
-            os.replace(temporary, path)
-        finally:
-            temporary.unlink(missing_ok=True)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def save(path, data):
@@ -346,10 +408,22 @@ def save(path, data):
 @contextmanager
 def lock(path):
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW, 0o600)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(path, flags, 0o600)
     with os.fdopen(fd, "a") as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX)
-        yield
+        if IS_WINDOWS:
+            msvcrt.locking(stream.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                stream.seek(0)
+                try:
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
+        else:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            yield
 
 
 @contextmanager
@@ -366,20 +440,28 @@ def target_locks(extra=()):
         # Shared across install clones and WSTACK_HOME values, including aliases
         # of one provider directory. Keep lock files outside provider skill roots
         # and avoid creating ~/.wstack merely for an ordinary relink.
-        directory = Path("/tmp") / f"wstack-link-locks-{os.getuid()}"
-        directory.mkdir(mode=0o700, exist_ok=True)
-        info = directory.lstat()
-        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
-            raise InstallError(f"Unsafe registration lock directory: {directory}; require a private directory owned by the current user")
+        if IS_WINDOWS:
+            directory = Path(tempfile.gettempdir()) / f"wstack-link-locks-{os.environ.get('USERNAME', 'user')}"
+            directory.mkdir(exist_ok=True)
+            if not directory.is_dir() or is_link(directory):
+                raise InstallError(f"Unsafe registration lock directory: {directory}; require a private directory owned by the current user")
+        else:
+            directory = Path("/tmp") / f"wstack-link-locks-{os.getuid()}"
+            directory.mkdir(mode=0o700, exist_ok=True)
+            info = directory.lstat()
+            if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+                raise InstallError(f"Unsafe registration lock directory: {directory}; require a private directory owned by the current user")
         for target in roots:
             stack.enter_context(lock(directory / (digest(os.fsencode(target)) + ".lock")))
         yield
 
 
 def remove(path, *, restoring=False):
-    if not restoring and os.path.lexists(path) and not path.is_symlink():
+    if not restoring and os.path.lexists(path) and not is_link(path):
         raise InstallError(f"Registration became a real entry after planning: {path}; rerun")
-    if path.is_dir() and not path.is_symlink():
+    if is_link(path):
+        remove_link(path)
+    elif path.is_dir():
         shutil.rmtree(path)
     else:
         path.unlink(missing_ok=True)
@@ -394,14 +476,19 @@ def apply(path, desired):
         path.parent.mkdir(parents=True, exist_ok=True)
         # Existing symlinks are atomically replaced. Real entries are only
         # removed by explicit cutover, after the transaction backup is durable.
-        if os.path.lexists(path) and not path.is_symlink():
+        if os.path.lexists(path) and not is_link(path):
             raise InstallError(f"Registration became a real entry after planning: {path}; rerun")
-        temporary = path.parent / (".wstack-link-" + uuid.uuid4().hex)
-        try:
-            temporary.symlink_to(desired["target"])
-            os.replace(temporary, path)
-        finally:
-            temporary.unlink(missing_ok=True)
+        if IS_WINDOWS:
+            if is_link(path):
+                remove_link(path)
+            create_link(path, desired["target"])
+        else:
+            temporary = path.parent / (".wstack-link-" + uuid.uuid4().hex)
+            try:
+                temporary.symlink_to(desired["target"])
+                os.replace(temporary, path)
+            finally:
+                temporary.unlink(missing_ok=True)
 
 
 def managed_block(source):
@@ -423,7 +510,7 @@ def instruction_span(before, path):
 
 
 def instruction_change(path, block):
-    if path.is_symlink():
+    if is_link(path):
         raise InstallError(f"Instruction surface is a symlink; preserve it and configure the actual host surface explicitly: {path}")
     before = path.read_bytes() if path.exists() else b""
     span = instruction_span(before, path)
@@ -518,10 +605,10 @@ def initialize():
     for directory in ("logs", "cache", "tmp", "projects"):
         (root / directory).mkdir(parents=True, exist_ok=True)
     for name in ("config.json", "preferences.md", "install.json"):
-        if (root / name).is_symlink():
+        if is_link(root / name):
             raise InstallError(f"State file is a symlink; preserve it and choose an ordinary WSTACK_HOME file: {root / name}")
     path = root / "config.json"
-    config = json.loads(path.read_text()) if path.exists() else {}
+    config = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     if not isinstance(config, dict) or not isinstance(config.get("model_roles", {}), dict):
         raise InstallError(f"Invalid wstack config; preserve and repair {path}")
     changed = not path.exists()
@@ -548,7 +635,7 @@ def load_install():
     path = state_root() / "install.json"
     if not path.exists():
         return {}
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise InstallError(f"Invalid installation metadata: {path}")
     return data
@@ -598,11 +685,11 @@ def gstack_inventory(installed=None):
     installs = {Path(p).resolve() for p in installed.get("gstack_retirement", {}).get("install_roots", [])}
     evidence, ambiguous, errors = {}, [], []
     for path in candidates:
-        if path.is_symlink() or not path.is_dir():
+        if is_link(path) or not path.is_dir():
             continue
         package = path / "package.json"
         try:
-            package_name = json.loads(package.read_text()).get("name") if package.is_file() else None
+            package_name = json.loads(package.read_text(encoding="utf-8")).get("name") if package.is_file() else None
         except (ValueError, AttributeError):
             package_name = None
         # The source install and generated host copies have different layouts.
@@ -611,16 +698,16 @@ def gstack_inventory(installed=None):
             evidence[path] = "install: package name plus session updater and hook tree"
     for path in candidates:
         pointer, skill = path / ".source-path", path / "SKILL.md"
-        if not path.is_symlink() and pointer.is_file() and skill.is_file() and (path / "bin").is_dir():
-            source = pointer.read_text().strip()
+        if not is_link(path) and pointer.is_file() and skill.is_file() and (path / "bin").is_dir():
+            source = pointer.read_text(encoding="utf-8").strip()
             if source.startswith(("/", "~/")) and absolute(source).resolve() in installs and effective_name(skill, foreign=True) == "gstack":
                 evidence[path] = "host copy: .source-path to verified install plus router and bin"
     installs.update(p.resolve() for p in evidence)
     for path in candidates:
         marker = path / ".gstack-owned"
-        if path.is_symlink() and within(path, installs):
+        if is_link(path) and within(path, installs):
             evidence[path] = "symlink into verified install"
-        elif not path.is_symlink() and marker.is_file() and not marker.is_symlink():
+        elif not is_link(path) and marker.is_file() and not is_link(marker):
             evidence[path] = ".gstack-owned marker"
         elif path not in evidence and "gstack" in path.name.lower():
             ambiguous.append({"path": str(path), "reason": "name alone is not ownership evidence"})
@@ -736,7 +823,7 @@ def doctor(source, entries):
     for target in targets():
         for name, src in entries.items():
             dst = target / name
-            if not dst.is_symlink() or dst.resolve() != src.resolve():
+            if not is_link(dst) or dst.resolve() != src.resolve():
                 # Only evidenced legacy shadowing is informational before retirement.
                 if not retired and any(c["name"] == name for c in informational) and (not os.path.lexists(dst) or str(dst) in gstack_paths):
                     continue
@@ -795,7 +882,7 @@ def prepare_checkpoint(directory, changes, source, move_paths, operation):
         elif before["kind"] == "file":
             shutil.copy2(path, saved)
         elif before["kind"] == "symlink":
-            saved.symlink_to(before["target"])
+            create_link(saved, before["target"])
         moved = str(directory / f"{index}.original") if path in move_paths or (before["kind"] in ("directory", "file") and desired["kind"] in ("absent", "symlink")) else None
         records.append({"path": str(path), "parent": str(path.parent.resolve()), "backup": str(saved), "moved": moved, "before": before, "after": descriptor_fingerprint(desired)})
         if operation == "retire-gstack":
@@ -840,7 +927,7 @@ def rollback(directory):
         path, before, saved = Path(item["path"]), item["before"], Path(item["backup"])
         if fingerprint(path) == before:
             continue
-        if before["kind"] == "file" and path.is_file() and not path.is_symlink():
+        if before["kind"] == "file" and path.is_file() and not is_link(path):
             if item.get("moved") and fingerprint(Path(item["moved"])) == before:
                 os.replace(item["moved"], path)
             else:
@@ -852,7 +939,7 @@ def rollback(directory):
         elif before["kind"] == "file":
             atomic_write(path, saved.read_bytes(), before["mode"])
         elif before["kind"] == "symlink":
-            path.symlink_to(before["target"])
+            create_link(path, before["target"])
         elif before["kind"] == "directory":
             shutil.copytree(saved, path, symlinks=True)
     receipt["status"] = "rolled_back"
@@ -1009,7 +1096,7 @@ def link(args, apply_change=None):
     if args.install_hook:
         install_hook()
     if args.unlink:
-        changes = {p: {"kind": "absent"} for t in targets() if t.is_dir() for p in t.iterdir() if p.is_symlink() and ROOT / "skills" in p.resolve().parents}
+        changes = {p: {"kind": "absent"} for t in targets() if t.is_dir() for p in t.iterdir() if is_link(p) and ROOT / "skills" in p.resolve().parents}
         collisions = []
     else:
         changes, collisions = wiring(entries)
@@ -1069,7 +1156,10 @@ def main():
     if args.command == "update":
         # Do not acquire setup's locks: the updater acquires its own consent lock,
         # then invokes the normal linker. Both command names share one state file.
-        os.execv(sys.executable, [sys.executable, str(ROOT / "scripts/skillpack-update.py"), *(args.update_args or ["update"])])
+        cmd = [sys.executable, str(ROOT / "scripts/skillpack-update.py"), *(args.update_args or ["update"])]
+        if IS_WINDOWS:
+            return subprocess.call(cmd)
+        os.execv(sys.executable, cmd)
     if (args.command not in ("link", "doctor") and os.environ.get("SKILLPACK_TARGETS")
             and not os.environ.get("WSTACK_HOME") and not isolated_home()):
         raise InstallError("SKILLPACK_TARGETS changes registration targets only; set WSTACK_HOME or isolate HOME before state-writing commands.")

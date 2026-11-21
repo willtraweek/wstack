@@ -8,15 +8,21 @@ Preferences and cache live in this installation's Git metadata, never the repo.
 """
 
 import argparse
-import fcntl
 import json
 import os
 from pathlib import Path
 import re
 import signal
 import subprocess
+import sys
 import tempfile
 import time
+
+IS_WINDOWS = os.name == "nt"
+if IS_WINDOWS:
+    import msvcrt
+else:
+    import fcntl
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,17 +36,26 @@ class UpdateError(Exception):
 def run(args, timeout=15, check=True):
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")
     env.setdefault("GIT_SSH_COMMAND", "ssh -o BatchMode=yes -o ConnectTimeout=10")
+    popen_kwargs = (
+        {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+        if IS_WINDOWS
+        else {"start_new_session": True}
+    )
     with subprocess.Popen(args, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                          text=True, start_new_session=True) as proc:
+                          text=True, encoding="utf-8", errors="replace",
+                          **popen_kwargs) as proc:
         try:
             stdout, _ = proc.communicate(timeout=timeout)
         except BaseException as error:
             # Cancellation must reap the detached command before releasing our
             # installation lock, just like a timeout.
             try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
+                if IS_WINDOWS:
+                    proc.kill()
+                else:
+                    os.killpg(proc.pid, signal.SIGKILL)
+            except (ProcessLookupError, OSError):
                 pass
             proc.communicate()
             if isinstance(error, subprocess.TimeoutExpired):
@@ -61,20 +76,21 @@ def result(status, **fields):
 
 
 def save(path, state):
-    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as out:
-        temporary = Path(out.name)
-        try:
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent)
+    temporary = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as out:
             json.dump(state, out, indent=2)
             out.write("\n")
             out.flush()
             os.fsync(out.fileno())
-            os.replace(temporary, path)
-        finally:
-            temporary.unlink(missing_ok=True)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def read_state(path):
-    state = json.loads(path.read_text()) if path.exists() else {}
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     if not isinstance(state, dict) or state.get("mode", "ask") not in ("ask", "auto", "off"):
         raise UpdateError(f"Invalid update preferences: {path}")
     for key in ("snooze_until", "snooze_count"):
@@ -177,7 +193,12 @@ def finish_update(state, path):
     try:
         git("submodule", "sync", "--recursive")
         git("submodule", "update", "--init", "--recursive", "--checkout", timeout=60)
-        linked, code = run(["bash", str(ROOT / "scripts/link-skills.sh")], timeout=30, check=False)
+        link_cmd = (
+            [sys.executable, str(ROOT / "scripts/wstack-setup.py"), "link"]
+            if IS_WINDOWS
+            else ["bash", str(ROOT / "scripts/link-skills.sh")]
+        )
+        linked, code = run(link_cmd, timeout=30, check=False)
         if code not in (0, 3):
             raise UpdateError("Skill relinking or managed-reference refresh failed; run scripts/link-skills.sh for diagnostics")
     except (UpdateError, OSError) as error:
@@ -267,37 +288,51 @@ def main():
     directory.mkdir(exist_ok=True)
     path = directory / "state.json"
     with (directory / "lock").open("a") as lock:
+        if IS_WINDOWS:
+            try:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError:
+                return result("BUSY", reason="Another skillpack update check is running.")
+        else:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return result("BUSY", reason="Another skillpack update check is running.")
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            return result("BUSY", reason="Another skillpack update check is running.")
-        state = read_state(path)
-        if args.command == "config":
-            if args.mode:
-                state["mode"] = args.mode
-                state.pop("cache", None)
-                state["snooze_until"] = 0
-                state["snooze_count"] = 0
+            state = read_state(path)
+            if args.command == "config":
+                if args.mode:
+                    state["mode"] = args.mode
+                    state.pop("cache", None)
+                    state["snooze_until"] = 0
+                    state["snooze_count"] = 0
+                    save(path, state)
+                return result("CONFIG", mode=state.get("mode", "ask"), state_file=str(path))
+            if args.command == "snooze":
+                count = min(int(state.get("snooze_count", 0)), 2)
+                hours = (24, 48, 168)[count]
+                state.update(snooze_count=count + 1, snooze_until=time.time() + hours * HOUR)
                 save(path, state)
-            return result("CONFIG", mode=state.get("mode", "ask"), state_file=str(path))
-        if args.command == "snooze":
-            count = min(int(state.get("snooze_count", 0)), 2)
-            hours = (24, 48, 168)[count]
-            state.update(snooze_count=count + 1, snooze_until=time.time() + hours * HOUR)
+                return result("SNOOZED", hours=hours, until=state["snooze_until"])
+            if args.command == "update":
+                return update(state, path)
+            if (state.get("pending") and args.command == "session" and state.get("mode") == "auto"
+                    and time.time() >= state.get("snooze_until", 0)):
+                return update(state, path)
+            outcome = check(state, force=getattr(args, "force", False))
             save(path, state)
-            return result("SNOOZED", hours=hours, until=state["snooze_until"])
-        if args.command == "update":
-            return update(state, path)
-        if (state.get("pending") and args.command == "session" and state.get("mode") == "auto"
-                and time.time() >= state.get("snooze_until", 0)):
-            return update(state, path)
-        outcome = check(state, force=getattr(args, "force", False))
-        save(path, state)
-        if state.get("pending") and outcome["status"] not in ("DISABLED", "SNOOZED"):
-            return result("UPDATE_INCOMPLETE", **state["pending"], recovery="Run update to finish the previous installation.")
-        if args.command == "session" and outcome["status"] == "UPDATE_AVAILABLE" and state.get("mode") == "auto":
-            return update(state, path)
-        return {**outcome, "mode": state.get("mode", "ask")}
+            if state.get("pending") and outcome["status"] not in ("DISABLED", "SNOOZED"):
+                return result("UPDATE_INCOMPLETE", **state["pending"], recovery="Run update to finish the previous installation.")
+            if args.command == "session" and outcome["status"] == "UPDATE_AVAILABLE" and state.get("mode") == "auto":
+                return update(state, path)
+            return {**outcome, "mode": state.get("mode", "ask")}
+        finally:
+            if IS_WINDOWS:
+                lock.seek(0)
+                try:
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
 
 
 def interrupted(signum, _frame):
@@ -305,8 +340,10 @@ def interrupted(signum, _frame):
 
 
 if __name__ == "__main__":
-    for interruption in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-        signal.signal(interruption, interrupted)
+    for sig_name in ("SIGTERM", "SIGINT", "SIGHUP"):
+        interruption = getattr(signal, sig_name, None)
+        if interruption is not None:
+            signal.signal(interruption, interrupted)
     try:
         output = main()
     except (UpdateError, OSError, ValueError, KeyError, TypeError) as error:
