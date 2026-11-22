@@ -57,8 +57,19 @@ to the current candidate. Different evidence baselines stay stale until compared
 separately; a single changed-file list cannot validate unrelated old revisions.
 Scope is an exact repository-relative file, a directory ending in `/`, or `*`
 for all inputs; empty scope is unknown. Include transitive dependencies. Base or
-environment drift and unknown changes are stale. Changed files intersecting scope
-are stale; disjoint complete comparisons are reusable. Results remain pass, fail
+environment drift and unknown changes are stale. For `reviews` only, two
+caller-verified comparisons preserve eligibility: `nonBehavioralOnly: true` (with
+complete `changedFiles` and matching `changesFrom`) when covered-file edits are
+pure comment removals or formatting-only cleanup, and `rebaseVerified:
+{"fromBase": "...", "toBase": "...", "fromRevision": "...", "fromDiff": "...",
+"toRevision": "...", "toDiff": "...", "diffUnchanged": true,
+"dependenciesUnchanged": true}` when the rebase comparison binds both base and
+head/diff endpoints (including staged, unstaged and untracked changes via
+`toRevision`/`toDiff`), `git range-diff` shows the diff unchanged, and base
+commits did not touch callers or interfaces the PR depends on. Checks still
+treat base drift and covered-file changes as stale. Changed
+files intersecting scope are otherwise stale; disjoint complete comparisons are
+reusable. Results remain pass, fail
 or unavailable: reuse does not promote them to success or satisfy forge rules.
 
 ## Capture identities that a cold host can reproduce

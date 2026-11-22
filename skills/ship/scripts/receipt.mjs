@@ -78,17 +78,37 @@ export function reusableEvidence(receipt, current) {
     throw new Error('changedFiles must contain repository-relative file paths');
   }
   return ['checks', 'reviews'].flatMap(kind => receipt[kind].map(item => {
+    const isReview = kind === 'reviews';
+    const hasCoveredFileChange = Boolean(current.changedFiles?.some(path => item.scope.some(scope => intersects(scope, path))));
+    const rebasedCleanly = isReview &&
+      current.rebaseVerified?.fromBase === item.base &&
+      current.rebaseVerified?.toBase === current.base &&
+      current.rebaseVerified?.fromRevision === item.revision &&
+      current.rebaseVerified?.fromDiff === item.diff &&
+      current.rebaseVerified?.toRevision === current.head &&
+      current.rebaseVerified?.toDiff === current.diff &&
+      current.rebaseVerified?.diffUnchanged === true &&
+      current.rebaseVerified?.dependenciesUnchanged === true;
+    const sameBaseline = current.changesComplete === true && Boolean(current.changedFiles) &&
+      current.changesFrom?.revision === item.revision && current.changesFrom?.diff === item.diff;
     let reason;
     if (item.environment !== current.environment) reason = 'environment changed';
-    else if (item.base !== current.base) reason = 'base changed';
     else if (!item.scope.length) reason = 'scope unknown';
+    else if (item.base !== current.base) {
+      if (!rebasedCleanly) reason = 'base changed';
+      else if (hasCoveredFileChange) {
+        reason = !sameBaseline ? 'changed inputs unknown'
+          : (current.nonBehavioralOnly === true ? 'non-behavioral cleanup only' : 'covered inputs changed');
+      } else reason = 'rebased with unchanged diff and dependencies';
+    }
     else if (item.revision === current.head && item.diff === current.diff) reason = 'same revision and diff';
-    else if (current.changesComplete !== true || !current.changedFiles ||
-      current.changesFrom?.revision !== item.revision || current.changesFrom?.diff !== item.diff) reason = 'changed inputs unknown';
-    else if (current.changedFiles.some(path => item.scope.some(scope => intersects(scope, path)))) reason = 'covered inputs changed';
-    else reason = 'covered inputs unchanged';
+    else if (!sameBaseline) reason = 'changed inputs unknown';
+    else if (hasCoveredFileChange) {
+      reason = (isReview && current.nonBehavioralOnly === true) ? 'non-behavioral cleanup only' : 'covered inputs changed';
+    } else reason = 'covered inputs unchanged';
     return { kind, id: item.id, result: item.result,
-      reusable: ['same revision and diff', 'covered inputs unchanged'].includes(reason), reason };
+      reusable: ['same revision and diff', 'covered inputs unchanged', 'non-behavioral cleanup only',
+        'rebased with unchanged diff and dependencies'].includes(reason), reason };
   }));
 }
 

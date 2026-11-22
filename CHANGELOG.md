@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.12.3] - 2026-11-21
+
+### Changed
+- Ship now defaults to a single cross-family reviewer (latest Claude Opus for OpenAI authors, GPT-6.2 Sol/Astra for non-OpenAI authors) and escalates to multi-seat interrogate or council on risk; pure comment/formatting cleanup and clean rebases with unchanged dependencies preserve eligible reviews in receipt reuse. Ship 0.4.2, interrogate 0.2.2, and full-send 0.1.1. <!-- wstack-release:ship-cross-family-review-20261121 -->
+
 ## [0.12.2] - 2026-11-21
 
 ### Changed

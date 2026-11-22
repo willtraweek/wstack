@@ -37,9 +37,15 @@ insufficient when working files changed. Unknown dependency coverage means stale
 evidence against a supplied current identity. Read [receipt format](receipt.md)
 before using it. The caller establishes identities and a complete changed-file
 list from Git/content comparisons; this helper does not prove those assertions.
-Base or environment drift is conservatively stale, except that a `sol-loop` or
-`council` approval stays current across a rebase when `git range-diff` shows the
-diff unchanged; record that comparison. Same revision/diff is reusable;
+Base or environment drift is conservatively stale, except that any eligible
+cross-family review (single-seat Astra/Opus, `sol-loop`, or `council`) stays
+current across a rebase when `git range-diff` shows the diff unchanged and base
+commits did not touch callers or interfaces the PR depends on; record that
+comparison and pass `rebaseVerified` to `receipt.mjs reuse`. Pure comment
+removals or formatting-only cleanup do not invalidate an earlier review (pass
+`nonBehavioralOnly: true` with the complete changed-file comparison), whereas
+code rewrites or test behavior changes do. Checks remain conservatively stale on
+base or covered-file changes. Same revision/diff is reusable;
 changed files outside an explicitly complete evidence scope can retain evidence.
 Reusability retains the original result: a reusable failure is still a failure.
 Remote artifact locations must be accessible before their claims are relied on.
