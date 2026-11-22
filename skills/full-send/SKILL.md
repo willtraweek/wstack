@@ -1,7 +1,7 @@
 ---
 name: full-send
 description: Trigger this if the user says 'full send'.
-version: 0.1.0
+version: 0.1.1
 triggers:
   - "full send"
 mutating: true
@@ -11,7 +11,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills/full-send
   conventions: skills/conventions/policy.md
-  notes: "Upstream instructions preserved, except that tstack's file-pr and babysit-pr steps use this pack's ship skill and a helper agent's read test log counts as proof (Will, 2026-10-26). Only skillpack packaging metadata is otherwise added."
+  notes: "Upstream instructions preserved, except that tstack's file-pr and babysit-pr steps use this pack's ship skill, a helper agent's read test log counts as proof (Will, 2026-10-26), and step 3 runs no-comments/prune-tests before sol-loop with cross-family review handled in ship when OpenAI authored the changes (Will, 2026-11-21). Only skillpack packaging metadata is otherwise added."
 ---
 
 # Full Send
@@ -57,7 +57,10 @@ one appears.
    smallest change that works. Fix the case that happened, not every case
    that could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to verify changes.
+3. **Get feedback.** Run `no-comments` and `prune-tests` on the change's diff if
+   needed, then use the `sol-loop` skill to verify changes. (If an OpenAI model
+   authored the changes, `ship` adds one cross-family reviewer in step 4 so the
+   final review is not same-family.)
 4. **File the PR** with the `ship` skill. Rebase onto the latest default
    branch first. Add one short line to the description that says how you proved
    the change.

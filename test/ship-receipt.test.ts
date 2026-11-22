@@ -54,6 +54,67 @@ describe('wstack-ship receipt', () => {
     expect(reusableEvidence(mixed, docsOnly)[1].reusable).toBe(false);
   });
 
+  it('preserves eligible reviews across non-behavioral cleanup and clean rebases, but invalidates changed callers', () => {
+    const opusReceipt = receipt();
+    opusReceipt.reviews[0].model = 'claude-opus-5-5';
+    const commentCleanup = {
+      ...current(), head: 'head-2', diff: 'diff-2',
+      changedFiles: ['src/helper.mjs'], changesComplete: true,
+      changesFrom: { revision: 'head-1', diff: 'diff-1' },
+      nonBehavioralOnly: true,
+    };
+    const cleanupResult = reusableEvidence(opusReceipt, commentCleanup);
+    expect(cleanupResult[0]).toMatchObject({ kind: 'checks', reusable: false, reason: 'covered inputs changed' });
+    expect(cleanupResult[1]).toMatchObject({ kind: 'reviews', reusable: true, reason: 'non-behavioral cleanup only' });
+
+    const cleanRebase = {
+      ...current(), base: 'base-2', head: 'head-2', diff: 'diff-2',
+      rebaseVerified: {
+        fromBase: 'base-1', toBase: 'base-2', fromRevision: 'head-1', fromDiff: 'diff-1',
+        toRevision: 'head-2', toDiff: 'diff-2',
+        diffUnchanged: true, dependenciesUnchanged: true,
+      },
+    };
+    const rebaseResult = reusableEvidence(opusReceipt, cleanRebase);
+    expect(rebaseResult[0]).toMatchObject({ kind: 'checks', reusable: false, reason: 'base changed' });
+    expect(rebaseResult[1]).toMatchObject({ kind: 'reviews', reusable: true, reason: 'rebased with unchanged diff and dependencies' });
+
+    expect(reusableEvidence(opusReceipt, { ...cleanRebase, base: 'base-3' })[1]).toMatchObject({
+      kind: 'reviews', reusable: false, reason: 'base changed',
+    });
+
+    const rebaseThenCoveredEdit = {
+      ...cleanRebase,
+      diff: 'diff-2-dirty',
+      changedFiles: ['src/helper.mjs'],
+      changesComplete: true,
+      changesFrom: { revision: 'head-1', diff: 'diff-1' },
+    };
+    expect(reusableEvidence(opusReceipt, rebaseThenCoveredEdit)[1]).toMatchObject({ kind: 'reviews', reusable: false, reason: 'base changed' });
+
+    const rebaseWithCoveredChangedFiles = {
+      ...cleanRebase,
+      changedFiles: ['src/helper.mjs'],
+      changesComplete: true,
+      changesFrom: { revision: 'head-1', diff: 'diff-1' },
+    };
+    expect(reusableEvidence(opusReceipt, rebaseWithCoveredChangedFiles)[1]).toMatchObject({ kind: 'reviews', reusable: false, reason: 'covered inputs changed' });
+
+    expect(reusableEvidence(opusReceipt, {
+      ...rebaseWithCoveredChangedFiles, changesComplete: false, nonBehavioralOnly: true,
+    })[1]).toMatchObject({ kind: 'reviews', reusable: false, reason: 'changed inputs unknown' });
+
+    expect(reusableEvidence(opusReceipt, {
+      ...rebaseWithCoveredChangedFiles, changesFrom: { revision: 'other', diff: 'diff-1' }, nonBehavioralOnly: true,
+    })[1]).toMatchObject({ kind: 'reviews', reusable: false, reason: 'changed inputs unknown' });
+
+    const callerChangedRebase = {
+      ...cleanRebase,
+      rebaseVerified: { ...cleanRebase.rebaseVerified, dependenciesUnchanged: false },
+    };
+    expect(reusableEvidence(opusReceipt, callerChangedRebase)[1]).toMatchObject({ kind: 'reviews', reusable: false, reason: 'base changed' });
+  });
+
   it('invalidates environment, base, working diff and unknown dependency coverage', () => {
     for (const overrides of [{ environment: 'bun-2' }, { base: 'base-2' }, { diff: 'uncommitted-edit' }]) {
       expect(reusableEvidence(receipt(), { ...current(), ...overrides }).every(item => !item.reusable)).toBe(true);

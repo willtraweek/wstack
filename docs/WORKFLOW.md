@@ -69,12 +69,18 @@ opens or updates the actual PR without another permission prompt. Explicit
 local-only, draft-only or no-push instructions still limit that scope.
 
 `ship` owns comment cleanup through `no-comments` and pruning of its own tests
-through `prune-tests` before review, independent
-review through `interrogate`, supported repairs, affected verification, the
-documentation-impact audit and updates, stable version/changelog preparation,
-and the current PR's merge-ready handoff. A `sol-loop` approval, or a `council`
-round where every member is satisfied or has only nits open, completes ship's review step when it covers the current diff.
-Files the comment or test cleanup changes after such a review are reviewed again.
+through `prune-tests` before review, independent cross-family review (one
+reviewer from a different model family than the author by default, escalating to
+multi-seat `interrogate` or `council` when risk or complexity warrants it),
+supported repairs, affected verification, the documentation-impact audit and
+updates, stable version/changelog preparation, and the current PR's merge-ready
+handoff. Required review coverage is determined from risk and explicit requests
+first; a `council` round where every member is satisfied or has only nits open
+satisfies full coverage when it covers the current diff, and a cross-family
+`sol-loop` approval credits one seat (it does not bypass risk escalation, and an
+OpenAI-authored PR still needs a non-OpenAI reviewer such as Claude Opus). Pure
+comment removals or formatting-only cleanup do not invalidate an earlier review,
+while code or test behavior changes from cleanup are reviewed again.
 `technical-writing` can
 return substantial prose work to ship. Audit the final candidate's behavior,
 commands, configuration, examples, nested docs/templates and diagram drift;
@@ -102,7 +108,7 @@ service gap stays explicit and prevents an unqualified ready claim.
 
 ```mermaid
 flowchart TD
-    candidate["Establish candidate and existing PR"] --> review["interrogate: independent review"]
+    candidate["Establish candidate and existing PR"] --> review["Cross-family review (escalate to interrogate/council on risk)"]
     review --> verify["Verify affected behavior"]
     verify --> assess["Validate findings and check results"]
     assess -->|"Supported defect"| fix["Fix within scope"]

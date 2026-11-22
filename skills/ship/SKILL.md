@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.4.1
+version: 0.4.2
 description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -50,14 +50,30 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    change left guarding code it removed. Leave the rest of the suite alone; a
    wider pruning need is a finding. Keep a pruned test's behavior covered: rewrite
    it against that behavior rather than dropping coverage the change relies on.
-   A review from before the cleanup, such as full-send's `sol-loop`, no longer
-   covers the files it changed, so the next step reviews them.
-3. **Review independently.** A `sol-loop` approval, or a `council` round where
-   every member is satisfied or has only nits open before the round limit, completes this step when it covers the current
-   diff. A rebase keeps it current when `git range-diff` shows the diff unchanged.
-   Otherwise reuse eligible recorded reviews first; use `interrogate` for remaining
-   coverage of the actual diff and relevant callers/invariants, with reviewer
-   models from `skills/conventions/models.md` (the council roster for `interrogate`).
+   Pure comment removals or formatting-only edits do not invalidate a review
+   from before the cleanup, such as full-send's `sol-loop`; any code or test
+   behavior change (such as a rename or rewritten test) does, so the next step
+   reviews the files whose code or test behavior changed.
+3. **Review independently.** First determine required review coverage from the
+   change's risk/complexity and any explicit user request: default to one
+   independent reviewer from a **different model family** than the model that
+   wrote the changes (`gpt-6.2-sol` or `gpt-6.2-astra` for non-OpenAI authors;
+   the latest Claude Opus for OpenAI authors, per `skills/conventions/models.md`),
+   and escalate to multi-seat `interrogate` (with scratch repro runs) or
+   `council` when risk or complexity warrants it (such as auth/security,
+   concurrency/state, migrations, cross-cutting refactors, or when asked).
+   Then credit eligible prior reviews toward that required coverage: a `council`
+   round where every member is satisfied or has only nits open before the round
+   limit satisfies full coverage when it covers the current diff; a cross-family
+   `sol-loop` approval or prior single-seat review credits one seat when it
+   covers the current diff (it does not bypass risk escalation, and an OpenAI
+   `sol-loop` on OpenAI-authored changes still requires a cross-family
+   reviewer). A rebase keeps an eligible cross-family review current when
+   `git range-diff` shows the diff unchanged and base commits did not touch
+   callers or interfaces the PR depends on.
+   Run any remaining required seats against the actual diff and relevant
+   callers/invariants, drawing escalated seats from the council roster in
+   `skills/conventions/models.md`.
    Extra seats need a distinct purpose. Validate objections; fix supported defects,
    dismiss unsupported claims with evidence, and retain unresolved findings.
    Unavailable required independent review stays unresolved: prepare what is

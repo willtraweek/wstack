@@ -260,7 +260,7 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved except that tstack's file-pr and babysit-pr steps name this pack's ship skill and a helper agent's read test log counts as proof (Will, 2026-10-26); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
+      "notes": "Upstream instructions preserved except that tstack's file-pr and babysit-pr steps name this pack's ship skill, a helper agent's read test log counts as proof (Will, 2026-10-26), and step 3 runs no-comments/prune-tests before sol-loop with cross-family review handled in ship when OpenAI authored the changes (Will, 2026-11-21); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
     },
     {
       "name": "full-stop",

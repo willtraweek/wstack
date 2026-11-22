@@ -1,6 +1,6 @@
 ---
 name: interrogate
-version: 0.2.1
+version: 0.2.2
 description: Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. Use for adversarial code review, multi-model review, or finding blind spots in an implementation.
 triggers:
   - "adversarial code review"
@@ -27,7 +27,11 @@ Load `skills/conventions/policy.md`, its selected host guidance, and
 `skills/conventions/models.md`; remote consumers use revision-bound delivered
 references. Choose available reviewers from that model policy and live host
 catalog. Model diversity supplies independent signal; there is no fixed seat
-count. Every extra reviewer needs a distinct coverage purpose. If independent
+count. Always include at least one reviewer from a different model family than
+the model that authored the changes (`models.md` starts with `gpt-6.2-astra` for
+non-OpenAI authors, or the latest Claude Opus when OpenAI authored the changes,
+and spreads further seats across the remaining roster families). Every extra
+reviewer needs a distinct coverage purpose. If independent
 delegation is unavailable, report the exact limitation; a local read is not
 independent review.
 

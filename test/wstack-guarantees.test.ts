@@ -31,7 +31,8 @@ test('source analysis and X roles use the shared Sol default with task precedenc
 test('model roles default to Sol or the council roster, restrict Google models to the roster and gate Fable', () => {
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
-  expect(models).toContain('All subagents default to GPT-6.2-sol (`gpt-6.2-sol`), including skill-spawned reviewers');
+  expect(models).toContain('All subagents default to GPT-6.2-sol (`gpt-6.2-sol`), including skill-spawned researchers, source analysts, X researchers and non-OpenAI-authored reviewers');
+  expect(models).toContain('OpenAI-authored code reviews use the latest Claude Opus instead so every review is cross-family');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats use the council roster below instead.');
   expect(models).toContain('`interrogate` reviewers and `auto-council` seats draw from it');
   // Will's confirmed roster (2026-10-26, Neon added 2026-11-20): five providers; Astra replaces Sol.
@@ -71,12 +72,13 @@ test('full-send and full-stop hand off at the 60-turn checkpoint instead of stal
   }
 });
 
-test('ship runs no-comments on its own diff before review and reviews what the cleanup changes', () => {
+test('ship runs no-comments on its own diff before review and reviews behavior changes from cleanup', () => {
   const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
   const cleanup = ship.indexOf("Before review, run `no-comments` in cleanup mode on the change's own diff");
   expect(cleanup).toBeGreaterThan(-1);
   expect(cleanup).toBeLessThan(ship.indexOf('**Review independently.**'));
-  expect(ship).toContain('no longer covers the files it changed, so the next step reviews them');
+  expect(ship).toContain('Pure comment removals or formatting-only edits do not invalidate a review from before the cleanup');
+  expect(ship).toContain('the next step reviews the files whose code or test behavior changed');
   const noComments = read('no-comments/SKILL.md').replace(/\s+/g, ' ');
   expect(noComments).toContain('`ship` runs this in cleanup mode on its own diff before review');
   expect(noComments).toContain('never a blanket deletion pass');
@@ -85,6 +87,26 @@ test('ship runs no-comments on its own diff before review and reviews what the c
   const { capabilities } = JSON.parse(read('wstack/references/capabilities.json'));
   const edges = capabilities.find((entry: { name: string }) => entry.name === 'no-comments').automatic_edges;
   expect(edges.some((edge: { caller: string }) => edge.caller === 'ship')).toBe(true);
+});
+
+test('ship and interrogate enforce cross-family review with single-reviewer default and risk escalation', () => {
+  const models = read('conventions/models.md').replace(/\s+/g, ' ');
+  expect(models).toContain('Always choose at least one reviewer from a different model family than the model that wrote the changes');
+  expect(models).toContain('the latest Claude Opus when an OpenAI model authored the changes');
+  expect(models).toContain('`gpt-6.2-sol` (or `gpt-6.2-astra`) for non-OpenAI authors, latest Claude Opus for OpenAI authors');
+  const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
+  expect(delegation).toContain('every code review must use a reviewer from a different model family than the author');
+  const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
+  expect(ship).toContain('First determine required review coverage from the change\'s risk/complexity and any explicit user request');
+  expect(ship).toContain('default to one independent reviewer from a **different model family** than the model that wrote the changes');
+  expect(ship).toContain('escalate to multi-seat `interrogate` (with scratch repro runs) or `council` when risk or complexity warrants it');
+  expect(ship).toContain('it does not bypass risk escalation, and an OpenAI `sol-loop` on OpenAI-authored changes still requires a cross-family reviewer');
+  expect(ship).toContain('and base commits did not touch callers or interfaces the PR depends on');
+  const interrogate = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
+  expect(interrogate).toContain('Always include at least one reviewer from a different model family than the model that authored the changes');
+  const fullSend = read('full-send/SKILL.md').replace(/\s+/g, ' ');
+  expect(fullSend).toContain('Run `no-comments` and `prune-tests`');
+  expect(fullSend).toContain('cross-family reviewer');
 });
 
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {
