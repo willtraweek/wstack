@@ -27,7 +27,8 @@ Load `skills/conventions/policy.md` and selected host guidance once; remote
 consumers use the supplied revision-bound conventions capsule. Report missing
 delivery. Use `skills/conventions/delegation.md` and `skills/conventions/models.md`
 for every child: `implementer`, `researcher` or `reviewer` according to its job,
-resolved from the live catalog with the shared `gpt-6.2-sol` default.
+resolved from the live catalog with the shared latest `gpt-sol` default in
+`skills/conventions/models.toml`.
 
 1. State the done predicate, required slices and the parent-owned final output.
    For a race, declare first verified success, rank all, or best-of before launch.

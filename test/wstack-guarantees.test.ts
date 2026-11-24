@@ -19,42 +19,44 @@ test('ingestion and longform declare the established filing authority with expli
   expect(read('brain-deep-research/SKILL.md')).toContain('save to GBrain when requested or already authorized');
 });
 
-test('source analysis and X roles use the shared Sol default with task precedence', () => {
+test('source analysis and X roles use shared latest defaults with task precedence', () => {
   const models = read('conventions/models.md');
-  expect(models).toMatch(/`source_analyst`.*`gpt-6\.2-sol`/);
-  expect(models).toMatch(/`x_research`.*`gpt-6\.2-sol`.*actual X access/);
+  expect(models).toMatch(/`source_analyst`.*`gpt-sol`/);
+  expect(models).toMatch(/`x_research`.*`grok`.*actual X access/);
   expect(models).toMatch(/unless\s+Will names another model/);
   expect(read('ingestion-thread/SKILL.md')).toContain('`source_analyst`');
   expect(read('longform-digest/references/workers.md')).toContain('`source_analyst`');
 });
 
-test('model roles default to Sol or the council roster, restrict Google models to the roster and gate Fable', () => {
+test('model roles resolve latest across the board via models.toml, restrict Google models to the roster and gate Fable', () => {
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
-  expect(models).toContain('All subagents default to GPT-6.2-sol (`gpt-6.2-sol`), including skill-spawned researchers, source analysts, X researchers and non-OpenAI-authored reviewers');
-  expect(models).toContain('OpenAI-authored code reviews use the latest Claude Opus instead so every review is cross-family');
-  expect(models).toContain('`interrogate` reviewers and `auto-council` seats use the council roster below instead.');
-  expect(models).toContain('`interrogate` reviewers and `auto-council` seats draw from it');
-  // Will's confirmed roster (2026-10-26, Neon added 2026-11-20): five providers; Astra replaces Sol.
-  for (const member of ['`gpt-6.2-astra`', 'the latest Claude Opus', '`muse-wonder-full-1.0`', '`grok-4.7`', '`gemini-4-neon`']) expect(models).toContain(member);
+  expect(models).toContain('Every model selector resolves to the **latest** version of that model family in the live host catalog');
+  expect(models).toContain('All subagents default to the latest GPT Sol (`gpt-sol`), including skill-spawned researchers, source analysts and non-OpenAI-authored reviewers');
+  expect(models).toContain('OpenAI-authored code reviews use the latest Claude Opus (`claude-opus`) instead so every review is cross-family');
+  expect(models).toContain('X/Twitter research (`x_research`, including `look-at-this-tweet`) uses the latest Grok (`grok`, with actual X access');
+  expect(models).toContain('`interrogate` reviewers, `auto-council` seats and `hill-climb` judges use the council roster below instead.');
+  expect(models).toContain('`interrogate` reviewers, `auto-council` seats and `hill-climb` judges draw from it');
+  for (const member of ['`gpt-astra`', '`claude-opus`', '`muse-wonder-full`', '`grok`', '`gemini-neon`']) expect(models).toContain(member);
   expect(models).toContain('`council` uses all five');
   expect(models).toContain('Will added Neon as a full, scored member on 2026-11-20');
   expect(models).toContain('starting with Astra');
   expect(read('auto-council/SKILL.md').replace(/\s+/g, ' ')).toContain('Seats draw from the council roster');
   expect(models).toContain('Never use any Google model, including Gemini');
-  expect(models).toContain('except Gemini 4 Neon as a council roster member (below). That includes Gemini 4 Argon and anything else served through Antigravity.');
+  expect(models).toContain('except the latest Gemini Neon (`gemini-neon`) as a council roster member (below). That includes Gemini Argon and anything else served through Antigravity.');
   expect(models).toContain('Neon is the only Google model allowed, and only in this roster');
-  expect(models).toContain('in any role, alone or alongside another model, except Gemini 4 Neon');
+  expect(models).toContain('in any role, alone or alongside another model, except the latest Gemini Neon');
   expect(models).toContain("only with Will's manual approval for the task");
   expect(models).toContain('a parent already on Fable is not approval');
-  expect(models).toContain('When Will authorizes another model choice for which Fable would otherwise be selected, use Claude Opus instead.');
+  expect(models).toContain('When Will authorizes another model choice for which Fable would otherwise be selected, use the latest Claude Opus instead.');
   expect(models).toContain("These restrictions remain from Will's 2026-10-19 ship instructions (scope: global)");
   for (const superseded of ['another model runs alongside it', 'Never run Gemini Argon']) expect(models).not.toContain(superseded);
   // No role default may name a banned or approval-gated model.
   for (const row of raw.split('\n').filter(line => line.startsWith('| `'))) {
     expect(row).not.toMatch(/gemini|fable/i);
-    // Council seats follow the roster; every other role defaults to Sol.
-    expect(row).toContain(row.startsWith('| `council_seat`') ? 'council roster' : '`gpt-6.2-sol`');
+    if (row.startsWith('| `council_seat`')) expect(row).toContain('council roster');
+    else if (row.startsWith('| `x_research`')) expect(row).toContain('`grok`');
+    else expect(row).toContain('`gpt-sol`');
   }
 });
 
@@ -92,8 +94,8 @@ test('ship runs no-comments on its own diff before review and reviews behavior c
 test('ship and interrogate enforce cross-family review with single-reviewer default and risk escalation', () => {
   const models = read('conventions/models.md').replace(/\s+/g, ' ');
   expect(models).toContain('Always choose at least one reviewer from a different model family than the model that wrote the changes');
-  expect(models).toContain('the latest Claude Opus when an OpenAI model authored the changes');
-  expect(models).toContain('`gpt-6.2-sol` (or `gpt-6.2-astra`) for non-OpenAI authors, latest Claude Opus for OpenAI authors');
+  expect(models).toContain('latest `claude-opus` when an OpenAI model authored the changes');
+  expect(models).toContain('`gpt-sol` or `gpt-astra` (latest) for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors');
   const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
   expect(delegation).toContain('every code review must use a reviewer from a different model family than the author');
   const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
@@ -171,4 +173,54 @@ test('children start with a fresh context window and council fixes known issues 
   const council = read('council/SKILL.md').replace(/\s+/g, ' ');
   expect(council).toContain('Before an audit, address outstanding PR comments, fix known issues, and run relevant checks.');
   expect(read('full-stop/SKILL.md')).toContain('even as a closing "Full stop." that reads like emphasis');
+});
+
+test('hill-climb confirms the hill and models, enforces target blindness, and ratchets from a baseline', () => {
+  const entry = read('hill-climb/SKILL.md').replace(/\s+/g, ' ');
+  expect(entry).toContain('pitch a concise **Climb Spec** and wait for Will\'s confirmation before starting Round 1');
+  expect(entry).toContain('*Programmatic oracle:*');
+  expect(entry).toContain('*Blind judge panel:*');
+  expect(entry).toContain('**Target blindness (mandatory):**');
+  expect(entry).toContain('never tell any judge the target score');
+  expect(entry).toContain('hill-baseline/<slug>');
+  expect(entry).toContain('**Lead triage ("judge of the judges"):**');
+  expect(entry).toContain('Never let an aggregate mean hide a lagging category or failed check.');
+  expect(entry).toContain('default to `council_roster` in `skills/conventions/models.toml`');
+  expect(entry).toContain('default to the parent spawning subagents of its **own type/model**');
+  expect(entry).toContain('explicitly offer the latest OpenAI implementer option from `skills/conventions/models.toml`');
+  const protocol = read('hill-climb/references/protocol.md').replace(/\s+/g, ' ');
+  expect(protocol).toContain('Never include any target score');
+  expect(protocol).toContain('Never include other judges\' scores');
+  expect(protocol).toContain('Audit the oracle first');
+  expect(protocol).toContain('`skills/conventions/models.toml`');
+
+  const catalog = Bun.TOML.parse(read('conventions/models.toml')) as {
+    roles: Record<string, string>;
+    hill_climb: Record<string, string>;
+    council_roster: { id: string; provider: string }[];
+    approval_gated: Record<string, string>;
+  };
+  expect(catalog.roles.default_subagent).toBe('gpt-sol');
+  expect(catalog.roles.implementer).toBe('gpt-sol');
+  expect(catalog.roles.researcher).toBe('gpt-sol');
+  expect(catalog.roles.x_research).toBe('grok');
+  expect(catalog.hill_climb.default_implementer).toBe('parent');
+  expect(catalog.hill_climb.openai_implementer_option).toBe('gpt-sol');
+  expect(catalog.council_roster.map(seat => seat.id)).toEqual([
+    'gpt-astra',
+    'claude-opus',
+    'muse-wonder-full',
+    'grok',
+    'gemini-neon',
+  ]);
+  expect(catalog.approval_gated.claude_fable).toBe('claude-fable');
+  for (const id of [
+    ...Object.values(catalog.roles),
+    ...Object.values(catalog.hill_climb),
+    ...catalog.council_roster.map(seat => seat.id),
+    ...Object.values(catalog.approval_gated),
+  ]) {
+    expect(id).not.toMatch(/\d/);
+  }
+  expect(read('conventions/models.md')).toContain('[models.toml](models.toml)');
 });

@@ -79,9 +79,9 @@ export function generateDeclaration(root, name) {
     const source = aliases.get(path);
     const extension = extname(path);
     const file_class = path === main ? 'prose' : /\.(?:[cm]?js|[cm]?ts|py|sh)$/.test(path) ? 'script' :
-      /\.(?:md|json|ya?ml)$/.test(path) ? 'reference' : 'asset';
+      /\.(?:md|json|ya?ml|toml)$/.test(path) ? 'reference' : 'asset';
     const media_type = extension === '.md' ? 'text/markdown' : extension === '.json' ? 'application/json' :
-      /\.[cm]?js$/.test(path) ? 'text/javascript' : /\.(?:py|sh|[cm]?ts|ya?ml)$/.test(path) ? 'text/plain' :
+      /\.[cm]?js$/.test(path) ? 'text/javascript' : /\.(?:py|sh|[cm]?ts|ya?ml|toml)$/.test(path) ? 'text/plain' :
       extension === '.svg' ? 'image/svg+xml' : 'application/octet-stream';
     return { path, file_class, audience: ['readers'], media_type,
       // A flat closure avoids cycles in prose links; loading remains conditional.

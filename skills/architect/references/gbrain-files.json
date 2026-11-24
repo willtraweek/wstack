@@ -28,6 +28,7 @@
         "skills/conventions/delivery.md",
         "skills/conventions/hosts.md",
         "skills/conventions/models.md",
+        "skills/conventions/models.toml",
         "skills/conventions/policy.md",
         "skills/conventions/principles/LICENSE.md",
         "skills/conventions/principles/exhaust-the-design-space.md",
@@ -116,6 +117,15 @@
         "readers"
       ],
       "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.toml",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
       "depends_on": []
     },
     {

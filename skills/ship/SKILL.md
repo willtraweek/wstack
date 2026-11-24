@@ -57,8 +57,9 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
 3. **Review independently.** First determine required review coverage from the
    change's risk/complexity and any explicit user request: default to one
    independent reviewer from a **different model family** than the model that
-   wrote the changes (`gpt-6.2-sol` or `gpt-6.2-astra` for non-OpenAI authors;
-   the latest Claude Opus for OpenAI authors, per `skills/conventions/models.md`),
+   wrote the changes (latest `gpt-sol` or `gpt-astra` for non-OpenAI authors;
+   the latest Claude Opus for OpenAI authors, per `skills/conventions/models.md`
+   and `skills/conventions/models.toml`),
    and escalate to multi-seat `interrogate` (with scratch repro runs) or
    `council` when risk or complexity warrants it (such as auth/security,
    concurrency/state, migrations, cross-cutting refactors, or when asked).

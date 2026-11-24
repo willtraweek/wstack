@@ -462,6 +462,24 @@
       ]
     },
     {
+      "name": "hill-climb",
+      "status": "available",
+      "owner": "skills/hill-climb/SKILL.md",
+      "purpose": "Pick the hill and models, pin the baseline, and iterate against a programmatic oracle or target-blind multi-model council with ratchets and stopping rules.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "Will asks to hill climb a target, climb to 9/10, or run iterative council-scored polish.",
+          "input": "Target surface, current state, constraints, optional rubric/oracle, models and round budget.",
+          "output": "Confirmed climb spec, round-by-round scoreboard, kept/reverted commits, overrides and rollback tag.",
+          "return_to_parent": "Return the climbed state and scoreboard to the caller; PR/push/merge stay separately authorized."
+        }
+      ]
+    },
+    {
       "name": "how",
       "status": "available",
       "owner": "skills/how/SKILL.md",

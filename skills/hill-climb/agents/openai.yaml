@@ -1,0 +1,5 @@
+interface:
+  display_name: "Hill Climb"
+  short_description: "Pick the hill and models, then iterate against an oracle or target-blind council"
+policy:
+  allow_implicit_invocation: true
