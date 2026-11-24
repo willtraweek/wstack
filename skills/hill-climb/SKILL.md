@@ -77,20 +77,22 @@ and told you to go.
 ## 2. Pin the baseline
 
 Before changing anything:
-- Ensure unrelated dirty work is not mixed into the climb, record the baseline
-  SHA, and create a lightweight local git tag (`hill-baseline/<slug>`) so full
-  diffing or rollback is one command.
-- **Oracle / hybrid:** run the oracle and hard gate once to freeze baseline
-  numbers and confirm the check actually fails on a bad state.
-- **UI / visual hills:** capture baseline screenshots across the relevant
-  viewports or devices before editing.
+- Separate unrelated dirty work, then commit or snapshot the intended in-scope
+  baseline state **before** tagging. Create a lightweight local git tag
+  (`hill-baseline/<slug>`) on that exact commit and initialize `best_sha` to it
+  so full diffing, judge inputs and rollback always point to identical content.
+- **Oracle / hybrid:** run the oracle and hard gate from that exact tagged
+  commit to freeze baseline numbers and confirm the check actually fails on a
+  bad state.
+- **UI / visual hills:** capture baseline screenshots from that exact tagged
+  commit across the relevant viewports or devices before editing.
 
 ## 3. Run the loop
 
 Repeat for Round 1..N until a stopping rule fires:
 
 1. **Hard gate first:** never spend a judge round on a broken build, failing
-   tests or a regressed oracle. Repair or revert first.
+   tests or a regressed oracle. Repair or revert to `best_sha` first.
 2. **Score independently:**
    - *Oracle hill:* run the oracle and counter-metrics (in a worker when heavy,
      per `policy.md`).
@@ -102,19 +104,31 @@ Repeat for Round 1..N until a stopping rule fires:
      show a judge another seat's scores. Give only the rubric categories,
      current state/screenshots, preservation constraints and any reference or
      baseline-vs-current anchor.
-3. **Update the scoreboard and check stop rules:**
+3. **Update the scoreboard and apply keep-or-revert before stopping:**
    - Record every seat's overall and per-category scores, mean, weakest
      category, and delta from baseline and prior round. Never let an aggregate
-     mean hide a lagging category or failed check.
+     mean hide a lagging category or failed check. When a gated panel expands
+     across rounds, compute round deltas, ratchet decisions and plateau checks
+     over **common seats** present in both rounds; require the full configured
+     panel before calling target met.
+   - **Ratchet immediately after scoring (before any stop rule):** keep the
+     candidate and advance `best_sha` only if hard checks pass, preservation
+     constraints hold, and the signal improves beyond noise (or matches with
+     meaningful simplification). If the latest round regressed the oracle,
+     dropped the common-seat score or broke a preservation constraint, revert to
+     `best_sha` (or trim the regressing piece) right away so even hitting the
+     round cap or plateau never hands back a regression.
    - Stop when:
-     - **Target met:** internal bar reached, no lagging category, hard checks
-       and preservation constraints green.
-     - **Round cap reached:** report the trajectory and remaining gaps; reaching
-       the cap is neither failure nor approval. Offer to extend, reframe or
-       ship.
-     - **Plateau / noise floor:** two consecutive rounds fail to move the signal
-       past noise or return only nits. Stop cosmetic churn; offer to hand off or
-       **restart from baseline** if stuck in a local maximum.
+     - **Target met:** internal bar reached across the full configured panel
+       (or oracle target met), no lagging category, hard checks and preservation
+       constraints green.
+     - **Round cap reached:** report the trajectory, `best_sha` and remaining
+       gaps; reaching the cap is neither failure nor approval. Offer to extend,
+       reframe or ship.
+     - **Plateau / noise floor:** two consecutive rounds fail to move the
+       common-seat or oracle signal past noise or return only nits. Stop
+       cosmetic churn; offer to hand off `best_sha` or **restart from baseline**
+       if stuck in a local maximum.
      - **Context checkpoint:** follow `policy.md` (`.context/STATUS.md` and
        `.context/DECISIONS.md`) if a long climb nears ~60 turns.
 4. **Lead triage ("judge of the judges"):**
@@ -124,17 +138,16 @@ Repeat for Round 1..N until a stopping rule fires:
      ("character", "heart", lean tests); log every override and why.
    - Pick a focused, high-leverage batch of changes aimed at the weakest
      categories and convergent defects.
-5. **Climb and ratchet:**
+5. **Climb and verify:**
    - Apply the batch directly (small edits) or dispatch the chosen implementer
      model(s) on disjoint slices/files.
-   - Re-run the hard gate and oracle, then commit the round cleanly.
-   - **Ratchet:** keep the round only if hard checks pass and (for oracle hills)
-     the metric improves beyond noise without regressing counter-metrics. If the
-     next round's scores drop or a preservation constraint regresses, revert or
-     trim the regressing commit/piece rather than layering hacks.
-   - For **UI / visual hills**, capture after-screenshots every round and
-     produce annotated before/after callouts (arrows/boxes showing what changed
-     and why) when visual changes are subtle or requested.
+   - Re-run the hard gate and oracle, then commit the candidate round cleanly
+     (re-scoring in the next round applies the keep-or-revert ratchet against
+     `best_sha`).
+   - For **UI / visual hills**, capture after-screenshots from the committed
+     candidate every round and produce annotated before/after callouts
+     (arrows/boxes showing what changed and why) when visual changes are subtle
+     or requested.
 
 ## 4. Handoff
 

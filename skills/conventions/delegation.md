@@ -24,10 +24,13 @@ the parent's conversation. Supply a capsule containing:
   conversation. Some hosts fork by default; a forked child inherits the parent's
   context and conclusions, which defeats independent review and research.
 - Select the latest GPT Sol (`gpt-sol`, from [models.toml](models.toml)) for
-  every seat unless Will names another model (or `x_research`, which uses latest
-  Grok), except that every code review must use a reviewer from a different
-  model family than the author (latest `gpt-sol` or `gpt-astra` for non-OpenAI
-  authors; the latest Claude Opus for OpenAI authors), and `interrogate`
+  every seat unless Will names another model, with these explicit exceptions:
+  `x_research` uses latest Grok; `hill-climb` implementers follow
+  `hill_climb.default_implementer` in `models.toml` (parent spawns subagents of
+  its own type/model by default, offering `hill_climb.openai_implementer_option`
+  at intake); every code review must use a reviewer from a different model
+  family than the author (latest `gpt-sol` or `gpt-astra` for non-OpenAI
+  authors; the latest Claude Opus for OpenAI authors); and `interrogate`
   reviewers, `auto-council` seats and `hill-climb` judges use the council
   roster. Follow [models](models.md). Carry
   the full-gate attempt count and remaining budget;
@@ -47,7 +50,11 @@ Compact inline policy capsule (fill in task-specific authority and decisions):
 > and neutral source scope when those are part of the assignment.
 
 For a new independent review round, send the original brief, prior findings,
-responses and unresolved objections together. Use the host's task lifecycle from
-[hosts.md](hosts.md). Reuse a live child only when its process or workspace state
-is needed and that host supports it; do not launch duplicate work after a timeout.
+responses and unresolved objections together—except for `hill-climb` blind
+scoring rounds, which send only current evidence, the fixed rubric and an
+optional neutral change summary (never prior findings, peer scores or target
+scores; see `hill-climb`'s scoring protocol). Use the host's task
+lifecycle from [hosts.md](hosts.md). Reuse a live child only when its process
+or workspace state is needed and that host supports it; do not launch duplicate
+work after a timeout.
 The parent validates the returned evidence and diff before claiming completion.

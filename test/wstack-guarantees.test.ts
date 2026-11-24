@@ -183,6 +183,9 @@ test('hill-climb confirms the hill and models, enforces target blindness, and ra
   expect(entry).toContain('**Target blindness (mandatory):**');
   expect(entry).toContain('never tell any judge the target score');
   expect(entry).toContain('hill-baseline/<slug>');
+  expect(entry).toContain('commit or snapshot the intended in-scope baseline state **before** tagging');
+  expect(entry).toContain('**Ratchet immediately after scoring (before any stop rule):**');
+  expect(entry).toContain('compute round deltas, ratchet decisions and plateau checks over **common seats**');
   expect(entry).toContain('**Lead triage ("judge of the judges"):**');
   expect(entry).toContain('Never let an aggregate mean hide a lagging category or failed check.');
   expect(entry).toContain('default to `council_roster` in `skills/conventions/models.toml`');

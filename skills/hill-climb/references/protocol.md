@@ -90,8 +90,11 @@ When Will requests gated judging or a seat has tight usage limits:
 1. Run 1–2 fast/high-signal seats from `council_roster` in
    `skills/conventions/models.toml` during early rough climbs until their scores
    clear a staging floor (for example, 7.5–8.0).
-2. Bring in the full configured roster once early defects are cleared, and
-   always run the full configured roster on the final scoring round before
+2. When expanding to the full configured roster, compute round-over-round
+   deltas, keep-or-revert ratchet decisions and plateau checks over **common
+   seats** present in both compared rounds so newly added seats cannot trigger a
+   false rollback.
+3. Always run the full configured roster on the final scoring round before
    calling target met.
 
 ## 5. Scoreboard format

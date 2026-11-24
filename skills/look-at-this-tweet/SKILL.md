@@ -1,6 +1,6 @@
 ---
 name: look-at-this-tweet
-version: 0.1.0
+version: 0.1.1
 description: Read an X post, its thread, replies and what it links to, then answer the question asked about it. Use when the user shares an X or Twitter link and wants it looked at; filing to GBrain, a council or deep research only when requested.
 triggers:
   - "look at this tweet"

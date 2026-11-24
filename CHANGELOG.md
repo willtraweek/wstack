@@ -22,10 +22,10 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ### Changed
 - Model role policy and pack skills (`models.md`, `delegation.md`, `policy.md`,
-  `ship`, `interrogate`, `swarm`, `look-at-this-tweet`, `benchmark-checklist`,
-  `codebase-design`) now resolve to latest unversioned model families from
-  `skills/conventions/models.toml`; `x_research` (covering Twitter/X research
-  and `look-at-this-tweet`) unifies on latest `grok`.
+  `ship`, `interrogate`, `swarm`, `look-at-this-tweet` 0.1.1,
+  `benchmark-checklist`, `codebase-design`) now resolve to latest unversioned
+  model families from `skills/conventions/models.toml`; `x_research` (covering
+  Twitter/X research and `look-at-this-tweet`) unifies on latest `grok`.
 
 ## [0.12.3] - 2026-11-21
 
