@@ -115,9 +115,11 @@ Repeat for Round 1..N until a stopping rule fires:
      candidate and advance `best_sha` only if hard checks pass, preservation
      constraints hold, and the signal improves beyond noise (or matches with
      meaningful simplification). If the latest round regressed the oracle,
-     dropped the common-seat score or broke a preservation constraint, revert to
-     `best_sha` (or trim the regressing piece) right away so even hitting the
-     round cap or plateau never hands back a regression.
+     dropped the common-seat score or broke a preservation constraint, restore
+     `best_sha` right away so even hitting the round cap or plateau never hands
+     back a regression or an unverified trim (if rounds remain, any trimmed
+     retry becomes the next candidate round and must pass hard checks and
+     re-scoring before acceptance).
    - Stop when:
      - **Target met:** internal bar reached across the full configured panel
        (or oracle target met), no lagging category, hard checks and preservation
