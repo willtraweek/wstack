@@ -61,6 +61,10 @@
       "path": "grilling/SKILL.md"
     },
     {
+      "name": "hill-climb",
+      "path": "hill-climb/SKILL.md"
+    },
+    {
       "name": "how",
       "path": "how/SKILL.md"
     },

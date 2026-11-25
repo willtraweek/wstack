@@ -38,7 +38,8 @@ flowchart LR
 | Scoped module or domain design | `codebase-design` for interfaces/refactoring; `domain-modeling` for concepts and consequential ADRs. |
 | Codebase assessment for another implementer | `improve` returns self-contained executor plans. |
 | Independent review or hidden change impact | `interrogate` for adversarial findings, including what a change could break beyond its diff. |
-| Will says "council" or "sol loop" | `council` gets review from four models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT Sol in a loop until both agents agree. |
+| Will says "council" or "sol loop" | `council` gets review from five models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT Sol in a loop until both agents agree. |
+| Iterative hill climb to a numeric bar or blind 9/10 council | `hill-climb` confirms the hill (programmatic oracle, blind judge rubric, or hybrid) and models, tags the baseline, loops with target-blind judges and lead triage, and ratchets gains while reverting regressions. |
 | Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` does the same work but stops when the PR is ready for Will to merge. Both use `sol-loop` for review and `ship` to file and babysit the PR. |
 | Old PR to rebase, or a GitHub comment for Will | `modernize` rebases an old PR and decides if it should still exist; `leaving-pr-comments` formats every comment an agent posts on Will's behalf. |
 | Code behavior, reasons or a bounded explanation | `how` traces behavior, investigates rationale and history, and answers a walkthrough request. |

@@ -1,0 +1,48 @@
+# Canonical model catalog for wstack skills and conventions.
+# Every entry resolves to the latest version of that model family in the live
+# host catalog (for example, orchestrator_capabilities in T3 Code).
+# Policy rules, provenance, and restrictions live in skills/conventions/models.md.
+
+[roles]
+default_subagent = "gpt-sol"
+implementer = "gpt-sol"
+reviewer_non_openai = "gpt-sol"
+reviewer_openai = "claude-opus"
+researcher = "gpt-sol"
+source_analyst = "gpt-sol"
+x_research = "grok" # Twitter/X research and look-at-this-tweet (actual X access)
+
+[hill_climb]
+default_implementer = "parent" # parent spawns subagents of its own type/model
+openai_implementer_option = "gpt-sol" # offered explicitly at intake
+default_judges = "council_roster"
+
+# Ordered by default pick order when a skill draws fewer than all five seats.
+[[council_roster]]
+id = "gpt-astra"
+label = "GPT Astra"
+provider = "openai"
+
+[[council_roster]]
+id = "claude-opus"
+label = "Claude Opus"
+provider = "anthropic"
+
+[[council_roster]]
+id = "muse-wonder-full"
+label = "Muse Wonder Full"
+provider = "muse"
+
+[[council_roster]]
+id = "grok"
+label = "Grok"
+provider = "xai"
+
+[[council_roster]]
+id = "gemini-neon"
+label = "Gemini Neon"
+provider = "antigravity"
+
+[approval_gated]
+# Requires Will's explicit approval for the specific task.
+claude_fable = "claude-fable"

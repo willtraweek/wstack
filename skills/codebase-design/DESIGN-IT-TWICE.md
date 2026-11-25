@@ -16,6 +16,6 @@ A hybrid earns its place only if it improves those properties.
 Independent designs can help when useful and authorized. Follow the shared
 `skills/conventions/delegation.md` and `models.md`; give each child the same
 contracts plus a distinct design question, and ask for read-only recommendations.
-Use the shared `gpt-6.2-sol` default; no fixed worker count or additional user
-confirmation is required. Return scoped advice to the caller rather than starting
-a competing implementation.
+Use the shared latest `gpt-sol` default (`skills/conventions/models.toml`); no
+fixed worker count or additional user confirmation is required. Return scoped
+advice to the caller rather than starting a competing implementation.

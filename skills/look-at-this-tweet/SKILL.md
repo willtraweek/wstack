@@ -1,6 +1,6 @@
 ---
 name: look-at-this-tweet
-version: 0.1.0
+version: 0.1.1
 description: Read an X post, its thread, replies and what it links to, then answer the question asked about it. Use when the user shares an X or Twitter link and wants it looked at; filing to GBrain, a council or deep research only when requested.
 triggers:
   - "look at this tweet"
@@ -33,10 +33,11 @@ Load `skills/conventions/policy.md` and `skills/conventions/models.md`.
    author's thread, quoted posts, and the first page of replies that add facts or
    corrections. Follow links the post carries (an article, repo, paper, product
    page) when the question depends on them.
-2. Read X through the model named for this skill in `models.md` (Grok 4.7 unless
-   Will names another). In T3 Code, delegate that read as one child task with the
-   links and the question; elsewhere use the session's own X access. Keep the
-   child's output verbatim enough to quote: author, date, text, numbers, links.
+2. Read X through `x_research` in `models.md` / `models.toml` (latest Grok
+   unless Will names another). In T3 Code, delegate that read as one child task
+   with the links and the question; elsewhere use the session's own X access.
+   Keep the child's output verbatim enough to quote: author, date, text,
+   numbers, links.
 3. If X cannot be read in this session, say so and stop at what the linked pages
    alone support. Web search results about the post are not the post; label them.
 

@@ -4,6 +4,29 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-23
+
+### Added
+- `hill-climb` 0.1.0: pick the hill (programmatic oracle, blind judge rubric or
+  hybrid) and models at intake, pin the baseline with a local tag, then run
+  bounded iterate-and-score rounds with target-blind judges, lead triage
+  ("judge of the judges"), ratchets and plateau/local-maximum escapes. Defaults
+  implementers to same-type parent subagents while offering the OpenAI
+  implementer option from `skills/conventions/models.toml`. Distilled from
+  Will's Nov 2026 blind-target council polish loops and GBrain
+  `concepts/hill-climbing`. <!-- wstack-release:hill-climb-20261123 -->
+- `skills/conventions/models.toml`: single structured model catalog (roles,
+  `council_roster`, `hill_climb` defaults and `approval_gated` entries) using
+  unversioned family selectors that resolve to the latest release across the
+  board; `publication.mjs` classifies `.toml` files as delivered references.
+
+### Changed
+- Model role policy and pack skills (`models.md`, `delegation.md`, `policy.md`,
+  `ship`, `interrogate`, `swarm`, `look-at-this-tweet` 0.1.1,
+  `benchmark-checklist`, `codebase-design`) now resolve to latest unversioned
+  model families from `skills/conventions/models.toml`; `x_research` (covering
+  Twitter/X research and `look-at-this-tweet`) unifies on latest `grok`.
+
 ## [0.12.3] - 2026-11-21
 
 ### Changed

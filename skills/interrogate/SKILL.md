@@ -28,9 +28,10 @@ Load `skills/conventions/policy.md`, its selected host guidance, and
 references. Choose available reviewers from that model policy and live host
 catalog. Model diversity supplies independent signal; there is no fixed seat
 count. Always include at least one reviewer from a different model family than
-the model that authored the changes (`models.md` starts with `gpt-6.2-astra` for
-non-OpenAI authors, or the latest Claude Opus when OpenAI authored the changes,
-and spreads further seats across the remaining roster families). Every extra
+the model that authored the changes (`models.md` / `models.toml` start with
+latest `gpt-astra` for non-OpenAI authors, or the latest Claude Opus when OpenAI
+authored the changes, and spread further seats across the remaining roster
+families). Every extra
 reviewer needs a distinct coverage purpose. If independent
 delegation is unavailable, report the exact limitation; a local read is not
 independent review.
