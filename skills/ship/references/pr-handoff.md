@@ -3,11 +3,13 @@
 PR-writing and watching rules adapted from tstack's file-pr and babysit-pr,
 MIT © 2026 Theo Browne (see ../LICENSE-tstack.md).
 
-An explicit ship invocation or request to ship or prepare a PR supplies authority
-for the scoped commit, branch push and PR creation/update. After review and required
-checks pass, continue to the actual PR without another permission prompt. Respect
-any explicit local-only, draft-only or no-push limit. A review result or an offer
-to open a PR is not a completed ship handoff.
+An explicit `ship` invocation or request to ship supplies authority for the scoped
+commit, branch push, PR creation/update and merging that PR once review, required
+checks and merge conditions pass. Continue through PR creation, watching and merge
+without another permission prompt. Respect any explicit no-merge (including
+`full-stop` or PR-only requests), local-only, draft-only or no-push limit. A review
+result, an offer to open a PR, or leaving an unblocked PR unmerged (without a
+no-merge limit) is not a completed ship.
 
 Resolve forge, repository, correct base and task branch from Git and current task
 context. Reuse its open PR. Inspect branch protection and existing feedback before
@@ -17,9 +19,11 @@ verify affected callers. Do not reset another actor's work or rewrite shared
 history to simplify publication.
 
 Finish writers and generation, inspect the final diff, and have a worker run
-affected checks before committing and pushing. A failed push is not publication. Read back the
-remote head; create/update a non-draft PR only for that head with the correct
-base. Have a child write the body to a file under 8 KB: problem/result,
+affected checks before committing. Under a local-only or no-push limit, stop
+with the verified local commits and evidence instead of pushing or opening a PR.
+Otherwise push; a failed push is not publication. Read back the remote head;
+create/update a draft PR when draft-only or a non-draft PR otherwise, only for
+that head with the correct base. Have a child write the body to a file under 8 KB: problem/result,
 verification, docs/release outcomes and material limitations. Have a child write
 summaries to a file in three lines (changed / decisions / next). Preserve
 human-authored body text while updating the receipt. Use structured arguments or
@@ -55,20 +59,40 @@ On each wake, act only on checks and comments newer than the latest push, and
 tell real repository failures apart from infrastructure flakes. When a wake needs
 no action, end the turn without a message; never post "still waiting". The
 native watcher reports conflicts but not a branch that is behind its base: before
-calling the PR ready, or merging under `full-send`, fetch and check for BEHIND,
-and rebase when base commits that landed after the last green run touch this PR's
-files. If an overlapping PR makes this one obsolete, stop watching, report it and
-ask before closing it unless closure was explicitly authorized.
+merging (or calling the PR ready under a no-merge limit), fetch and check for
+BEHIND, and rebase when base commits that landed after the last green run touch
+this PR's files or branch protection requires an up-to-date branch. If an
+overlapping PR makes this one obsolete, stop watching, report it and ask before
+closing it unless closure was explicitly authorized.
 
-Before handing control back, verify the PR is open and non-draft, required checks
-and reviews cover the latest pushed head, threads have no agent-actionable blockers,
-and the forge's merge conditions are satisfied. Green checks alone do not prove
-mergeability. External approval or an unavailable service remains explicit; never
-approve on another person's behalf. A user waiver records the source and affected
-step as skipped, and cannot waive a host/forge requirement. Unwatch before returning
-one plain ask when Will's step is next. Show documents inline in T3 with
-`html_preview` then `html_render`, never external links. On PR open or about
-60 turns, write both context files and stop; the successor starts there plus the
-issue. When `full-send` or `full-stop` is running, write them at PR open and keep
-watching instead; at about 60 turns, hand off to a fresh thread as the shared policy describes. Merge, auto-merge, release publication and deployment require an explicit
-grant in the current task.
+Before merging (or handing control back under a no-merge limit), verify the PR
+is open and non-draft, required checks and independent reviews cover the latest
+pushed head, review bots have finished, threads have no agent-actionable
+blockers, no human review still requests changes, and the forge's merge
+conditions are satisfied. Under a draft-only limit, preserve draft status,
+verify applicable checks and independent reviews on the latest pushed head,
+confirm no agent-actionable blockers remain, and report any checks, reviews or
+merge conditions unavailable in draft state instead of requiring forge
+mergeability. Green checks alone do not prove mergeability. External approval or
+an unavailable service remains explicit; never approve on another person's
+behalf or bypass branch protection (never `--admin`). A user waiver records the
+source and affected step as skipped, and cannot waive a host/forge requirement.
+
+When a parent workflow such as `full-send` invokes `ship` for filing or
+babysitting, return the open PR and current evidence to that parent so it applies
+its own merge gate and owns landing. When `ship` owns landing, the merge gate
+passes and no no-merge limit applies, merge the verified `expectedHeadSha`
+directly with the repository's configured merge method (check allowed methods
+and recent merged PRs). Only enter a merge queue when the repository requires
+one and binds admission to that verified SHA (stay watched until merged); leave
+auto-merge disabled where it can carry forward to later pushes. Report the PR
+link, merge commit SHA, verification, docs/release outcomes and any material
+limitations.
+
+When a no-merge limit (`full-stop`, PR-only, draft-only, or explicit no-merge)
+applies, or when Will's action or an external approval is next, unwatch before
+returning one plain ask or handoff. Show documents inline in T3 with
+`html_preview` then `html_render`, never external links. On PR open, write both
+context files and keep watching; at about 60 turns, hand off to a fresh thread
+as the shared policy describes. Release publication (tags/releases/artifacts)
+and deployment require an explicit grant in the current task.

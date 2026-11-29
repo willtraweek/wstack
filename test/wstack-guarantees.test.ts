@@ -60,8 +60,9 @@ test('model roles resolve latest across the board via models.toml, restrict Goog
   }
 });
 
-test('full-send and full-stop hand off at the 60-turn checkpoint instead of stalling', () => {
+test('ship, full-send and full-stop hand off at the 60-turn checkpoint instead of stalling', () => {
   const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
+  expect(policy).toContain('While `ship`, `full-send` or `full-stop` is running, write them at PR open and keep watching instead.');
   expect(policy).toContain('At about 60 turns such a run writes both files, stops watching and hands off');
   expect(policy).toContain('hands off to a fresh thread on the same worktree that continues the run under its recorded grant');
   expect(policy).toContain('record the handoff count in STATUS');
@@ -69,9 +70,33 @@ test('full-send and full-stop hand off at the 60-turn checkpoint instead of stal
   const t3 = read('conventions/t3-code.md');
   expect(t3).toContain('"existing_worktree"');
   expect(t3).toContain('handles existing feedback first, then watches it');
+  expect(t3).toContain('ship, full-send or full-stop');
   for (const path of ['ship/SKILL.md', 'ship/references/pr-handoff.md', 'ship/references/evidence.md', 'show-me-your-work/SKILL.md', 'figure-it-out/references/autonomous-run.md']) {
     expect(read(path).replace(/\s+/g, ' '), path).toContain('as the shared policy describes');
   }
+});
+
+test('ship merges the PR when the merge gate passes while honoring no-merge limits', () => {
+  const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
+  const handoff = read('ship/references/pr-handoff.md').replace(/\s+/g, ' ');
+  const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
+  expect(ship).toContain('authorizes the task\'s commits, branch push, PR creation or update, and merging that PR');
+  expect(ship).toContain('under a local-only or no-push limit, stop with local verification evidence');
+  expect(ship).toContain('under a draft-only limit, open or preserve the PR as a draft');
+  expect(ship).toContain('**Watch and merge.**');
+  expect(ship).toContain('until: "merged"');
+  expect(ship).toContain('When a parent workflow such as `full-send` invokes `ship` for filing or babysitting, return the open PR and current evidence');
+  expect(ship).toContain('do not arm carry-forward auto-merge that can land later pushes');
+  expect(ship).toContain('never `--admin` or other bypasses');
+  expect(ship).toContain('Honor explicit no-merge (including `full-stop` or PR-only requests)');
+  expect(ship).toContain('Release publication (tags/releases/artifacts) and deployment still need an explicit grant');
+  expect(handoff).toContain('When `ship` owns landing, the merge gate passes and no no-merge limit applies, merge the verified `expectedHeadSha` directly');
+  expect(handoff).toContain('leave auto-merge disabled where it can carry forward to later pushes');
+  expect(handoff).toContain('never `--admin`');
+  expect(handoff).toContain('When a no-merge limit (`full-stop`, PR-only, draft-only, or explicit no-merge) applies');
+  expect(policy).toContain('An explicit `ship` invocation or request to ship authorizes scoped commits, branch push, PR creation or update, and merging that PR');
+  expect(policy).toContain('never carry-forward auto-merge');
+  expect(policy).toContain('Outside `ship` and `full-send`, merging still requires its own explicit grant');
 });
 
 test('ship runs no-comments on its own diff before review and reviews behavior changes from cleanup', () => {

@@ -1,5 +1,5 @@
 interface:
   display_name: "Ship"
-  short_description: "Review, finish release metadata, and hand off a PR for merge"
+  short_description: "Review, finish release metadata, open/watch the PR, and merge it when ready"
 policy:
   allow_implicit_invocation: true

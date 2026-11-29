@@ -48,7 +48,7 @@ Keep credentials out of rows and artifacts. A wrong row gets a correction that
 names the row it supersedes; never edit or delete history.
 
 Checkpoint the two context files after useful progress or a requested pause.
-On PR open or about 60 turns, write both and stop; a `full-send` or `full-stop`
+On PR open or about 60 turns, write both and stop; a `ship`, `full-send` or `full-stop`
 run keeps watching and hands off as the shared policy describes. A successor starts from those
 files plus the issue, verifies current Git/forge state and follows evidence
 pointers; never select the newest run folder. Preserve existing trails and logs,

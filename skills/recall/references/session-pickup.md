@@ -20,6 +20,6 @@ and user limits. Do not convert a scoped review waiver into a docs waiver.
 
 A cold pickup inherits the human's existing task authorization; losing local run
 state does not revoke it. Continue the identified authorized repair/checks, keeping
-the same PR, release intent and no-merge boundary. For a recall-only request,
+the same PR, release intent and any explicit merge or no-merge limits. For a recall-only request,
 report the resume point and stop. Ask only about a new decision or missing
 permission that actually blocks the next action, never a generic launch gate.

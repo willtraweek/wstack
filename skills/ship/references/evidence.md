@@ -4,10 +4,11 @@ Start from `.context/STATUS.md`, `.context/DECISIONS.md` and the issue; grep
 DECISIONS before asserting rules. Those two files alone hold mutable orchestrator
 state. Logs, trails, worker RESULT files, release plans and PR receipts are
 revision-bound evidence snapshots; use them without creating a second run store.
-Read worker results, not their transcripts. Checkpoint both context files and stop
-on PR open or about 60 turns; a successor carries the same gate budget. While
-`full-send` or `full-stop` is running, write them at PR open and keep watching;
-at about 60 turns, hand off to a fresh thread as the shared policy describes.
+Read worker results, not their transcripts. On PR open, write both context files
+and keep watching during `ship`, `full-send` or `full-stop`; at about 60 turns,
+hand off to a fresh thread as the shared policy describes (a successor carries
+the same gate budget). Outside those runs, checkpoint both context files and stop
+on PR open or about 60 turns.
 
 Resolve the intended PR target from the task or existing PR; otherwise use the
 forge's default branch. For a remote target, compare its head through Git/forge
