@@ -53,10 +53,10 @@ before asserting a rule. Keep identities, release intent/plan, evidence pointers
 gate attempts and next action in STATUS. Logs, worker results, release-plan JSON,
 trails and PR receipts remain evidence snapshots, not another mutable state store.
 On PR open or about 60 turns, write both files and stop. The next thread starts
-from those files plus the issue. While `full-send` or `full-stop` is running,
-write them at PR open and keep watching instead. At about 60 turns such a run
-writes both files, stops watching and hands off to a fresh thread on the same
-worktree that continues the run under its recorded grant; record the handoff
+from those files plus the issue. While `ship`, `full-send` or `full-stop` is
+running, write them at PR open and keep watching instead. At about 60 turns such
+a run writes both files, stops watching and hands off to a fresh thread on the
+same worktree that continues the run under its recorded grant; record the handoff
 count in STATUS. After two handoffs, or on a host that cannot launch threads,
 stop and ask with the question tool instead.
 
@@ -85,12 +85,16 @@ or grant new external-action authority. Skill selection itself grants no
 additional permission beyond the user's established workflow. Will's
 requests to research and file sources into GBrain authorize that declared brain
 filing, scoped commit/push and verification; an explicit draft-only or "don't
-save" request overrides that default. An explicit ship invocation or request to
-ship or prepare a PR authorizes scoped commits, branch push and PR creation or
-update once review and required checks pass, unless the task limits those actions.
-Do not ask again to publish that PR. Merge, auto-merge, release publication and
-deployment require a separate explicit grant in the current task. Other external
-actions still need their own authority.
+save" request overrides that default. An explicit `ship` invocation or request to ship authorizes scoped commits,
+branch push, PR creation or update, and merging that PR directly for the
+verified head (or through a repository-required merge queue bound to that head;
+never carry-forward auto-merge) once review, required checks and forge merge
+conditions pass, unless the task limits those actions (such as `full-stop`,
+PR-only, no-merge, draft-only, local-only or no-push). Do not ask again to
+publish or merge that PR. Outside `ship` and `full-send`, merging still
+requires its own explicit grant; release publication (tags/releases/artifacts)
+and deployment always require a separate explicit grant in the current task.
+Other external actions still need their own authority.
 
 Use deliberate overrides in `$WSTACK_HOME/preferences.md` (default
 `~/.wstack/preferences.md`) when present. Missing optional preferences do not block
@@ -140,3 +144,6 @@ source: T3 thread `39a03efe-a1b0-449f-911a-2288830a58bc`.
 The full-send/full-stop keep-watching exception and 60-turn handoff are Will's
 decisions, 2026-10-26;
 scope: full-send, full-stop; source: T3 thread `d03a0e1f-45f1-4b34-b782-6810697c11e7`.
+The ship merge-on-completion rule (and keeping ship watched through merge with
+the same 60-turn handoff) is Will's explicit instruction, 2026-11-29; scope: ship
+(honoring `full-stop` and explicit no-merge limits).

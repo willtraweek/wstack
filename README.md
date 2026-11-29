@@ -3,7 +3,8 @@
 Will's owned agent skills and working conventions, packaged as a
 [GBrain skillpack](https://github.com/garrytan/gbrain/blob/master/docs/skillpack-anatomy.md).
 `wstack` routes by the requested result. `ship` reviews and finishes a change,
-checks documentation and release metadata, and hands Will a PR ready to merge.
+checks documentation and release metadata, opens and watches the PR, and merges
+it once the merge gate passes (unless a no-merge limit applies).
 The [workflow](docs/WORKFLOW.md) explains how the owners work together.
 
 GStack is retired from this workflow. The replacement skills and reversible
@@ -13,8 +14,9 @@ only after these changes reach `master` and Will authorizes the live operation.
 
 ## How work flows
 
-Start with the result wanted. For a code change, the path ends with a reviewed
-PR for Will to merge, or merged by `full-send` when Will says "full send".
+Start with the result wanted. For a code change, `ship` (and `full-send`) takes
+it through review, checks and merge once the merge gate passes; `full-stop` or an
+explicit no-merge limit hands Will a PR ready to merge.
 Answers and research return their requested artifact.
 
 ```mermaid
@@ -27,10 +29,9 @@ flowchart TD
     route --> knowledge["Research, explanation or context owners"]
     decide --> answer["Requested answer or artifact"]
     knowledge --> answer
-    implement -->|"PR requested"| ship["ship: review, verify, docs and release metadata"]
-    ship --> pr["PR ready to merge"]
-    pr -->|"Default or full stop"| will["Will merges"]
-    pr -->|"Full send"| fullsend["full-send merges at its merge gate"]
+    implement -->|"PR / ship requested"| ship["ship: review, verify, docs, release metadata and PR"]
+    ship -->|"Merge gate passes (default or full send)"| merged["Merged PR"]
+    ship -->|"Full stop or no-merge limit"| will["PR ready for Will to merge"]
 ```
 
 See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules.
@@ -44,7 +45,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | Skill | Result |
 | --- | --- |
 | [`figure-it-out`](skills/figure-it-out/SKILL.md) | Diagnose and fix bugs with reproduced causes and regression evidence, or carry a substantial implementation through a concrete completion check. |
-| [`ship`](skills/ship/SKILL.md) | Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. |
+| [`ship`](skills/ship/SKILL.md) | Review and finish the current change, update affected documentation and release metadata, open and watch the PR, and merge it once the merge gate passes. |
 | [`full-send`](skills/full-send/SKILL.md) | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. Say "full send". |
 | [`full-stop`](skills/full-stop/SKILL.md) | Same as `full-send`, but stops when the PR is ready for you to merge. Say "full stop". |
 | [`modernize`](skills/modernize/SKILL.md) | Rebases an old PR and decides if it should still exist. Say "modernize this PR" or "rebase this PR". |

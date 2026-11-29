@@ -64,18 +64,20 @@ Neither adds an intake gate. Inferred preferences remain inactive proposals.
 
 ## Ship is the PR path
 
-Invoking `ship` or asking to ship or prepare a PR authorizes the scoped commits,
-branch push and PR creation/update. Once review and required checks pass, ship
-opens or updates the actual PR without another permission prompt. Explicit
-local-only, draft-only or no-push instructions still limit that scope.
+Invoking `ship` or asking to ship authorizes the scoped commits, branch push, PR
+creation/update, and merging that PR once review, required checks and merge
+conditions pass. Ship opens or updates the actual PR, watches it, and merges it
+without another permission prompt. Explicit no-merge (including `full-stop` or
+PR-only), local-only, draft-only or no-push instructions still limit that scope.
 
 `ship` owns comment cleanup through `no-comments` and pruning of its own tests
 through `prune-tests` before review, independent cross-family review (one
 reviewer from a different model family than the author by default, escalating to
 multi-seat `interrogate` or `council` when risk or complexity warrants it),
 supported repairs, affected verification, the documentation-impact audit and
-updates, stable version/changelog preparation, and the current PR's merge-ready
-handoff. Required review coverage is determined from risk and explicit requests
+updates, stable version/changelog preparation, watching the PR through checks
+and feedback, and merging it once the merge gate passes (or handing it off when
+a no-merge limit or external blocker applies). Required review coverage is determined from risk and explicit requests
 first; a `council` round where every member is satisfied or has only nits open
 satisfies full coverage when it covers the current diff, and a cross-family
 `sol-loop` approval credits one seat (it does not bypass risk escalation, and an
@@ -96,10 +98,14 @@ numeric rehearsal is not a green product release.
 Resume the existing PR and logical release intent. Evidence is bound to its
 base, change, scope and environment; verify current Git/forge state before reuse.
 The parent links and watches the PR through the host, addresses actionable feedback,
-and unwatches before handoff. External approval/service gaps remain explicit.
-Merge, auto-merge, release publication and deployment require a separate explicit
-grant in the current task. Saying "full send" is that grant for its own PR once
-full-send's merge gate passes; "full stop" never merges.
+and merges the verified head directly once the merge gate passes (or through a
+repo-required merge queue bound to that head, staying watched until merged; never
+carry-forward auto-merge). When `full-send` calls `ship` as a helper, `ship`
+returns the open PR and evidence so `full-send` owns its own merge gate. External
+approval/service gaps remain explicit and stop at an unwatched handoff. Explicit
+no-merge limits (including "full stop") never merge; outside `ship` and
+`full-send`, merging still needs its own explicit grant. Release publication and
+deployment always require a separate explicit grant in the current task.
 
 The repair loop follows useful evidence within the shared two-full-gate budget;
 the orchestrator commissions gates in workers. Validate findings
@@ -125,9 +131,9 @@ flowchart TD
     watch -->|"Failure, feedback or conflict"| triage["Validate the finding or blocker"]
     triage -->|"Supported repair"| fix
     triage -->|"Unsupported; record evidence"| watch
-    watch -->|"Required conditions met; unwatch"| ready["Handoff: ready to merge"]
-    ready -->|"Default or full stop"| will["Will merges"]
-    ready -->|"Full send"| fullsend["full-send merges at its merge gate"]
+    watch -->|"Merge gate passes"| decide_merge{"No-merge limit or full stop?"}
+    decide_merge -->|"No (default ship or full send)"| merged["Merge PR (respecting branch protection)"]
+    decide_merge -->|"Yes"| will["Unwatch and hand off: Will merges"]
 ```
 
 ## Decisions while working
@@ -140,8 +146,9 @@ Reuse known answers and existing authority. Ask only when an unresolved answer
 or missing authority materially changes the work; bring a recommendation and
 continue useful independent work. Raise an unresolved consequential or
 irreversible decision once, then reuse its answer. Honor requested dialogue and
-user-set limits. Merge, release publication, deployment and live machine changes
-need their own authority; an agent's skill selection grants none.
+user-set limits. Release publication, deployment, live machine changes, and merging outside an
+explicit `ship` or `full-send` request need their own authority; an agent's skill
+selection grants none.
 
 ```mermaid
 flowchart TD
@@ -167,7 +174,7 @@ Mutable orchestrator state lives only in `.context/STATUS.md` and
 a rule. `show-me-your-work` keeps evidence artifacts, not a second resume store.
 `recall` starts with those files plus the issue and validates current Git/forge
 state. On PR open or about 60 turns, checkpoint both files and stop; a successor
-continues the same PR/wave and gate budget. While `full-send` or `full-stop` is
+continues the same PR/wave and gate budget. While `ship`, `full-send` or `full-stop` is
 running, checkpoint at PR open and keep watching instead; at about 60 turns such a
 run hands off to a fresh thread, at most twice, then stops and asks. ADRs hold repo-facing decisions,
 GBrain holds durable knowledge, and hosts own transcripts and scheduling.

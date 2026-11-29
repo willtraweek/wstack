@@ -46,4 +46,6 @@ The optional ship release helper handles simple semantic versions in JSON,
 SKILL.md frontmatter and VERSION, plus identified changelog entries. It does
 not choose release scope, alter provenance, regenerate lockfiles or invent
 unsupported project conventions. Inspect its plan and final diff. Publishing
-tags/releases and merging/deployment require an explicit grant in the current task.
+tags/releases and deployment require an explicit grant in the current task; an
+explicit `ship` or `full-send` request authorizes merging its PR once the merge
+gate passes (unless limited by `full-stop` or an explicit no-merge instruction).

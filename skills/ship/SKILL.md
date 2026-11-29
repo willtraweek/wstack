@@ -1,7 +1,7 @@
 ---
 name: ship
-version: 0.4.2
-description: Review and finish the current change, update affected documentation and release metadata, and open or update a pull request ready for the user to merge. Use when asked to ship, prepare a PR, or finish a change for merge.
+version: 0.5.0
+description: Review and finish the current change, update affected documentation and release metadata, open or update a pull request, watch checks and feedback, and merge the PR when it passes. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
   - "prepare a PR"
@@ -12,17 +12,21 @@ license: MIT
 metadata:
   author: Will Traweek; adapted from Lauren Tan
   upstream: https://github.com/cursor/plugins/tree/75fabace38ce507ee044546eaca64167c8c1e21b/pstack/skills/poteto-mode
-  notes: Owned PR handoff workflow adapted from opening-a-pr, babysit, shipping and autopilot-stack, plus PR-writing and watching rules from tstack's file-pr and babysit-pr (MIT, Theo Browne; LICENSE-tstack.md). No automatic landing.
+  notes: Owned PR shipping and landing workflow adapted from opening-a-pr, babysit, shipping and autopilot-stack, plus PR-writing, watching and merge-gate rules from tstack's file-pr, babysit-pr and full-send (MIT, Theo Browne; LICENSE-tstack.md). Merges when the merge gate passes unless a no-merge limit applies.
 ---
 
 # Ship
 
-One owner finishes the authorized change and hands the user a PR ready to merge.
-An explicit `ship` invocation or request to ship or prepare a PR authorizes the
-task's commits, branch push and PR creation or update. Once independent review
-and required checks pass, perform those actions without another publication
-question. A successful review alone is not the handoff. Honor explicit local-only,
-draft-only or no-push limits; merging and releasing need separate authority.
+One owner finishes the authorized change, opens or updates the PR, watches it
+through checks and feedback, and merges it once the merge gate passes.
+An explicit `ship` invocation or request to ship authorizes the task's commits,
+branch push, PR creation or update, and merging that PR once independent review,
+required checks and the forge's merge conditions pass. Once review and required
+checks pass, publish and merge without another permission question; a successful
+review or open PR alone is not completion. Honor explicit no-merge (including
+`full-stop` or PR-only requests), local-only, draft-only or no-push limits;
+release publication (tags/releases/artifacts) and deployment still need separate
+authority.
 
 Resolve this SKILL.md through symlinks to the root containing `skillpack.json`
 before opening sibling resources. Load `skills/conventions/policy.md` and its
@@ -99,27 +103,54 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    against the base, reconcile consumed numbers, and preserve unrelated entries.
    Repairing a check or resuming unchanged work makes no additional bump.
 7. **Create or update the PR.** After review and required checks pass, inspect
-   the final diff, commit/push the scoped work and open a non-draft PR, or update
-   the task's existing PR with the correct base. The ship request supplies this
-   authority; do not stop at a review summary or ask again to publish the PR. Read
+   the final diff and commit the scoped work. Honor explicit limits here: under
+   a local-only or no-push limit, stop with local verification evidence instead
+   of pushing or opening a PR; under a draft-only limit, open or preserve the PR
+   as a draft. Otherwise push and open a non-draft PR, or update the task's
+   existing PR with the correct base. The ship request supplies this authority;
+   do not stop at a review summary or ask again to publish the PR. Read
    [PR preparation and handoff](references/pr-handoff.md): a concise problem/result
    description includes validation, docs/release outcomes and material
    limitations, plus the compact receipt. Link the PR to the host thread.
-8. **Checkpoint and stop.** On PR open, update both `.context` files and stop;
-   a successor reads those files plus the issue. When `full-send` or `full-stop`
-   is running, update the files and keep watching instead; at about 60 turns,
-   hand off to a fresh thread as the shared policy describes. For an existing PR,
-   handle feedback first; use native event delivery for pending checks and end the
-   turn. Never poll.
-   Unwatch when Will's action is next, end with one plain ask, and stop.
+8. **Watch and merge.** On PR open, update both `.context` files and keep
+   watching; at about 60 turns, hand off to a fresh thread as the shared policy
+   describes. Handle existing feedback first, then watch pending checks and
+   reviews through native event delivery (for example `watch_pull_request` with
+   `until: "merged"` in T3 Code when `ship` owns landing; `until: "checks"` when
+   a no-merge limit applies) and end the turn. Never poll. On wake, address
+   actionable failures, feedback or conflicts and recheck affected behavior.
+   When a parent workflow such as `full-send` invokes `ship` for filing or
+   babysitting, return the open PR and current evidence so the parent applies
+   its own merge gate and owns landing. When `ship` owns landing and no no-merge
+   limit applies, fetch and verify the branch is not stale against its base,
+   confirm the merge gate passes on the latest pushed head (required checks
+   green, review bots done, no unresolved human changes-requested reviews, forge
+   mergeable), and merge that verified `expectedHeadSha` directly with the
+   repository's configured merge method through branch protection (never
+   `--admin` or other bypasses). Only enter a merge queue when the repository
+   requires one and binds admission to the verified head (stay watched until
+   merged); do not arm carry-forward auto-merge that can land later pushes.
+   When a no-merge limit applies (`full-stop`, PR-only, draft-only, or explicit
+   no-merge) or an agent-unactionable blocker remains (such as required human
+   approval), unwatch, leave the PR open with one plain ask or handoff, and stop.
 
-**Completion:** the PR is open, non-draft, free of agent-actionable blockers and
-meets the repository's required check/review/merge conditions. Report external
-approvals or unavailable services exactly; never invent approval or call a blocked
-PR merge-ready. Record a user-waived step as skipped with its scoped source,
-never passed; host and externally enforced requirements still apply. Stop at the
-handoff; merge, auto-merge, release publication and deployment need an explicit grant in
-this current task.
+**Completion:** when `ship` owns landing and no limit applies, the PR is merged
+into its target base after passing the merge gate on its latest pushed head
+(report the PR link, merge commit SHA, verification, docs/release outcomes and
+any material limitations). Under a local-only or no-push limit, completion is
+the verified local commits and evidence with no push or PR. Under a draft-only
+limit, the PR stays open as a draft, unwatched, free of agent-actionable
+blockers, with applicable checks/reviews verified and any checks, reviews or
+merge conditions unavailable in draft state reported explicitly. Under a
+no-merge limit (`full-stop`, PR-only, or explicit no-merge), the PR is open,
+non-draft, unwatched, free of agent-actionable blockers and meets the
+repository's required check/review/merge conditions. When invoked by a parent such as `full-send`, return the open PR and
+current evidence to that parent. Report external approvals or unavailable
+services exactly; never invent approval, bypass branch protection or call a
+blocked PR merge-ready. Record a user-waived step as skipped with its scoped
+source, never passed; host and externally enforced requirements still apply.
+Release publication (tags/releases/artifacts) and deployment still need an
+explicit grant in this current task.
 
 **Useful continuation:** another pass needs a concrete next hypothesis, changed
 evidence or distinct coverage purpose within the two-full-gate budget. There is

@@ -814,16 +814,16 @@
       "name": "ship",
       "status": "available",
       "owner": "skills/ship/SKILL.md",
-      "purpose": "Finish review, verification, affected docs and release metadata, then hand off a merge-ready PR.",
+      "purpose": "Finish review, verification, affected docs and release metadata, open and watch the PR, and merge it once the merge gate passes (unless a no-merge limit applies).",
       "invocation": {
         "mode": "implicit"
       },
       "automatic_edges": [
         {
           "caller": "wstack",
-          "when": "Shipping or preparing/updating a PR for merge is requested.",
+          "when": "Shipping, preparing/updating, or landing a PR is requested.",
           "input": "Task scope, known decisions and relevant evidence.",
-          "output": "Finish review, verification, affected docs and release metadata, then hand off a merge-ready PR.",
+          "output": "A merged PR after review, verification, affected docs, release metadata and merge gate pass (or a ready/blocked handoff when a no-merge limit or external blocker applies).",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
         },
         {
@@ -831,7 +831,7 @@
           "when": "Full-send files and babysits the proven, Sol-reviewed change in place of tstack's file-pr and babysit-pr.",
           "input": "The proven change, the sol-loop ledger and a one-line proof summary for the description.",
           "output": "An open PR with findings and CI failures handled under the native PR watcher.",
-          "return_to_parent": "Return to full-send, which keeps merge authority under its merge gate."
+          "return_to_parent": "Return to full-send, which owns its proof requirement, merge gate and final report."
         }
       ]
     },

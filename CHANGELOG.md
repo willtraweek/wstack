@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-29
+
+### Changed
+- `ship` 0.5.0 now watches opened/updated PRs through checks and feedback and merges the verified head directly once the merge gate passes (or enters a repo-required merge queue bound to that head, never carry-forward auto-merge). Explicit no-merge limits (`full-stop`, PR-only, draft-only, local-only, no-push) and parent-owned landing (`full-send`) are preserved; release publication and deployment remain separately gated. `ship` also joins `full-send` and `full-stop` in keeping PRs watched after open with the 60-turn fresh-thread handoff. <!-- wstack-release:ship-merge-pr-20261129 -->
+
 ## [0.13.0] - 2026-11-23
 
 ### Added

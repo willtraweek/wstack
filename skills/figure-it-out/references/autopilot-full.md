@@ -18,8 +18,8 @@ Send supported defects to the output's owner. Before replacement, reconcile the
 previous worker's status and changes so two agents do not write the same output.
 
 For requested PR delivery, use `ship` for documentation/release preparation,
-review, checks, PR registration and handoff. Stop at the requested boundary;
-automatic landing is excluded. On a user hold, stop new mutations, use supported
+review, checks, PR registration and landing within the requested scope. Stop at
+the requested boundary; honor explicit no-merge limits. On a user hold, stop new mutations, use supported
 child cancellation/hold operations and record each output's exact state. At close,
 account for every child and report verified outputs, missing coverage and remaining
 human-only decisions. Do not add a persistent watcher or scheduler without scope.

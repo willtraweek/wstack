@@ -1240,7 +1240,7 @@
           "owners": [
             "skills/figure-it-out"
           ],
-          "reason": "Optional coordinated-work reference for `figure-it-out`/`swarm`; one owner per output. Automatic landing is excluded from ship and requires its own requested scope.",
+          "reason": "Optional coordinated-work reference for `figure-it-out`/`swarm`; one owner per output. PR delivery and landing belong to `ship` within the task's requested scope.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/skills/poteto-mode/playbooks/autopilot-full.md": "skills/figure-it-out/references/autopilot-full.md"
@@ -1481,7 +1481,7 @@
           "owners": [
             "skills/ship"
           ],
-          "reason": "`ship` readiness/evidence logic; upstream landing is outside the default ship contract and requires separate requested merge/deploy scope. Readiness/handoff is also in skills/ship/references/pr-handoff.md; automatic landing is excluded.",
+          "reason": "`ship` readiness, watching and merge at the merge gate (honoring `full-stop` and explicit no-merge limits); release publication and deployment still require separate scope. Readiness/merge rules also live in skills/ship/references/pr-handoff.md.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/skills/poteto-mode/playbooks/shipping.md": "skills/ship/references/evidence.md"

@@ -19,7 +19,7 @@ map for the exact owner and incoming helper contract.
 | Requested result | Owner and boundary |
 | --- | --- |
 | Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
-| Reviewed change and merge-ready PR | `ship`; owns comment cleanup, review, repairs, verification, affected docs, release metadata and the existing PR. Merge/deploy need their own requested scope. |
+| Ship and merge a change | `ship`; owns comment cleanup, review, repairs, verification, affected docs, release metadata, PR watching and merging once the merge gate passes (honoring `full-stop` and explicit no-merge limits). Release publication and deploy need their own requested scope. |
 | Will says "full send" | `full-send`; owns the change through proof, sol-loop review, ship's filing and babysitting, and merge at its merge gate. The explicit request is the merge grant for that PR. |
 | Will says "full stop" | `full-stop`; follows full-send's workflow but never merges, and hands off a ready, waiting-for-approval or blocked PR. |
 | Rebase or reassess an old PR | `modernize`; returns MODERNIZE, REWORK or CLOSE with evidence and pushes a lease-pinned rebase only for MODERNIZE. No merge, close or base change. |
@@ -73,9 +73,10 @@ explanation to how.
 ## PR completion and replacement limits
 
 `ship` owns review, fixes, meaningful verification, the documentation-impact
-audit, release metadata and a
-merge-ready PR handoff. Its parent owns the PR watcher. Merge, publication and
-deployment need their own requested scope. It calls no-comments to clean up
+audit, release metadata, PR watching and merging once the merge gate passes
+(stopping at a handoff when `full-stop`, an explicit no-merge limit or an
+external blocker applies). Its parent owns the PR watcher. Release publication
+and deployment need their own requested scope. It calls no-comments to clean up
 comments in its own diff before review, interrogate for independent code/design
 findings, and show-me-your-work for useful recoverable checkpoints.
 After the documentation-impact audit, it can call `technical-writing`
@@ -137,7 +138,7 @@ slash commands or copied runtime are implied.
 | --- | --- |
 | authoring-a-skill | loop-me plus portable authoring guidance; advisory drafts do not open PRs. |
 | autonomous-run | figure-it-out; clear outcome, checkpoints and useful-progress rule. |
-| autopilot-full | figure-it-out/swarm coordination; landing requires separately requested scope. |
+| autopilot-full | figure-it-out/swarm coordination; use `ship` for PR delivery and landing within requested scope. |
 | autopilot-stack | ship; one topology owner and dependency order. |
 | babysit | ship; parent watcher, preserve check-only versus repair scope. |
 | bug-fix | figure-it-out; reproduce, diagnose, repair and verify. |
@@ -154,7 +155,7 @@ slash commands or copied runtime are implied.
 | refactoring | codebase-design `references/refactoring.md` and relevant tdd/verification; preserve public compatibility and unique behavior coverage. |
 | runtime-forensics | how/why; authorized runtime evidence, diagnosis scope. |
 | session-pickup | recall; validate current state and reuse eligible receipt evidence. |
-| shipping | ship readiness; upstream automatic landing is outside its default scope. |
+| shipping | ship readiness, watching and merge at the merge gate (unless a no-merge limit applies). |
 | trace-forensics | how/why; raw captures and confirmed cause versus hypothesis. |
 | visual-parity | create-verification-skill owns the conditional reference; maintain-verification-skill reuses it. Agreed target, no global pixel stage. |
 | worktree-cleanup | Retired with no owned replacement; native Git/host inventories do not authorize deleting worktrees. |
