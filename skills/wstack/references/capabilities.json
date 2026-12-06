@@ -882,7 +882,7 @@
       "name": "sol-loop",
       "status": "available",
       "owner": "skills/sol-loop/SKILL.md",
-      "purpose": "Review a change with GPT Sol in a bounded loop until both agents agree, with the smallest fixes.",
+      "purpose": "Review a change with GPT Sol in a bounded loop with the smallest fixes, letting the owning lead override out-of-scope or contrived-edge pushback with logged reasons.",
       "invocation": {
         "mode": "implicit-on-cue",
         "cue": "Will says 'sol loop'."

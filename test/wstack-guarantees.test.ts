@@ -252,3 +252,45 @@ test('hill-climb confirms the hill and models, enforces target blindness, and ra
   }
   expect(read('conventions/models.md')).toContain('[models.toml](models.toml)');
 });
+
+test('owning lead can override adversarial review pushback with guardrails across ship, sol-loop, interrogate and full-send', () => {
+  const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
+  expect(ship).toContain('Cap ship\'s review loop at **3 rounds**');
+  expect(ship).toContain('Decline nits, minor preferences and out-of-scope follow-ups by default');
+  expect(ship).toContain('**diff-growth brake**');
+  expect(ship).toContain('**50% or 300 LOC**');
+  expect(ship).toContain('**"judge of the judges"**');
+  expect(ship).toContain('proceed without waiting for reviewer `APPROVE`');
+  expect(ship).toContain('every override is logged with its claim and rationale in the PR description and final handoff');
+  expect(ship).toContain('do not start a second reviewer loop when a cross-family `sol-loop` already covered the current diff unless risk escalation applies');
+
+  const triage = read('ship/references/finding-triage.md').replace(/\s+/g, ' ');
+  expect(triage).toContain('**Override (lead decision):**');
+  expect(triage).toContain('Cap ship review loops at **3 rounds**');
+  expect(triage).toContain('**50% or 300 LOC**');
+  expect(triage).toContain('Never override a genuine, reproducible correctness, security or data-loss defect in the intended case');
+
+  const solLoop = read('sol-loop/SKILL.md').replace(/\s+/g, ' ');
+  expect(solLoop).toContain('**"judge of the judges"**');
+  expect(solLoop).toContain('Diff-growth brake:');
+  expect(solLoop).toContain('**50% or 300 LOC**');
+  expect(solLoop).toContain('**Lead-resolved (logged overrides/declines):**');
+  expect(solLoop).toContain('This completes `sol-loop` without waiting for Sol\'s `APPROVE`.');
+  expect(solLoop).toContain('Sol verdict: resolved with <K> lead overrides');
+
+  const fullSend = read('full-send/SKILL.md').replace(/\s+/g, ' ');
+  expect(fullSend).toContain('satisfies `ship`\'s single cross-family review seat—do not start a second reviewer loop in step 4 unless risk escalation applies');
+  expect(fullSend).toContain('any logged lead review overrides');
+
+  const interrogate = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
+  expect(interrogate).toContain('A passing repro script for a contrived or synthetic edge case outside the stated intent does not qualify for **Act on**—route it to **Noted** or **Dismissed**');
+  expect(interrogate).toContain('**"judge of the judges"**');
+  const lead = read('interrogate/references/lead-judgment.md').replace(/\s+/g, ' ');
+  expect(lead).toContain('A passing repro script alone does not make a finding **Act on**');
+  expect(lead).toContain('Route contrived or out-of-scope repros to **Noted** or **Dismissed**');
+  const reviewerPrompt = read('interrogate/references/reviewer-prompt.md').replace(/\s+/g, ' ');
+  expect(reviewerPrompt).toContain('do not manufacture contrived or synthetic edge cases outside the stated intent');
+
+  const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
+  expect(policy).toContain('adversarial-review lead-override rule');
+});

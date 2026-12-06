@@ -4,6 +4,12 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-05
+
+### Changed
+- Gave the owning lead explicit "judge of the judges" decision authority over adversarial reviewer pushback across `ship` 0.5.1, `sol-loop` 0.1.1, `interrogate` 0.2.3, and `full-send` 0.1.2: leads may overrule scope creep, contrived or synthetic out-of-scope edge cases, nits, and over-engineered guards with logged rationale in the PR description and handoff rather than chasing reviewer `APPROVE`, while genuine reproducible correctness, security, or data-loss defects in the intended case still require fixes or user escalation.
+- Added a 3-round cap, default nit decline, and diff-growth brake (>50% or >300 LOC over the pre-review diff) to `ship` (and matching diff-growth brake to `sol-loop`), tightened `interrogate` so synthetic out-of-scope repro scripts route to `Noted`/`Dismissed` instead of `Act on`, and prevented `full-send` + `ship` double-looping when a non-OpenAI author already completed cross-family `sol-loop` without risk escalation. <!-- wstack-release:lead-review-override-guardrails-20261205 -->
+
 ## [0.14.0] - 2026-11-29
 
 ### Changed

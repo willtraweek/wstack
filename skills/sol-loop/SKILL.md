@@ -1,7 +1,7 @@
 ---
 name: sol-loop
 description: Use when the user says "sol loop".
-version: 0.1.0
+version: 0.1.1
 triggers:
   - "sol loop"
 mutating: true
@@ -11,7 +11,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills/sol-loop
   conventions: skills/conventions/policy.md
-  notes: "Upstream instructions preserved; only skillpack packaging metadata is added."
+  notes: "Upstream instructions preserved, except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and finish on logged overrides rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05). Only skillpack packaging metadata is otherwise added."
 ---
 
 # sol-loop
@@ -20,8 +20,9 @@ This is a workflow for making your code changes more correct before (or
 sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
 your code in a loop.
 
-Make the most minimal possible changes to appease the Sol reviewers. Be careful
-of scope creep and don't be scared to push back.
+Make the most minimal possible changes for genuine in-scope defects. Be careful
+of scope creep, do not appease the reviewer into bloating the diff, and exercise
+lead judgment to push back or override out-of-scope pushback.
 
 ## Budget
 
@@ -30,8 +31,11 @@ of scope creep and don't be scared to push back.
 - Extend to 5 only for security, permissions, auth, data loss, or
   state/concurrency, while a blocker or should stays open with evidence. Or when
   the user asks.
-- Stop early if a round returns only nits. Declined nits and comment,
-  doc, or format-only fixes need no new round.
+- Stop early if a round returns only nits, or once every genuine in-scope
+  blocker/should is resolved and only lead-overridden pushback remains. Declined
+  nits, logged overrides, and comment, doc, or format-only fixes need no new
+  round.
+- Diff-growth brake: record the scoped diff size (the same scoped `git diff <base> [-- <paths>]` plus task-owned untracked files) before Round 1. If review-driven edits would grow that scoped diff by more than **50% or 300 LOC**, stop chasing findings, trim or revert discretionary additions, and override remaining non-blocking pushback. If the smallest necessary fix for a genuine in-scope defect alone crosses the threshold (for example on a small initial diff), keep only that minimal fix and drop all discretionary edits—or ask the user if a large expansion is still required.
 - One reviewer only. Sol must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
@@ -90,41 +94,65 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ## 3. Answer findings
 
-Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with.
+Check each finding and severity yourself. The owning lead acts as **"judge of
+the judges"**: another path, contrived/synthetic edge case, rare case, or small
+cost is a nit or out-of-scope pushback, whatever label it came with.
 
-- Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it.
-- Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or nit: decline in one line. List as follow-up.
+- Agree (genuine in-scope defect): smallest fix. Prefer delete or narrow over
+  new lock, cache, helper, or option. Fix the case that happened. Add one
+  focused test that fails without the fix, if intent needs it.
+- Disagree (factual dispute on an in-scope claim): say why, with evidence
+  (file:line, test, output).
+- Override / decline (out of scope, contrived edge case, nit, or over-engineered
+  guard): record `override:` (or `declined:` for nits) in one line with your
+  reason, and list it as a follow-up when useful. You do not need Sol's
+  `APPROVE` to stand by an override. Never override a genuine, reproducible
+  correctness, security, or data-loss defect in the intended case.
 
-Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
-review grew the diff, cut first. Do not agree just to end the loop.
+Update the ledger. Re-run checks and measure the same scoped diff (including
+task-owned untracked files). If review grew the scoped diff beyond the
+diff-growth brake (>50% or >300 LOC), trim or revert discretionary additions
+first, keeping only the smallest necessary fix for any genuine in-scope defect.
+Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code
-changed, or approval does not cover the current behavior diff. Use a fresh
-`delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
-the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
+Start one only if budget remains and a genuine in-scope blocker or should is
+still open, behavior code changed, or review does not cover the current behavior
+diff. Do not spend another round merely to chase Sol's `APPROVE` on overridden
+out-of-scope, contrived-edge, or nit pushback. Use a fresh `delegate_task` in
+T3, or follow up the saved native ID. Send the round 1 brief, the ledger
+(`fixed:` / `disagree:` / `override:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell Sol: open ids and changed code only.
 Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Agreed: APPROVE on the current behavior diff, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
-or budget ends. Show both sides in 2-3 lines each. The user decides.
-Budget end is not approval.
+- **Agreed:** `APPROVE` on the current behavior diff, no blocker or should open,
+  no concern of your own.
+- **Lead-resolved (logged overrides/declines):** review covers the current
+  behavior diff, every genuine in-scope correctness, security, and data-loss
+  finding is resolved, and the only remaining reviewer pushback consists of
+  logged lead overrides (`override:`) or declined nits (`declined:`) for scope
+  creep, contrived/out-of-scope edge cases, nits, or over-engineering, with
+  written reasons recorded for the PR description and final report. This
+  completes `sol-loop` without waiting for Sol's `APPROVE`.
+- **Stuck / Incomplete:** a genuine in-scope correctness, security, or
+  data-loss finding stays disputed after two replies, or budget ends with an
+  unresolved in-scope defect or with revised behavior code that has not yet been
+  reviewed. Show both sides (or the unreviewed final-round fix) in 2-3 lines
+  each. The user decides. Budget end with an unresolved in-scope defect or
+  unreviewed behavior diff is not approval.
 
-Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add above the model
-blurb:
+Do not push during the loop. Push after completion only if the user asked to
+push, ship, or update the PR. If you push to a PR, add above the model blurb:
 
-`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
+`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved` (or
+`Sol verdict: resolved with <K> lead overrides`, and list each override and its
+reason in the PR description).
 
 Add `on <effort>` only if verified.
 
-Report: rounds, model, what Sol changed, diff size before/after, fixed and
-declined findings with reasons, usage if exposed (else say not), pushed or not.
+Report: rounds, model, what Sol changed, diff size before/after, fixed,
+overridden, and declined findings with reasons, usage if exposed (else say not),
+pushed or not.
