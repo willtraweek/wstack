@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.5.1
+version: 0.5.2
 description: Review and finish the current change, update affected documentation and release metadata, open or update a pull request, watch checks and feedback, and merge the PR when it passes. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -102,8 +102,11 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    scope creep, contrived or out-of-scope edge cases, nits or over-engineered
    fixes and proceed without waiting for reviewer `APPROVE`, provided genuine
    reproducible bugs, security flaws or data-loss defects in the intended case
-   are fixed (or escalated to the user if disputed) and every override is logged
-   with its claim and rationale in the PR description and final handoff.
+   are fixed (or escalated to the user if disputed) and every booted/overridden
+   finding is reported to the user (what, why, and a confidence interval) and
+   logged under `REVIEW_OVERRIDE` with lead model, reviewer model, confidence
+   interval, and T3 thread (when available) in the PR description and final
+   handoff (omit if none).
    Unavailable required independent review stays unresolved: prepare what is
    useful, but give an incomplete handoff unless a scoped user waiver applies.
    Reviewer agreement is not proof. Read [finding triage](references/finding-triage.md)

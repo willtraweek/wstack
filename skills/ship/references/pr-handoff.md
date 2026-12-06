@@ -24,8 +24,9 @@ with the verified local commits and evidence instead of pushing or opening a PR.
 Otherwise push; a failed push is not publication. Read back the remote head;
 create/update a draft PR when draft-only or a non-draft PR otherwise, only for
 that head with the correct base. Have a child write the body to a file under 8 KB: problem/result,
-verification, docs/release outcomes, any logged lead review overrides (finding,
-reviewer claim and rationale) and material limitations. Have a child write
+verification, docs/release outcomes, any booted/overridden review findings
+logged under `REVIEW_OVERRIDE` (what, why, confidence interval, lead/reviewer
+models, and T3 thread when available; omit if none) and material limitations. Have a child write
 summaries to a file in three lines (changed / decisions / next). Preserve
 human-authored body text while updating the receipt. Use structured arguments or
 a body file for multiline text.
@@ -51,7 +52,10 @@ The ship owner handles existing comments first with finding triage, then watches
 pending checks/feedback through the native PR watcher and yields to its events.
 Delegated reviewers return evidence; they do not run competing watchers. On
 wake, read current head/checks/mergeability and address actionable failures or
-conflicts, then recheck affected behavior. If native event delivery is
+conflicts, then recheck affected behavior. If a review or bot finding is booted
+(overridden, dismissed, or declined) during watching, persist its
+`REVIEW_OVERRIDE` entry across turns and update the PR description before merge
+or handoff—even when no new commit was pushed. If native event delivery is
 unavailable, report the missing operation and pending checks; never sleep, poll
 or tail logs. Dispatch and end the turn for completion. A check-only status
 request retains its read-only scope.

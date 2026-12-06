@@ -261,11 +261,12 @@ test('owning lead can override adversarial review pushback with guardrails acros
   expect(ship).toContain('**50% or 300 LOC**');
   expect(ship).toContain('**"judge of the judges"**');
   expect(ship).toContain('proceed without waiting for reviewer `APPROVE`');
-  expect(ship).toContain('every override is logged with its claim and rationale in the PR description and final handoff');
+  expect(ship).toContain('reported to the user (what, why, and a confidence interval) and logged under `REVIEW_OVERRIDE` with lead model, reviewer model, confidence interval, and T3 thread');
   expect(ship).toContain('do not start a second reviewer loop when a cross-family `sol-loop` already covered the current diff unless risk escalation applies');
 
   const triage = read('ship/references/finding-triage.md').replace(/\s+/g, ' ');
   expect(triage).toContain('**Override (lead decision):**');
+  expect(triage).toContain('REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>');
   expect(triage).toContain('Cap ship review loops at **3 rounds**');
   expect(triage).toContain('**50% or 300 LOC**');
   expect(triage).toContain('Never override a genuine, reproducible correctness, security or data-loss defect in the intended case');
@@ -277,20 +278,24 @@ test('owning lead can override adversarial review pushback with guardrails acros
   expect(solLoop).toContain('**Lead-resolved (logged overrides/declines):**');
   expect(solLoop).toContain('This completes `sol-loop` without waiting for Sol\'s `APPROVE`.');
   expect(solLoop).toContain('Sol verdict: resolved with <K> lead overrides');
+  expect(solLoop).toContain('REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>');
 
   const fullSend = read('full-send/SKILL.md').replace(/\s+/g, ' ');
   expect(fullSend).toContain('satisfies `ship`\'s single cross-family review seat—do not start a second reviewer loop in step 4 unless risk escalation applies');
-  expect(fullSend).toContain('any logged lead review overrides');
+  expect(fullSend).toContain('any `REVIEW_OVERRIDE` entries for booted findings');
 
   const interrogate = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
   expect(interrogate).toContain('A passing repro script for a contrived or synthetic edge case outside the stated intent does not qualify for **Act on**—route it to **Noted** or **Dismissed**');
   expect(interrogate).toContain('**"judge of the judges"**');
+  expect(interrogate).toContain('logged under `REVIEW_OVERRIDE` with lead model, reviewer model, confidence interval, and T3 thread');
   const lead = read('interrogate/references/lead-judgment.md').replace(/\s+/g, ' ');
   expect(lead).toContain('A passing repro script alone does not make a finding **Act on**');
   expect(lead).toContain('Route contrived or out-of-scope repros to **Noted** or **Dismissed**');
+  expect(lead).toContain('REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>');
   const reviewerPrompt = read('interrogate/references/reviewer-prompt.md').replace(/\s+/g, ' ');
   expect(reviewerPrompt).toContain('do not manufacture contrived or synthetic edge cases outside the stated intent');
 
   const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
   expect(policy).toContain('adversarial-review lead-override rule');
+  expect(policy).toContain('logged in the final reply and PR description under `REVIEW_OVERRIDE`');
 });

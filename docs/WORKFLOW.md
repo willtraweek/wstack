@@ -88,9 +88,11 @@ OpenAI-authored PR still needs a non-OpenAI reviewer such as Claude Opus). Ship
 caps its review loop at 3 rounds, declines nits by default, applies a
 diff-growth brake (>50% or >300 LOC over the pre-review diff), and lets the
 owning lead act as "judge of the judges" to override scope creep or contrived
-out-of-scope pushback with logged rationale in the PR description and handoff
-while still fixing (or escalating) genuine in-scope correctness, security or
-data-loss defects. Pure comment removals or formatting-only cleanup do not
+out-of-scope pushback while still fixing (or escalating) genuine in-scope
+correctness, security or data-loss defects; every booted finding tells the user
+what, why, and a confidence interval and is logged under `REVIEW_OVERRIDE`
+(tagged with lead/reviewer models and T3 thread when available; omit if none)
+in the PR description and final reply. Pure comment removals or formatting-only cleanup do not
 invalidate an earlier review, while code or test behavior changes from cleanup
 are reviewed again.
 `technical-writing` can
