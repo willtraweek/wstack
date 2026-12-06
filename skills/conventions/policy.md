@@ -154,3 +154,9 @@ in `ship`, override-resolved completion in `sol-loop`, intent-gated `interrogate
 triage, and honoring cross-family `sol-loop` without double-looping in `ship`)
 is Will's explicit decision, 2026-12-05; scope: ship, sol-loop, interrogate,
 full-send.
+Booted/overridden review findings must tell the user what was booted, why, and
+a confidence interval, and be logged in the final reply and PR description
+under `REVIEW_OVERRIDE` (with lead model, reviewer model, confidence interval,
+and T3 thread when available; omit if none) so they can be queried later
+(Will's explicit instruction, 2026-12-06; scope: ship, sol-loop, interrogate,
+full-send).

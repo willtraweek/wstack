@@ -1,7 +1,7 @@
 ---
 name: full-send
 description: Trigger this if the user says 'full send'.
-version: 0.1.2
+version: 0.1.3
 triggers:
   - "full send"
 mutating: true
@@ -11,7 +11,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills/full-send
   conventions: skills/conventions/policy.md
-  notes: "Upstream instructions preserved, except that tstack's file-pr and babysit-pr steps use this pack's ship skill, a helper agent's read test log counts as proof (Will, 2026-10-26), step 3 runs no-comments/prune-tests before sol-loop with cross-family review handled in ship when OpenAI authored the changes (Will, 2026-11-21), and non-OpenAI cross-family sol-loop completion satisfies ship's single cross-family review seat without starting a second reviewer loop unless risk escalates, with logged lead overrides reported in the PR and handoff (Will, 2026-12-05). Only skillpack packaging metadata is otherwise added."
+  notes: "Upstream instructions preserved, except that tstack's file-pr and babysit-pr steps use this pack's ship skill, a helper agent's read test log counts as proof (Will, 2026-10-26), step 3 runs no-comments/prune-tests before sol-loop with cross-family review handled in ship when OpenAI authored the changes (Will, 2026-11-21), non-OpenAI cross-family sol-loop completion satisfies ship's single cross-family review seat without starting a second reviewer loop unless risk escalates (Will, 2026-12-05), and booted/overridden findings are logged under REVIEW_OVERRIDE with confidence interval, models, and T3 thread (Will, 2026-12-06). Only skillpack packaging metadata is otherwise added."
 ---
 
 # Full Send
@@ -67,12 +67,16 @@ one appears.
    same-family.)
 4. **File the PR** with the `ship` skill. Rebase onto the latest default
    branch first. Add one short line to the description that says how you proved
-   the change, and include any logged lead review overrides.
+   the change, and include any `REVIEW_OVERRIDE` entries for booted findings
+   (what, why, confidence interval, lead/reviewer models, T3 thread when
+   available; omit if none).
 5. **Babysit the PR** with the `ship` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 6. **Merge** when the merge gate passes.
 7. **Report** in your final message: the PR link, the merge commit, your proof,
-   any logged lead review overrides, and each decision you made for the user.
+   any `REVIEW_OVERRIDE` entries for booted findings (what, why, confidence
+   interval, models, T3 thread when available; omit if none), and each decision
+   you made for the user.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the

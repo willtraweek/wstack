@@ -1,7 +1,7 @@
 ---
 name: sol-loop
 description: Use when the user says "sol loop".
-version: 0.1.1
+version: 0.1.2
 triggers:
   - "sol loop"
 mutating: true
@@ -11,7 +11,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills/sol-loop
   conventions: skills/conventions/policy.md
-  notes: "Upstream instructions preserved, except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and finish on logged overrides rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05). Only skillpack packaging metadata is otherwise added."
+  notes: "Upstream instructions preserved, except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and finish on logged overrides/declines rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05) and queryable REVIEW_OVERRIDE logging with confidence interval, lead/reviewer models, and T3 thread (Will, 2026-12-06). Only skillpack packaging metadata is otherwise added."
 ---
 
 # sol-loop
@@ -149,11 +149,17 @@ Do not push during the loop. Push after completion only if the user asked to
 push, ship, or update the PR. If you push to a PR, add above the model blurb:
 
 `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved` (or
-`Sol verdict: resolved with <K> lead overrides`, and list each override and its
-reason in the PR description).
+`Sol verdict: resolved with <K> lead overrides`).
+
+Whenever any finding is booted (overridden or declined), tell the user what was
+booted, why, and a confidence interval (for example `85–95%`), and log each
+entry in the final reply (and PR description if pushed) under `REVIEW_OVERRIDE`
+(omit if none):
+
+`REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>`
 
 Add `on <effort>` only if verified.
 
 Report: rounds, model, what Sol changed, diff size before/after, fixed,
-overridden, and declined findings with reasons, usage if exposed (else say not),
-pushed or not.
+overridden, and declined findings with reasons (plus `REVIEW_OVERRIDE` lines if
+any were booted), usage if exposed (else say not), pushed or not.

@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-06
+
+### Changed
+- Added queryable `REVIEW_OVERRIDE` logging (modeled on the former `GEMINI_FLUB` log tag) across `ship` 0.5.2, `sol-loop` 0.1.2, `interrogate` 0.2.4, and `full-send` 0.1.3: whenever a review finding is booted/overridden, the lead tells the user what was booted, why, and a confidence interval, and logs a structured `REVIEW_OVERRIDE` line tagged with lead model, reviewer model, confidence interval, and T3 thread (when available; omit if none) in the final reply and PR description. <!-- wstack-release:review-override-logging-20261206 -->
+
 ## [0.15.0] - 2026-12-06
 
 ### Added

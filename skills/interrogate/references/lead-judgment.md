@@ -10,8 +10,12 @@ verification. Notice reviewers filling an empty review with preferences or
 hunting synthetic edge cases outside scope. A passing repro script alone does
 not make a finding **Act on**: check whether the scenario is reachable and
 actually breaks the stated intent within scope. Route contrived or out-of-scope
-repros to **Noted** or **Dismissed**, and log any lead override with its claim
-and rationale rather than appeasing reviewers into scope creep. Dismiss
+repros to **Noted** or **Dismissed**. Whenever you boot/override a reviewer
+finding, tell the user what was booted, why, and a confidence interval (for
+example `85–95%`), and log each entry in the final reply (and PR description if
+applicable) under `REVIEW_OVERRIDE` (omit if none):
+`REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>`
+rather than appeasing reviewers into scope creep. Dismiss
 impossible paths, missing-context claims and premature abstraction with concrete
 evidence. Do not dismiss or override a supported correctness, security or
 data-loss defect in the intended case merely because its repair is uncomfortable.

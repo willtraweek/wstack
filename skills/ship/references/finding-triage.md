@@ -19,11 +19,16 @@ pushback: you own scope and product judgment, not the reviewer.
   a contrived or synthetic edge case outside the stated intent, a nit, or an
   over-engineered guard/refactor—even if the reviewer insists or supplies a
   synthetic repro script for a case the intent does not cover. Decline it with a
-  written reason, list it as a follow-up when useful, log the override in the PR
-  description and final handoff, and proceed without waiting for reviewer
-  `APPROVE`. Never override a genuine, reproducible correctness, security or
-  data-loss defect in the intended case; fix those or escalate to the user if
-  genuinely disputed.
+  written reason, list it as a follow-up when useful, tell the user what was
+  booted, why, and a confidence interval (for example `85–95%` confidence that
+  booting it will not cause an in-scope regression), and log each booted finding
+  in the final reply and PR description under `REVIEW_OVERRIDE` (omit if none)
+  so overrides can be queried later:
+  `REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>`
+  (omit `thread` or write `n/a` outside T3 Code). Proceed without waiting for
+  reviewer `APPROVE`. Never override a genuine, reproducible correctness,
+  security or data-loss defect in the intended case; fix those or escalate to
+  the user if genuinely disputed.
 - **Unresolved:** evidence is incomplete, a needed answer is unavailable, or a
   disputed in-scope correctness/security/data-loss defect exceeds authority.
   Name the missing fact/capability and continue useful independent work. Ask

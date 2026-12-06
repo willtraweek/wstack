@@ -24,8 +24,9 @@ with the verified local commits and evidence instead of pushing or opening a PR.
 Otherwise push; a failed push is not publication. Read back the remote head;
 create/update a draft PR when draft-only or a non-draft PR otherwise, only for
 that head with the correct base. Have a child write the body to a file under 8 KB: problem/result,
-verification, docs/release outcomes, any logged lead review overrides (finding,
-reviewer claim and rationale) and material limitations. Have a child write
+verification, docs/release outcomes, any booted/overridden review findings
+logged under `REVIEW_OVERRIDE` (what, why, confidence interval, lead/reviewer
+models, and T3 thread when available; omit if none) and material limitations. Have a child write
 summaries to a file in three lines (changed / decisions / next). Preserve
 human-authored body text while updating the receipt. Use structured arguments or
 a body file for multiline text.

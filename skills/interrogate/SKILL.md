@@ -1,6 +1,6 @@
 ---
 name: interrogate
-version: 0.2.3
+version: 0.2.4
 description: Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. Use for adversarial code review, multi-model review, or finding blind spots in an implementation.
 triggers:
   - "adversarial code review"
@@ -73,7 +73,9 @@ supporting location/evidence. **Act on** holds only findings whose rerun confirm
 failure breaks the stated intent within scope, each with its command and output;
 repros whose scenarios are contrived or outside the stated intent go to
 **Noted** or **Dismissed**, and an unproven defect claim goes to **Consider**
-with the run that would settle it. Include unresolved findings, any logged lead
-overrides, the agreement map and limits of the review. Empty buckets and “no
+with the run that would settle it. Include unresolved findings, any booted/overridden findings reported to the user
+(what, why, confidence interval) and logged under `REVIEW_OVERRIDE` with lead
+model, reviewer model, confidence interval, and T3 thread when available (omit
+if none), the agreement map and limits of the review. Empty buckets and “no
 findings” are valid. The caller keeps ownership of task scope, repair authority,
 PRs, release versions and completion.
