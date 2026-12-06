@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-06
+
+### Added
+- Added `extract-taste` 0.1.0 (adapted from `ibelick/skills` under MIT) to measure websites, images, videos or apps into checked, interactive HTML/CSS design-language canvases in `taste/<slug>/`, with zero-dependency CDP bug fixes (leaked 30s timeout timer, CHECK whitespace regex, blank-canvas detection, scoped consent handling, srcset/gitignore source guards, CDP error handling, modern CSS color resolution, `--no-text` support) and regression tests. <!-- wstack-release:extract-taste-20261206 -->
+
 ## [0.14.1] - 2026-12-05
 
 ### Changed

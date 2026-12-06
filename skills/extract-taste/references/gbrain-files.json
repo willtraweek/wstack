@@ -1,0 +1,135 @@
+{
+  "name": "extract-taste",
+  "files": [
+    {
+      "path": "skills/conventions/delegation.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/delivery.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/hosts.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/models.toml",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/policy.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/conventions/t3-code.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/extract-taste/LICENSE.md",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": []
+    },
+    {
+      "path": "skills/extract-taste/SKILL.md",
+      "file_class": "prose",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/markdown",
+      "depends_on": [
+        "skills/conventions/delegation.md",
+        "skills/conventions/delivery.md",
+        "skills/conventions/hosts.md",
+        "skills/conventions/models.md",
+        "skills/conventions/models.toml",
+        "skills/conventions/policy.md",
+        "skills/conventions/t3-code.md",
+        "skills/extract-taste/LICENSE.md",
+        "skills/extract-taste/agents/openai.yaml",
+        "skills/extract-taste/canvas/canvas.js",
+        "skills/extract-taste/canvas/index.html",
+        "skills/extract-taste/measure.mjs"
+      ]
+    },
+    {
+      "path": "skills/extract-taste/agents/openai.yaml",
+      "file_class": "reference",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/extract-taste/canvas/canvas.js",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/javascript",
+      "depends_on": []
+    },
+    {
+      "path": "skills/extract-taste/canvas/index.html",
+      "file_class": "asset",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "application/octet-stream",
+      "depends_on": []
+    },
+    {
+      "path": "skills/extract-taste/measure.mjs",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/javascript",
+      "depends_on": []
+    }
+  ]
+}

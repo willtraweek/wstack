@@ -46,6 +46,7 @@ map for the exact owner and incoming helper contract.
 | Requested interview | `grilling`; research observable facts independently. Critique alone does not imply an interview. |
 | Simpler module/interface design | `codebase-design`; scoped interface judgment and conditional behavior-preserving refactoring. Broader exploration stays with architect. |
 | Changed domain concepts or consequential tradeoffs | `domain-modeling`; glossary/ADRs when warranted, not an interview over every term. |
+| Visual reference to live design-language canvas, or building from `taste/` | `extract-taste`; measures visual references with `measure.mjs` and builds a checked interactive HTML/CSS canvas in `taste/<slug>/`. Distinct from `adversarial-thinking`'s Taste Extraction mode for personal heuristics and thinking standards. |
 | Update the instructions agents follow | `automate-me`; trace human evidence, preserve unaffected conventions, keep inferences inactive. No routine questionnaire. |
 | Recover prior working context | `recall`; scoped history/GBrain plus current Git/PR evidence. Reuse an adequate pickup; requested pauses use its checkpoint reference. |
 | Progress for this chat, a project or an epic | `ketchup`; GitHub issues, PRs and checks first, then the threads that touched them; checklist per item, diagram when dependencies matter; human decisions separated from agent work; return to the task owner. |

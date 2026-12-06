@@ -774,6 +774,28 @@
         "routing-eval.jsonl"
       ],
       "notes": "Upstream instructions preserved. Local frontmatter adds skillpack packaging, provenance and a fuller description for routing. Taken 2026-11-17; ship runs it on the change's own tests before review."
+    },
+    {
+      "name": "extract-taste",
+      "local_dir": "skills/extract-taste",
+      "repo": "ibelick/skills",
+      "upstream_path": "skills/extract-taste",
+      "pinned_commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "treatment": "owned-rewrite",
+      "last_compared_commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "files": {
+        "skills/extract-taste/SKILL.md": "SKILL.md",
+        "skills/extract-taste/measure.mjs": "measure.mjs",
+        "skills/extract-taste/canvas/index.html": "canvas/index.html",
+        "skills/extract-taste/canvas/canvas.js": "canvas/canvas.js",
+        "LICENSE": "LICENSE.md"
+      },
+      "local_only": [
+        "agents/openai.yaml",
+        "references/",
+        "routing-eval.jsonl"
+      ],
+      "notes": "Owned adaptation of ibelick/skills extract-taste (MIT). Preserves the zero-dependency CDP harness and interactive canvas while fixing a 30s leaked timeout timer at exit, CHECK whitespace regex, attribute-order-independent source leak checks, CDP exit handling, modern CSS color resolution, --no-text support, and dark-frame subpixel edges. Taken 2026-12-06."
     }
   ],
   "packages": [

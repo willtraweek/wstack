@@ -363,6 +363,24 @@
       }
     },
     {
+      "name": "extract-taste",
+      "status": "available",
+      "owner": "skills/extract-taste/SKILL.md",
+      "purpose": "Turn a visual reference (website, image, video, app or code) into a measured, live HTML/CSS canvas of its design language for building UI.",
+      "invocation": {
+        "mode": "implicit"
+      },
+      "automatic_edges": [
+        {
+          "caller": "wstack",
+          "when": "A visual reference needs its design language extracted into taste/ or UI work should follow an existing taste/ canvas.",
+          "input": "Visual reference (URL, image, video, screenshot or code) or existing taste/<slug> path and target UI scope.",
+          "output": "Checked taste/<slug>/ canvas (:root tokens, numeric rules, live specimens) or UI built from it.",
+          "return_to_parent": "Return scoped canvas path or UI changes to the calling owner; retain one task owner."
+        }
+      ]
+    },
+    {
       "name": "figure-it-out",
       "status": "available",
       "owner": "skills/figure-it-out/SKILL.md",
