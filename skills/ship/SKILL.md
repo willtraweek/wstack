@@ -70,10 +70,11 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    Then credit eligible prior reviews toward that required coverage: a `council`
    round where every member is satisfied or has only nits open before the round
    limit satisfies full coverage when it covers the current diff; a cross-family
-   `sol-loop` approval (or lead-resolved completion with logged overrides) or
-   prior single-seat review credits one seat when it covers the current diff—for
-   non-OpenAI authors, do not start a second reviewer loop when a cross-family
-   `sol-loop` already covered the current diff unless risk escalation applies
+   `sol-loop` approval (or lead-resolved completion with logged overrides or
+   nit declines) or prior single-seat review credits one seat when it covers the
+   current diff—for non-OpenAI authors, do not start a second reviewer loop when
+   a cross-family `sol-loop` already covered the current diff unless risk
+   escalation applies
    (it does not bypass risk escalation, and an OpenAI `sol-loop` on
    OpenAI-authored changes still requires a cross-family reviewer). A rebase
    keeps an eligible cross-family review current when `git range-diff` shows the

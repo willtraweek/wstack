@@ -95,8 +95,9 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 ## 3. Answer findings
 
 Check each finding and severity yourself. The owning lead acts as **"judge of
-the judges"**: another path, contrived/synthetic edge case, rare case, or small
-cost is a nit or out-of-scope pushback, whatever label it came with.
+the judges"**: classify each finding by reachability, impact, and stated scope—
+another path, contrived or unreachable edge case, or small cost outside the
+intended case is a nit or out-of-scope pushback, whatever label it came with.
 
 - Agree (genuine in-scope defect): smallest fix. Prefer delete or narrow over
   new lock, cache, helper, or option. Fix the case that happened. Add one

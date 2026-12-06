@@ -60,9 +60,9 @@ one appears.
 3. **Get feedback.** Run `no-comments` and `prune-tests` on the change's diff if
    needed, then use the `sol-loop` skill to verify changes. For non-OpenAI
    authors, a completed cross-family `sol-loop` (approved or lead-resolved with
-   logged overrides) satisfies `ship`'s single cross-family review seat—do not
-   start a second reviewer loop in step 4 unless risk escalation applies or
-   behavior code changes afterward. (If an OpenAI model authored the changes,
+   logged overrides or nit declines) satisfies `ship`'s single cross-family
+   review seat—do not start a second reviewer loop in step 4 unless risk
+   escalation applies or behavior code changes afterward. (If an OpenAI model authored the changes,
    `ship` adds one cross-family reviewer in step 4 so the final review is not
    same-family.)
 4. **File the PR** with the `ship` skill. Rebase onto the latest default

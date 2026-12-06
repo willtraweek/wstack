@@ -58,9 +58,9 @@ Synthesize with [lead judgment](references/lead-judgment.md). Rerun the command
 behind each proven finding; it stands when the output shows the failure and the
 failure breaks the stated intent within scope. A passing repro script for a
 contrived or synthetic edge case outside the stated intent does not qualify for
-**Act on**—route it to **Noted** or **Dismissed** with a reason. The owning lead
-acts as **"judge of the judges"** and may override out-of-scope, synthetic-edge,
-or discretionary reviewer pushback with a logged rationale. Merge duplicate
+**Act on**—route it to **Noted** or **Dismissed** with a reason. The owning lead acts as **"judge of the judges"** and may override out-of-scope,
+contrived or unreachable edge-case, or discretionary reviewer pushback with a
+logged rationale. Merge duplicate
 claims, retain which models raised them and disagreements, and validate each
 claim against actual code/design constraints. Reviewer agreement is not proof;
 a single model can find the decisive defect. Reuse valid findings tied to
