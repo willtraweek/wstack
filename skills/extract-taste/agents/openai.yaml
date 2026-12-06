@@ -1,0 +1,5 @@
+interface:
+  display_name: "Extract Taste"
+  short_description: "Turn visual references into a live HTML/CSS design canvas"
+policy:
+  allow_implicit_invocation: true

@@ -36,6 +36,7 @@ flowchart LR
 | Clear feature with a known design | Implement directly, or use `tdd` for valuable test-first slices. |
 | Unsettled architecture | `architect` for interfaces, ownership and data flow, including isolated candidates when competing artifacts add evidence. |
 | Scoped module or domain design | `codebase-design` for interfaces/refactoring; `domain-modeling` for concepts and consequential ADRs. |
+| Visual style extraction or building in the style of a reference | `extract-taste` measures a site, image, video or app into a checked interactive HTML/CSS canvas in `taste/<slug>/` (`:root` tokens, numeric rules, live pieces) and guides building UI from it. |
 | Codebase assessment for another implementer | `improve` returns self-contained executor plans. |
 | Independent review or hidden change impact | `interrogate` for adversarial findings, including what a change could break beyond its diff. |
 | Will says "council" or "sol loop" | `council` gets review from five models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT Sol in a bounded loop where the owning lead can override out-of-scope or contrived-edge pushback with logged reasons. |

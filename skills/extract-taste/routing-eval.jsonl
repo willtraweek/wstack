@@ -1,0 +1,8 @@
+// Routing eval fixtures for skills/extract-taste.
+{"intent": "Extract taste from https://linear.app into a canvas I can build from", "expected_skill": "extract-taste"}
+{"intent": "Can you extract the taste of this album cover image so we can build a landing page in its style?", "expected_skill": "extract-taste"}
+{"intent": "Capture the design language from this product screenshot into taste/", "expected_skill": "extract-taste"}
+{"intent": "Let's build our onboarding modal in the style of this site after measuring its tokens and motion", "expected_skill": "extract-taste"}
+{"intent": "Build from the taste canvas in taste/linear for this new settings card", "expected_skill": "extract-taste"}
+{"intent": "Audit this repository's TypeScript types for unsafe assertions", "expected_skill": null}
+{"intent": "Write a comprehensive API reference document for our CLI", "expected_skill": null}

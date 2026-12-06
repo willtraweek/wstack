@@ -64,6 +64,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`architect`](skills/architect/SKILL.md) | Sketch interfaces, module ownership and data flow, compare useful alternatives, and review an architecture plan before implementation. |
 | [`codebase-design`](skills/codebase-design/SKILL.md) | Design simpler module interfaces and choose where behavior belongs. |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | Clarify domain concepts and relationships, maintain GLOSSARY.md, and record consequential tradeoffs in ADRs. |
+| [`extract-taste`](skills/extract-taste/SKILL.md) | Turn any visual reference (website, image, video or app) into a measured, live HTML/CSS canvas of its design language in `taste/` for agents to build from. Adapted from `ibelick/skills`. |
 | [`improve`](skills/improve/skills/improve/SKILL.md) | Audit a codebase, identify worthwhile improvements or product directions, and write self-contained plans for another agent to execute. |
 | [`adversarial-thinking`](skills/adversarial-thinking/SKILL.md) | Pressure-test a difficult decision through a live Socratic dialogue, exposing assumptions, counterarguments, and stronger options. |
 | [`auto-council`](skills/auto-council/SKILL.md) | Run an independent panel on a difficult decision and return a recommendation with evidence, dissent, assumptions, and unresolved questions. |
