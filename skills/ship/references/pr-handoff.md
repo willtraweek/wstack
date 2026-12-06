@@ -52,7 +52,10 @@ The ship owner handles existing comments first with finding triage, then watches
 pending checks/feedback through the native PR watcher and yields to its events.
 Delegated reviewers return evidence; they do not run competing watchers. On
 wake, read current head/checks/mergeability and address actionable failures or
-conflicts, then recheck affected behavior. If native event delivery is
+conflicts, then recheck affected behavior. If a review or bot finding is booted
+(overridden, dismissed, or declined) during watching, persist its
+`REVIEW_OVERRIDE` entry across turns and update the PR description before merge
+or handoff—even when no new commit was pushed. If native event delivery is
 unavailable, report the missing operation and pending checks; never sleep, poll
 or tail logs. Dispatch and end the turn for completion. A check-only status
 request retains its read-only scope.

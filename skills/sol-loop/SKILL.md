@@ -151,10 +151,11 @@ push, ship, or update the PR. If you push to a PR, add above the model blurb:
 `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved` (or
 `Sol verdict: resolved with <K> lead overrides`).
 
-Whenever any finding is booted (overridden or declined), tell the user what was
-booted, why, and a confidence interval (for example `85–95%`), and log each
-entry in the final reply (and PR description if pushed) under `REVIEW_OVERRIDE`
-(omit if none):
+Whenever any finding is booted (overridden, dismissed, or declined), tell the
+user what was booted, why, and a confidence interval (for example `85–95%`),
+and log each entry in the final reply—and in the PR description whenever
+updating an existing PR is authorized, even if no new commit was pushed—under
+`REVIEW_OVERRIDE` (omit if none):
 
 `REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>`
 

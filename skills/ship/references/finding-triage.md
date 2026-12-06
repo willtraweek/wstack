@@ -14,7 +14,10 @@ pushback: you own scope and product judgment, not the reviewer.
   in the owning change, verify the affected behavior, and record the
   commit/evidence and disposition.
 - **Dismiss:** a claim disproved by current code, enforced contracts or a passing
-  targeted reproduction. Record that proof, not merely a noise-pattern label.
+  targeted reproduction. Record that proof, not merely a noise-pattern label,
+  and report/log the booted finding under `REVIEW_OVERRIDE` (with what, why,
+  confidence interval, lead/reviewer models, and T3 thread when available) just
+  like any other finding closed without acting.
 - **Override (lead decision):** adversarial reviewer pushback for scope creep,
   a contrived or synthetic edge case outside the stated intent, a nit, or an
   over-engineered guard/refactor—even if the reviewer insists or supplies a
