@@ -1,6 +1,6 @@
 ---
 name: interrogate
-version: 0.2.2
+version: 0.2.3
 description: Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. Use for adversarial code review, multi-model review, or finding blind spots in an implementation.
 triggers:
   - "adversarial code review"
@@ -56,18 +56,24 @@ findings/dispositions supplied when needed to test it.
 
 Synthesize with [lead judgment](references/lead-judgment.md). Rerun the command
 behind each proven finding; it stands when the output shows the failure and the
-failure breaks the intent. Merge duplicate claims, retain which models raised
-them and disagreements, and validate each claim against actual code/design
-constraints. Reviewer agreement is not proof; a single model can find the
-decisive defect. Reuse valid findings tied to unchanged revisions, scope and
-environment; re-review affected claims instead of restarting every panel after
-each repair.
+failure breaks the stated intent within scope. A passing repro script for a
+contrived or synthetic edge case outside the stated intent does not qualify for
+**Act on**—route it to **Noted** or **Dismissed** with a reason. The owning lead acts as **"judge of the judges"** and may override out-of-scope,
+contrived or unreachable edge-case, or discretionary reviewer pushback with a
+logged rationale. Merge duplicate
+claims, retain which models raised them and disagreements, and validate each
+claim against actual code/design constraints. Reviewer agreement is not proof;
+a single model can find the decisive defect. Reuse valid findings tied to
+unchanged revisions, scope and environment; re-review affected claims instead of
+restarting every panel after each repair.
 
 Return intent, evidence identity/coverage and reviewer models, then **Act on**,
 **Consider**, **Noted**, and **Dismissed** buckets, each with a reason and
-supporting location/evidence. **Act on** holds only findings whose rerun
-confirmed the failure, each with its command and output; an unproven defect
-claim goes to **Consider** with the run that would settle it. Include unresolved
-findings, the agreement map and limits of the review. Empty buckets and “no
+supporting location/evidence. **Act on** holds only findings whose rerun confirmed the failure and whose
+failure breaks the stated intent within scope, each with its command and output;
+repros whose scenarios are contrived or outside the stated intent go to
+**Noted** or **Dismissed**, and an unproven defect claim goes to **Consider**
+with the run that would settle it. Include unresolved findings, any logged lead
+overrides, the agreement map and limits of the review. Empty buckets and “no
 findings” are valid. The caller keeps ownership of task scope, repair authority,
 PRs, release versions and completion.

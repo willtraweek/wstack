@@ -260,7 +260,7 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved except that tstack's file-pr and babysit-pr steps name this pack's ship skill, a helper agent's read test log counts as proof (Will, 2026-10-26), and step 3 runs no-comments/prune-tests before sol-loop with cross-family review handled in ship when OpenAI authored the changes (Will, 2026-11-21); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
+      "notes": "Upstream instructions preserved except that tstack's file-pr and babysit-pr steps name this pack's ship skill, a helper agent's read test log counts as proof (Will, 2026-10-26), step 3 runs no-comments/prune-tests before sol-loop with cross-family review handled in ship when OpenAI authored the changes (Will, 2026-11-21), and non-OpenAI cross-family sol-loop completion satisfies ship's single cross-family review seat without starting a second reviewer loop unless risk escalates, with logged lead overrides reported in the PR and handoff (Will, 2026-12-05); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
     },
     {
       "name": "full-stop",
@@ -295,7 +295,7 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved; local frontmatter adds only skillpack packaging and provenance."
+      "notes": "Upstream instructions preserved except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and complete on logged overrides rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
     },
     {
       "name": "leaving-pr-comments",

@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.5.0
+version: 0.5.1
 description: Review and finish the current change, update affected documentation and release metadata, open or update a pull request, watch checks and feedback, and merge the PR when it passes. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -70,17 +70,40 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    Then credit eligible prior reviews toward that required coverage: a `council`
    round where every member is satisfied or has only nits open before the round
    limit satisfies full coverage when it covers the current diff; a cross-family
-   `sol-loop` approval or prior single-seat review credits one seat when it
-   covers the current diff (it does not bypass risk escalation, and an OpenAI
-   `sol-loop` on OpenAI-authored changes still requires a cross-family
-   reviewer). A rebase keeps an eligible cross-family review current when
-   `git range-diff` shows the diff unchanged and base commits did not touch
-   callers or interfaces the PR depends on.
+   `sol-loop` approval (or lead-resolved completion with logged overrides or
+   nit declines) or prior single-seat review credits one seat when it covers the
+   current diff—for non-OpenAI authors, do not start a second reviewer loop when
+   a cross-family `sol-loop` already covered the current diff unless risk
+   escalation applies
+   (it does not bypass risk escalation, and an OpenAI `sol-loop` on
+   OpenAI-authored changes still requires a cross-family reviewer). A rebase
+   keeps an eligible cross-family review current when `git range-diff` shows the
+   diff unchanged and base commits did not touch callers or interfaces the PR
+   depends on.
    Run any remaining required seats against the actual diff and relevant
    callers/invariants, drawing escalated seats from the council roster in
    `skills/conventions/models.md`.
-   Extra seats need a distinct purpose. Validate objections; fix supported defects,
-   dismiss unsupported claims with evidence, and retain unresolved findings.
+   Extra seats need a distinct purpose. Cap ship's review loop at **3 rounds**
+   (unless the user asks for more or a verified security, auth, data-loss or
+   concurrency defect remains open). Decline nits, minor preferences and
+   out-of-scope follow-ups by default without spending another round. Apply a
+   **diff-growth brake**: compare the scoped diff (including task-owned
+   untracked files) against the pre-review snapshot, and if review-driven edits
+   would grow the diff by more than **50% or 300 LOC**, stop chasing findings,
+   trim or revert discretionary additions, and override remaining non-blocking
+   pushback; if the smallest necessary fix for a genuine in-scope defect alone
+   crosses the threshold (such as on a small initial diff), keep only that
+   minimal fix and cut all discretionary additions, or ask the user if a larger
+   expansion is still required.
+   The owning lead acts as **"judge of the judges"** on adversarial reviewer
+   pushback: validate objections, fix genuine reproducible defects in the
+   intended case, dismiss unsupported claims with evidence, and retain
+   unresolved findings. You may explicitly **override** reviewer pushback on
+   scope creep, contrived or out-of-scope edge cases, nits or over-engineered
+   fixes and proceed without waiting for reviewer `APPROVE`, provided genuine
+   reproducible bugs, security flaws or data-loss defects in the intended case
+   are fixed (or escalated to the user if disputed) and every override is logged
+   with its claim and rationale in the PR description and final handoff.
    Unavailable required independent review stays unresolved: prepare what is
    useful, but give an incomplete handoff unless a scoped user waiver applies.
    Reviewer agreement is not proof. Read [finding triage](references/finding-triage.md)
@@ -110,8 +133,9 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    existing PR with the correct base. The ship request supplies this authority;
    do not stop at a review summary or ask again to publish the PR. Read
    [PR preparation and handoff](references/pr-handoff.md): a concise problem/result
-   description includes validation, docs/release outcomes and material
-   limitations, plus the compact receipt. Link the PR to the host thread.
+   description includes validation, docs/release outcomes, any logged lead
+   review overrides and material limitations, plus the compact receipt. Link the
+   PR to the host thread.
 8. **Watch and merge.** On PR open, update both `.context` files and keep
    watching; at about 60 turns, hand off to a fresh thread as the shared policy
    describes. Handle existing feedback first, then watch pending checks and

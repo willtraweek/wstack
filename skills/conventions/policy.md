@@ -147,3 +147,10 @@ scope: full-send, full-stop; source: T3 thread `d03a0e1f-45f1-4b34-b782-6810697c
 The ship merge-on-completion rule (and keeping ship watched through merge with
 the same 60-turn handoff) is Will's explicit instruction, 2026-11-29; scope: ship
 (honoring `full-stop` and explicit no-merge limits).
+The adversarial-review lead-override rule ("judge of the judges" authority for
+the owning lead to overrule scope creep, contrived/out-of-scope edge cases and
+nits with logged overrides, a 3-round cap and >50% / >300 LOC diff-growth brake
+in `ship`, override-resolved completion in `sol-loop`, intent-gated `interrogate`
+triage, and honoring cross-family `sol-loop` without double-looping in `ship`)
+is Will's explicit decision, 2026-12-05; scope: ship, sol-loop, interrogate,
+full-send.
