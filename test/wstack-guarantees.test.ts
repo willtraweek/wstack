@@ -32,7 +32,8 @@ test('model roles resolve latest across the board via models.toml, restrict Goog
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
   expect(models).toContain('Every model selector resolves to the **latest** version of that model family in the live host catalog');
-  expect(models).toContain('All subagents default to the latest GPT Sol (`gpt-sol`), including skill-spawned researchers, source analysts and non-OpenAI-authored reviewers');
+  expect(models).toContain('All subagents default to the latest GPT Sol (`gpt-sol`), including skill-spawned researchers and source analysts');
+  expect(models).toContain('Non-OpenAI-authored code reviews using Sol (`reviewer_non_openai` and `sol-loop`) are explicitly pinned to **GPT-6.1 Sol (`gpt-6.1-sol`)** instead of GPT-6.2 Sol');
   expect(models).toContain('OpenAI-authored code reviews use the latest Claude Opus (`claude-opus`) instead so every review is cross-family');
   expect(models).toContain('X/Twitter research (`x_research`, including `look-at-this-tweet`) uses the latest Grok (`grok`, with actual X access');
   expect(models).toContain('`interrogate` reviewers, `auto-council` seats and `hill-climb` judges use the council roster below instead.');
@@ -56,6 +57,7 @@ test('model roles resolve latest across the board via models.toml, restrict Goog
     expect(row).not.toMatch(/gemini|fable/i);
     if (row.startsWith('| `council_seat`')) expect(row).toContain('council roster');
     else if (row.startsWith('| `x_research`')) expect(row).toContain('`grok`');
+    else if (row.startsWith('| `reviewer`')) expect(row).toContain('`gpt-6.1-sol`');
     else expect(row).toContain('`gpt-sol`');
   }
 });
@@ -120,7 +122,7 @@ test('ship and interrogate enforce cross-family review with single-reviewer defa
   const models = read('conventions/models.md').replace(/\s+/g, ' ');
   expect(models).toContain('Always choose at least one reviewer from a different model family than the model that wrote the changes');
   expect(models).toContain('latest `claude-opus` when an OpenAI model authored the changes');
-  expect(models).toContain('`gpt-sol` or `gpt-astra` (latest) for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors');
+  expect(models).toContain('`gpt-6.1-sol` (pinned GPT-6.1 Sol, not 6.2) or latest `gpt-astra` for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors');
   const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
   expect(delegation).toContain('every code review must use a reviewer from a different model family than the author');
   const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
@@ -242,12 +244,14 @@ test('hill-climb confirms the hill and models, enforces target blindness, and ra
     'gemini-neon',
   ]);
   expect(catalog.approval_gated.claude_fable).toBe('claude-fable');
-  for (const id of [
-    ...Object.values(catalog.roles),
-    ...Object.values(catalog.hill_climb),
-    ...catalog.council_roster.map(seat => seat.id),
-    ...Object.values(catalog.approval_gated),
+  expect(catalog.roles.reviewer_non_openai).toBe('gpt-6.1-sol');
+  for (const [key, id] of [
+    ...Object.entries(catalog.roles),
+    ...Object.entries(catalog.hill_climb),
+    ...catalog.council_roster.map(seat => ['council_roster', seat.id] as const),
+    ...Object.entries(catalog.approval_gated),
   ]) {
+    if (key === 'reviewer_non_openai') continue;
     expect(id).not.toMatch(/\d/);
   }
   expect(read('conventions/models.md')).toContain('[models.toml](models.toml)');
@@ -298,4 +302,30 @@ test('owning lead can override adversarial review pushback with guardrails acros
   const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
   expect(policy).toContain('adversarial-review lead-override rule');
   expect(policy).toContain('logged in the final reply and PR description under `REVIEW_OVERRIDE`');
+});
+
+test('Sol code reviews force GPT-6.1 Sol (gpt-6.1-sol) instead of GPT-6.2 Sol', () => {
+  const catalog = Bun.TOML.parse(read('conventions/models.toml')) as {
+    roles: Record<string, string>;
+  };
+  expect(catalog.roles.reviewer_non_openai).toBe('gpt-6.1-sol');
+
+  const models = read('conventions/models.md').replace(/\s+/g, ' ');
+  expect(models).toContain('**GPT-6.1 Sol (`gpt-6.1-sol`)** instead of GPT-6.2 Sol');
+  expect(models).toContain('software/theo-stop-trusting-gpt-6-2');
+
+  const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
+  expect(policy).toContain('force GPT-6.1 Sol (`gpt-6.1-sol`) instead of GPT-6.2 Sol');
+  expect(policy).toContain('software/theo-stop-trusting-gpt-6-2');
+
+  const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
+  expect(delegation).toContain('pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra` for non-OpenAI authors');
+
+  const solLoop = read('sol-loop/SKILL.md').replace(/\s+/g, ' ');
+  expect(solLoop).toContain('Force **GPT-6.1 Sol (`gpt-6.1-sol`)** instead of GPT-6.2 Sol');
+  expect(solLoop).toContain('software/theo-stop-trusting-gpt-6-2');
+  expect(solLoop).toContain('rather than silently falling back to 6.2');
+
+  const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
+  expect(ship).toContain('pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra` for non-OpenAI authors');
 });

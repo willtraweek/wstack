@@ -160,3 +160,8 @@ under `REVIEW_OVERRIDE` (with lead model, reviewer model, confidence interval,
 and T3 thread when available; omit if none) so they can be queried later
 (Will's explicit instruction, 2026-12-06; scope: ship, sol-loop, interrogate,
 full-send).
+Non-OpenAI-authored code reviews using Sol (`reviewer_non_openai` and
+`sol-loop`) force GPT-6.1 Sol (`gpt-6.1-sol`) instead of GPT-6.2 Sol (Will's
+explicit instruction, 2026-12-08, in response to GBrain
+`software/theo-stop-trusting-gpt-6-2`; scope: global review—ship, sol-loop,
+full-send, full-stop).

@@ -39,7 +39,7 @@ flowchart LR
 | Visual style extraction or building in the style of a reference | `extract-taste` measures a site, image, video or app into a checked interactive HTML/CSS canvas in `taste/<slug>/` (`:root` tokens, numeric rules, live pieces) and guides building UI from it. |
 | Codebase assessment for another implementer | `improve` returns self-contained executor plans. |
 | Independent review or hidden change impact | `interrogate` for adversarial findings, including what a change could break beyond its diff. |
-| Will says "council" or "sol loop" | `council` gets review from five models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT Sol in a bounded loop where the owning lead can override out-of-scope or contrived-edge pushback with logged reasons. |
+| Will says "council" or "sol loop" | `council` gets review from five models from different providers and loops until they agree, for up to 3 rounds; `sol-loop` reviews a change with GPT-6.1 Sol (`gpt-6.1-sol`, forced instead of 6.2) in a bounded loop where the owning lead can override out-of-scope or contrived-edge pushback with logged reasons. |
 | Iterative hill climb to a numeric bar or blind 9/10 council | `hill-climb` confirms the hill (programmatic oracle, blind judge rubric, or hybrid) and models, tags the baseline, loops with target-blind judges and lead triage, and ratchets gains while reverting regressions. |
 | Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` does the same work but stops when the PR is ready for Will to merge. Both use `sol-loop` for review and `ship` to file and babysit the PR. |
 | Old PR to rebase, or a GitHub comment for Will | `modernize` rebases an old PR and decides if it should still exist; `leaving-pr-comments` formats every comment an agent posts on Will's behalf. |
@@ -81,7 +81,8 @@ and feedback, and merging it once the merge gate passes (or handing it off when
 a no-merge limit or external blocker applies). Required review coverage is determined from risk and explicit requests
 first; a `council` round where every member is satisfied or has only nits open
 satisfies full coverage when it covers the current diff, and a cross-family
-`sol-loop` approval (or lead-resolved completion with logged overrides) credits
+`sol-loop` approval (using pinned `gpt-6.1-sol` instead of 6.2, approved or
+lead-resolved with logged overrides) credits
 one seat without starting a second reviewer loop for non-OpenAI authors unless
 risk escalation applies (it does not bypass risk escalation, and an
 OpenAI-authored PR still needs a non-OpenAI reviewer such as Claude Opus). Ship

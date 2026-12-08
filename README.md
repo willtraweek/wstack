@@ -51,7 +51,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`modernize`](skills/modernize/SKILL.md) | Rebases an old PR and decides if it should still exist. Say "modernize this PR" or "rebase this PR". |
 | [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on your behalf. Used automatically. |
 | [`interrogate`](skills/interrogate/SKILL.md) | Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. |
-| [`sol-loop`](skills/sol-loop/SKILL.md) | Reviews a change with GPT Sol in a bounded loop with the smallest fixes, letting the owning lead override out-of-scope or contrived-edge pushback with logged reasons. Say "sol loop". |
+| [`sol-loop`](skills/sol-loop/SKILL.md) | Reviews a change with GPT-6.1 Sol (`gpt-6.1-sol`, pinned instead of 6.2) in a bounded loop with the smallest fixes, letting the owning lead override out-of-scope or contrived-edge pushback with logged reasons. Say "sol loop". |
 | [`council`](skills/council/SKILL.md) | Gets review from five models from different providers (latest GPT Astra, Claude Opus, Muse Wonder Full, Grok, Gemini Neon from `skills/conventions/models.toml`), and loops until they agree, for up to 3 rounds. Say "council". |
 | [`hill-climb`](skills/hill-climb/SKILL.md) | Pick the hill (programmatic oracle, blind judge rubric, or hybrid) and models, pin the baseline, and iterate with target-blind judges, lead triage and ratchets. Say "hill climb" or "climb to 9/10". |
 | [`swarm`](skills/swarm/SKILL.md) | Coordinate useful parallel workers with exact revisions, isolated outputs and a consolidated coverage report. |
