@@ -4,11 +4,17 @@ The structured model catalog lives in [models.toml](models.toml) so edits stay
 in one file; this file owns the policy, provenance and restrictions. Every
 model selector resolves to the **latest** version of that model family in the
 live host catalog (Will's rule, 2026-11-23; scope: global)—never pin stale
-version numbers when a newer release of the same family is available.
+version numbers when a newer release of the same family is available, except
+where Will explicitly pins a release (currently `gpt-6.1-sol` for Sol code
+reviews below).
 
 All subagents default to the latest GPT Sol (`gpt-sol`), including
-skill-spawned researchers, source analysts and non-OpenAI-authored reviewers,
-unless Will names another model. OpenAI-authored code reviews use the latest
+skill-spawned researchers and source analysts, unless Will names another model.
+Non-OpenAI-authored code reviews using Sol (`reviewer_non_openai` and
+`sol-loop`) are explicitly pinned to **GPT-6.1 Sol (`gpt-6.1-sol`)** instead of
+GPT-6.2 Sol (Will's rule, 2026-12-08, in response to GBrain
+`software/theo-stop-trusting-gpt-6-2`; scope: global review). OpenAI-authored
+code reviews use the latest
 Claude Opus (`claude-opus`) instead so every review is cross-family (Will's
 rule, 2026-11-21; scope: global review). X/Twitter research (`x_research`,
 including `look-at-this-tweet`) uses the latest Grok (`grok`, with actual X
@@ -22,7 +28,7 @@ restrictions.
 | Role key | Default (latest in live catalog) |
 | --- | --- |
 | `implementer` | `gpt-sol` (latest GPT Sol) |
-| `reviewer` | `gpt-sol` or `gpt-astra` (latest) for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors, independent context; `interrogate` draws from the council roster |
+| `reviewer` | `gpt-6.1-sol` (pinned GPT-6.1 Sol, not 6.2) or latest `gpt-astra` for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors, independent context; `interrogate` draws from the council roster |
 | `council_seat` | council roster, led by `gpt-astra` (latest GPT Astra) |
 | `researcher` | `gpt-sol` (latest GPT Sol) |
 | `source_analyst` | `gpt-sol` (latest GPT Sol) |
@@ -59,9 +65,9 @@ judges draw from it, starting with Astra and spreading further seats across the
 other four. Always choose at least one reviewer from a different model family
 than the model that wrote the changes (Will's rule, 2026-11-21; scope: global
 review): for a single-seat review (`ship` default or 1-seat `interrogate`), use
-latest `gpt-astra` (or latest `gpt-sol` via `sol-loop`) when a non-OpenAI model
-authored the changes, and latest `claude-opus` when an OpenAI model authored the
-changes; if multiple families authored the changes, pick a roster family that
+pinned `gpt-6.1-sol` (via `sol-loop` or `reviewer_non_openai`, never
+`gpt-6.2-sol`) or latest `gpt-astra` when a non-OpenAI model authored the
+changes, and latest `claude-opus` when an OpenAI model authored the changes; if multiple families authored the changes, pick a roster family that
 did not author the primary behavior change or escalate to multi-seat review.
 Will agreed to that use and confirmed the first four members on 2026-10-26
 (scope: council, interrogate, auto-council). Will added Neon as a full, scored

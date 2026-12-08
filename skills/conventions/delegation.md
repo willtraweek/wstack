@@ -29,10 +29,10 @@ the parent's conversation. Supply a capsule containing:
   `hill_climb.default_implementer` in `models.toml` (parent spawns subagents of
   its own type/model by default, offering `hill_climb.openai_implementer_option`
   at intake); every code review must use a reviewer from a different model
-  family than the author (latest `gpt-sol` or `gpt-astra` for non-OpenAI
-  authors; the latest Claude Opus for OpenAI authors); and `interrogate`
-  reviewers, `auto-council` seats and `hill-climb` judges use the council
-  roster. Follow [models](models.md). Carry
+  family than the author (pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra`
+  for non-OpenAI authors; the latest Claude Opus for OpenAI authors); and
+  `interrogate` reviewers, `auto-council` seats and `hill-climb` judges use the
+  council roster. Follow [models](models.md). Carry
   the full-gate attempt count and remaining budget;
   the owner commissions gates in workers and never executes one itself.
 

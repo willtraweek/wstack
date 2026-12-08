@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.5.2
+version: 0.5.3
 description: Review and finish the current change, update affected documentation and release metadata, open or update a pull request, watch checks and feedback, and merge the PR when it passes. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -61,9 +61,9 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
 3. **Review independently.** First determine required review coverage from the
    change's risk/complexity and any explicit user request: default to one
    independent reviewer from a **different model family** than the model that
-   wrote the changes (latest `gpt-sol` or `gpt-astra` for non-OpenAI authors;
-   the latest Claude Opus for OpenAI authors, per `skills/conventions/models.md`
-   and `skills/conventions/models.toml`),
+   wrote the changes (pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra` for
+   non-OpenAI authors; the latest Claude Opus for OpenAI authors, per
+   `skills/conventions/models.md` and `skills/conventions/models.toml`),
    and escalate to multi-seat `interrogate` (with scratch repro runs) or
    `council` when risk or complexity warrants it (such as auth/security,
    concurrency/state, migrations, cross-cutting refactors, or when asked).

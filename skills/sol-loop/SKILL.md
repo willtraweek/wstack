@@ -1,7 +1,7 @@
 ---
 name: sol-loop
 description: Use when the user says "sol loop".
-version: 0.1.2
+version: 0.1.3
 triggers:
   - "sol loop"
 mutating: true
@@ -11,7 +11,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills/sol-loop
   conventions: skills/conventions/policy.md
-  notes: "Upstream instructions preserved, except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and finish on logged overrides/declines rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05) and queryable REVIEW_OVERRIDE logging with confidence interval, lead/reviewer models, and T3 thread (Will, 2026-12-06). Only skillpack packaging metadata is otherwise added."
+  notes: "Upstream instructions preserved, except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and finish on logged overrides/declines rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05), queryable REVIEW_OVERRIDE logging with confidence interval, lead/reviewer models, and T3 thread (Will, 2026-12-06), and Sol is forced to GPT-6.1 Sol (gpt-6.1-sol) instead of 6.2 unless the user names another version (Will, 2026-12-08, per GBrain software/theo-stop-trusting-gpt-6-2). Only skillpack packaging metadata is otherwise added."
 ---
 
 # sol-loop
@@ -60,8 +60,11 @@ missing or pre-failing checks in the brief.
 
 ## 2. Start Sol
 
-In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user
-named a version. Do not hardcode an ID. Record provider, model, and effort
+In T3, call `orchestrator_capabilities`. Force **GPT-6.1 Sol (`gpt-6.1-sol`)**
+instead of GPT-6.2 Sol unless the user explicitly names another version (Will's
+rule, 2026-12-08, per GBrain `software/theo-stop-trusting-gpt-6-2`). Verify
+`gpt-6.1-sol` in the live catalog; if it is unavailable, report the blocker
+rather than silently falling back to 6.2. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use

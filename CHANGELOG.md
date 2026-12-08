@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-08
+
+### Changed
+- Pinned non-OpenAI-authored Sol code reviews (`reviewer_non_openai` and `sol-loop`) to GPT-6.1 Sol (`gpt-6.1-sol`) instead of GPT-6.2 Sol across `models.toml`, `models.md`, `policy.md`, `delegation.md`, `ship` 0.5.3, and `sol-loop` 0.1.3 (per GBrain `software/theo-stop-trusting-gpt-6-2` and empirical T3 review-loop history), keeping non-review Sol roles on latest `gpt-sol` and OpenAI-authored reviews on latest `claude-opus`. <!-- wstack-release:pin-gpt-6-1-sol-reviews-20261208 -->
+
 ## [0.15.1] - 2026-12-06
 
 ### Changed

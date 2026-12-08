@@ -25,7 +25,7 @@ map for the exact owner and incoming helper contract.
 | Rebase or reassess an old PR | `modernize`; returns MODERNIZE, REWORK or CLOSE with evidence and pushes a lease-pinned rebase only for MODERNIZE. No merge, close or base change. |
 | Agent-posted GitHub comment | `leaving-pr-comments`; attributed note format, secrets check and a confirmed comment URL. PR descriptions and commit messages are out of scope. |
 | Independent code or design findings | `interrogate`; verifies objections and returns supported findings to the caller. |
-| Will says "sol loop" | `sol-loop`; one GPT Sol reviewer in a bounded loop with the smallest fixes and no push during the loop. |
+| Will says "sol loop" | `sol-loop`; one GPT-6.1 Sol (`gpt-6.1-sol`, pinned instead of 6.2) reviewer in a bounded loop with the smallest fixes and no push during the loop. |
 | Will says "council" for review or feedback | `council`; the council roster from `skills/conventions/models.md` / `models.toml`, one latest model per provider (Gemini Neon is a full, scored member), looping for up to 3 rounds until they are satisfied without scope creep. An unattended decision panel remains auto-council's. |
 | Iterative hill climb to a numeric bar or blind 9/10 council | `hill-climb`; picks the hill (programmatic oracle, blind judge rubric, or hybrid) and models at intake, tags the baseline, iterates with target-blind judges and lead triage, ratchets gains and reverts regressions. Distinct from short `council` PR review and `benchmark-checklist` claim vetting. |
 | Recoverable run trail and handoff | `show-me-your-work`; owns the agent’s own project/run identity, namespaced run data and separate append-only decision trails, including concurrent agents/worktrees. Recall validates pickup. |

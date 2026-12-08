@@ -295,7 +295,7 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and complete on logged overrides/declines rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05) and queryable REVIEW_OVERRIDE logging with confidence interval, lead/reviewer models, and T3 thread (Will, 2026-12-06); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
+      "notes": "Upstream instructions preserved except that the owning lead acts as 'judge of the judges' with authority to override out-of-scope, contrived-edge or nit pushback and complete on logged overrides/declines rather than waiting for Sol APPROVE, plus a diff-growth brake (>50% or >300 LOC) (Will, 2026-12-05), queryable REVIEW_OVERRIDE logging with confidence interval, lead/reviewer models, and T3 thread (Will, 2026-12-06), and Sol is forced to GPT-6.1 Sol (gpt-6.1-sol) instead of 6.2 unless the user names another version (Will, 2026-12-08, per GBrain software/theo-stop-trusting-gpt-6-2); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
     },
     {
       "name": "leaving-pr-comments",
