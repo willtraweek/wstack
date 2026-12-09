@@ -19,6 +19,10 @@ metadata:
 
 # Look at this tweet
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 Answer the question the user asked about an X post. The link is the source, not
 the task: "look at this and help me prune my bonsai" is a pruning question with a
 tweet as its evidence. Read the post before anything else; do not summarize it

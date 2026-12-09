@@ -1169,4 +1169,113 @@ m.main()
     expect(f.git(clone, 'rev-parse', 'HEAD')).toBe(f.git(origin, 'rev-parse', 'HEAD'));
     expect(readFileSync(join(clone, 'incoming'), 'utf8')).toBe('upstream bytes');
   });
+
+  it('installs, preserves, verifies, adopts and removes managed SessionStart hooks for Claude Code and Codex', () => {
+    const f = fixture();
+    const claudeSettings = join(f.home, '.claude/settings.json');
+    const codexHooks = join(f.home, '.codex/hooks.json');
+    mkdirSync(join(f.home, '.claude'), { recursive: true });
+    mkdirSync(join(f.home, '.codex'), { recursive: true });
+    const existingClaude = {
+      permissions: { allow: ['Read'] },
+      hooks: {
+        SessionStart: [{ hooks: [{ type: 'command', command: 'env /usr/local/bin/gbrain hook session-start', timeout: 5 }] }],
+        UserPromptSubmit: [{ hooks: [{ type: 'command', command: 'env /usr/local/bin/gbrain hook user-prompt', timeout: 3 }] }],
+      },
+    };
+    const existingCodex = {
+      hooks: {
+        SessionStart: [{ hooks: [{ type: 'command', command: 'env /usr/local/bin/gbrain hook session-start --harness codex', timeout: 15 }] }],
+      },
+    };
+    writeFileSync(claudeSettings, JSON.stringify(existingClaude, null, 2) + '\n');
+    writeFileSync(codexHooks, JSON.stringify(existingCodex, null, 2) + '\n');
+
+    expect(f.command(['setup']).status).toBe(0);
+    expect(f.command(['doctor']).status).toBe(0);
+
+    for (const [provider, file] of [['claude', claudeSettings], ['codex', codexHooks]] as const) {
+      const data = f.json(file);
+      expect(data.hooks.SessionStart).toHaveLength(2);
+      expect(data.hooks.SessionStart[0].hooks[0].command).toContain('gbrain hook session-start');
+      const managed = data.hooks.SessionStart[1].hooks[0];
+      expect(managed.type).toBe('command');
+      expect(managed.timeout).toBe(10);
+      expect(managed.command).toContain(join(f.repo, 'scripts/wstack-setup.py'));
+      expect(managed.command).toContain('update hook');
+      const binding = f.json(join(f.state, 'install.json')).host_bindings.find((b: any) => b.provider === provider);
+      expect(binding.hook_surfaces).toEqual([file]);
+    }
+    expect(f.json(claudeSettings).permissions).toEqual({ allow: ['Read'] });
+    expect(f.json(claudeSettings).hooks.UserPromptSubmit).toEqual(existingClaude.hooks.UserPromptSubmit);
+
+    // Repeating setup is a byte-exact no-op even if user reformats with CRLF.
+    const crlf = readFileSync(claudeSettings, 'utf8').replace(/\n/g, '\r\n');
+    writeFileSync(claudeSettings, crlf);
+    expect(f.command(['setup']).status).toBe(0);
+    expect(readFileSync(claudeSettings, 'utf8')).toBe(crlf);
+
+    // Execute the actual registered hook command via sh -c (verifies quoting with spaces in paths).
+    const registeredCmd = f.json(claudeSettings).hooks.SessionStart[1].hooks[0].command;
+    const hookRun = spawnSync('sh', ['-c', registeredCmd], { cwd: f.dir, env: f.env, encoding: 'utf8' });
+    expect(hookRun.status).toBe(0);
+    expect(hookRun.stdout).toBe(''); // default ask mode is silent
+
+    // Removing hooks strips only wstack's entry and leaves gbrain hooks intact.
+    expect(f.command(['hooks', 'remove']).status).toBe(0);
+    expect(f.json(claudeSettings)).toEqual(existingClaude);
+    expect(f.json(codexHooks)).toEqual(existingCodex);
+    const missingDoctor = f.command(['doctor']);
+    expect(missingDoctor.status).toBe(1);
+    expect(missingDoctor.stderr).toContain(`managed SessionStart hook missing or stale: ${claudeSettings}`);
+    expect(missingDoctor.stderr).toContain(`managed SessionStart hook missing or stale: ${codexHooks}`);
+
+    // hooks write restores both cleanly.
+    expect(f.command(['hooks', 'write']).status).toBe(0);
+    expect(f.command(['doctor']).status).toBe(0);
+
+    // Adopting a second clone updates the registered hook command in place with no duplicates.
+    const moved = join(f.dir, 'moved pack');
+    f.git(f.dir, 'clone', f.repo, moved);
+    f.git(moved, 'remote', 'set-url', 'origin', 'https://github.com/willtraweek/skillpack.git');
+    f.git(moved, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
+    expect(f.command(['setup', '--adopt'], {}, moved).status).toBe(0);
+    for (const file of [claudeSettings, codexHooks]) {
+      const data = f.json(file);
+      expect(data.hooks.SessionStart).toHaveLength(2);
+      expect(data.hooks.SessionStart[1].hooks[0].command).toContain(join(moved, 'scripts/wstack-setup.py'));
+      expect(data.hooks.SessionStart[1].hooks[0].command).not.toContain(f.repo);
+    }
+  });
+
+  it('removes setup-created empty hook files on hooks remove and refuses symlink or duplicate-key hook files', () => {
+    const f = fixture();
+    const claudeSettings = join(f.home, '.claude/settings.json');
+    const codexHooks = join(f.home, '.codex/hooks.json');
+    expect(f.command(['setup']).status).toBe(0);
+    expect(existsSync(claudeSettings)).toBe(true);
+    expect(existsSync(codexHooks)).toBe(true);
+    expect(f.command(['hooks', 'remove']).status).toBe(0);
+    expect(existsSync(claudeSettings)).toBe(false);
+    expect(existsSync(codexHooks)).toBe(false);
+
+    // Duplicate JSON keys are rejected without overwriting user content.
+    mkdirSync(join(f.home, '.claude'), { recursive: true });
+    const dup = '{"hooks": {}, "hooks": {}}\n';
+    writeFileSync(claudeSettings, dup);
+    const badJson = f.command(['hooks', 'write']);
+    expect(badJson.status).toBe(1);
+    expect(badJson.stderr).toContain('duplicate key');
+    expect(readFileSync(claudeSettings, 'utf8')).toBe(dup);
+
+    // Symlink hook surface is rejected without writing through it.
+    rmSync(claudeSettings);
+    const target = join(f.dir, 'external-settings.json');
+    writeFileSync(target, '{"permissions": {}}\n');
+    symlinkSync(target, claudeSettings);
+    const sym = f.command(['hooks', 'write']);
+    expect(sym.status).toBe(1);
+    expect(sym.stderr).toContain('Hook surface is a symlink');
+    expect(readFileSync(target, 'utf8')).toBe('{"permissions": {}}\n');
+  });
 });

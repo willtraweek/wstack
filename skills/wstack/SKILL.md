@@ -1,6 +1,6 @@
 ---
 name: wstack
-version: 0.1.2
+version: 0.1.3
 description: Apply shared working conventions and route a task to its owning capability. Use for wstack, workflow selection, or help finding the right skill.
 triggers:
   - "use wstack"
@@ -34,7 +34,8 @@ Read `skills/conventions/policy.md`, then applicable deliberate preferences at
 Apply its source/scope/date and inactive-proposal rules. Missing optional local
 context does not block a leaf skill's outcome contract.
 
-Once per **interactive session**, follow the existing
+Once per **interactive session**—unless a `SessionStart` hook already reported
+`wstack-update:`—follow the existing
 [update procedure](../skillpack-update/references/start.md) in full, using the
 resolved root's `skills/skillpack-update/references/start.md`:
 
@@ -43,7 +44,9 @@ python3 "<skillpack-root>/scripts/wstack-setup.py" update session
 ```
 
 That reference owns saved consent, update choices, caching and refusal/recovery.
-Remember a completed session check; leaf skills do not run update checks.
+Claude Code and Codex run `wstack-setup.py update hook` automatically at session
+start; leaf skills carry a thin fallback check for hosts without a `SessionStart`
+hook. Remember a completed session check so it runs at most once per session.
 Skip it for delegated/subagent runs, MCP-only consumers, and when merely reading,
 reviewing or editing skills. If updated, re-read this entrypoint and loaded policy
 before continuing. An optional update question does not block the task.

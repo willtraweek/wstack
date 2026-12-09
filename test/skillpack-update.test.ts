@@ -85,10 +85,12 @@ describe('skillpack updater (real local Git remotes)', () => {
     }
   });
 
-  it('only the installed wstack bootstrap and direct updater own the shared update flow', () => {
+  it('keeps the wstack bootstrap, direct updater and managed leaf-skill update preambles aligned', () => {
     const f = fixture();
     const linked = spawnSync('bash', [join(ROOT, 'scripts/link-skills.sh')], { env: f.env });
     expect(linked.status).toBe(0);
+    const synced = spawnSync('python3', [join(ROOT, 'scripts/sync-update-preamble.py'), '--check'], { encoding: 'utf8' });
+    expect(synced.status, synced.stderr).toBe(0);
     const manifest = JSON.parse(readFileSync(join(ROOT, 'skills/manifest.json'), 'utf8'));
     for (const { name } of manifest.skills) {
       if (name === 'improve') continue; // Independently maintained submodule.
@@ -98,15 +100,22 @@ describe('skillpack updater (real local Git remotes)', () => {
         expect(reference).toBeDefined();
         expect(realpathSync(resolve(f.target, name, reference!))).toBe(
           join(ROOT, 'skills/skillpack-update/references/start.md'));
+        expect(skill).not.toContain('<!-- wstack:update-check:begin -->');
       } else {
+        // Leaf skills carry the managed update-check fallback without cross-skill markdown links
+        // that would bloat remote GBrain MCP delivery bundles.
         expect(reference).toBeUndefined();
-        expect(skill).not.toMatch(/Before starting the workflow, follow|update fallback|skillpack update check/);
+        expect(skill).toContain('<!-- wstack:update-check:begin -->');
+        expect(skill).toContain('<!-- wstack:update-check:end -->');
+        expect(skill).toContain('wstack-update:');
+        expect(skill).toContain('wstack-setup.py" update session');
       }
     }
     const bootstrap = readFileSync(join(f.target, 'wstack/SKILL.md'), 'utf8');
     expect(bootstrap).toContain('Once per **interactive session**');
+    expect(bootstrap).toContain('wstack-update:');
+    expect(bootstrap).toContain('SessionStart');
     expect(bootstrap).toContain('Skip it for delegated/subagent runs, MCP-only consumers');
-    expect(bootstrap).toContain('leaf skills do not run update checks');
   });
 
   it('asks by default, caches checks, and notices commits without a version bump', () => {
@@ -737,5 +746,132 @@ describe('skillpack updater (real local Git remotes)', () => {
       await new Promise<void>(resolve => { holder.once('exit', () => resolve()); holder.stdin.end(); });
     }
     expect(f.command(['session']).status).toBe('UPDATED');
+  });
+
+  it('hook is silent in ask mode, reports disabled/snoozed without network, and updates/caches in auto mode', () => {
+    const f = fixture();
+    const hook = (extra: string[] = [], overrides = {}, script = join(f.repo, 'scripts/wstack-setup.py')) =>
+      spawnSync('python3', [script, ...(script.endsWith('wstack-setup.py') ? ['update'] : []), 'hook', ...extra], {
+        cwd: f.dir, env: { ...f.env, ...overrides }, encoding: 'utf8',
+      });
+
+    // Break upstream config to prove ask/off/snooze paths do zero network I/O.
+    const configPath = join(f.upstream, '.git/config');
+    const savedConfig = readFileSync(configPath, 'utf8');
+    writeFileSync(configPath, 'invalid git configuration');
+
+    // ask mode (default): silent exit 0, no network, no state created.
+    const ask = hook();
+    expect(ask.status).toBe(0);
+    expect(ask.stdout).toBe('');
+    expect(ask.stderr).toBe('');
+
+    // off mode: single disabled line, exit 0, no network.
+    expect(f.command(['config', 'off']).status).toBe('CONFIG');
+    const off = hook();
+    expect(off.status).toBe(0);
+    expect(off.stdout.trim()).toBe('wstack-update: disabled');
+
+    // auto mode + snoozed: single snoozed line, exit 0, no network.
+    expect(f.command(['config', 'auto']).status).toBe('CONFIG');
+    expect(f.command(['snooze']).status).toBe('SNOOZED');
+    const snoozed = hook();
+    expect(snoozed.status).toBe(0);
+    expect(snoozed.stdout.trim()).toBe('wstack-update: snoozed');
+
+    // Restore upstream and clear snooze via config auto: up-to-date prints checked (<sha>).
+    writeFileSync(configPath, savedConfig);
+    expect(f.command(['config', 'auto']).status).toBe('CONFIG');
+    const upToDate = hook();
+    expect(upToDate.status).toBe(0);
+    expect(upToDate.stdout.trim()).toBe(`wstack-update: checked (${f.original.slice(0, 7)})`);
+
+    // Cached hit works even with broken upstream.
+    writeFileSync(configPath, 'invalid git configuration');
+    const cached = hook();
+    expect(cached.status).toBe(0);
+    expect(cached.stdout.trim()).toBe(`wstack-update: checked (${f.original.slice(0, 7)})`);
+
+    // Expire cache, advance upstream, verify hook fast-forwards and announces old -> new.
+    writeFileSync(configPath, savedConfig);
+    const latest = f.advance();
+    const st = f.state();
+    st.cache.at -= 7200;
+    writeFileSync(f.statePath, JSON.stringify(st));
+    const updated = hook();
+    expect(updated.status).toBe(0);
+    expect(updated.stdout.trim()).toBe(`wstack-update: updated ${f.original.slice(0, 7)} -> ${latest.slice(0, 7)}`);
+    expect(f.git(f.repo, 'rev-parse', 'HEAD')).toBe(latest);
+
+    // Subsequent hook run hits the refreshed cache and announces checked (<latest>).
+    const after = hook();
+    expect(after.status).toBe(0);
+    expect(after.stdout.trim()).toBe(`wstack-update: checked (${latest.slice(0, 7)})`);
+  });
+
+  it('hook always fails open (exit 0) on errors, corrupt state, busy locks, worktrees, and timeouts', async () => {
+    const f = fixture();
+    const hook = (extra: string[] = [], overrides = {}, script = join(f.repo, 'scripts/skillpack-update.py')) =>
+      spawnSync('python3', [script, 'hook', ...extra], {
+        cwd: f.dir, env: { ...f.env, ...overrides }, encoding: 'utf8',
+      });
+
+    // Linked worktree: silent exit 0.
+    const wt = join(f.dir, 'linked-wt');
+    f.git(f.repo, 'worktree', 'add', '-b', 'wt-branch', wt);
+    const wtRes = hook([], {}, join(wt, 'scripts/skillpack-update.py'));
+    expect(wtRes.status).toBe(0);
+    expect(wtRes.stdout).toBe('');
+
+    // Dirty tree in auto mode: skipped line, exit 0.
+    expect(f.command(['config', 'auto']).status).toBe('CONFIG');
+    writeFileSync(join(f.repo, 'dirty.txt'), 'uncommitted');
+    const dirty = hook();
+    expect(dirty.status).toBe(0);
+    expect(dirty.stdout.trim()).toMatch(/^wstack-update: skipped \(/);
+    rmSync(join(f.repo, 'dirty.txt'));
+
+    // Busy lock: busy line, exit 0.
+    const lock = join(f.repo, '.git/skillpack-update/lock');
+    const holder = spawn('python3', ['-c',
+      'import fcntl,sys; f=open(sys.argv[1],"a"); fcntl.flock(f,fcntl.LOCK_EX); print("ready",flush=True); sys.stdin.read()', lock]);
+    try {
+      await new Promise<void>((resolve, reject) => {
+        holder.stdout.once('data', () => resolve());
+        holder.once('error', reject);
+        holder.once('exit', code => reject(new Error(`lock holder exited ${code}`)));
+      });
+      const busy = hook();
+      expect(busy.status).toBe(0);
+      expect(busy.stdout.trim()).toBe('wstack-update: busy');
+    } finally {
+      await new Promise<void>(resolve => { holder.once('exit', () => resolve()); holder.stdin.end(); });
+    }
+
+    // Slow preflight rev-parse (even in ask mode) and slow ls-remote stay within --timeout.
+    const bin = join(f.dir, 'slow-bin');
+    mkdirSync(bin);
+    writeFileSync(join(bin, 'git'), '#!/bin/bash\nif [ "$1" = rev-parse ] || [ "$1" = ls-remote ]; then sleep 10; fi\nexec "$TEST_REAL_GIT" "$@"\n', { mode: 0o755 });
+    expect(f.command(['config', 'ask']).status).toBe('CONFIG');
+    const preStart = Date.now();
+    const preTimedOut = hook(['--timeout', '0.4'], { PATH: `${bin}:${process.env.PATH}`, TEST_REAL_GIT: Bun.which('git')! });
+    expect(preTimedOut.status).toBe(0);
+    expect(preTimedOut.stdout.trim()).toMatch(/^wstack-update: skipped \(.*timed out/);
+    expect(Date.now() - preStart).toBeLessThan(3000);
+
+    expect(f.command(['config', 'auto']).status).toBe('CONFIG');
+    writeFileSync(join(bin, 'git'), '#!/bin/bash\nif [ "$1" = ls-remote ]; then sleep 10; fi\nexec "$TEST_REAL_GIT" "$@"\n', { mode: 0o755 });
+    const start = Date.now();
+    const timedOut = hook(['--timeout', '0.4'], { PATH: `${bin}:${process.env.PATH}`, TEST_REAL_GIT: Bun.which('git')! });
+    const elapsed = Date.now() - start;
+    expect(timedOut.status).toBe(0);
+    expect(timedOut.stdout.trim()).toMatch(/^wstack-update: skipped \(.*timed out/);
+    expect(elapsed).toBeLessThan(3000);
+
+    // Corrupt state.json: fail-open exit 0.
+    writeFileSync(f.statePath, '{corrupt json');
+    const corrupt = hook();
+    expect(corrupt.status).toBe(0);
+    expect(corrupt.stdout.trim()).toMatch(/^wstack-update: skipped \(/);
   });
 });

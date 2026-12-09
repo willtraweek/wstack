@@ -20,6 +20,10 @@ metadata:
 
 # Create a verification skill
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 Build a reusable way to prove user-visible behavior when the authorized task
 needs it. Ordinary changes can run existing checks directly. Skill generation
 must earn maintained reuse; a one-off QA request does not require new tooling.

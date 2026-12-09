@@ -15,6 +15,10 @@ writes_pages: false
 
 # Adversarial Thinking
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 Reason together about a difficult question, then preserve the useful yield.
 `auto-council` owns a panel that works while Will is away. A requested interview
 about a spec belongs to `grilling`; critique alone does not imply an interview.

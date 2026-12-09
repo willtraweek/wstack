@@ -195,26 +195,32 @@ def instruction_providers(previous=None, enabled=()):
 
 def bindings(providers=None):
     if os.environ.get("SKILLPACK_TARGETS"):
-        return [{"provider": "isolated", "skill_roots": [str(p) for p in targets()], "instruction_surfaces": []}]
+        return [{"provider": "isolated", "skill_roots": [str(p) for p in targets()], "instruction_surfaces": [], "hook_surfaces": []}]
     providers = instruction_providers() if providers is None else providers
     h = home()
     claude, codex, agents, grok = [h / p for p in (".claude/skills", ".codex/skills", ".agents/skills", ".grok/skills")]
     entries = [
-        ("claude", [claude], [h / ".claude/CLAUDE.md"]),
-        ("codex", [agents, codex], [h / ".codex/AGENTS.md"]),
-        ("muse", [agents, claude, codex], []),
+        ("claude", [claude], [h / ".claude/CLAUDE.md"], [h / ".claude/settings.json"]),
+        ("codex", [agents, codex], [h / ".codex/AGENTS.md"], [h / ".codex/hooks.json"]),
+        ("muse", [agents, claude, codex], [], []),
     ]
     if (h / ".grok").is_dir() or "grok" in providers:
-        entries.append(("grok", [grok, agents, claude], [h / ".grok/rules/wstack.md"] if "grok" in providers else []))
+        entries.append(("grok", [grok, agents, claude], [h / ".grok/rules/wstack.md"] if "grok" in providers else [], []))
     if (h / ".gemini/antigravity-cli").is_dir():
-        entries.append(("antigravity", [h / ".gemini/antigravity-cli/skills"], []))
+        entries.append(("antigravity", [h / ".gemini/antigravity-cli/skills"], [], []))
     if (h / ".hermes").is_dir() or "hermes" in providers:
-        entries.append(("hermes", [h / ".hermes/skills", *hermes_external_roots()], [h / ".hermes/SOUL.md"] if "hermes" in providers else []))
-    return [{"provider": n, "skill_roots": [str(p) for p in roots], "instruction_surfaces": [str(p) for p in surfaces]} for n, roots, surfaces in entries]
+        entries.append(("hermes", [h / ".hermes/skills", *hermes_external_roots()], [h / ".hermes/SOUL.md"] if "hermes" in providers else [], []))
+    return [{"provider": n, "skill_roots": [str(p) for p in roots],
+             "instruction_surfaces": [str(p) for p in surfaces],
+             "hook_surfaces": [str(p) for p in hooks]} for n, roots, surfaces, hooks in entries]
 
 
 def instruction_paths(providers=None):
     return list(dict.fromkeys(Path(p) for b in bindings(providers) for p in b["instruction_surfaces"]))
+
+
+def hook_paths(providers=None):
+    return list(dict.fromkeys(Path(p) for b in bindings(providers) for p in b.get("hook_surfaces", [])))
 
 
 def replaceable_roots():
@@ -555,6 +561,164 @@ def apply_instruction(path, desired, before):
     apply(path, desired)
 
 
+def hook_command():
+    script = str(ROOT / "scripts/wstack-setup.py")
+    quoted = f'"{script}"' if IS_WINDOWS else shlex.quote(script)
+    return f"python3 {quoted} update hook"
+
+
+def managed_hook():
+    return {"type": "command", "command": hook_command(), "timeout": 10}
+
+
+def is_wstack_hook(hook):
+    if not isinstance(hook, dict) or hook.get("type") != "command":
+        return False
+    command = hook.get("command")
+    if not isinstance(command, str) or not command.strip():
+        return False
+    try:
+        tokens = shlex.split(command, posix=not IS_WINDOWS)
+    except ValueError:
+        return False
+    if IS_WINDOWS:
+        tokens = [token.strip('"') for token in tokens]
+    if len(tokens) != 4:
+        return False
+    exe = Path(tokens[0]).name.lower()
+    if exe not in ("python3", "python", "python.exe", "python3.exe") or tokens[2:] != ["update", "hook"]:
+        return False
+    if re.search(r"[`$\n]", tokens[1]):
+        return False
+    script = Path(tokens[1])
+    return script.is_absolute() and script.name == "wstack-setup.py" and script.parent.name == "scripts"
+
+
+def parse_unique_json(raw_bytes, path):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"duplicate key {key}")
+            obj[key] = value
+        return obj
+    try:
+        data = json.loads(raw_bytes, object_pairs_hook=unique)
+    except (ValueError, TypeError, UnicodeDecodeError) as error:
+        raise InstallError(f"Invalid JSON in hook file {path}: {error}") from None
+    if not isinstance(data, dict):
+        raise InstallError(f"Hook file root must be a JSON object: {path}")
+    return data
+
+
+def hook_change(path, desired_hook):
+    if is_link(path):
+        raise InstallError(f"Hook surface is a symlink; preserve it and configure the actual host surface explicitly: {path}")
+    if os.path.lexists(path) and not path.is_file():
+        raise InstallError(f"Hook surface must be a regular file: {path}")
+    if not path.exists():
+        if desired_hook is None:
+            return {"kind": "absent"}
+        data = {"hooks": {"SessionStart": [{"hooks": [desired_hook]}]}}
+        return {"kind": "file", "data": (json.dumps(data, indent=2) + "\n").encode(), "mode": 0o600}
+    before = path.read_bytes()
+    mode = stat.S_IMODE(path.stat().st_mode)
+    data = parse_unique_json(before, path)
+    hooks = data.get("hooks")
+    if hooks is None:
+        hooks = {}
+    elif not isinstance(hooks, dict):
+        raise InstallError(f"hooks must be an object in {path}")
+    session_start = hooks.get("SessionStart")
+    if session_start is None:
+        session_start = []
+    elif not isinstance(session_start, list):
+        raise InstallError(f"hooks.SessionStart must be an array in {path}")
+    exact, stale = 0, 0
+    kept_groups = []
+    for group in session_start:
+        if not isinstance(group, dict) or not isinstance(group.get("hooks"), list):
+            raise InstallError(f"hooks.SessionStart group must contain a hooks array in {path}")
+        kept = []
+        for entry in group["hooks"]:
+            if is_wstack_hook(entry):
+                if desired_hook is not None and entry == desired_hook:
+                    exact += 1
+                else:
+                    stale += 1
+            else:
+                kept.append(entry)
+        if kept or not group["hooks"]:
+            kept_groups.append({**group, "hooks": kept})
+    if (desired_hook is not None and exact == 1 and stale == 0) or (desired_hook is None and exact == 0 and stale == 0):
+        return {"kind": "file", "data": before, "mode": mode}
+    if desired_hook is not None:
+        kept_groups.append({"hooks": [desired_hook]})
+        hooks["SessionStart"] = kept_groups
+        data["hooks"] = hooks
+    else:
+        if kept_groups:
+            hooks["SessionStart"] = kept_groups
+        else:
+            hooks.pop("SessionStart", None)
+        if not hooks:
+            data.pop("hooks", None)
+        else:
+            data["hooks"] = hooks
+        if not data:
+            record = state_root() / "backups/hooks" / digest(str(path).encode()) / "record.json"
+            if record.exists() and json.loads(record.read_text())["before"]["kind"] == "absent":
+                return {"kind": "absent"}
+    return {"kind": "file", "data": (json.dumps(data, indent=2) + "\n").encode(), "mode": mode}
+
+
+def hook_current(path, desired_hook):
+    if is_link(path) or not path.is_file():
+        return False
+    try:
+        data = parse_unique_json(path.read_bytes(), path)
+        hooks = data.get("hooks")
+        if not isinstance(hooks, dict):
+            return False
+        session_start = hooks.get("SessionStart")
+        if not isinstance(session_start, list):
+            return False
+        exact, stale = 0, 0
+        for group in session_start:
+            if not isinstance(group, dict) or not isinstance(group.get("hooks"), list):
+                return False
+            for entry in group["hooks"]:
+                if is_wstack_hook(entry):
+                    if entry == desired_hook:
+                        exact += 1
+                    else:
+                        stale += 1
+        return exact == 1 and stale == 0
+    except (InstallError, OSError):
+        return False
+
+
+def remember_hook(path):
+    directory = state_root() / "backups/hooks" / digest(str(path).encode())
+    if (directory / "record.json").exists():
+        return
+    directory.mkdir(parents=True, exist_ok=True)
+    before = fingerprint(path)
+    if before["kind"] == "file":
+        atomic_write(directory / "before", path.read_bytes(), before["mode"])
+    save(directory / "record.json", {"path": str(path), "at": now(), "before": before})
+
+
+def apply_hook(path, desired, before):
+    remember_hook(path)
+    if fingerprint(path) != before:
+        raise InstallError(f"Hook surface changed after planning: {path}; rerun")
+    if desired["kind"] == "absent" and before["kind"] == "file":
+        saved = state_root() / "backups/hooks" / digest(str(path).encode()) / ("removed-" + uuid.uuid4().hex)
+        os.rename(path, saved)
+    apply(path, desired)
+
+
 def updater_state():
     path = ROOT / ".git/skillpack-update/state.json"
     if not (ROOT / ".git").is_dir():
@@ -653,6 +817,11 @@ def setup_changes(source, entries, previous, selected=(), providers=None):
     block = managed_block(source)
     for path in instruction_paths(providers):
         desired = instruction_change(path, block)
+        if fingerprint(path) != descriptor_fingerprint(desired):
+            changes[path] = desired
+    hook = managed_hook()
+    for path in hook_paths(providers):
+        desired = hook_change(path, hook)
         if fingerprint(path) != descriptor_fingerprint(desired):
             changes[path] = desired
     install = metadata(source, entries, previous, providers)
@@ -839,6 +1008,10 @@ def doctor(source, entries):
             current = False
         if not current:
             failures.append(f"managed instruction reference missing or stale: {path}")
+    hook = managed_hook()
+    for path in hook_paths():
+        if not hook_current(path, hook):
+            failures.append(f"managed SessionStart hook missing or stale: {path}")
     for path in (state_root() / "config.json", state_root() / "preferences.md", state_root() / "logs/setup.log"):
         if not path.is_file():
             failures.append(f"state file missing: {path}")
@@ -1123,6 +1296,12 @@ def link(args, apply_change=None):
                 if fingerprint(path) != descriptor_fingerprint(desired):
                     remember_instruction(path)
                     apply(path, desired)
+            hook = managed_hook()
+            for path in hook_paths():
+                desired = hook_change(path, hook)
+                if fingerprint(path) != descriptor_fingerprint(desired):
+                    remember_hook(path)
+                    apply(path, desired)
             save(state_root() / "install.json", metadata(source, entries, previous))
             log(f"relink revision={source['revision']} collisions={len(collisions)}")
     return 3 if collisions else 0
@@ -1137,13 +1316,15 @@ def main():
     retire = commands.add_parser("retire-gstack", help="Print an evidence-based JSON plan; --apply backs up and retires registrations/hooks")
     retire.add_argument("--apply", action="store_true", help="Retire only after setup and doctor are healthy")
     updates = commands.add_parser("update", help="Installed skillpack updates and saved consent (skillpack-update alias)")
-    updates.add_argument("update_args", nargs=argparse.REMAINDER, help="session, check [--force], update (default), config [ask|auto|off], or snooze")
+    updates.add_argument("update_args", nargs=argparse.REMAINDER, help="session, hook, check [--force], update (default), config [ask|auto|off], or snooze")
     cutover = commands.add_parser("cutover", help="Back up and replace only explicitly selected registrations")
     cutover.add_argument("--replace", action="append", default=[], help="Exact registration path to replace; repeat as needed")
     back = commands.add_parser("rollback", help="Restore exact cutover/retirement registrations, hooks and state")
     back.add_argument("backup", help="BACKUP directory or its ID printed by cutover/retire-gstack")
     instruction = commands.add_parser("instructions", help="Update or remove managed blocks, preserving user content")
     instruction.add_argument("action", choices=("write", "remove"))
+    hooks_cmd = commands.add_parser("hooks", help="Update or remove managed SessionStart hooks, preserving user hooks")
+    hooks_cmd.add_argument("action", choices=("write", "remove"))
     for command in (setup, instruction):
         command.add_argument("--enable-instructions", choices=("grok", "hermes"), action="append", default=[],
                              help="Opt in to this provider's managed instructions (repeatable; saved in install.json). Defaults: Claude Code and Codex.")
@@ -1203,7 +1384,7 @@ def main():
         providers = instruction_providers(previous, getattr(args, "enable_instructions", []))
         validate_designation(previous, getattr(args, "adopt", False))
         updater_state()
-        if args.command != "instructions" or args.action == "write":
+        if (args.command not in ("instructions", "hooks")) or args.action == "write":
             common_dependencies()
         if args.command == "instructions":
             for path in instruction_paths(providers):
@@ -1213,6 +1394,16 @@ def main():
                     apply_instruction(path, desired, before)
             save(state_root() / "install.json", metadata(source, entries, previous, providers))
             log("instructions " + args.action)
+            return 0
+        if args.command == "hooks":
+            desired_hook = managed_hook() if args.action == "write" else None
+            for path in hook_paths(providers):
+                before = fingerprint(path)
+                desired = hook_change(path, desired_hook)
+                if before != descriptor_fingerprint(desired):
+                    apply_hook(path, desired, before)
+            save(state_root() / "install.json", metadata(source, entries, previous, providers))
+            log("hooks " + args.action)
             return 0
         with target_locks():
             source = install_source()
@@ -1243,6 +1434,8 @@ def main():
                     os.rename(path, receipt["entries"][index]["moved"])
                 if path in instruction_paths(providers):
                     remember_instruction(path)
+                if path in hook_paths(providers):
+                    remember_hook(path)
                 apply(path, desired)
             if args.command == "cutover":
                 receipt["status"] = "applied"

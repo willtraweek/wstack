@@ -4,6 +4,12 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-09
+
+### Added
+- Added a fast, fail-open `SessionStart` updater entry point (`scripts/skillpack-update.py hook` / `wstack-setup.py update hook`, always exiting 0 under a ~5s wall-clock budget) wired into both Claude Code (`~/.claude/settings.json`) and Codex (`~/.codex/hooks.json`) by `wstack-setup.py setup`, `link`, `doctor`, `cutover`/`rollback`, and `hooks write|remove`. In `auto` mode it updates before turn 1 and prints a single `wstack-update:` status line so leaf skills skip re-checking; in `ask`/`off` mode it performs zero network I/O.
+- Added a standardized managed update-check preamble across all 39 owned catalog leaf skills (synced and verified by `scripts/sync-update-preamble.py --write|--check`) so hosts without `SessionStart` hooks (Antigravity, Muse, Grok, Hermes) still run the once-per-interactive-session check on direct leaf-skill invocations without bloating GBrain MCP delivery bundles; updated `wstack` 0.1.3 and `skillpack-update` 1.2.0. <!-- wstack-release:sessionstart-hooks-and-leaf-update-preamble-20261209 -->
+
 ## [0.15.2] - 2026-12-08
 
 ### Changed

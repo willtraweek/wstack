@@ -212,11 +212,23 @@ follow the receipt and [runbook](runbooks/bootstrap.md#rollback).
 
 ## Update
 
-wstack checks once per interactive session, with network results cached for an
-hour. Delegated/MCP-only runs skip local prompts. Optional update choices do not
-block ordinary work. Default `ask` offers **Update now**, **Always keep me up to
-date**, **Not now** and **Never ask again**. Only Always enables automatic updates;
-snoozes grow from 24 hours to 48 hours to a week. No idle daemon runs.
+wstack checks at most once per hour with no idle background daemon:
+
+- **Claude Code & Codex `SessionStart` hooks:** `wstack-setup.py setup` (and
+  `hooks write|remove`) wires a fail-open `SessionStart` hook in
+  `~/.claude/settings.json` and `~/.codex/hooks.json` running
+  `wstack-setup.py update hook` under a ~5s budget. In `auto` mode it updates
+  before turn 1 and prints a `wstack-update:` status line so leaf skills skip
+  re-checking; in `ask`/`off` mode it does zero network I/O.
+- **Leaf-skill & bootstrap fallback:** every owned skill carries a thin managed
+  update-check preamble (kept in sync with `scripts/sync-update-preamble.py`)
+  for hosts without `SessionStart` hooks (Antigravity, Muse, Grok, Hermes) and
+  for `ask`-mode prompts.
+
+Delegated/MCP-only runs skip local checks and prompts. Optional update choices
+do not block ordinary work. Default `ask` offers **Update now**, **Always keep
+me up to date**, **Not now** and **Never ask again**. Only Always enables
+automatic updates; snoozes grow from 24 hours to 48 hours to a week.
 
 ```bash
 python3 "<install-root>/scripts/wstack-setup.py" update check --force
