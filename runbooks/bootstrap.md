@@ -201,10 +201,13 @@ policy loading and the scoped capsule passed to delegated children, including
 applicable deliberate preferences. A symlink alone proves neither.
 
 For ongoing updates, `scripts/link-skills.sh --install-hook` enables post-pull
-relinking. The shared bootstrap checks once per interactive session; leaves do
-not. `python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py update` updates
-once; append `config auto` only to opt in. `skillpack-update` remains the public
-alias, sharing the designated clone's `.git/skillpack-update/` state.
+relinking, and `setup` (or `hooks write|remove`) manages fail-open
+`SessionStart` hooks in `~/.claude/settings.json` and `~/.codex/hooks.json`
+running `wstack-setup.py update hook` in `auto` mode. Hosts without
+`SessionStart` hooks fall back to the thin once-per-interactive-session preamble
+on owned skills. `python3 /Users/willtraweek/skillpack/scripts/wstack-setup.py update`
+updates once; append `config auto` only to opt in. `skillpack-update` remains
+the public alias, sharing the designated clone's `.git/skillpack-update/` state.
 
 ## Complete acceptance separately
 

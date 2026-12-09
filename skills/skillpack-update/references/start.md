@@ -1,10 +1,25 @@
 # Skillpack update check
 
-The wstack session bootstrap runs this flow once per interactive session; leaf
-skills do not run startup checks. The skillpack-update skill owns explicit update
-requests directly. Skip this flow in delegated/subagent runs and when merely
-reading, reviewing, or editing a skill. If served over MCP without local filesystem
-access, continue the requested workflow; updates run on the machine that owns the checkout.
+Updates run through two layers:
+
+1. **Host `SessionStart` hooks** (Claude Code `~/.claude/settings.json` and Codex
+   `~/.codex/hooks.json`, managed by `wstack-setup.py setup` / `hooks write|remove`)
+   invoke `python3 "<skillpack-root>/scripts/wstack-setup.py" update hook` before
+   turn 1. In `auto` mode, the hook runs synchronously under a short (~5s)
+   wall-clock budget, always exits 0 (fail-open), and prints a single
+   `wstack-update:` status line so the session knows the check already ran. In
+   `ask` mode it exits silently with zero network I/O; in `off` mode it prints
+   `wstack-update: disabled` with zero network I/O.
+2. **In-session fallback** (the wstack bootstrap and every owned leaf skill's
+   managed update-check preamble) runs `update session` once per interactive
+   session when no `SessionStart` hook reported `wstack-update:` (covering
+   Antigravity, Muse, Grok, Hermes and other hosts without hooks, plus `ask`
+   mode prompts).
+
+The skillpack-update skill owns explicit update requests directly. Skip this
+flow in delegated/subagent runs and when merely reading, reviewing, or editing a
+skill. If served over MCP without local filesystem access, continue the
+requested workflow; updates run on the machine that owns the checkout.
 
 Resolve the invoking `SKILL.md` through symlinks, then find its enclosing skillpack
 checkout (the root containing `skillpack.json` and `scripts/wstack-setup.py`).
@@ -18,7 +33,7 @@ python3 "<skillpack-root>/scripts/wstack-setup.py" update session
 
 The helper prints JSON. In `auto` mode, `session` installs available updates using
 the saved consent. In default `ask` mode it checks without installing. The check
-is cached for one hour. There is no background service or host-specific hook.
+is cached for one hour. No idle background daemon runs.
 
 For `UPDATE_AVAILABLE`, ask once using the host's question tool or plain text:
 "skillpack has {commits} new commit(s), {current short hash} → {latest short hash}.
@@ -26,8 +41,9 @@ How would you like to update?"
 
 - **Update now** → run `update`; keep the existing preference.
 - **Always keep me up to date** → run `config auto`, then `update`. Explain that
-  future updates install through wstack's session bootstrap, with checks cached
-  for one hour.
+  future updates install automatically via the Claude Code/Codex `SessionStart`
+  hooks and the once-per-session leaf-skill fallback on other hosts, with checks
+  cached for one hour.
 - **Not now** → run `snooze`. Report its duration (24h, then 48h, then 7 days).
 - **Never ask again** → run `config off`. Mention `/skillpack-update` can re-enable.
 

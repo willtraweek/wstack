@@ -19,6 +19,10 @@ metadata:
 
 # Architect
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 Return a design a caller can implement: usage, interfaces, ownership, data flow,
 invariants and the reasons for consequential choices. Advisory and sketch-only
 callers receive that artifact; implementation proceeds only within the caller's

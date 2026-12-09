@@ -17,6 +17,10 @@ metadata:
   notes: "Upstream instructions preserved; only skillpack packaging metadata and a fuller description are added. ship runs it on the change's own tests before review."
 ---
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 Prune every test that guards no behavior.
 
 **1. Find what each test depends on**

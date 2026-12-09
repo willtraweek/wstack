@@ -8,8 +8,10 @@ implemented. Local registration still needs fresh-session verification.
 
 One owner carries the task, PR and release intent. Helpers return scoped evidence
 or artifacts. Reuse adequate plans and known answers; scale review and verification
-to the work. The shared bootstrap owns the once-per-interactive-session updater;
-setup/update and its `skillpack-update` alias share saved consent and recovery.
+to the work. Claude Code and Codex run the updater automatically via managed
+`SessionStart` hooks, while the shared bootstrap and leaf-skill preamble provide
+the once-per-interactive-session fallback on hosts without hooks; setup/update
+and its `skillpack-update` alias share saved consent and recovery.
 
 ## Choose by result
 

@@ -18,6 +18,10 @@ metadata:
 
 # Swarm
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 The parent owns completion; workers return scoped evidence or artifacts. Use
 parallel work only when useful independent slices or a justified race exist.
 Small direct work needs no swarm. Candidate synthesis belongs to `architect`.

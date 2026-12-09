@@ -1,6 +1,6 @@
 ---
 name: skillpack-update
-version: 1.1.0
+version: 1.2.0
 description: Update the installed skillpack or manage its update preference. Reuse the existing installer safeguards; ordinary work continues while an optional update decision is pending.
 triggers:
   - "update skillpack"

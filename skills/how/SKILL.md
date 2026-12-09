@@ -23,6 +23,10 @@ metadata:
 
 # How
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 Give the reader a working mental model grounded in the relevant code and runtime.
 Explain the requested scope; keep product code and external state unchanged.
 Find-and-fix work belongs to `figure-it-out`. Rationale questions ("why does

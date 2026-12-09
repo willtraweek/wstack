@@ -19,6 +19,10 @@ metadata:
 
 # Extract taste
 
+<!-- wstack:update-check:begin -->
+> Once per interactive session—unless a `SessionStart` hook already reported `wstack-update:` (skip in delegated/subagent or remote MCP-only runs)—resolve this `SKILL.md` through symlinks to `<skillpack-root>` (containing `skillpack.json`) and run `python3 "<skillpack-root>/scripts/wstack-setup.py" update session`; on `UPDATE_AVAILABLE` follow `<skillpack-root>/skills/skillpack-update/references/start.md`, and on `UPDATED` re-read this `SKILL.md` before continuing.
+<!-- wstack:update-check:end -->
+
 **Examples of taste, not words about it.** One source in, one canvas out: its palette, fonts and
 type scale, its signature moment, then its elements rebuilt in real code, measured, live and
 editable, plus one piece that carries the taste somewhere new. Any source works: a URL, an image,
