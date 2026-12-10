@@ -58,7 +58,6 @@ map for the exact owner and incoming helper contract.
 | Find and fix a bug/error, or finish one substantial run | `figure-it-out`; reproduce, test hypotheses, repair within scope and verify. Checkpoints inform; no recursive global routing. |
 | Code behavior, runtime flow or ownership | `how`; direct answers for small questions, exploration then synthesis for substantial scope. Owns shared investigation/runtime/trace references. |
 | Architecture sketch or plan review | `architect`; useful design alternatives and ownership/data-flow decisions. Preserve sketch-only scope; a function boundary alone does not restart design. |
-| Parallel work coverage | `swarm`; host-native workers/worktrees, exact revisions and one writer per output. Missing slices remain gaps. |
 | Reusable UI, CLI or service QA | `create-verification-skill`; discover and reuse existing tools first. Generate only when maintained reuse warrants it; execute and register through the project. |
 | Consequential invariant beyond ordinary tests | `create-formal-verification-skill`; reuse existing checks before proportionate bounded verification. Explicit code correspondence, failing variants and bounds; a model pass is not whole-system correctness. |
 | Fair performance or experimental measurement | `benchmark-checklist`; existing harness, meaningful work/error/correctness checks and workload-appropriate design. A number alone does not establish an improvement. |
@@ -139,7 +138,7 @@ slash commands or copied runtime are implied.
 | --- | --- |
 | authoring-a-skill | loop-me plus portable authoring guidance; advisory drafts do not open PRs. |
 | autonomous-run | figure-it-out; clear outcome, checkpoints and useful-progress rule. |
-| autopilot-full | figure-it-out/swarm coordination; use `ship` for PR delivery and landing within requested scope. |
+| autopilot-full | figure-it-out coordination; use `ship` for PR delivery and landing within requested scope. |
 | autopilot-stack | ship; one topology owner and dependency order. |
 | babysit | ship; parent watcher, preserve check-only versus repair scope. |
 | bug-fix | figure-it-out; reproduce, diagnose, repair and verify. |

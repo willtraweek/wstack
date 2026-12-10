@@ -51,7 +51,6 @@ flowchart LR
 | Performance or experimental claims | `benchmark-checklist` with the existing project harness. |
 | Standalone docs or focused code guidance | `technical-writing`, `typescript-best-practices`, `no-comments` or `prune-tests`, according to the result. |
 | Explicit request to use unslop | `unslop` applies Poteto's original prose-editing checklist, including its punctuation rules. It does not run automatically. |
-| Useful independent work slices | `swarm` plus the host's native tasks/worktrees; one parent integrates. |
 | Hard decision, interview or unattended panel | `adversarial-thinking` for dialogue, `grilling` for a requested interview, `auto-council` for an unattended panel. `grilling` records settled decisions through `domain-modeling` when asked. |
 | Research or an X link | `brain-deep-research` for a cited brief; `look-at-this-tweet` reads a shared X post and answers the question asked about it. Filing sources belongs to GBrain's own ingest. |
 | Save an ordinary transcript or media item with highlights | GBrain's external `ingest`/`media-ingest` or `conversation-archive`; the agent trail and deep digest own different results. These filing owners are not bundled here. |

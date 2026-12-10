@@ -951,31 +951,6 @@
       "automatic_edges": []
     },
     {
-      "name": "swarm",
-      "status": "available",
-      "owner": "skills/swarm/SKILL.md",
-      "purpose": "Partition useful delegated work with explicit ownership and revision-bound evidence.",
-      "invocation": {
-        "mode": "implicit"
-      },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "Distinct work slices or a justified race benefit from parallel workers.",
-          "input": "Done predicate, exact revisions, owned outputs and race rule if relevant.",
-          "output": "Consolidated revision-bound coverage, issues and missing slices.",
-          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
-        },
-        {
-          "caller": "figure-it-out",
-          "when": "Authorized work has independently useful slices with separable outputs.",
-          "input": "Scoped worker briefs, exact revisions, dependency order and checks.",
-          "output": "Bounded artifacts and combined verification gaps for the parent.",
-          "return_to_parent": "Return scoped evidence/artifacts to the caller; preserve its task, repair, PR and release ownership."
-        }
-      ]
-    },
-    {
       "name": "tdd",
       "status": "available",
       "owner": "skills/tdd/SKILL.md",

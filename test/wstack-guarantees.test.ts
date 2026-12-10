@@ -167,7 +167,6 @@ test('principle consumers load the canonical library while keeping their workflo
     'figure-it-out/references/bug-fix.md': ['attack-the-premise', 'fix-root-causes'],
     'figure-it-out/references/feature.md': ['outcome-oriented-execution'],
     'architect/references/design-lenses.md': ['experience-first', 'exhaust-the-design-space', 'redesign-from-first-principles'],
-    'swarm/references/isolation.md': ['separate-before-serializing-shared-state'],
     'benchmark-checklist/SKILL.md': ['explain-the-number'],
     'correct/SKILL.md': ['encode-lessons-in-structure'],
     'codebase-design/references/design-rules.md': ['boundary-discipline', 'foundational-thinking', 'make-operations-idempotent', 'migrate-callers-then-delete-legacy-apis', 'subtract-before-you-add'],

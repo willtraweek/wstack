@@ -228,7 +228,7 @@ describe('PStack disposition registry', () => {
     const skills = p.dispositions.filter((d: any) => /^pstack\/(skills\/[^/]+\/|automations\/benny\/skills\/[^/]+\/)$/.test(d.path));
     expect(skills).toHaveLength(59);
     expect(skills.filter((d: any) => d.id.startsWith('principle-'))).toHaveLength(24);
-    expect(skills.filter((d: any) => d.treatment === 'excluded')).toHaveLength(3);
+    expect(skills.filter((d: any) => d.treatment === 'excluded')).toHaveLength(4);
     expect(p.dispositions.filter((d: any) => d.path.includes('/playbooks/'))).toHaveLength(23);
     expect(registry.skills.find((s: any) => s.name === 'in-your-own-words').pinned_commit).toBe('c86f349b102feb91f1966f8a6a60882a4e601b50');
     for (const d of p.dispositions) {

@@ -1262,7 +1262,7 @@
           "owners": [
             "skills/figure-it-out"
           ],
-          "reason": "Optional coordinated-work reference for `figure-it-out`/`swarm`; one owner per output. PR delivery and landing belong to `ship` within the task's requested scope.",
+          "reason": "Optional coordinated-work reference for `figure-it-out`; one owner per output. PR delivery and landing belong to `ship` within the task's requested scope.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/skills/poteto-mode/playbooks/autopilot-full.md": "skills/figure-it-out/references/autopilot-full.md"
@@ -2047,16 +2047,10 @@
         {
           "id": "swarm",
           "path": "pstack/skills/swarm/",
-          "treatment": "owned-rewrite",
+          "treatment": "excluded",
           "state": "active",
-          "owners": [
-            "skills/swarm"
-          ],
-          "reason": "Adapt: Use host-native delegation and worktrees; retain exact revisions, one writer per output and explicit missing coverage.",
-          "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
-          "files": {
-            "pstack/skills/swarm/SKILL.md": "skills/swarm/SKILL.md"
-          }
+          "owners": [],
+          "reason": "Removed from skillpack; use host-native delegation/worktrees directly when needed."
         },
         {
           "id": "tdd",

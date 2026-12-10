@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-09
+
+### Removed
+- Removed the `swarm` skill (`skills/swarm/`) from the skillpack, catalogs, capability map, workflow docs, and tests, and marked `pstack/skills/swarm/` as excluded in `skills/_vendored.json`. <!-- wstack-release:remove-swarm-skill-20261209 -->
+
 ## [0.16.0] - 2026-12-09
 
 ### Added
