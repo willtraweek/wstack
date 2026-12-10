@@ -2,8 +2,7 @@
 
 Use when several independent outputs benefit from coordination; the parent still
 owns one run. Assign one owner per output through [native delegation](orchestrate.md).
-Use `swarm` only when its independent verification coverage is useful. This
-reference grants no publication, recurring scheduling or landing authority.
+This reference grants no publication, recurring scheduling or landing authority.
 
 Keep a compact shared-run index of owners/native task IDs, scopes, exact starting
 and resulting revisions, artifacts, findings and verification. Relay upstream
