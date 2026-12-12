@@ -20,12 +20,11 @@ map for the exact owner and incoming helper contract.
 | --- | --- |
 | Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
 | Ship and merge a change | `ship`; owns comment cleanup, review, repairs, verification, affected docs, release metadata, PR watching and merging once the merge gate passes (honoring `full-stop` and explicit no-merge limits). Release publication and deploy need their own requested scope. |
-| Will says "full send" | `full-send`; owns the change through proof, sol-loop review, ship's filing and babysitting, and merge at its merge gate. The explicit request is the merge grant for that PR. |
+| Will says "full send" | `full-send`; owns the change through proof, ship's cross-family review, filing and babysitting, and merge at its merge gate. The explicit request is the merge grant for that PR. |
 | Will says "full stop" | `full-stop`; follows full-send's workflow but never merges, and hands off a ready, waiting-for-approval or blocked PR. |
 | Rebase or reassess an old PR | `modernize`; returns MODERNIZE, REWORK or CLOSE with evidence and pushes a lease-pinned rebase only for MODERNIZE. No merge, close or base change. |
 | Agent-posted GitHub comment | `leaving-pr-comments`; attributed note format, secrets check and a confirmed comment URL. PR descriptions and commit messages are out of scope. |
 | Independent code or design findings | `interrogate`; verifies objections and returns supported findings to the caller. |
-| Will says "sol loop" | `sol-loop`; one GPT-6.1 Sol (`gpt-6.1-sol`, pinned instead of 6.2) reviewer in a bounded loop with the smallest fixes and no push during the loop. |
 | Will says "council" for review or feedback | `council`; the council roster from `skills/conventions/models.md` / `models.toml`, one latest model per provider (Gemini Neon is a full, scored member), looping for up to 3 rounds until they are satisfied without scope creep. An unattended decision panel remains auto-council's. |
 | Iterative hill climb to a numeric bar or blind 9/10 council | `hill-climb`; picks the hill (programmatic oracle, blind judge rubric, or hybrid) and models at intake, tags the baseline, iterates with target-blind judges and lead triage, ratchets gains and reverts regressions. Distinct from short `council` PR review and `benchmark-checklist` claim vetting. |
 | Recoverable run trail and handoff | `show-me-your-work`; owns the agent’s own project/run identity, namespaced run data and separate append-only decision trails, including concurrent agents/worktrees. Recall validates pickup. |
@@ -175,7 +174,7 @@ Supporting resources have these owners (detailed paths/treatments stay in the re
 - Benny's setup/triage/reproduce skills and exclusive automation wiring are excluded.
   Upstream guides/branding are reference material; host packaging is replaced by
   owned catalogs/setup. Preserve the actual upstream license for adapted content.
-- tstack's council, full-send, full-stop, sol-loop, modernize and leaving-pr-comments
+- tstack's council, full-send, full-stop, modernize and leaving-pr-comments
   are tracked upstream skills; full-send's file-pr and babysit-pr steps use ship.
   Selected file-pr and babysit-pr rules are adapted into ship's PR handoff and
   finding triage; tstack's pr-wait script and takeover are not imported.

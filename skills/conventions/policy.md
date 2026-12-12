@@ -150,18 +150,18 @@ the same 60-turn handoff) is Will's explicit instruction, 2026-11-29; scope: shi
 The adversarial-review lead-override rule ("judge of the judges" authority for
 the owning lead to overrule scope creep, contrived/out-of-scope edge cases and
 nits with logged overrides, a 3-round cap and >50% / >300 LOC diff-growth brake
-in `ship`, override-resolved completion in `sol-loop`, intent-gated `interrogate`
-triage, and honoring cross-family `sol-loop` without double-looping in `ship`)
-is Will's explicit decision, 2026-12-05; scope: ship, sol-loop, interrogate,
-full-send.
+in `ship`, and intent-gated `interrogate` triage)
+is Will's explicit decision, 2026-12-05; scope: ship, interrogate, full-send.
 Booted/overridden review findings must tell the user what was booted, why, and
 a confidence interval, and be logged in the final reply and PR description
 under `REVIEW_OVERRIDE` (with lead model, reviewer model, confidence interval,
 and T3 thread when available; omit if none) so they can be queried later
-(Will's explicit instruction, 2026-12-06; scope: ship, sol-loop, interrogate,
+(Will's explicit instruction, 2026-12-06; scope: ship, interrogate,
 full-send).
-Non-OpenAI-authored code reviews using Sol (`reviewer_non_openai` and
-`sol-loop`) force GPT-6.1 Sol (`gpt-6.1-sol`) instead of GPT-6.2 Sol (Will's
-explicit instruction, 2026-12-08, in response to GBrain
-`software/theo-stop-trusting-gpt-6-2`; scope: global review—ship, sol-loop,
-full-send, full-stop).
+Latest GPT Astra (`gpt-astra`, resolving to the latest release in the live host
+catalog such as GPT-6.3 Astra) replaces GPT Sol across all wstack roles
+(`default_subagent`, `implementer`, `reviewer_non_openai`, `researcher`,
+`source_analyst`, and `hill_climb.openai_implementer_option`) and
+leads the five-provider `council_roster` (Will's explicit instruction,
+2026-12-12, superseding the 2026-12-08 `gpt-6.1-sol` review pin and removing
+`sol-loop`; scope: global).

@@ -1,6 +1,0 @@
-{"intent":"Run a sol loop on my uncommitted changes.","expected_skill":"sol-loop"}
-{"intent":"Sol loop this branch before I file the PR.","expected_skill":"sol-loop"}
-{"intent":"Put the parser fix through the sol loop.","expected_skill":"sol-loop"}
-{"intent":"Do a couple of sol loop rounds on the migration.","expected_skill":"sol-loop"}
-{"intent":"sol loop it, but keep the scope tight","expected_skill":"sol-loop"}
-{"intent":"What is the solar loop current in this circuit?","expected_skill":null}

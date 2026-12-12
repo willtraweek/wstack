@@ -4,6 +4,14 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-12
+
+### Changed
+- Replaced GPT Sol (`gpt-sol` and pinned `gpt-6.1-sol`) with latest GPT Astra (`gpt-astra`, resolving to the latest live release such as GPT-6.3 Astra) across all wstack roles (`default_subagent`, `implementer`, `reviewer_non_openai`, `researcher`, `source_analyst`, and `hill_climb.openai_implementer_option`) and reaffirmed GPT Astra as the lead seat on the five-provider `council_roster`, across `models.toml`, `models.md`, `policy.md`, `delegation.md`, `ship` 0.5.4, and `full-send` 0.1.4. <!-- wstack-release:replace-sol-with-gpt-astra-20261212 -->
+
+### Removed
+- Removed the `sol-loop` skill (`skills/sol-loop/`) from the skillpack, catalogs, capability map, vendored registry, workflow docs, and tests; `full-send` now delegates independent cross-family review directly to `ship`. <!-- wstack-release:remove-sol-loop-20261212 -->
+
 ## [0.17.0] - 2026-12-09
 
 ### Removed

@@ -4,7 +4,7 @@
 {"intent": "Help me climb this hill: get the fast test suite under 5 minutes without dropping tests", "expected_skill": "hill-climb"}
 {"intent": "Hill climb this deck across 5 rounds with a blind council", "expected_skill": "hill-climb"}
 {"intent": "Can we council to 9/10 on the dashboard visual craft without losing character?", "expected_skill": "hill-climb"}
-{"intent": "Let's climb to 9/10 on the iPhone UX with fast Sol fixers between rounds", "expected_skill": "hill-climb"}
+{"intent": "Let's climb to 9/10 on the iPhone UX with fast Astra fixers between rounds", "expected_skill": "hill-climb"}
 {"intent": "Run council review on this PR", "expected_skill": "council"}
 {"intent": "Vet this benchmark claim that the Rust engine is 3x faster", "expected_skill": "benchmark-checklist"}
 {"intent": "Fix the login redirect bug", "expected_skill": null}

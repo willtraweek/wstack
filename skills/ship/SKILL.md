@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.5.3
+version: 0.5.4
 description: Review and finish the current change, update affected documentation and release metadata, open or update a pull request, watch checks and feedback, and merge the PR when it passes. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -59,28 +59,25 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    wider pruning need is a finding. Keep a pruned test's behavior covered: rewrite
    it against that behavior rather than dropping coverage the change relies on.
    Pure comment removals or formatting-only edits do not invalidate a review
-   from before the cleanup, such as full-send's `sol-loop`; any code or test
+   from before the cleanup; any code or test
    behavior change (such as a rename or rewritten test) does, so the next step
    reviews the files whose code or test behavior changed.
 3. **Review independently.** First determine required review coverage from the
    change's risk/complexity and any explicit user request: default to one
    independent reviewer from a **different model family** than the model that
-   wrote the changes (pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra` for
-   non-OpenAI authors; the latest Claude Opus for OpenAI authors, per
+   wrote the changes (latest `gpt-astra` for non-OpenAI authors; the latest
+   Claude Opus for OpenAI authors, per
    `skills/conventions/models.md` and `skills/conventions/models.toml`),
    and escalate to multi-seat `interrogate` (with scratch repro runs) or
    `council` when risk or complexity warrants it (such as auth/security,
    concurrency/state, migrations, cross-cutting refactors, or when asked).
    Then credit eligible prior reviews toward that required coverage: a `council`
    round where every member is satisfied or has only nits open before the round
-   limit satisfies full coverage when it covers the current diff; a cross-family
-   `sol-loop` approval (or lead-resolved completion with logged overrides or
-   nit declines) or prior single-seat review credits one seat when it covers the
-   current diff—for non-OpenAI authors, do not start a second reviewer loop when
-   a cross-family `sol-loop` already covered the current diff unless risk
-   escalation applies
-   (it does not bypass risk escalation, and an OpenAI `sol-loop` on
-   OpenAI-authored changes still requires a cross-family reviewer). A rebase
+   limit satisfies full coverage when it covers the current diff; a prior
+   cross-family single-seat review (approved or lead-resolved with logged
+   overrides or nit declines) credits one seat when it covers the current diff
+   (it does not bypass risk escalation, and a same-family review still requires
+   a cross-family reviewer). A rebase
    keeps an eligible cross-family review current when `git range-diff` shows the
    diff unchanged and base commits did not touch callers or interfaces the PR
    depends on.

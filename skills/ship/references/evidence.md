@@ -39,7 +39,7 @@ evidence against a supplied current identity. Read [receipt format](receipt.md)
 before using it. The caller establishes identities and a complete changed-file
 list from Git/content comparisons; this helper does not prove those assertions.
 Base or environment drift is conservatively stale, except that any eligible
-cross-family review (single-seat Astra/Opus, `sol-loop`, or `council`) stays
+cross-family review (single-seat Astra/Opus, `interrogate`, or `council`) stays
 current across a rebase when `git range-diff` shows the diff unchanged and base
 commits did not touch callers or interfaces the PR depends on; record that
 comparison and pass `rebaseVerified` to `receipt.mjs reuse`. Pure comment
