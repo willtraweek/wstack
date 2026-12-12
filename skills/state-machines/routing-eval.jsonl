@@ -2,7 +2,7 @@
 {"intent": "find all of the implicit state machines in this repo", "expected_skill": "state-machines"}
 {"intent": "Find the implicit state machines in the import pipeline and make them explicit", "expected_skill": "state-machines"}
 {"intent": "Refresh the state machine inventory since the last record", "expected_skill": "state-machines"}
-{"intent": "Make these state machines explicit with sol implementers", "expected_skill": "state-machines"}
+{"intent": "Make these state machines explicit with astra implementers", "expected_skill": "state-machines"}
 {"intent": "Which implicit state machines in this repo are still untyped?", "expected_skill": "state-machines"}
 {"intent": "Draw the deal lifecycle as a statechart from this TLA+ spec with /statechart", "expected_skill": "statechart"}
 {"intent": "Review this PR for correctness", "expected_skill": null}

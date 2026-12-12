@@ -1,21 +1,20 @@
 # Canonical model catalog for wstack skills and conventions.
 # Every entry resolves to the latest version of that model family in the live
-# host catalog (for example, orchestrator_capabilities in T3 Code), except
-# selectors explicitly pinned by policy (currently reviewer_non_openai = "gpt-6.1-sol").
+# host catalog (for example, orchestrator_capabilities in T3 Code).
 # Policy rules, provenance, and restrictions live in skills/conventions/models.md.
 
 [roles]
-default_subagent = "gpt-sol"
-implementer = "gpt-sol"
-reviewer_non_openai = "gpt-6.1-sol"
+default_subagent = "gpt-astra"
+implementer = "gpt-astra"
+reviewer_non_openai = "gpt-astra"
 reviewer_openai = "claude-opus"
-researcher = "gpt-sol"
-source_analyst = "gpt-sol"
+researcher = "gpt-astra"
+source_analyst = "gpt-astra"
 x_research = "grok" # Twitter/X research and look-at-this-tweet (actual X access)
 
 [hill_climb]
 default_implementer = "parent" # parent spawns subagents of its own type/model
-openai_implementer_option = "gpt-sol" # offered explicitly at intake
+openai_implementer_option = "gpt-astra" # offered explicitly at intake
 default_judges = "council_roster"
 
 # Ordered by default pick order when a skill draws fewer than all five seats.

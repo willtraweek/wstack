@@ -23,14 +23,14 @@ the parent's conversation. Supply a capsule containing:
 - Start every child with a fresh context window, never a fork of the parent
   conversation. Some hosts fork by default; a forked child inherits the parent's
   context and conclusions, which defeats independent review and research.
-- Select the latest GPT Sol (`gpt-sol`, from [models.toml](models.toml)) for
+- Select the latest GPT Astra (`gpt-astra`, from [models.toml](models.toml)) for
   every seat unless Will names another model, with these explicit exceptions:
   `x_research` uses latest Grok; `hill-climb` implementers follow
   `hill_climb.default_implementer` in `models.toml` (parent spawns subagents of
   its own type/model by default, offering `hill_climb.openai_implementer_option`
   at intake); every code review must use a reviewer from a different model
-  family than the author (pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra`
-  for non-OpenAI authors; the latest Claude Opus for OpenAI authors); and
+  family than the author (latest `gpt-astra` for non-OpenAI authors; the latest
+  Claude Opus for OpenAI authors); and
   `interrogate` reviewers, `auto-council` seats and `hill-climb` judges use the
   council roster. Follow [models](models.md). Carry
   the full-gate attempt count and remaining budget;

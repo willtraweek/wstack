@@ -442,7 +442,7 @@
           "return_to_parent": "Full-stop owns the task through the handoff; merging stays with Will."
         }
       ],
-      "method_reference": "skills/full-send/SKILL.md; follows its workflow and helpers (sol-loop, ship) without its merge permission"
+      "method_reference": "skills/full-send/SKILL.md; follows its workflow and ship helper without its merge permission"
     },
     {
       "name": "grill-with-docs",
@@ -846,8 +846,8 @@
         },
         {
           "caller": "full-send",
-          "when": "Full-send files and babysits the proven, Sol-reviewed change in place of tstack's file-pr and babysit-pr.",
-          "input": "The proven change, the sol-loop ledger and a one-line proof summary for the description.",
+          "when": "Full-send reviews, files and babysits the proven change in place of tstack's file-pr and babysit-pr.",
+          "input": "The proven change and a one-line proof summary for the description.",
           "output": "An open PR with findings and CI failures handled under the native PR watcher.",
           "return_to_parent": "Return to full-send, which owns its proof requirement, merge gate and final report."
         }
@@ -893,32 +893,6 @@
           "input": "Task scope, known decisions and relevant evidence.",
           "output": "Update the installed skillpack or manage its saved update preference.",
           "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        }
-      ]
-    },
-    {
-      "name": "sol-loop",
-      "status": "available",
-      "owner": "skills/sol-loop/SKILL.md",
-      "purpose": "Review a change with GPT-6.1 Sol (gpt-6.1-sol, pinned instead of 6.2) in a bounded loop with the smallest fixes, letting the owning lead override out-of-scope or contrived-edge pushback with logged reasons.",
-      "invocation": {
-        "mode": "implicit-on-cue",
-        "cue": "Will says 'sol loop'."
-      },
-      "automatic_edges": [
-        {
-          "caller": "wstack",
-          "when": "Will says 'sol loop'.",
-          "input": "The change's base, intent, out-of-scope paths and check results.",
-          "output": "Sol's verdict, a findings ledger, minimal fixes and the diff size before and after; pushed only when asked.",
-          "return_to_parent": "Return scoped evidence/artifacts to the calling owner; retain one task owner."
-        },
-        {
-          "caller": "full-send",
-          "when": "Full-send's feedback step, after proof and before filing the PR.",
-          "input": "The proven change, its base, intent and check results.",
-          "output": "Sol's verdict, a findings ledger and minimal fixes, or a stuck item for Will.",
-          "return_to_parent": "Return to full-send; no push during the loop and no competing PR."
         }
       ]
     },

@@ -21,7 +21,7 @@ test('ingestion and longform declare the established filing authority with expli
 
 test('source analysis and X roles use shared latest defaults with task precedence', () => {
   const models = read('conventions/models.md');
-  expect(models).toMatch(/`source_analyst`.*`gpt-sol`/);
+  expect(models).toMatch(/`source_analyst`.*`gpt-astra`/);
   expect(models).toMatch(/`x_research`.*`grok`.*actual X access/);
   expect(models).toMatch(/unless\s+Will names another model/);
   expect(read('ingestion-thread/SKILL.md')).toContain('`source_analyst`');
@@ -32,8 +32,7 @@ test('model roles resolve latest across the board via models.toml, restrict Goog
   const raw = read('conventions/models.md');
   const models = raw.replace(/\s+/g, ' ');
   expect(models).toContain('Every model selector resolves to the **latest** version of that model family in the live host catalog');
-  expect(models).toContain('All subagents default to the latest GPT Sol (`gpt-sol`), including skill-spawned researchers and source analysts');
-  expect(models).toContain('Non-OpenAI-authored code reviews using Sol (`reviewer_non_openai` and `sol-loop`) are explicitly pinned to **GPT-6.1 Sol (`gpt-6.1-sol`)** instead of GPT-6.2 Sol');
+  expect(models).toContain('All subagents default to the latest GPT Astra (`gpt-astra`), including skill-spawned researchers, source analysts, implementers, and non-OpenAI-authored code reviews (`reviewer_non_openai`)');
   expect(models).toContain('OpenAI-authored code reviews use the latest Claude Opus (`claude-opus`) instead so every review is cross-family');
   expect(models).toContain('X/Twitter research (`x_research`, including `look-at-this-tweet`) uses the latest Grok (`grok`, with actual X access');
   expect(models).toContain('`interrogate` reviewers, `auto-council` seats and `hill-climb` judges use the council roster below instead.');
@@ -57,8 +56,7 @@ test('model roles resolve latest across the board via models.toml, restrict Goog
     expect(row).not.toMatch(/gemini|fable/i);
     if (row.startsWith('| `council_seat`')) expect(row).toContain('council roster');
     else if (row.startsWith('| `x_research`')) expect(row).toContain('`grok`');
-    else if (row.startsWith('| `reviewer`')) expect(row).toContain('`gpt-6.1-sol`');
-    else expect(row).toContain('`gpt-sol`');
+    else expect(row).toContain('`gpt-astra`');
   }
 });
 
@@ -122,20 +120,20 @@ test('ship and interrogate enforce cross-family review with single-reviewer defa
   const models = read('conventions/models.md').replace(/\s+/g, ' ');
   expect(models).toContain('Always choose at least one reviewer from a different model family than the model that wrote the changes');
   expect(models).toContain('latest `claude-opus` when an OpenAI model authored the changes');
-  expect(models).toContain('`gpt-6.1-sol` (pinned GPT-6.1 Sol, not 6.2) or latest `gpt-astra` for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors');
+  expect(models).toContain('`gpt-astra` (latest GPT Astra) for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors');
   const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
   expect(delegation).toContain('every code review must use a reviewer from a different model family than the author');
   const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
   expect(ship).toContain('First determine required review coverage from the change\'s risk/complexity and any explicit user request');
   expect(ship).toContain('default to one independent reviewer from a **different model family** than the model that wrote the changes');
   expect(ship).toContain('escalate to multi-seat `interrogate` (with scratch repro runs) or `council` when risk or complexity warrants it');
-  expect(ship).toContain('it does not bypass risk escalation, and an OpenAI `sol-loop` on OpenAI-authored changes still requires a cross-family reviewer');
+  expect(ship).toContain('it does not bypass risk escalation, and a same-family review still requires a cross-family reviewer');
   expect(ship).toContain('and base commits did not touch callers or interfaces the PR depends on');
   const interrogate = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
   expect(interrogate).toContain('Always include at least one reviewer from a different model family than the model that authored the changes');
   const fullSend = read('full-send/SKILL.md').replace(/\s+/g, ' ');
   expect(fullSend).toContain('Run `no-comments` and `prune-tests`');
-  expect(fullSend).toContain('cross-family reviewer');
+  expect(fullSend).toContain('cross-family review');
 });
 
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {
@@ -229,12 +227,13 @@ test('hill-climb confirms the hill and models, enforces target blindness, and ra
     council_roster: { id: string; provider: string }[];
     approval_gated: Record<string, string>;
   };
-  expect(catalog.roles.default_subagent).toBe('gpt-sol');
-  expect(catalog.roles.implementer).toBe('gpt-sol');
-  expect(catalog.roles.researcher).toBe('gpt-sol');
+  expect(catalog.roles.default_subagent).toBe('gpt-astra');
+  expect(catalog.roles.implementer).toBe('gpt-astra');
+  expect(catalog.roles.researcher).toBe('gpt-astra');
+  expect(catalog.roles.source_analyst).toBe('gpt-astra');
   expect(catalog.roles.x_research).toBe('grok');
   expect(catalog.hill_climb.default_implementer).toBe('parent');
-  expect(catalog.hill_climb.openai_implementer_option).toBe('gpt-sol');
+  expect(catalog.hill_climb.openai_implementer_option).toBe('gpt-astra');
   expect(catalog.council_roster.map(seat => seat.id)).toEqual([
     'gpt-astra',
     'claude-opus',
@@ -243,20 +242,19 @@ test('hill-climb confirms the hill and models, enforces target blindness, and ra
     'gemini-neon',
   ]);
   expect(catalog.approval_gated.claude_fable).toBe('claude-fable');
-  expect(catalog.roles.reviewer_non_openai).toBe('gpt-6.1-sol');
-  for (const [key, id] of [
+  expect(catalog.roles.reviewer_non_openai).toBe('gpt-astra');
+  for (const [, id] of [
     ...Object.entries(catalog.roles),
     ...Object.entries(catalog.hill_climb),
     ...catalog.council_roster.map(seat => ['council_roster', seat.id] as const),
     ...Object.entries(catalog.approval_gated),
   ]) {
-    if (key === 'reviewer_non_openai') continue;
     expect(id).not.toMatch(/\d/);
   }
   expect(read('conventions/models.md')).toContain('[models.toml](models.toml)');
 });
 
-test('owning lead can override adversarial review pushback with guardrails across ship, sol-loop, interrogate and full-send', () => {
+test('owning lead can override adversarial review pushback with guardrails across ship, interrogate and full-send', () => {
   const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
   expect(ship).toContain('Cap ship\'s review loop at **3 rounds**');
   expect(ship).toContain('Decline nits, minor preferences and out-of-scope follow-ups by default');
@@ -265,7 +263,6 @@ test('owning lead can override adversarial review pushback with guardrails acros
   expect(ship).toContain('**"judge of the judges"**');
   expect(ship).toContain('proceed without waiting for reviewer `APPROVE`');
   expect(ship).toContain('reported to the user (what, why, and a confidence interval) and logged under `REVIEW_OVERRIDE` with lead model, reviewer model, confidence interval, and T3 thread');
-  expect(ship).toContain('do not start a second reviewer loop when a cross-family `sol-loop` already covered the current diff unless risk escalation applies');
 
   const triage = read('ship/references/finding-triage.md').replace(/\s+/g, ' ');
   expect(triage).toContain('**Override (lead decision):**');
@@ -274,17 +271,8 @@ test('owning lead can override adversarial review pushback with guardrails acros
   expect(triage).toContain('**50% or 300 LOC**');
   expect(triage).toContain('Never override a genuine, reproducible correctness, security or data-loss defect in the intended case');
 
-  const solLoop = read('sol-loop/SKILL.md').replace(/\s+/g, ' ');
-  expect(solLoop).toContain('**"judge of the judges"**');
-  expect(solLoop).toContain('Diff-growth brake:');
-  expect(solLoop).toContain('**50% or 300 LOC**');
-  expect(solLoop).toContain('**Lead-resolved (logged overrides/declines):**');
-  expect(solLoop).toContain('This completes `sol-loop` without waiting for Sol\'s `APPROVE`.');
-  expect(solLoop).toContain('Sol verdict: resolved with <K> lead overrides');
-  expect(solLoop).toContain('REVIEW_OVERRIDE | id=<id> | lead=<lead-model> | reviewer=<reviewer-model> | confidence=<low-high%> | thread=<t3-thread-link-or-id> | claim=<what> | why=<reason>');
-
   const fullSend = read('full-send/SKILL.md').replace(/\s+/g, ' ');
-  expect(fullSend).toContain('satisfies `ship`\'s single cross-family review seat—do not start a second reviewer loop in step 4 unless risk escalation applies');
+  expect(fullSend).toContain('let `ship` run the independent cross-family review in step 4');
   expect(fullSend).toContain('any `REVIEW_OVERRIDE` entries for booted findings');
 
   const interrogate = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
@@ -303,28 +291,32 @@ test('owning lead can override adversarial review pushback with guardrails acros
   expect(policy).toContain('logged in the final reply and PR description under `REVIEW_OVERRIDE`');
 });
 
-test('Sol code reviews force GPT-6.1 Sol (gpt-6.1-sol) instead of GPT-6.2 Sol', () => {
+test('latest GPT Astra (gpt-astra) replaces GPT Sol across all wstack roles and council', () => {
   const catalog = Bun.TOML.parse(read('conventions/models.toml')) as {
     roles: Record<string, string>;
+    hill_climb: Record<string, string>;
+    council_roster: { id: string }[];
   };
-  expect(catalog.roles.reviewer_non_openai).toBe('gpt-6.1-sol');
+  expect(catalog.roles.default_subagent).toBe('gpt-astra');
+  expect(catalog.roles.implementer).toBe('gpt-astra');
+  expect(catalog.roles.reviewer_non_openai).toBe('gpt-astra');
+  expect(catalog.roles.researcher).toBe('gpt-astra');
+  expect(catalog.roles.source_analyst).toBe('gpt-astra');
+  expect(catalog.hill_climb.openai_implementer_option).toBe('gpt-astra');
+  expect(catalog.council_roster[0]?.id).toBe('gpt-astra');
 
   const models = read('conventions/models.md').replace(/\s+/g, ' ');
-  expect(models).toContain('**GPT-6.1 Sol (`gpt-6.1-sol`)** instead of GPT-6.2 Sol');
-  expect(models).toContain('software/theo-stop-trusting-gpt-6-2');
+  expect(models).toContain('replacing GPT Sol everywhere');
+  expect(models).toContain('GPT Astra leads the council roster');
 
   const policy = read('conventions/policy.md').replace(/\s+/g, ' ');
-  expect(policy).toContain('force GPT-6.1 Sol (`gpt-6.1-sol`) instead of GPT-6.2 Sol');
-  expect(policy).toContain('software/theo-stop-trusting-gpt-6-2');
+  expect(policy).toContain('Latest GPT Astra (`gpt-astra`');
+  expect(policy).toContain('replaces GPT Sol across all wstack roles');
 
   const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
-  expect(delegation).toContain('pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra` for non-OpenAI authors');
-
-  const solLoop = read('sol-loop/SKILL.md').replace(/\s+/g, ' ');
-  expect(solLoop).toContain('Force **GPT-6.1 Sol (`gpt-6.1-sol`)** instead of GPT-6.2 Sol');
-  expect(solLoop).toContain('software/theo-stop-trusting-gpt-6-2');
-  expect(solLoop).toContain('rather than silently falling back to 6.2');
+  expect(delegation).toContain('Select the latest GPT Astra (`gpt-astra`, from [models.toml](models.toml))');
+  expect(delegation).toContain('latest `gpt-astra` for non-OpenAI authors; the latest Claude Opus for OpenAI authors');
 
   const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
-  expect(ship).toContain('pinned `gpt-6.1-sol`—not 6.2—or latest `gpt-astra` for non-OpenAI authors');
+  expect(ship).toContain('latest `gpt-astra` for non-OpenAI authors; the latest Claude Opus for OpenAI authors');
 });

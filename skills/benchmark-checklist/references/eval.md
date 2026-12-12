@@ -17,7 +17,7 @@ other outputs and a provisional winner from independent judges where practical;
 do not conceal acceptance requirements needed to perform the task. Neutral labels
 and sanitized paths reduce leakage, but do not claim blinding that the artifacts
 cannot support. Independent arms and judgment use the host delegation capsule and
-live role resolution when useful; all children default to latest `gpt-sol`
+live role resolution when useful; all children default to latest `gpt-astra`
 (`skills/conventions/models.toml`) unless Will names another model.
 
 Use only host-provided run/transcript identities when checking which tools or files
