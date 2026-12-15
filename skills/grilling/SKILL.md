@@ -1,6 +1,6 @@
 ---
 name: grilling
-version: 1.1.4
+version: 1.1.5
 description: "Interview the user to clarify a plan or decision, asking focused questions with recommended answers. Use when they ask to be grilled or interviewed; research facts independently."
 triggers:
   - "grill me on"
@@ -46,12 +46,14 @@ to interview the user about something you can check.
 Track the decisions that matter to the requested outcome and their dependencies.
 Ask the next useful questions whose prerequisites are settled, in manageable
 rounds. Each question gets a recommended answer and the tradeoff behind it, worded so
-a plain "yes" accepts that recommendation; batch independent questions only. Wait for answers before deciding the dependent
-work, and use those answers to choose the next round. Continue independent fact
-finding while an answer is pending.
+a plain "yes" accepts that recommendation; batch independent questions only. Finish
+quick fact-finding lookups before asking the next round so you do not interrupt the
+user with questions you can answer yourself, and wait for answers before deciding the
+dependent work.
 
-Stop when the requested plan or decision is clear enough to use, or at the user's
-chosen limit. Return settled decisions, material assumptions and remaining
-questions to the caller. Do not expand into every imaginable branch or require a
+Stop when the requested plan or decision is clear enough to use and every needed
+fact has been looked up (nothing left silently assumed), or at the user's chosen
+limit. Return settled decisions, material assumptions and remaining questions to
+the caller. Do not expand into every imaginable branch or require a
 generic final confirmation. Existing execution authorization remains with the
 task owner; an interview alone does not authorize implementing the plan.

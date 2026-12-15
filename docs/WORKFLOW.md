@@ -43,11 +43,11 @@ flowchart LR
 | Independent review or hidden change impact | `interrogate` for adversarial findings, including what a change could break beyond its diff. |
 | Will says "council" | `council` gets review from five models from different providers (led by latest GPT Astra) and loops until they agree, for up to 3 rounds. |
 | Iterative hill climb to a numeric bar or blind 9/10 council | `hill-climb` confirms the hill (programmatic oracle, blind judge rubric, or hybrid) and models, tags the baseline, loops with target-blind judges and lead triage, and ratchets gains while reverting regressions. |
-| Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` does the same work but stops when the PR is ready for Will to merge. Both use `ship` for cross-family review, filing and babysitting the PR. |
+| Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` runs standalone through proof and `ship` under a no-merge limit (moving the PR to draft with a `WIP:` title on pushback) and stops when the PR is ready for Will to merge. Both route cross-family review, filing and babysitting through `ship`. |
 | Old PR to rebase, or a GitHub comment for Will | `modernize` rebases an old PR and decides if it should still exist; `leaving-pr-comments` formats every comment an agent posts on Will's behalf. |
 | Code behavior, reasons or a bounded explanation | `how` traces behavior, investigates rationale and history, and answers a walkthrough request. |
 | Implicit state machines | `state-machines` inventories them from the last record forward with dispositions; `create-formal-verification-skill` models the ones several actors fight over; `/statechart` draws the model. |
-| Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants, and `/statechart` to check and draw a TLA+ model of the states. |
+| Repeated QA or a consequential invariant | Reuse project checks; create/maintain a verification skill when reuse warrants it; use proportionate formal checks for weakly tested invariants, and `/statechart` to check and draw a TLA+ model or Lean 4 proof. |
 | Performance or experimental claims | `benchmark-checklist` with the existing project harness. |
 | Standalone docs or focused code guidance | `technical-writing`, `typescript-best-practices`, `no-comments` or `prune-tests`, according to the result. |
 | Explicit request to use unslop | `unslop` applies Poteto's original prose-editing checklist, including its punctuation rules. It does not run automatically. |

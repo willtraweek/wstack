@@ -1,6 +1,6 @@
 ---
 name: wizard
-version: 1.1.1
+version: 1.1.2
 description: "Generate a guided script for setup or cutover steps that require human access or judgment. Use for manual dashboard, credential, or provisioning steps after the agent has completed what it can."
 triggers:
   - "make me a setup wizard"

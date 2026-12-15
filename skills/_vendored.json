@@ -19,21 +19,21 @@
       "upstream_path": "skills/productivity/teach",
       "pinned_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
       "files": {
-        "skills/productivity/teach/GLOSSARY-FORMAT.md": "GLOSSARY-FORMAT.md",
+        "LICENSE": "LICENSE.md",
         "skills/productivity/teach/LEARNING-RECORD-FORMAT.md": "LEARNING-RECORD-FORMAT.md",
         "skills/productivity/teach/MISSION-FORMAT.md": "MISSION-FORMAT.md",
         "skills/productivity/teach/RESOURCES-FORMAT.md": "RESOURCES-FORMAT.md",
         "skills/productivity/teach/SKILL.md": "SKILL.md",
-        "LICENSE": "LICENSE.md"
+        "skills/productivity/teach/agents/openai.yaml": "agents/openai.yaml"
       },
       "local_only": [
-        "agents/openai.yaml",
+        "GLOSSARY-FORMAT.md",
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Owned wstack mastery workspace and immutable assessment engine. Upstream templates retain MIT provenance. Conditional operation references preserve schema/ledger guarantees; apply reviewed upstream comparisons without automatic overwrite. Brain-synced Markdown gets distinct title/type frontmatter.",
+      "notes": "Owned wstack mastery workspace and immutable assessment engine. Upstream templates retain MIT provenance. GLOSSARY-FORMAT.md stays local-only after upstream #1565 deleted it as orphaned (actively used by references/workspace.md and LEARNING-RECORD-FORMAT.md). Adopted #1603 opened-URL citation rule.",
       "treatment": "owned-rewrite",
-      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25"
     },
     {
       "name": "loop-me",
@@ -42,16 +42,16 @@
       "upstream_path": "skills/in-progress/loop-me",
       "pinned_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
       "files": {
+        "LICENSE": "LICENSE.md",
         "skills/in-progress/loop-me/SKILL.md": "SKILL.md",
-        "LICENSE": "LICENSE.md"
+        "skills/in-progress/loop-me/agents/openai.yaml": "agents/openai.yaml"
       },
       "local_only": [
-        "agents/openai.yaml",
         "references/",
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "notes": "Owned wstack rewrite preserves the workflow lens without compulsory grilling; PStack authoring/planning references have separate pinned package mappings and license. Upstream changes are comparison material, never automatic merges."
     },
     {
@@ -69,7 +69,7 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
@@ -90,7 +90,7 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f",
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
@@ -109,7 +109,7 @@
       ],
       "treatment": "owned-rewrite",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings.",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25"
     },
     {
       "name": "wizard",
@@ -127,8 +127,8 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings. template.sh follows upstream 4ae2317 except that _existing decodes an escaped apostrophe through a variable so bash 3.2 round-trips it (Sol review, 2026-11-08)."
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings. template.sh follows upstream #1540 (tput || true + \\033[2m DIM fallback) while keeping _existing's bash 3.2 escaped-apostrophe variable decode (Sol review, 2026-11-08)."
     },
     {
       "name": "wait-what",
@@ -147,7 +147,7 @@
       ],
       "treatment": "owned-rewrite",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings.",
-      "last_compared_commit": "6fd947921b935b7e1e69293a200400f0fdd5c15f"
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25"
     },
     {
       "name": "tdd",
@@ -167,7 +167,7 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
     },
     {
@@ -189,32 +189,15 @@
         "routing-eval.jsonl"
       ],
       "treatment": "owned-rewrite",
-      "last_compared_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "last_compared_commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "notes": "Owned wstack adaptation; comparison-only updates preserve independently pinned Matt Pocock provenance and local invocation metadata. PStack-derived additions have separate package mappings."
-    },
-    {
-      "name": "in-your-own-words",
-      "local_dir": "skills/in-your-own-words",
-      "repo": "cursor/plugins",
-      "upstream_path": "pstack/skills/in-your-own-words",
-      "pinned_commit": "c86f349b102feb91f1966f8a6a60882a4e601b50",
-      "files": {
-        "pstack/skills/in-your-own-words/SKILL.md": "SKILL.md",
-        "pstack/LICENSE": "LICENSE.md"
-      },
-      "local_only": [
-        "routing-eval.jsonl",
-        "agents/openai.yaml"
-      ],
-      "treatment": "tracked",
-      "notes": "Invocation-policy/frontmatter edits and local-only files are local adaptations; tracked 3-way merges preserve them. Keep c86f349b as this skill's coordinated provenance/merge base; the package inventory audit at 75fabace does not replace it."
     },
     {
       "name": "unslop",
       "local_dir": "skills/unslop",
       "repo": "cursor/plugins",
       "upstream_path": "pstack/skills/unslop",
-      "pinned_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
+      "pinned_commit": "ff7fef59d8ac8536d08708e1478b23a7877165bb",
       "files": {
         "pstack/skills/unslop/SKILL.md": "SKILL.md",
         "pstack/LICENSE": "LICENSE.md"
@@ -232,7 +215,7 @@
       "local_dir": "skills/council",
       "repo": "t3dotgg/tstack",
       "upstream_path": "skills/council",
-      "pinned_commit": "1085050f3baed1ac724caa4a8166145fb2ac88af",
+      "pinned_commit": "b4260d887cf22bd26617cdf86847138577d46414",
       "treatment": "tracked",
       "files": {
         "skills/council/SKILL.md": "SKILL.md",
@@ -242,14 +225,14 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved except a local round limit (3 rounds unless Will asks for more; Will, 2026-10-26); local frontmatter adds only skillpack packaging and provenance. Will's council roster lives in skills/conventions/models.md because upstream's Gemini example conflicts with the Google ban. The former Gemini 4 Argon guest section was removed at Will's request on 2026-11-21. Gemini 4 Neon remains a full roster member (2026-11-20), the sole council exception to the Google ban."
+      "notes": "Upstream instructions preserved except the 3-round limit and no-substitution note (Will, 2026-10-26); local frontmatter adds only skillpack packaging and provenance. Will's five-provider council roster lives in skills/conventions/models.md and models.toml. Updated to b4260d88 (verify findings as results arrive, council N, anti-test-bloat, PR growth brake)."
     },
     {
       "name": "full-send",
       "local_dir": "skills/full-send",
       "repo": "t3dotgg/tstack",
       "upstream_path": "skills/full-send",
-      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "pinned_commit": "b4260d887cf22bd26617cdf86847138577d46414",
       "treatment": "tracked",
       "files": {
         "skills/full-send/SKILL.md": "SKILL.md",
@@ -260,14 +243,14 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved except that tstack's file-pr and babysit-pr steps name this pack's ship skill, a helper agent's read test log counts as proof (Will, 2026-10-26), step 3 runs no-comments/prune-tests and delegates independent cross-family review to ship in step 4 after sol-loop was removed (Will, 2026-12-12), and booted/overridden findings are logged under REVIEW_OVERRIDE with confidence interval, models, and T3 thread (Will, 2026-12-06); local frontmatter adds only skillpack packaging and provenance. Reviewed tracked merges retain these adaptations."
+      "notes": "Streamlined upstream b4260d88 flow (ephemeral proof vs permanent CI test bar) adapted to route no-comments/prune-tests cleanup, independent cross-family review, PR filing and babysitting through this pack's ship skill, preserving helper test-log proof (Will, 2026-10-26), REVIEW_OVERRIDE logging (Will, 2026-12-06), and the 60-turn handoff rule."
     },
     {
       "name": "full-stop",
       "local_dir": "skills/full-stop",
       "repo": "t3dotgg/tstack",
       "upstream_path": "skills/full-stop",
-      "pinned_commit": "1085050f3baed1ac724caa4a8166145fb2ac88af",
+      "pinned_commit": "b4260d887cf22bd26617cdf86847138577d46414",
       "treatment": "tracked",
       "files": {
         "skills/full-stop/SKILL.md": "SKILL.md",
@@ -278,14 +261,14 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Upstream instructions preserved; local frontmatter adds only skillpack packaging and provenance. Its full-send link resolves to the sibling tracked skill."
+      "notes": "Standalone upstream b4260d88 flow with WIP-on-pushback, adapted to route review, PR filing and babysitting through this pack's ship skill under an explicit no-merge limit, preserving helper test-log proof (Will, 2026-10-26), REVIEW_OVERRIDE logging (Will, 2026-12-06), and the 60-turn handoff rule."
     },
     {
       "name": "leaving-pr-comments",
       "local_dir": "skills/leaving-pr-comments",
       "repo": "t3dotgg/tstack",
       "upstream_path": "skills/leaving-pr-comments",
-      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "pinned_commit": "b4260d887cf22bd26617cdf86847138577d46414",
       "treatment": "tracked",
       "files": {
         "skills/leaving-pr-comments/SKILL.md": "SKILL.md",
@@ -303,7 +286,7 @@
       "local_dir": "skills/modernize",
       "repo": "t3dotgg/tstack",
       "upstream_path": "skills/modernize",
-      "pinned_commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "pinned_commit": "b4260d887cf22bd26617cdf86847138577d46414",
       "treatment": "tracked",
       "files": {
         "skills/modernize/SKILL.md": "SKILL.md",
@@ -321,7 +304,7 @@
       "local_dir": "skills/statechart",
       "repo": "cursor/plugins",
       "upstream_path": "pstack/skills/statechart",
-      "pinned_commit": "6b0300214a09fd6029cfb7077043125758cd1fd2",
+      "pinned_commit": "ff7fef59d8ac8536d08708e1478b23a7877165bb",
       "treatment": "tracked",
       "files": {
         "pstack/skills/statechart/SKILL.md": "SKILL.md",
@@ -340,6 +323,30 @@
         "pstack/skills/statechart/scripts/frontends/verdict.ts": "scripts/frontends/verdict.ts",
         "pstack/skills/statechart/scripts/frontends/view.ts": "scripts/frontends/view.ts",
         "pstack/skills/statechart/scripts/ir.ts": "scripts/ir.ts",
+        "pstack/skills/statechart/scripts/janitor.ts": "scripts/janitor.ts",
+        "pstack/skills/statechart/scripts/kill.ts": "scripts/kill.ts",
+        "pstack/skills/statechart/scripts/lean/Extract.lean": "scripts/lean/Extract.lean",
+        "pstack/skills/statechart/scripts/lean/backends/lemma-chart.ts": "scripts/lean/backends/lemma-chart.ts",
+        "pstack/skills/statechart/scripts/lean/backends/mermaid.ts": "scripts/lean/backends/mermaid.ts",
+        "pstack/skills/statechart/scripts/lean/backends/proof-chart.ts": "scripts/lean/backends/proof-chart.ts",
+        "pstack/skills/statechart/scripts/lean/backends/report.ts": "scripts/lean/backends/report.ts",
+        "pstack/skills/statechart/scripts/lean/frontends/facts.ts": "scripts/lean/frontends/facts.ts",
+        "pstack/skills/statechart/scripts/lean/frontends/view.ts": "scripts/lean/frontends/view.ts",
+        "pstack/skills/statechart/scripts/lean/ir.ts": "scripts/lean/ir.ts",
+        "pstack/skills/statechart/scripts/lean/passes/attribute.ts": "scripts/lean/passes/attribute.ts",
+        "pstack/skills/statechart/scripts/lean/passes/blocks.ts": "scripts/lean/passes/blocks.ts",
+        "pstack/skills/statechart/scripts/lean/passes/budget.ts": "scripts/lean/passes/budget.ts",
+        "pstack/skills/statechart/scripts/lean/passes/check.ts": "scripts/lean/passes/check.ts",
+        "pstack/skills/statechart/scripts/lean/passes/contract.ts": "scripts/lean/passes/contract.ts",
+        "pstack/skills/statechart/scripts/lean/passes/fold.ts": "scripts/lean/passes/fold.ts",
+        "pstack/skills/statechart/scripts/lean/passes/inline.ts": "scripts/lean/passes/inline.ts",
+        "pstack/skills/statechart/scripts/lean/passes/mark.ts": "scripts/lean/passes/mark.ts",
+        "pstack/skills/statechart/scripts/lean/passes/reduce.ts": "scripts/lean/passes/reduce.ts",
+        "pstack/skills/statechart/scripts/lean/passes/trust.ts": "scripts/lean/passes/trust.ts",
+        "pstack/skills/statechart/scripts/lean/passes/view-lemmas.ts": "scripts/lean/passes/view-lemmas.ts",
+        "pstack/skills/statechart/scripts/lean/pipeline.ts": "scripts/lean/pipeline.ts",
+        "pstack/skills/statechart/scripts/lean/run.ts": "scripts/lean/run.ts",
+        "pstack/skills/statechart/scripts/lean/toolchain.ts": "scripts/lean/toolchain.ts",
         "pstack/skills/statechart/scripts/package.json": "scripts/package.json",
         "pstack/skills/statechart/scripts/passes/annotate.ts": "scripts/passes/annotate.ts",
         "pstack/skills/statechart/scripts/passes/label.ts": "scripts/passes/label.ts",
@@ -718,11 +725,78 @@
         "pstack/skills/statechart/scripts/test/corpus/UserNoDeadlock/verdict-2.exit": "scripts/test/corpus/UserNoDeadlock/verdict-2.exit",
         "pstack/skills/statechart/scripts/test/corpus/UserNoDeadlock/verdict-2.out": "scripts/test/corpus/UserNoDeadlock/verdict-2.out",
         "pstack/skills/statechart/scripts/test/differential.test.ts": "scripts/test/differential.test.ts",
+        "pstack/skills/statechart/scripts/test/drawn.ts": "scripts/test/drawn.ts",
         "pstack/skills/statechart/scripts/test/grid/Grid.cfg": "scripts/test/grid/Grid.cfg",
         "pstack/skills/statechart/scripts/test/grid/Grid.tla": "scripts/test/grid/Grid.tla",
         "pstack/skills/statechart/scripts/test/grid/sany.out": "scripts/test/grid/sany.out",
         "pstack/skills/statechart/scripts/test/java.ts": "scripts/test/java.ts",
         "pstack/skills/statechart/scripts/test/labels.ts": "scripts/test/labels.ts",
+        "pstack/skills/statechart/scripts/test/lean-attribute.test.ts": "scripts/test/lean-attribute.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-cli.test.ts": "scripts/test/lean-cli.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean": "scripts/test/lean-corpus/BranchFold/BranchFold.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit": "scripts/test/lean-corpus/BranchFold/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json": "scripts/test/lean-corpus/BranchFold/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd": "scripts/test/lean-corpus/BranchFold/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd": "scripts/test/lean-corpus/BranchFold/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md": "scripts/test/lean-corpus/BranchFold/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean": "scripts/test/lean-corpus/Clean/Clean.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/expected.exit": "scripts/test/lean-corpus/Clean/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/facts.json": "scripts/test/lean-corpus/Clean/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd": "scripts/test/lean-corpus/Clean/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd": "scripts/test/lean-corpus/Clean/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/report.md": "scripts/test/lean-corpus/Clean/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean": "scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit": "scripts/test/lean-corpus/CustomAxiom/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json": "scripts/test/lean-corpus/CustomAxiom/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd": "scripts/test/lean-corpus/CustomAxiom/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd": "scripts/test/lean-corpus/CustomAxiom/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md": "scripts/test/lean-corpus/CustomAxiom/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean": "scripts/test/lean-corpus/EquationArms/EquationArms.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit": "scripts/test/lean-corpus/EquationArms/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json": "scripts/test/lean-corpus/EquationArms/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd": "scripts/test/lean-corpus/EquationArms/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd": "scripts/test/lean-corpus/EquationArms/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md": "scripts/test/lean-corpus/EquationArms/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean": "scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit": "scripts/test/lean-corpus/ErrorTactic/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json": "scripts/test/lean-corpus/ErrorTactic/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd": "scripts/test/lean-corpus/ErrorTactic/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd": "scripts/test/lean-corpus/ErrorTactic/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md": "scripts/test/lean-corpus/ErrorTactic/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean": "scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit": "scripts/test/lean-corpus/InlineSubproof/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json": "scripts/test/lean-corpus/InlineSubproof/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd": "scripts/test/lean-corpus/InlineSubproof/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd": "scripts/test/lean-corpus/InlineSubproof/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md": "scripts/test/lean-corpus/InlineSubproof/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean": "scripts/test/lean-corpus/Mutual/Mutual.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit": "scripts/test/lean-corpus/Mutual/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/facts.json": "scripts/test/lean-corpus/Mutual/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd": "scripts/test/lean-corpus/Mutual/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd": "scripts/test/lean-corpus/Mutual/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/report.md": "scripts/test/lean-corpus/Mutual/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean": "scripts/test/lean-corpus/NativeDecide/NativeDecide.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit": "scripts/test/lean-corpus/NativeDecide/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json": "scripts/test/lean-corpus/NativeDecide/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd": "scripts/test/lean-corpus/NativeDecide/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd": "scripts/test/lean-corpus/NativeDecide/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md": "scripts/test/lean-corpus/NativeDecide/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean": "scripts/test/lean-corpus/TermMode/TermMode.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit": "scripts/test/lean-corpus/TermMode/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/facts.json": "scripts/test/lean-corpus/TermMode/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd": "scripts/test/lean-corpus/TermMode/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/report.md": "scripts/test/lean-corpus/TermMode/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean": "scripts/test/lean-corpus/WithSorry/WithSorry.lean",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit": "scripts/test/lean-corpus/WithSorry/expected.exit",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json": "scripts/test/lean-corpus/WithSorry/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd": "scripts/test/lean-corpus/WithSorry/lemmas.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd": "scripts/test/lean-corpus/WithSorry/proof.mmd",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md": "scripts/test/lean-corpus/WithSorry/report.md",
+        "pstack/skills/statechart/scripts/test/lean-deps.test.ts": "scripts/test/lean-deps.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-live.test.ts": "scripts/test/lean-live.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-render.test.ts": "scripts/test/lean-render.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-steps.test.ts": "scripts/test/lean-steps.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-view.test.ts": "scripts/test/lean-view.test.ts",
         "pstack/skills/statechart/scripts/test/messages.test.ts": "scripts/test/messages.test.ts",
         "pstack/skills/statechart/scripts/test/pipeline.test.ts": "scripts/test/pipeline.test.ts",
         "pstack/skills/statechart/scripts/test/plain-tlc.test.ts": "scripts/test/plain-tlc.test.ts",
@@ -765,7 +839,7 @@
       "upstream_path": "skills/extract-taste",
       "pinned_commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
       "treatment": "owned-rewrite",
-      "last_compared_commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "last_compared_commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
       "files": {
         "skills/extract-taste/SKILL.md": "SKILL.md",
         "skills/extract-taste/measure.mjs": "measure.mjs",
@@ -778,7 +852,7 @@
         "references/",
         "routing-eval.jsonl"
       ],
-      "notes": "Owned adaptation of ibelick/skills extract-taste (MIT). Preserves the zero-dependency CDP harness and interactive canvas while fixing a 30s leaked timeout timer at exit, CHECK whitespace regex, attribute-order-independent source leak checks, CDP exit handling, modern CSS color resolution, --no-text support, and dark-frame subpixel edges. Taken 2026-12-06."
+      "notes": "Owned adaptation with measure.mjs bug fixes (leaked 30s timeout, CHECK whitespace regex, source leak guard, CDP exit handling, modern CSS colors, --no-text, plus upstream 9cbc21ec --use-mock-keychain / --password-store=basic flags) and canvas.js fixes (no-flash visibility + pin() on move, retaining local var(--taste-ground,#fff) and 200KB localStorage guard). Upstream annotate.js and refine-taste skipped (2026-12-14)."
     }
   ],
   "packages": [
@@ -828,7 +902,7 @@
             "skills/show-me-your-work",
             "skills/ship"
           ],
-          "reason": "Preserve this exact package license in every adapted skill; tracked in-your-own-words retains its own license mapping. The files map records the primary copy; byte-identical copies also ship at skills/interrogate/LICENSE.md, skills/show-me-your-work/LICENSE.md and skills/ship/LICENSE.md.",
+          "reason": "Preserve this exact package license in every adapted skill; tracked unslop and statechart retain their own license mappings. The files map records the primary copy; byte-identical copies also ship at skills/interrogate/LICENSE.md, skills/show-me-your-work/LICENSE.md and skills/ship/LICENSE.md.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/LICENSE": "skills/wstack/LICENSE.md"
@@ -1099,13 +1173,10 @@
         {
           "id": "in-your-own-words",
           "path": "pstack/skills/in-your-own-words/",
-          "treatment": "tracked",
+          "treatment": "excluded",
           "state": "active",
-          "owners": [
-            "skills/in-your-own-words"
-          ],
-          "reason": "Keep the current small skill and attribution; align natural-language discovery and invocation policy without making playback mandatory.",
-          "tracked_skill": "in-your-own-words"
+          "owners": [],
+          "reason": "Removed from skillpack; use wait-what instead."
         },
         {
           "id": "interrogate",
@@ -1401,7 +1472,7 @@
             "skills/recall",
             "skills/show-me-your-work"
           ],
-          "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; “keep going” does not trigger it.",
+          "reason": "`recall`/`show-me-your-work` checkpoint reference for requested pauses; \u201ckeep going\u201d does not trigger it.",
           "last_compared_commit": "75fabace38ce507ee044546eaca64167c8c1e21b",
           "files": {
             "pstack/skills/poteto-mode/playbooks/pause-safely.md": "skills/recall/references/pause-safely.md"

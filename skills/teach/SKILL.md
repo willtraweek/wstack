@@ -1,6 +1,6 @@
 ---
 name: teach
-version: 1.2.3
+version: 1.2.4
 description: Build and continue a learning program with practice, spaced review, and evidence of mastery. Use for ongoing study, lessons, due reviews, learning-workspace progress, or TEACH-RESULT submissions.
 triggers:
   - "teach me"
@@ -24,7 +24,7 @@ writes_pages: false
 license: MIT
 metadata:
   author: mattpocock
-  upstream: https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/teach
+  upstream: https://github.com/mattpocock/skills/tree/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/teach
   notes: "Upstream treats the current directory as the teaching workspace. Owned adaptation adds a mastery graph, pull-based spaced review and immutable assessment-ledger write-back; operation details load by action."
 ---
 

@@ -47,7 +47,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`figure-it-out`](skills/figure-it-out/SKILL.md) | Diagnose and fix bugs with reproduced causes and regression evidence, or carry a substantial implementation through a concrete completion check. |
 | [`ship`](skills/ship/SKILL.md) | Review and finish the current change, update affected documentation and release metadata, open and watch the PR, and merge it once the merge gate passes. |
 | [`full-send`](skills/full-send/SKILL.md) | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. Say "full send". |
-| [`full-stop`](skills/full-stop/SKILL.md) | Same as `full-send`, but stops when the PR is ready for you to merge. Say "full stop". |
+| [`full-stop`](skills/full-stop/SKILL.md) | Standalone flow through proof and `ship` under a no-merge limit (with immediate WIP-on-pushback); stops when the PR is ready for you to merge. Say "full stop". |
 | [`modernize`](skills/modernize/SKILL.md) | Rebases an old PR and decides if it should still exist. Say "modernize this PR" or "rebase this PR". |
 | [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) | Formats comments that an agent posts on your behalf. Used automatically. |
 | [`interrogate`](skills/interrogate/SKILL.md) | Independently challenge a code change or design, prove objections with runs against the real code, and synthesize actionable findings. |
@@ -77,7 +77,7 @@ See [WORKFLOW](docs/WORKFLOW.md) for the routes, repair loops and decision rules
 | [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Create, register or maintain a project verification skill, proven by driving a real user journey with existing tools. |
 | [`create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) | Check a consequential invariant that ordinary tests cover poorly using a feasible formal or bounded check, and create a reusable project skill when warranted. |
 | [`state-machines`](skills/state-machines/SKILL.md) | Find the implicit state machines, starting from the last inventory record; record keep, make-explicit, bug or verify for each; hand off the fixes and the formal checks. |
-| [`statechart`](skills/statechart/SKILL.md) | Check a TLA+ model with TLC and draw it as a Mermaid statechart, with the shortest path to each rule that breaks. Poteto's original; say "/statechart". |
+| [`statechart`](skills/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid, reporting shortest bug paths for TLA+ and plain-English lemma graphs, proof trees, and audit findings for Lean 4. Poteto's original; say "/statechart". |
 | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | Design and vet measurements using the project's existing harness, with correct-work and error checks alongside speed or quality. |
 
 ### Explain, write and build
@@ -116,11 +116,10 @@ These skills stay in `skills/` for history but are out of every catalog and rout
 after the 18 Oct to 8 Nov 2026 usage audit found each loaded in two sessions or
 fewer: `arena` (use `architect`), `blast-radius` (use `interrogate`), `correct`
 and `reflect` (use `recall`), `explain-work` and `why` (use `how`),
-`grill-with-docs` (use `grilling`), `in-your-own-words` (use `wait-what`),
-`loop-me` (use `automate-me`), `maintain-verification-skill` (use
-`create-verification-skill`), `ingestion-thread` and `longform-digest` (use GBrain's
-own ingest or `brain-deep-research`), `explainer-video` and `make-bot-ui`. Restore
-one by setting its status back to `available` in `capabilities.json` and
+`grill-with-docs` (use `grilling`), `loop-me` (use `automate-me`),
+`maintain-verification-skill` (use `create-verification-skill`), `ingestion-thread`
+and `longform-digest` (use GBrain's own ingest or `brain-deep-research`),
+`explainer-video` and `make-bot-ui`. Restore one by setting its status back to `available` in `capabilities.json` and
 regenerating the catalogs.
 
 <!-- wstack-catalog:end -->

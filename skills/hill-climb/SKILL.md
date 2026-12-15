@@ -1,6 +1,6 @@
 ---
 name: hill-climb
-version: 0.1.0
+version: 0.1.1
 description: Climb a chosen target through bounded iterate-and-score rounds against a programmatic oracle or a target-blind multi-model council, keeping gains and reverting regressions. Use for "hill climb", climbing to 9/10, or iterative council-scored polish.
 triggers:
   - "hill climb"
@@ -102,7 +102,9 @@ Repeat for Round 1..N until a stopping rule fires:
      per `policy.md`).
    - *Panel / hybrid hill:* dispatch active judges in parallel, read-only, each
      in a **fresh independent context** (`delegation.md`), pinned to the exact
-     commit SHA and current artifacts/screenshots.
+     commit SHA and current artifacts/screenshots. Verify arrived judge findings
+     against the code or rendered artifacts as results come in, but **do not
+     edit files** until every active judge finishes the round.
    - **Target blindness (mandatory):** never tell any judge the target score
      (never mention `9/10`, "trying to reach X", or ask for approval), and never
      show a judge another seat's scores. Give only the rubric categories,
@@ -141,7 +143,11 @@ Repeat for Round 1..N until a stopping rule fires:
    - You own product judgment and may override judges. Verify high-impact claims
      against real code or rendered UI before acting.
    - Reject scope creep, busywork or edits that erode preservation constraints
-     ("character", "heart", lean tests); log every override and why.
+     ("character", "heart", lean tests); log every override and why. Never add
+     tests, wrappers or speculative helpers solely to chase nits or nudge a
+     score once real gaps are addressed; if a climb's diff starts growing
+     disproportionately relative to the signal gain, stop and check with Will
+     (or trim/restart from baseline).
    - Pick a focused, high-leverage batch of changes aimed at the weakest
      categories and convergent defects.
 5. **Climb and verify:**
