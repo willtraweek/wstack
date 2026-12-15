@@ -1,11 +1,15 @@
 # Documentation and verification
 
 Read repository instructions, CI, manifests and the relevant tests to find the
-actual checks. Use existing checks first. Add a regression or integration test
-when it meaningfully demonstrates the repair; a prose or low-impact mechanical
-edit does not need an invented test. Specialist security, browser, performance or
-formal verification is conditional on the affected contract. Record unavailable
-checks and distinguish environmental failures from product defects with evidence.
+actual checks. Use existing checks first. Proof is not automatically a permanent
+CI test: a temporary repro test that fails before the fix and passes after is
+valid proof and can be deleted before committing unless it clears the repo's
+testing bar (or guards a realistic user-facing regression that types, lint, and
+existing tests miss); record ephemeral proof in the PR Verification section
+(`Tests kept: none` is fine). A prose or low-impact mechanical edit does not
+need an invented test. Specialist security, browser, performance or formal
+verification is conditional on the affected contract. Record unavailable checks
+and distinguish environmental failures from product defects with evidence.
 Do not weaken checks to make a ship green.
 
 Workers must pass the repo's broad fast/affected gate before

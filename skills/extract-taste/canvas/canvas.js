@@ -351,7 +351,8 @@ body{background:var(--canvas,#efefed);color:var(--canvas-ink,#6b6b68);font:13px/
       setCam(40 - b.x0, 72 - b.y0, 1)
     }
 
-    // saving: debounced, small, versioned
+    // saving: debounced, small, versioned. Moving one piece pins them all where they are.
+    const pin = () => items.forEach((t) => Object.assign(t, { moved: true, auto: false }))
     let saveTimer = 0
     const flush = () => {
       clearTimeout(saveTimer)
@@ -413,7 +414,7 @@ body{background:var(--canvas,#efefed);color:var(--canvas-ink,#6b6b68);font:13px/
         it.handle.removeEventListener('pointercancel', end)
         it.handle.removeEventListener('lostpointercapture', end)
         if (moving && moving.req) cancelAnimationFrame(moving.req)
-        if (moving && (it.x !== moving.ox || it.y !== moving.oy)) Object.assign(it, { moved: true, auto: false })
+        if (moving && (it.x !== moving.ox || it.y !== moving.oy)) pin()
         place(it)
         moving = null
         save()
@@ -431,7 +432,7 @@ body{background:var(--canvas,#efefed);color:var(--canvas-ink,#6b6b68);font:13px/
       e.stopPropagation()
       it.x = clamp(it.x + d[0] / Math.min(1, cam.z), -LIMIT, LIMIT)
       it.y = clamp(it.y + d[1] / Math.min(1, cam.z), -LIMIT, LIMIT)
-      Object.assign(it, { moved: true, auto: false })
+      pin()
       place(it)
       reveal(it.handle)
       save()
@@ -632,7 +633,8 @@ body{background:var(--canvas,#efefed);color:var(--canvas-ink,#6b6b68);font:13px/
       if (t instanceof Element && !panning && !moving) requestAnimationFrame(() => reveal(t))
     })
 
-    // first view
+    // first view: hidden until the pieces are packed from their real heights, so nothing jumps
+    world.style.visibility = 'hidden'
     write()
     // once fonts and pieces have rendered: pack from real heights, then fit a first visit
     const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()
@@ -642,6 +644,8 @@ body{background:var(--canvas,#efefed);color:var(--canvas-ink,#6b6b68);font:13px/
           measure()
           pack()
           if (!savedCam) fit()
+          write()
+          world.style.visibility = ''
         })
       )
     )

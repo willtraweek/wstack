@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.5.4
+version: 0.5.5
 description: Review and finish the current change, update affected documentation and release metadata, open or update a pull request, watch checks and feedback, and merge the PR when it passes. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -159,8 +159,14 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    requires one and binds admission to the verified head (stay watched until
    merged); do not arm carry-forward auto-merge that can land later pushes.
    When a no-merge limit applies (`full-stop`, PR-only, draft-only, or explicit
-   no-merge) or an agent-unactionable blocker remains (such as required human
-   approval), unwatch, leave the PR open with one plain ask or handoff, and stop.
+   no-merge) and the PR is open, if the user pushes back in any way, mark it
+   draft with a `WIP:` title prefix immediately (confirming auto-merge and merge
+   queue are off); after pushing resolved fixes, remove the temporary `WIP:`
+   prefix and restore ready status only when `draft-only` does not apply
+   (preserving draft status under `draft-only`).
+   When a no-merge limit applies or an agent-unactionable blocker remains (such
+   as required human approval), unwatch, leave the PR open with one plain ask or
+   handoff, and stop.
 
 **Completion:** when `ship` owns landing and no limit applies, the PR is merged
 into its target base after passing the merge gate on its latest pushed head

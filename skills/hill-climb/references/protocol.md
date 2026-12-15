@@ -53,6 +53,7 @@ Evaluate the current state frankly on a 1–10 scale across these categories (10
 ...
 
 Inspect the actual code/artifacts/screenshots before scoring. Do not speculate without checking.
+For code or UI climbs, flag low-value, redundant or over-engineered tests and abstractions, and do not deduct points for missing permanent tests on narrow fixes or UI polish when runtime or visual proof is provided.
 Return:
 1. Score table: each category (1–10) + Overall (1–10)
 2. Top 5–8 findings ranked by impact: each with [category], exact file:line or screenshot/region, concrete defect, and highest-leverage fix

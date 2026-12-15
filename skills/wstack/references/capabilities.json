@@ -428,7 +428,7 @@
       "name": "full-stop",
       "status": "available",
       "owner": "skills/full-stop/SKILL.md",
-      "purpose": "Do full-send's work but stop with the PR ready for Will to merge; never merge it.",
+      "purpose": "Take a change to a merge-ready, unmerged PR via ship (no-merge limit), with immediate WIP-on-pushback; never merge it.",
       "invocation": {
         "mode": "implicit-on-cue",
         "cue": "Will explicitly says 'full stop'."
@@ -438,11 +438,10 @@
           "caller": "wstack",
           "when": "Will explicitly says 'full stop'.",
           "input": "The requested change, its current state and repository.",
-          "output": "An open, unmerged PR with a ready, waiting-for-approval or blocked verdict, proof and remaining risks.",
+          "output": "An open, unmerged PR with a ready, waiting-for-approval or blocked verdict, proof, draft/WIP status and remaining risks.",
           "return_to_parent": "Full-stop owns the task through the handoff; merging stays with Will."
         }
-      ],
-      "method_reference": "skills/full-send/SKILL.md; follows its workflow and ship helper without its merge permission"
+      ]
     },
     {
       "name": "grill-with-docs",
@@ -540,22 +539,6 @@
         }
       ],
       "ownership": "separate-git-submodule; deliberately absent from skillpack.json"
-    },
-    {
-      "name": "in-your-own-words",
-      "status": "archived",
-      "owner": "skills/in-your-own-words/SKILL.md",
-      "purpose": "Play back the user's goal and the problem they are trying to solve.",
-      "invocation": {
-        "mode": "implicit-on-cue",
-        "cue": "The user requests playback of the goal before continuing."
-      },
-      "automatic_edges": [],
-      "archived": {
-        "date": "2026-11-08",
-        "reason": "Unused in the 18 Oct to 8 Nov 2026 usage audit (two or fewer sessions).",
-        "route_to": "wait-what"
-      }
     },
     {
       "name": "ingestion-thread",
@@ -847,9 +830,16 @@
         {
           "caller": "full-send",
           "when": "Full-send reviews, files and babysits the proven change in place of tstack's file-pr and babysit-pr.",
-          "input": "The proven change and a one-line proof summary for the description.",
+          "input": "The proven change and a brief Verification note for the description.",
           "output": "An open PR with findings and CI failures handled under the native PR watcher.",
           "return_to_parent": "Return to full-send, which owns its proof requirement, merge gate and final report."
+        },
+        {
+          "caller": "full-stop",
+          "when": "Full-stop reviews, files and babysits the proven change under an explicit no-merge limit.",
+          "input": "The proven change, no-merge limit and a brief Verification note for the description.",
+          "output": "An open, unmerged PR with findings and CI failures handled under the native PR watcher.",
+          "return_to_parent": "Return to full-stop, which owns its no-merge gate, WIP-on-pushback handling and handoff."
         }
       ]
     },
@@ -918,7 +908,7 @@
       "name": "statechart",
       "status": "available",
       "owner": "skills/statechart/SKILL.md",
-      "purpose": "Check a TLA+ model with TLC and draw it as a Mermaid statechart with the shortest path to each rule that breaks; explicit /statechart only.",
+      "purpose": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid (shortest bug paths for TLA+; lemma graphs, proof trees and audit findings for Lean 4); explicit /statechart only.",
       "invocation": {
         "mode": "explicit-only"
       },

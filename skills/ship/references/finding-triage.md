@@ -47,11 +47,13 @@ over the pre-review snapshot, stop chasing findings, trim or revert
 discretionary additions, and override remaining non-blocking pushback; if the
 smallest necessary fix for a genuine in-scope defect alone crosses the
 threshold, keep only that minimal fix and drop all discretionary edits (or
-escalate to the user if a larger expansion is still required). Fix real bugs in the intended case. Decline
-the rest by default with a written reason, and list them as follow-ups: unneeded
-tests, guards for edge cases that do not matter, extra integration or
-compatibility, and small performance costs. Prefer the fix that deletes or
-narrows code.
+escalate to the user if a larger expansion is still required). Fix real bugs in the intended case, prove each fix before pushing, and commit a
+new permanent test only if it clears the repo's testing bar (do not add a test
+by default for every review-round fix). Decline the rest by default with a
+written reason (citing the repo's testing bar when declining test asks), and
+list them as follow-ups: unneeded tests, guards for edge cases that do not
+matter, extra integration or compatibility, and small performance costs. Prefer
+the fix that deletes or narrows code.
 
 Check for stale findings already repaired later in the PR. Trace the exact gate
 and principal before dismissing an authorization claim. Verify alleged upstack

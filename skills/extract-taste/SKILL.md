@@ -1,6 +1,6 @@
 ---
 name: extract-taste
-version: 0.1.0
+version: 0.1.1
 description: 'Turn any visual reference (a website, image, video or app) into a canvas of its taste in real code: palette, fonts, type scale, signature moment and key elements, for an agent to build from. Use when asked to extract, capture or study a style, to build "in the style of" something, or when building with a canvas already in taste/.'
 triggers:
   - "extract taste"
@@ -14,7 +14,7 @@ license: MIT
 metadata:
   author: Julien Thibeaut (ibelick); adapted for skillpack by Will Traweek
   upstream: https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/extract-taste
-  notes: Owned adaptation with measure.mjs bug fixes (leaked 30s timeout timer on exit, CHECK whitespace regex, attribute-order-independent source leak guard, CDP exit handling, modern CSS color resolution, --no-text support) and skillpack/T3 conventions. MIT attribution retained in LICENSE.md.
+  notes: Owned adaptation with measure.mjs bug fixes (leaked 30s timeout timer on exit, CHECK whitespace regex, attribute-order-independent source leak guard, CDP exit handling, modern CSS color resolution, --no-text support, --use-mock-keychain / --password-store=basic), canvas.js no-flash layout and pin-on-move fixes, and skillpack/T3 conventions. MIT attribution retained in LICENSE.md.
 ---
 
 # Extract taste

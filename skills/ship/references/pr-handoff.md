@@ -34,13 +34,22 @@ a body file for multiline text.
 Follow the repository's title conventions from recent merged PRs and Git
 history. Titles usually become commit messages, so explain why the change
 matters: "perf(server): cut websocket frame size by 70%+ with gzipping", not
-"perf(server): negotiate permessage-deflate on the websocket". Open the
-description with a simple explanation of the problem from the user's original
-request, then briefly explain the solution. Do not lead with an implementation
-inventory; for example, "My 'new worktree' default was ignored when starting new
-threads on existing worktrees. Super unintuitive. Now your preferences always
-apply." Before submission, check the title, description, quotes and attachments
-for secrets and private details. Do not post a follow-up PR comment unless it
+"perf(server): negotiate permessage-deflate on the websocket". Open the description with a simple explanation of the problem from the user's
+original request, then briefly explain the solution. Do not lead with an
+implementation inventory; for example, "My 'new worktree' default was ignored
+when starting new threads on existing worktrees. Super unintuitive. Now your
+preferences always apply." Include a brief Verification section stating how you
+proved the change (repro output, temporary test run before cleanup, scenario
+run, or before/after captures); when no permanent test cleared the repo's
+testing bar, write `Tests kept: none` and show the proof instead. End the
+description with the human-readable model name and harness that made the
+changes (for example `Created with <model> in <harness>.`), including subagent
+models that wrote part of the change: use the name reported by the harness,
+runtime info, or model catalog rather than a raw slug, treat reported models as
+public by default without omitting or substituting unfamiliar post-cutoff names,
+and fall back to the harness name alone only when no model identity is exposed.
+Before submission, check the title, description, quotes and attachments for
+secrets and private details. Do not post a follow-up PR comment unless it
 serves the user's request; when one is needed, use `leaving-pr-comments`.
 
 Use the host operations selected by `skills/conventions/policy.md`. Register every
@@ -95,8 +104,13 @@ link, merge commit SHA, verification, docs/release outcomes and any material
 limitations.
 
 When a no-merge limit (`full-stop`, PR-only, draft-only, or explicit no-merge)
-applies, or when Will's action or an external approval is next, unwatch before
-returning one plain ask or handoff. Show documents inline in T3 with
+applies and the PR is open, if the user pushes back in any way, immediately
+convert it to draft, prefix the title with `WIP:`, and confirm auto-merge and
+merge queue are off until the pushback is resolved and pushed; once resolved,
+remove the temporary `WIP:` prefix and restore ready status only when
+`draft-only` does not apply (preserving draft status under `draft-only`). When a no-merge
+limit applies, or when Will's action or an external approval is next, unwatch
+before returning one plain ask or handoff. Show documents inline in T3 with
 `html_preview` then `html_render`, never external links. On PR open, write both
 context files and keep watching; at about 60 turns, hand off to a fresh thread
 as the shared policy describes. Release publication (tags/releases/artifacts)

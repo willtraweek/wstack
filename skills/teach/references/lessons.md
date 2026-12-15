@@ -92,7 +92,7 @@ Cross-topic questions like "what do I need to practice today?" are answered by `
 
 Teach only the knowledge required for the target skill. Difficulty is the enemy during initial comprehension, so explanations should be short, concrete, and cited.
 
-Use `RESOURCES.md` to track high-trust sources. If resources are missing for a claim, find them before producing the lesson or mark the gap.
+Use `RESOURCES.md` to track high-trust sources. If resources are missing for a claim, find them before producing the lesson or mark the gap. Only cite URLs you have opened this session.
 
 ## Skills
 

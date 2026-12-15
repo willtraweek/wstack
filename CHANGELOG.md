@@ -4,6 +4,16 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-14
+
+### Changed
+- Synced vendored `statechart` 0.2.0 (adding Lean 4 proof checking, lemma graphs, proof trees, and audit reporting alongside TLA+/TLC, keeping the 64-file GBrain delivery cap and executable script bits) and `unslop` 0.1.1 to `cursor/plugins` @ `ff7fef59`.
+- Updated `tstack`-derived workflow skills (`b4260d88`), `ship` 0.5.5, and `hill-climb` 0.1.1: made `full-stop` 0.2.0 standalone (unlinked from `full-send`, routing review/filing/babysitting through `ship` under a no-merge limit with immediate `WIP:` draft conversion on pushback, preserving `draft-only` status when `draft-only` applies); updated `ship` 0.5.5 with matching WIP-on-pushback `draft-only` handling, the ephemeral-proof vs permanent-CI-test bar (`Tests kept: none`), and harness human-readable model attribution; aligned `full-send` 0.2.0 with verified-head `expectedHeadSha` merges (no carry-forward auto-merge) and the ephemeral-proof bar; updated `council` 0.1.3 and `hill-climb` 0.1.1 to verify arrived findings before editing, discourage low-value/score-chasing tests and bloat, and guard PR growth (preserving `hill-climb`'s target blindness and `council`'s five-provider roster and 3-round cap); updated `modernize` 0.1.1 and `leaving-pr-comments` 0.1.1 (trusting harness/runtime/catalog human-readable model names by default).
+- Adopted `mattpocock/skills` (`665a2d04`) updates across `tdd` 1.1.3 (mock drift guard), `wizard` 1.1.2 (guarded `tput` calls with `\033[2m` `DIM` fallback while preserving the bash 3.2 apostrophe fix), `teach` 1.2.4 (session-opened URL citation rule while keeping active local `GLOSSARY-FORMAT.md`), `domain-modeling` 1.1.2 (bold glossary cross-references and deleting superseded ADRs while keeping `Status: proposed` for unsettled drafts), and `grilling` 1.1.5 (finishing quick fact-finding lookups before the next question round), and cherry-picked `extract-taste` 0.1.1 runtime fixes (`measure.mjs` keychain flags and `canvas.js` no-flash layout and `pin()` on move/nudge while preserving local ground-token and `localStorage` size guards). <!-- wstack-release:upstream-skill-updates-20261214 -->
+
+### Removed
+- Removed the archived `in-your-own-words` skill (`skills/in-your-own-words/` and `test/in-your-own-words.test.ts`) from the repository, vendored registry (marked `excluded` under `pstack`), capability catalogs, and README.
+
 ## [0.18.0] - 2026-12-12
 
 ### Changed

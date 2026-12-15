@@ -195,8 +195,12 @@ test('children start with a fresh context window and council fixes known issues 
   const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
   expect(delegation).toContain('Start every child with a fresh context window, never a fork of the parent conversation.');
   const council = read('council/SKILL.md').replace(/\s+/g, ' ');
-  expect(council).toContain('Before an audit, address outstanding PR comments, fix known issues, and run relevant checks.');
-  expect(read('full-stop/SKILL.md')).toContain('even as a closing "Full stop." that reads like emphasis');
+  expect(council).toContain('Before auditing, address outstanding PR comments, fix known issues, and run checks');
+  expect(council).toContain('Verify each delegate\'s findings against the code as results arrive, but do not edit files until all delegates finish the round.');
+  const fullStop = read('full-stop/SKILL.md').replace(/\s+/g, ' ');
+  expect(fullStop).toContain('even as a closing "Full stop." that reads like emphasis');
+  expect(fullStop).toContain('## WIP on pushback');
+  expect(fullStop).toContain('Use the `ship` skill with an explicit **no-merge** limit');
 });
 
 test('hill-climb confirms the hill and models, enforces target blindness, and ratchets from a baseline', () => {
@@ -215,11 +219,14 @@ test('hill-climb confirms the hill and models, enforces target blindness, and ra
   expect(entry).toContain('default to `council_roster` in `skills/conventions/models.toml`');
   expect(entry).toContain('default to the parent spawning subagents of its **own type/model**');
   expect(entry).toContain('explicitly offer the latest OpenAI implementer option from `skills/conventions/models.toml`');
+  expect(entry).toContain('Verify arrived judge findings against the code or rendered artifacts as results come in, but **do not edit files** until every active judge finishes the round.');
+  expect(entry).toContain('Never add tests, wrappers or speculative helpers solely to chase nits or nudge a score once real gaps are addressed');
   const protocol = read('hill-climb/references/protocol.md').replace(/\s+/g, ' ');
   expect(protocol).toContain('Never include any target score');
   expect(protocol).toContain('Never include other judges\' scores');
   expect(protocol).toContain('Audit the oracle first');
   expect(protocol).toContain('`skills/conventions/models.toml`');
+  expect(protocol).toContain('flag low-value, redundant or over-engineered tests and abstractions');
 
   const catalog = Bun.TOML.parse(read('conventions/models.toml')) as {
     roles: Record<string, string>;
@@ -272,8 +279,9 @@ test('owning lead can override adversarial review pushback with guardrails acros
   expect(triage).toContain('Never override a genuine, reproducible correctness, security or data-loss defect in the intended case');
 
   const fullSend = read('full-send/SKILL.md').replace(/\s+/g, ' ');
-  expect(fullSend).toContain('let `ship` run the independent cross-family review in step 4');
+  expect(fullSend).toContain('let `ship` run the independent cross-family review');
   expect(fullSend).toContain('any `REVIEW_OVERRIDE` entries for booted findings');
+  expect(fullSend).toContain('`Tests kept: none` is fine');
 
   const interrogate = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
   expect(interrogate).toContain('A passing repro script for a contrived or synthetic edge case outside the stated intent does not qualify for **Act on**—route it to **Noted** or **Dismissed**');

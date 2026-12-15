@@ -105,6 +105,30 @@
         "skills/statechart/scripts/frontends/verdict.ts",
         "skills/statechart/scripts/frontends/view.ts",
         "skills/statechart/scripts/ir.ts",
+        "skills/statechart/scripts/janitor.ts",
+        "skills/statechart/scripts/kill.ts",
+        "skills/statechart/scripts/lean/Extract.lean",
+        "skills/statechart/scripts/lean/backends/lemma-chart.ts",
+        "skills/statechart/scripts/lean/backends/mermaid.ts",
+        "skills/statechart/scripts/lean/backends/proof-chart.ts",
+        "skills/statechart/scripts/lean/backends/report.ts",
+        "skills/statechart/scripts/lean/frontends/facts.ts",
+        "skills/statechart/scripts/lean/frontends/view.ts",
+        "skills/statechart/scripts/lean/ir.ts",
+        "skills/statechart/scripts/lean/passes/attribute.ts",
+        "skills/statechart/scripts/lean/passes/blocks.ts",
+        "skills/statechart/scripts/lean/passes/budget.ts",
+        "skills/statechart/scripts/lean/passes/check.ts",
+        "skills/statechart/scripts/lean/passes/contract.ts",
+        "skills/statechart/scripts/lean/passes/fold.ts",
+        "skills/statechart/scripts/lean/passes/inline.ts",
+        "skills/statechart/scripts/lean/passes/mark.ts",
+        "skills/statechart/scripts/lean/passes/reduce.ts",
+        "skills/statechart/scripts/lean/passes/trust.ts",
+        "skills/statechart/scripts/lean/passes/view-lemmas.ts",
+        "skills/statechart/scripts/lean/pipeline.ts",
+        "skills/statechart/scripts/lean/run.ts",
+        "skills/statechart/scripts/lean/toolchain.ts",
         "skills/statechart/scripts/package.json",
         "skills/statechart/scripts/passes/annotate.ts",
         "skills/statechart/scripts/passes/label.ts",
@@ -259,6 +283,222 @@
     },
     {
       "path": "skills/statechart/scripts/ir.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/janitor.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/kill.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/Extract.lean",
+      "file_class": "asset",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "application/octet-stream",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/backends/lemma-chart.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/backends/mermaid.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/backends/proof-chart.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/backends/report.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/frontends/facts.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/frontends/view.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/ir.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/attribute.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/blocks.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/budget.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/check.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/contract.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/fold.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/inline.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/mark.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/reduce.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/trust.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/passes/view-lemmas.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/pipeline.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/run.ts",
+      "file_class": "script",
+      "audience": [
+        "readers"
+      ],
+      "media_type": "text/plain",
+      "depends_on": []
+    },
+    {
+      "path": "skills/statechart/scripts/lean/toolchain.ts",
       "file_class": "script",
       "audience": [
         "readers"

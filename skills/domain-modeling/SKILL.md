@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-version: 1.1.1
+version: 1.1.2
 description: "Clarify domain concepts and relationships, maintain GLOSSARY.md, and record consequential tradeoffs in ADRs. Use when changing the domain model or documenting an architectural decision."
 triggers:
   - "update the glossary"
