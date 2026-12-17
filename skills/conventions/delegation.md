@@ -30,7 +30,8 @@ the parent's conversation. Supply a capsule containing:
   its own type/model by default, offering `hill_climb.openai_implementer_option`
   at intake); every code review must use a reviewer from a different model
   family than the author (latest `gpt-astra` for non-OpenAI authors; the latest
-  Claude Opus for OpenAI authors); and
+  Claude Opus for OpenAI authors). For `ship`, also send a separate review
+  to the Gemini Neon council roster member.
   `interrogate` reviewers, `auto-council` seats and `hill-climb` judges use the
   council roster. Follow [models](models.md). Carry
   the full-gate attempt count and remaining budget;

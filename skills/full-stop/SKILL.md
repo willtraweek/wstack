@@ -1,7 +1,7 @@
 ---
 name: full-stop
 description: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
-version: 0.2.0
+version: 0.2.1
 triggers:
   - "full stop"
 mutating: true
@@ -11,7 +11,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills/full-stop
   conventions: skills/conventions/policy.md
-  notes: "Standalone upstream full-stop flow with WIP-on-pushback, adapted to route review, PR filing, and babysitting through this pack's ship skill under an explicit no-merge limit, preserving helper test-log proof (Will, 2026-10-26), REVIEW_OVERRIDE logging (Will, 2026-12-06), and the 60-turn handoff rule."
+  notes: "Standalone upstream full-stop flow with WIP-on-pushback, adapted to route review, PR filing, and babysitting through this pack's ship skill under an explicit no-merge limit, including Gemini Neon review alongside cross-family review, preserving helper test-log proof (Will, 2026-10-26), REVIEW_OVERRIDE logging (Will, 2026-12-06), and the 60-turn handoff rule."
 ---
 
 # Full Stop
@@ -43,7 +43,8 @@ merge it.
    Delete temporary repro tests unless they clear the repo's testing bar.
 3. **Ship under a no-merge limit:** Use the `ship` skill with an explicit
    **no-merge** limit to clean up the diff (`no-comments` and `prune-tests`),
-   run the independent cross-family review (logging any booted findings under
+   run the independent cross-family review plus a separate Gemini Neon review,
+   escalating as needed (logging any booted findings under
    `REVIEW_OVERRIDE`), rebase onto the latest default branch, open a real PR
    (not a draft, unless a `draft-only` limit also applies) with a short problem/fix summary, a Verification note
    (`Tests kept: none` is fine), any `REVIEW_OVERRIDE` entries, and your

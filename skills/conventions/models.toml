@@ -8,6 +8,7 @@ default_subagent = "gpt-astra"
 implementer = "gpt-astra"
 reviewer_non_openai = "gpt-astra"
 reviewer_openai = "claude-opus"
+ship_additional_reviewer = "gemini-neon"
 researcher = "gpt-astra"
 source_analyst = "gpt-astra"
 x_research = "grok" # Twitter/X research and look-at-this-tweet (actual X access)

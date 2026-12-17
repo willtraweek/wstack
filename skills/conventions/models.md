@@ -27,6 +27,7 @@ restrictions.
 | --- | --- |
 | `implementer` | `gpt-astra` (latest GPT Astra) |
 | `reviewer` | `gpt-astra` (latest GPT Astra) for non-OpenAI authors, `claude-opus` (latest Claude Opus) for OpenAI authors, independent context; `interrogate` draws from the council roster |
+| `ship_additional_reviewer` | `gemini-neon` (latest Gemini Neon from the council roster, via Antigravity) |
 | `council_seat` | council roster, led by `gpt-astra` (latest GPT Astra) |
 | `researcher` | `gpt-astra` (latest GPT Astra) |
 | `source_analyst` | `gpt-astra` (latest GPT Astra) |
@@ -43,7 +44,7 @@ back to an arbitrary host model.
 
 Never use any Google model, including Gemini, in any role, alone or alongside
 another model, except the latest Gemini Neon (`gemini-neon`) as a council roster
-member (below). That includes Gemini Argon and anything else served through
+member (below), including its required `ship` review. That includes Gemini Argon and anything else served through
 Antigravity. Use Claude Fable only with Will's manual approval for the task; a
 parent already on Fable is not approval. When Will authorizes another model
 choice for which Fable would otherwise be selected, use the latest Claude Opus
@@ -63,18 +64,24 @@ in its text. `interrogate` reviewers, `auto-council` seats and `hill-climb`
 judges draw from it, starting with Astra and spreading further seats across the
 other four. Always choose at least one reviewer from a different model family
 than the model that wrote the changes (Will's rule, 2026-11-21; scope: global
-review): for a single-seat review (`ship` default or 1-seat `interrogate`), use
+review): for the primary `ship` reviewer or a 1-seat `interrogate`, use
 latest `gpt-astra` (`reviewer_non_openai`) when a non-OpenAI
 model authored the changes, and latest `claude-opus` when an OpenAI model
 authored the changes; if multiple families authored the changes, pick a roster
 family that did not author the primary behavior change or escalate to
-multi-seat review.
-Will agreed to that use and confirmed the first four members on 2026-10-26
+multi-seat review. Reserve Neon for the separate second seat in `ship`.
+
+Will confirmed the first four members on 2026-10-26
 (scope: council, interrogate, auto-council). Will added Neon as a full, scored
 member on 2026-11-20, after it held a weighted seat in his 19 Nov catalog-ops
 audit: its findings and score count like any other member's. Neon is the only
 Google model allowed, and only in this roster. If Antigravity cannot open a Neon
 session, report the gap rather than substituting.
+
+Will requires `ship` to include the Neon roster member alongside the primary
+reviewer (2026-12-17, scope limited to `ship` and its callers). Both reviews
+are required even without a full council. The primary reviewer must still
+come from a different family than the author.
 
 `look-at-this-tweet` and all other Twitter/X research use `x_research` (latest
 Grok, the roster model with X access) unless Will names another model (Will's

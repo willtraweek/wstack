@@ -1,6 +1,6 @@
 ---
 name: ship
-version: 0.5.5
+version: 0.6.0
 description: Review and finish the current change, update affected documentation and release metadata, open or update a pull request, watch checks and feedback, and merge the PR when it passes. Use when asked to ship, prepare a PR, or finish a change for merge.
 triggers:
   - "ship this change"
@@ -63,26 +63,30 @@ to retired tooling are handoff findings, never a reason to invoke that tooling.
    behavior change (such as a rename or rewritten test) does, so the next step
    reviews the files whose code or test behavior changed.
 3. **Review independently.** First determine required review coverage from the
-   change's risk/complexity and any explicit user request: default to one
-   independent reviewer from a **different model family** than the model that
-   wrote the changes (latest `gpt-astra` for non-OpenAI authors; the latest
-   Claude Opus for OpenAI authors, per
-   `skills/conventions/models.md` and `skills/conventions/models.toml`),
-   and escalate to multi-seat `interrogate` (with scratch repro runs) or
-   `council` when risk or complexity warrants it (such as auth/security,
-   concurrency/state, migrations, cross-cutting refactors, or when asked).
-   Then credit eligible prior reviews toward that required coverage: a `council`
-   round where every member is satisfied or has only nits open before the round
-   limit satisfies full coverage when it covers the current diff; a prior
-   cross-family single-seat review (approved or lead-resolved with logged
-   overrides or nit declines) credits one seat when it covers the current diff
-   (it does not bypass risk escalation, and a same-family review still requires
-   a cross-family reviewer). A rebase
-   keeps an eligible cross-family review current when `git range-diff` shows the
+   change's risk/complexity and any explicit user request: require two independent
+   reviewers by default. Use the latest `claude-opus` for OpenAI authors or
+   latest `gpt-astra` for non-OpenAI authors, plus the latest Gemini Neon
+   (`gemini-neon`) from the council roster in a separate fresh context.
+   If Antigravity cannot open Neon, report the gap without substituting.
+   Without a scoped user waiver, missing Neon review blocks readiness and merge.
+   Follow `skills/conventions/models.md` and `skills/conventions/models.toml`
+   for routing. Keep both seats when you escalate to multi-seat `interrogate`
+   (with scratch repro runs) or `council` when risk or complexity warrants it
+   (such as auth/security, concurrency/state, migrations, cross-cutting
+   refactors, or when asked).
+   Credit prior reviews of the current diff only toward matching seats.
+   A council round before the round limit satisfies full coverage when every
+   required member participated and each is satisfied or has only nits open.
+   A same-family review cannot replace the cross-family reviewer.
+   An approved or lead-resolved review (with logged
+   overrides or nit declines) credits its own seat only. Prior credit never
+   bypasses risk escalation. A rebase
+   keeps an eligible review current when `git range-diff` shows the
    diff unchanged and base commits did not touch callers or interfaces the PR
    depends on.
    Run any remaining required seats against the actual diff and relevant
-   callers/invariants, drawing escalated seats from the council roster in
+   callers/invariants. Reserve the primary and Neon seats before filling
+   additional `interrogate` seats in council roster order from
    `skills/conventions/models.md`.
    Extra seats need a distinct purpose. Cap ship's review loop at **3 rounds**
    (unless the user asks for more or a verified security, auth, data-loss or
