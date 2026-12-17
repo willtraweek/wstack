@@ -43,7 +43,7 @@ flowchart LR
 | Independent review or hidden change impact | `interrogate` for adversarial findings, including what a change could break beyond its diff. |
 | Will says "council" | `council` gets review from five models from different providers (led by latest GPT Astra) and loops until they agree, for up to 3 rounds. |
 | Iterative hill climb to a numeric bar or blind 9/10 council | `hill-climb` confirms the hill (programmatic oracle, blind judge rubric, or hybrid) and models, tags the baseline, loops with target-blind judges and lead triage, and ratchets gains while reverting regressions. |
-| Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` runs standalone through proof and `ship` under a no-merge limit (moving the PR to draft with a `WIP:` title on pushback) and stops when the PR is ready for Will to merge. Both route cross-family review, filing and babysitting through `ship`. |
+| Will says "full send" or "full stop" | `full-send` takes a change to a merged PR with nobody watching; `full-stop` runs standalone through proof and `ship` under a no-merge limit (moving the PR to draft with a `WIP:` title on pushback) and stops when the PR is ready for Will to merge. Both route cross-family and Gemini Neon reviews, filing and babysitting through `ship`. |
 | Old PR to rebase, or a GitHub comment for Will | `modernize` rebases an old PR and decides if it should still exist; `leaving-pr-comments` formats every comment an agent posts on Will's behalf. |
 | Code behavior, reasons or a bounded explanation | `how` traces behavior, investigates rationale and history, and answers a walkthrough request. |
 | Implicit state machines | `state-machines` inventories them from the last record forward with dispositions; `create-formal-verification-skill` models the ones several actors fight over; `/statechart` draws the model. |
@@ -73,20 +73,17 @@ without another permission prompt. Explicit no-merge (including `full-stop` or
 PR-only), local-only, draft-only or no-push instructions still limit that scope.
 
 `ship` owns comment cleanup through `no-comments` and pruning of its own tests
-through `prune-tests` before review, independent cross-family review (one
-reviewer from a different model family than the author by default, escalating to
-multi-seat `interrogate` or `council` when risk or complexity warrants it),
-supported repairs, affected verification, the documentation-impact audit and
-updates, stable version/changelog preparation, watching the PR through checks
-and feedback, and merging it once the merge gate passes (or handing it off when
-a no-merge limit or external blocker applies). Required review coverage is determined from risk and explicit requests
-first; a `council` round where every member is satisfied or has only nits open
-satisfies full coverage when it covers the current diff, and a prior
-cross-family single-seat review (using latest `gpt-astra` for non-OpenAI
-authors or latest `claude-opus` for OpenAI authors, approved or lead-resolved
-with logged overrides) credits one seat (it does not bypass risk escalation,
-and an OpenAI-authored PR still needs a non-OpenAI reviewer such as Claude
-Opus). Ship
+through `prune-tests` before review, two independent reviews, supported repairs,
+affected verification, the documentation-impact audit and updates, stable
+version/changelog preparation, watching the PR through checks and feedback,
+and merging it once the merge gate passes (or handing it off when a no-merge
+limit or external blocker applies).
+
+Ship pairs Claude Opus for OpenAI authors or GPT Astra for non-OpenAI authors
+with Gemini Neon from the council roster. Both seats remain required when
+risk or an explicit request calls for `interrogate` or `council`. Prior reviews
+of the current diff credit only matching seats. A satisfied or nits-only
+council round covering both can satisfy both reviews. Ship
 caps its review loop at 3 rounds, declines nits by default, applies a
 diff-growth brake (>50% or >300 LOC over the pre-review diff), and lets the
 owning lead act as "judge of the judges" to override scope creep or contrived
@@ -128,7 +125,7 @@ service gap stays explicit and prevents an unqualified ready claim.
 
 ```mermaid
 flowchart TD
-    candidate["Establish candidate and existing PR"] --> review["Cross-family review (escalate to interrogate/council on risk)"]
+    candidate["Establish candidate and existing PR"] --> review["Cross-family review + Neon (escalate to interrogate/council on risk)"]
     review --> verify["Verify affected behavior"]
     verify --> assess["Validate findings and check results"]
     assess -->|"Supported defect"| fix["Fix within scope"]

@@ -43,7 +43,7 @@ test('model roles resolve latest across the board via models.toml, restrict Goog
   expect(models).toContain('starting with Astra');
   expect(read('auto-council/SKILL.md').replace(/\s+/g, ' ')).toContain('Seats draw from the council roster');
   expect(models).toContain('Never use any Google model, including Gemini');
-  expect(models).toContain('except the latest Gemini Neon (`gemini-neon`) as a council roster member (below). That includes Gemini Argon and anything else served through Antigravity.');
+  expect(models).toContain('except the latest Gemini Neon (`gemini-neon`) as a council roster member (below), including its required `ship` review. That includes Gemini Argon and anything else served through Antigravity.');
   expect(models).toContain('Neon is the only Google model allowed, and only in this roster');
   expect(models).toContain('in any role, alone or alongside another model, except the latest Gemini Neon');
   expect(models).toContain("only with Will's manual approval for the task");
@@ -53,6 +53,11 @@ test('model roles resolve latest across the board via models.toml, restrict Goog
   for (const superseded of ['another model runs alongside it', 'Never run Gemini Argon']) expect(models).not.toContain(superseded);
   // No role default may name a banned or approval-gated model.
   for (const row of raw.split('\n').filter(line => line.startsWith('| `'))) {
+    if (row.startsWith('| `ship_additional_reviewer`')) {
+      expect(row).toContain('`gemini-neon`');
+      expect(row.replace('`gemini-neon`', '').replace('Gemini Neon', '')).not.toMatch(/gemini|fable/i);
+      continue;
+    }
     expect(row).not.toMatch(/gemini|fable/i);
     if (row.startsWith('| `council_seat`')) expect(row).toContain('council roster');
     else if (row.startsWith('| `x_research`')) expect(row).toContain('`grok`');
@@ -116,7 +121,7 @@ test('ship runs no-comments on its own diff before review and reviews behavior c
   expect(edges.some((edge: { caller: string }) => edge.caller === 'ship')).toBe(true);
 });
 
-test('ship and interrogate enforce cross-family review with single-reviewer default and risk escalation', () => {
+test('ship and interrogate enforce cross-family review with an additional Neon seat for ship', () => {
   const models = read('conventions/models.md').replace(/\s+/g, ' ');
   expect(models).toContain('Always choose at least one reviewer from a different model family than the model that wrote the changes');
   expect(models).toContain('latest `claude-opus` when an OpenAI model authored the changes');
@@ -125,15 +130,25 @@ test('ship and interrogate enforce cross-family review with single-reviewer defa
   expect(delegation).toContain('every code review must use a reviewer from a different model family than the author');
   const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
   expect(ship).toContain('First determine required review coverage from the change\'s risk/complexity and any explicit user request');
-  expect(ship).toContain('default to one independent reviewer from a **different model family** than the model that wrote the changes');
+  expect(ship).toContain('require two independent reviewers by default');
+  expect(ship).toContain('latest `claude-opus` for OpenAI authors or latest `gpt-astra` for non-OpenAI authors, plus the latest Gemini Neon');
   expect(ship).toContain('escalate to multi-seat `interrogate` (with scratch repro runs) or `council` when risk or complexity warrants it');
-  expect(ship).toContain('it does not bypass risk escalation, and a same-family review still requires a cross-family reviewer');
+  expect(ship).toContain('Credit prior reviews of the current diff only toward matching seats');
   expect(ship).toContain('and base commits did not touch callers or interfaces the PR depends on');
   const interrogate = read('interrogate/SKILL.md').replace(/\s+/g, ' ');
   expect(interrogate).toContain('Always include at least one reviewer from a different model family than the model that authored the changes');
   const fullSend = read('full-send/SKILL.md').replace(/\s+/g, ' ');
   expect(fullSend).toContain('Run `no-comments` and `prune-tests`');
-  expect(fullSend).toContain('cross-family review');
+  const catalog = Bun.TOML.parse(read('conventions/models.toml')) as { roles: Record<string, string> };
+  expect(catalog.roles.ship_additional_reviewer).toBe('gemini-neon');
+  expect(ship).toContain('Keep both seats when you escalate');
+  expect(ship).toContain('Prior credit never bypasses risk escalation');
+  for (const caller of [fullSend, read('full-stop/SKILL.md').replace(/\s+/g, ' ')]) {
+    expect(caller).toContain('cross-family review plus a separate Gemini Neon review');
+  }
+  for (const file of ['policy.md', 'delegation.md', 'models.md']) {
+    expect(read('conventions/' + file)).toMatch(/(?:Neon[^.]{0,100}`ship`|`ship`[^.]{0,100}Neon)/);
+  }
 });
 
 test('council loads intake rules in time and permits a fully briefed fresh synthesizer', () => {
@@ -324,7 +339,4 @@ test('latest GPT Astra (gpt-astra) replaces GPT Sol across all wstack roles and 
   const delegation = read('conventions/delegation.md').replace(/\s+/g, ' ');
   expect(delegation).toContain('Select the latest GPT Astra (`gpt-astra`, from [models.toml](models.toml))');
   expect(delegation).toContain('latest `gpt-astra` for non-OpenAI authors; the latest Claude Opus for OpenAI authors');
-
-  const ship = read('ship/SKILL.md').replace(/\s+/g, ' ');
-  expect(ship).toContain('latest `gpt-astra` for non-OpenAI authors; the latest Claude Opus for OpenAI authors');
 });

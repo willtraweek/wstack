@@ -1,7 +1,7 @@
 ---
 name: full-send
 description: Trigger this if the user says 'full send'.
-version: 0.2.0
+version: 0.2.1
 triggers:
   - "full send"
 mutating: true
@@ -11,7 +11,7 @@ metadata:
   author: Theo Browne
   upstream: https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills/full-send
   conventions: skills/conventions/policy.md
-  notes: "Streamlined upstream full-send flow (ephemeral proof vs permanent CI test bar), adapted to route cleanup (no-comments/prune-tests), cross-family review, PR filing, and babysitting through this pack's ship skill, preserving helper test-log proof (Will, 2026-10-26), REVIEW_OVERRIDE logging (Will, 2026-12-06), and the 60-turn handoff rule."
+  notes: "Streamlined upstream full-send flow (ephemeral proof vs permanent CI test bar), adapted to route cleanup (no-comments/prune-tests), cross-family review, PR filing, and babysitting through this pack's ship skill, including Gemini Neon review alongside cross-family review, preserving helper test-log proof (Will, 2026-10-26), REVIEW_OVERRIDE logging (Will, 2026-12-06), and the 60-turn handoff rule."
 ---
 
 # Full Send
@@ -42,9 +42,8 @@ Only assume this autonomy when the user explicitly says "full send".
    Delete temporary repro tests unless they clear the repo's testing bar.
 3. **Review, file, and babysit with `ship`:** Run `no-comments` and
    `prune-tests` on the change's diff and let `ship` run the independent
-   cross-family review (latest `gpt-astra` for non-OpenAI authors, latest
-   `claude-opus` for OpenAI authors, or escalated multi-seat `interrogate` /
-   `council` when risk warrants it), rebase onto the latest default branch,
+   cross-family review plus a separate Gemini Neon review, escalate as needed,
+   rebase onto the latest default branch,
    open a real PR (not a draft) with a short problem/fix summary, a
    Verification note (`Tests kept: none` is fine), any `REVIEW_OVERRIDE`
    entries for booted findings (what, why, confidence interval, lead/reviewer

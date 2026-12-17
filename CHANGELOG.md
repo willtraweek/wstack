@@ -4,6 +4,11 @@ All notable changes to this skillpack are documented here (Keep a Changelog form
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-17
+
+### Changed
+- `ship` 0.6.0 now requires Gemini Neon alongside the cross-family reviewer, including through `full-send` 0.2.1 and `full-stop` 0.2.1. Prior reviews count toward matching seats. <!-- wstack-release:ship-neon-review -->
+
 ## [0.19.0] - 2026-12-14
 
 ### Changed

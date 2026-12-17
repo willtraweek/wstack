@@ -20,8 +20,8 @@ map for the exact owner and incoming helper contract.
 | --- | --- |
 | Working policy, workflow selection, help | `wstack`; loads shared policy once and routes, without adding another mode. |
 | Ship and merge a change | `ship`; owns comment cleanup, review, repairs, verification, affected docs, release metadata, PR watching and merging once the merge gate passes (honoring `full-stop` and explicit no-merge limits). Release publication and deploy need their own requested scope. |
-| Will says "full send" | `full-send`; owns the change through proof, ship's cross-family review, filing and babysitting, and merge at its merge gate. The explicit request is the merge grant for that PR. |
-| Will says "full stop" | `full-stop`; standalone flow through proof and ship's review, filing and babysitting under a no-merge limit (with immediate WIP-on-pushback), never merging, and handing off a ready, waiting-for-approval or blocked PR. |
+| Will says "full send" | `full-send`; owns the change through proof, ship's cross-family and Gemini Neon reviews, filing and babysitting, and merge at its merge gate. The explicit request is the merge grant for that PR. |
+| Will says "full stop" | `full-stop`; standalone flow through proof and ship's cross-family and Gemini Neon reviews, filing and babysitting under a no-merge limit (with immediate WIP-on-pushback), never merging, and handing off a ready, waiting-for-approval or blocked PR. |
 | Rebase or reassess an old PR | `modernize`; returns MODERNIZE, REWORK or CLOSE with evidence and pushes a lease-pinned rebase only for MODERNIZE. No merge, close or base change. |
 | Agent-posted GitHub comment | `leaving-pr-comments`; attributed note format, secrets check and a confirmed comment URL. PR descriptions and commit messages are out of scope. |
 | Independent code or design findings | `interrogate`; verifies objections and returns supported findings to the caller. |
